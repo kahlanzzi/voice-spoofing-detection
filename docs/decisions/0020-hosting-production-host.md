@@ -10,9 +10,9 @@
   unpushed two-environment draft `869719f`, and the public pages listed under Links; Iheb reviews it.
 
 Markers: **TBD-CHECKS** = a fact filled from the test of Fri 27 Nov 2026, 18:00 (mock stack, one Compose project)
-before approvals are asked for. **OPEN (team)** = a choice for the approvers. **OPEN (Iheb)** = the deploy option,
-set before the checks are recorded. Labels: [verified] read in this repository at `9da576e`; [doc] repository or
-public documentation, with the date read; [stated] said by a team member, with the date; [hypothesis] not tested.
+before approvals are asked for. **OPEN (team)** = a choice for the approvers. Labels: [verified] read in this
+repository at `9da576e`; [doc] repository or public documentation, with the date read; [stated] said by a team
+member, with the date; [hypothesis] not tested; [proposed] not yet decided or set.
 
 ## Context
 
@@ -24,8 +24,7 @@ public documentation, with the date read; [stated] said by a team member, with t
   [stated by Donia, 26 Nov]. Donia's GitHub Student Developer Pack was approved on 26 Nov; its benefits arrive
   after 72 hours, about Sun 29 Nov [stated by Donia]. The Pack lists "Free access to 25+ Microsoft Azure cloud
   services plus $100 in Azure credit. For students aged 18+" [doc, education.github.com/pack, read 2026-11-27].
-  The Pack does not guarantee the Azure offer: Azure for Students runs its own eligibility check, the one that
-  refused Donia's email on 26 Nov.
+  Azure for Students may still refuse the same email domain through the Pack [hypothesis].
 - D47's cookie is `Secure`, so production needs HTTPS; it is `Path=/api` with no `Domain`
   (`docs/api_design.md:409`) [verified].
 - `docker-compose.yml` publishes `8001:80` (l.122), builds the `api` and `web` images (l.90, l.118), and the
@@ -42,10 +41,11 @@ Short form in the register row; details here, with the same numbers.
 
 1. **Host, with a switching rule.**
    - **If** a VM on student credit is running by **Mon 30 Nov 2026 12:00 Africa/Tunis**, production runs on it:
-     Azure for Students, size B2s (2 vCPU, 4 GiB, x86), redeemed through the GitHub Student Developer Pack;
-     "VM on student credit, no cost to the team". This completes D70 (5) (provider recorded). Price, as an
-     estimate only: about $0.0416/hour in East US (third-party price list, checked by Donia on 26 Nov); the
-     regional price is checked before the VM is created. Swap is checked at setup (point 6).
+     Azure for Students, size B2s or B2ls_v2 (2 vCPU, 4 GiB, x86), chosen by the regional price at creation,
+     redeemed through the GitHub Student Developer Pack; "VM on student credit, no cost to the team". This
+     completes D70 (5) (provider recorded). B2s price, as an estimate only: about $0.0416/hour in East US
+     (third-party price list, checked by Donia on 26 Nov); the regional price is checked before the VM is
+     created. Swap is checked at setup (point 6).
    - **Otherwise** production runs on **Khalil's PC**, and only in that case D70 (5) is amended: a personal
      machine is not "one free VM".
    - Which branch applied is recorded in the log entry of the host-setup PR, with the host facts; no new
@@ -59,10 +59,10 @@ Short form in the register row; details here, with the same numbers.
      | RAM | 8 GB, about 7.65 GiB usable |
      | Free disk | C: 217.5 GiB free of 476.05 GiB |
      | Docker / Compose | not installed on 26 Nov; versions: TBD-CHECKS |
-     | Sleep | 60 min on 26 Nov; set to never on AC on 27 Nov |
-     | Hibernation | turned off on 27 Nov |
-     | WSL2 `.wslconfig` | `memory=4GB`, `swap=0`, set on 27 Nov |
-     | Docker Desktop | starts at sign-in, set on 27 Nov |
+     | Sleep | 60 min on 26 Nov; target: never on AC; result: TBD-CHECKS |
+     | Hibernation | target: off; result: TBD-CHECKS |
+     | WSL2 `.wslconfig` | target: `memory=4GB`, `swap=0`; result: TBD-CHECKS |
+     | Docker Desktop | target: starts at sign-in; result: TBD-CHECKS |
      | BitLocker | TBD-CHECKS |
      | On until 23 Dec | TBD-CHECKS |
 
@@ -82,15 +82,30 @@ Short form in the register row; details here, with the same numbers.
 3. **Ingress (either host):** one Tailscale sidecar, one `*.ts.net` hostname on 443 through Funnel, with
    persistent state; no inbound port, and on a VM no inbound rule once Tailscale works. Tailscale terminates
    TLS on the node, not at its relay, and Funnel bandwidth has limits that are not published
-   [doc, Tailscale pages, read 2026-11-25]. Reason: HTTPS with a free certificate (D54 (6), kept by D70 (2))
-   without an inbound port. Test results (Fri 27 Nov 18:00, mock stack, one project): TBD-CHECKS.
+   [doc, Tailscale pages, read 2026-11-25]. Tailnet: Iheb's (`tailb4958c.ts.net`), MagicDNS and HTTPS
+   certificates on; policy: `tagOwners` `tag:vsd` → `autogroup:admin`, `nodeAttrs` `funnel` for `tag:vsd` only;
+   the default `grants` rule (allow all) and `ssh` rule (own devices, check mode) unchanged [stated by Iheb,
+   admin console, 2026-11-27 14:39 and 14:42]. Reason: HTTPS with a free certificate (D54 (6), kept by D70 (2))
+   without an inbound port. Test results (Fri 27 Nov 18:00, mock stack, one project, test hostname
+   `vsd-test.tailb4958c.ts.net`): TBD-CHECKS. If the VM applies, the ingress checks are repeated on the VM at
+   host setup, before P4.
 
 4. **Deploy:** D70 (2) as written: images of a `main` commit that passed the required checks (`checks`, `web`,
    `e2e`) and ran on the dev `vsd-real` stack from GHCR by that SHA, with the real model and demo audio, before
    the tag; production only from a release tag `vX.Y.Z` through GitHub Environment `production` with a required
-   reviewer and self-review disabled. The deploy option (1, 2 or 3, see Options considered) is
-   **OPEN (Iheb)**. With options 1 and 2 the smoke-test password is a secret of the Environment `production`,
-   and with option 1 also the deploy key; with option 3 the smoke-test password is a host file, mode 0600.
+   reviewer and self-review disabled. The deploy option is **option 1** (decided by Iheb, 27 Nov): a
+   GitHub-hosted job in Environment `production` joins the tailnet as an ephemeral node tagged `tag:vsd-ci`,
+   connects over SSH on port 22 only to the host, which joins the tailnet as `tag:vsd-host`, and runs one
+   forced-command key that can only deploy a given SHA (one user, OpenSSH). On the VM: OpenSSH on Linux. On the
+   PC: OpenSSH inside the WSL2 Ubuntu distribution, with Tailscale there [hypothesis until the host setup]. The
+   smoke-test password and the deploy key are secrets of the Environment `production`.
+   - Tailnet policy for production (set by Iheb in the admin console before production acceptance, recorded in
+     the host-setup entry) [proposed]: `tagOwners` for `tag:vsd`, `tag:vsd-host` and `tag:vsd-ci`; a grant from
+     `tag:vsd-ci` to `tag:vsd-host` on `tcp:22` only; no grant to `tag:vsd` (the sidecar is reached only
+     through Funnel); the default allow-all grant removed.
+   - Reason for option 1: the only option that works on both hosts and keeps D70 (2)'s production gate
+     enforced by GitHub (option 2: GitHub's public-repository warning; option 3: manual gate, blocked on
+     Windows).
    Smoke test (D54 (7)): one dedicated account; sign-in, `GET /api/status`, `GET /api/limits`; no upload,
    because an upload adds a row to History and the figures. On failure, the previous SHA is redeployed
    (D70 (2)). Reason: the reviewed promotion stays, without a public address.
@@ -114,11 +129,13 @@ Short form in the register row; details here, with the same numbers.
    | Secrets | the project's `.env` |
    | Sidecar node key, container logs, bundle copy | host disk |
 
-   - "Uploads only in tmpfs" holds only with swap off (PC: WSL `swap=0`; VM: swap checked at setup) and
-     hibernation off or encrypted (PC: hibernation off; BitLocker TBD-CHECKS).
+   - "Uploads only in tmpfs" holds only with swap off (PC: target WSL `swap=0`, point 1; VM: swap checked at
+     setup) and hibernation off or encrypted (PC: target hibernation off, point 1; BitLocker TBD-CHECKS).
    - Accounts: D68 is designed, not shipped (D69 (2)), so production holds usernames only (D47). If D68 is
      implemented later, its production emails (D68 (6)) fall under this section.
    - Until Wed 23 Dec 2026, production holds only synthetic or provided demo audio and test accounts (D70 (4)).
+   - VM access: Donia owns the Azure subscription; Iheb gets the Contributor role on one resource group, no
+     shared login; a budget alert is set on the credit [stated by Donia, 26 Nov].
    - Access (who can read the host's disk and volumes; on the PC, Khalil has physical and administrator
      access): accepted risk or not, **OPEN (team)**.
    - Backups (proposed): `pg_dump`, daily and before each deploy, encrypted, kept off the host, with a tested
@@ -157,8 +174,8 @@ Short form in the register row; details here, with the same numbers.
      10,440,000 values, 99.6 % of it); mono and FLAC at the bound are measured in the fix PR.
    - **Gate:** before the usability test (D55 (4), from Fri 11 Dec), in a separate fix PR (code, docs, web);
      the P4 decision confirms or changes the value. This changes Entry 217's gate "before staging is reachable
-     by others" openly. Reason for the gate: an upload without a session is refused before parsing (§4.8), so
-     decoding is reachable by signed-in users only.
+     by others" openly. Reason for the gate: an upload without a session is refused before parsing
+     (`docs/api_design.md:153`, §4.3, "Processing order"), so decoding is reachable by signed-in users only.
    Reason: the maximum FLAC of today's limits holds 8 × 192,000 × 60 = 92,160,000 samples, 8.8× the bound, so
    it is the worst case; with the bound it gets `422 recording_too_large`, and a worker's peak should fall to
    about 456 MB.
@@ -181,7 +198,11 @@ Short form in the register row; details here, with the same numbers.
    only. Live sessions are measured in P4 part 2.
 
 10. **CPU.**
-    - Azure B-series: the CPU is burstable [hypothesis until the VM is created]. P4 part 1 runs each load level
+    - Azure B-series (B2s or B2ls_v2): after the CPU credits are used up, a B-series VM is throttled back to its
+      base CPU performance until it earns credits again. B2s: base 20 % of the VM, 60 initial credits, 24
+      credits banked per hour, at most 576, a previous-generation size; B2ls_v2: 2 vCPU, 4 GiB, base 30 %
+      [doc, Microsoft Learn B-series size pages as returned by search on 2026-11-27; the pages could not be
+      opened]. P4 part 1 runs each load level
       until the CPU credits are used up, records Azure's "CPU Credits Remaining", and sets K, the timeouts and
       the D53 (1) GPU check from the post-burst speed. If it is too slow, a non-burstable size is used before
       production acceptance.
@@ -211,7 +232,8 @@ Short form in the register row; details here, with the same numbers.
 - **Easier:** the production host can start on Mon 30 Nov whether or not the credit has arrived, with no
   router change and no inbound port.
 - **Harder:** on the PC, one personal laptop carries production and Khalil's own use, and P4 slows both; with
-  the student-credit VM, production depends on the credit lasting until 23 Dec.
+  the student-credit VM, production depends on the credit lasting until 23 Dec, watched by a budget alert on
+  the credit (point 6).
 - **Needed in later code PRs:**
   - the GHCR publish job (`.github/workflows/` holds only `ci.yml` at `9da576e`) [verified];
   - the dev `vsd-real` stack running images from GHCR by SHA (D70 (2));
@@ -246,7 +268,8 @@ Short form in the register row; details here, with the same numbers.
   - Vercel: cannot run the stack [stated by Iheb, Entry 224].
 - Dropping the host: rejected; it is D54 option (a), deploying from developer machines, still rejected by D70.
 
-**Deploy without an inbound port: OPEN (Iheb).** All keep D70 (2) and D54 (7).
+**Deploy without an inbound port: option 1, decided by Iheb on 27 Nov (point 4).** All keep D70 (2) and
+D54 (7).
 
 | | 1. GitHub-hosted job, ephemeral tagged Tailscale node, SSH limited by policy | 2. Self-hosted runner on the host | 3. Manual pull-by-SHA script over Tailscale SSH |
 |---|---|---|---|
@@ -257,8 +280,10 @@ Short form in the register row; details here, with the same numbers.
 | Blocked if (Windows + WSL2) | the SSH target is Windows OpenSSH or a WSL distro, not a Linux host [hypothesis] | none known; the runner drives Docker Desktop [hypothesis] | blocked: the Tailscale SSH server is not offered on Windows [hypothesis] |
 
 All options need the `funnel` node attribute for the sidecar's tag; the CI tag must not reach the sidecar.
-Drafting recommendation, for the decider: option 1 with OpenSSH over the tailnet, one user and one
-forced-command key that can only deploy a given SHA.
+Decided: option 1 with OpenSSH over the tailnet, one user and one forced-command key that can only deploy a
+given SHA; on the PC, OpenSSH inside the WSL2 Ubuntu distribution, with Tailscale there [hypothesis until the
+host setup]. Reason: the only option that works on both hosts and keeps D70 (2)'s production gate enforced by
+GitHub (option 2: GitHub's public-repository warning; option 3: manual gate, blocked on Windows).
 
 ## Links
 
