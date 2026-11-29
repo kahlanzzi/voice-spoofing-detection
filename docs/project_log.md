@@ -9134,11 +9134,28 @@ pointers and synchronized PDF are reviewed.
   it, checked its sources and wrote this entry; Iheb reviews.
 - **Gate:** **WAITING FOR REVIEW** (a reviewer merges: Khalil).
 
+### Entry 237 — Stage 13 log reference correction (2026-11-29)
+
+- **Owner:** Khalil Dridi. **Scope:** documentation consistency; no decision or run authorization.
+- **Correction:** two independently merged branches both used the append-only label
+  `Entry 236`: the approved-target read-back in PR #183 and Iheb's `/api/live`
+  contract in PR #181. Their content is retained unchanged. Refer to them by title
+  and PR number where the number alone would be ambiguous; do not renumber either
+  historical entry.
+- **Status correction:** PR #183 records that approved-target Viewer sharing and a
+  fresh CPU Colab read-back passed. The D58 T4 recheck, applicable D48 model set,
+  reviewed invocation/configuration, and all-four review remain open. The older
+  changelog line describing sharing/read-back as pending is superseded by this
+  later evidence.
+- **AI assistance:** Codex identified the collision after syncing merged `main`
+  and drafted this correction. Human review remains required.
+- **Gate:** documentation references reconciled; Stage 13 execution gates remain open.
+
 ---
 
 ## Open items
 
-**`/api/live` contract (Entry 236)**
+**`/api/live` contract (Entry 236, PR #181)**
 - [ ] L1 contract review by Khalil by Tue 1 Dec (`docs/api_design.md` §4.9; questions A, B and C in §10).
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
@@ -9247,7 +9264,7 @@ pointers and synchronized PDF are reviewed.
 - [x] Review and merge the optional Torch guard for the two synthetic runner tests (Entry 196; PR #147).
 - [x] Match the D58 report hash and recorded T4 environment in a scratch session (Entry 198).
 - [x] Verify a dummy-file write and fresh-session read-back in personal My Drive (Entry 198).
-- [x] Complete approved-target Viewer sharing and fresh CPU Colab read-back; see Entry 236 and
+- [x] Complete approved-target Viewer sharing and fresh CPU Colab read-back; see Entry 236 (PR #183) and
   `docs/audit_evidence/stage13_drive_target/README.md`. The separate-run D58 T4 recheck remains open.
 - [x] Implement the D35 per-window frozen preprocessing integration test (Entry 55); synthetic test verifies each complete window is independently preprocessed and the remainder is dropped (Entry 175).
 - [x] Add stored-score integrity checks, D33 eight-speaker summaries, D34 CNN file means and the D36 paired EER bootstrap (Entry 176; synthetic rows only).
@@ -9662,7 +9679,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-29 (through Entry 236)
+## Current status — updated 2026-11-29 (through Entry 237)
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
@@ -9735,8 +9752,10 @@ reported the full Torch-enabled suite as 2,002 passed and 2 skipped, plus 88 gov
 the required checks, e2e and web checks green. The optional Torch guard merged in PR #147
 (Entry 196). The D58 scratch runtime matched the rehearsal, and a personal Drive write passed
  a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
-exact paths and probe hash. Entry 236 records Viewer sharing and a separate CPU Colab read-back of
-the 259-byte approved probe with the pinned SHA-256. The D58 T4 gate still needs a recheck in the
+exact paths and probe hash. The Stage 13 approved-target read-back (Entry 236, PR #183) records
+Viewer sharing and a separate CPU Colab read-back of the 259-byte approved probe with the pinned
+SHA-256. Iheb's `/api/live` contract is separately recorded as Entry 236 in PR #181. The D58 T4
+gate still needs a recheck in the
 official run session; the model-set, reviewed invocation/configuration and all-four review gates
 also remain before the one-time run.
 Before the single Stage 13 run, verify the applicable D48 model set (F5 verified by the cutoff,
