@@ -9,11 +9,12 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
-- The `/api/live` WebSocket contract in `docs/api_design.md` §4.9, with companion rows in §3, §6, §7, §9 and review questions in §10; waiting for Khalil's review (Entry 236).
+- The `/api/live` WebSocket contract in `docs/api_design.md` §4.9, with companion rows in §3, §6, §7, §9 and review questions in §10; waiting for Khalil's review (Entry 236, PR #181).
 - HANDOFF-v3 specifies the D67 Enterprise shell, Phase 1 and Phase 2 screens, current versus
-  approved API data, D52 live behavior and implementation review gates (Entry 237).
+  approved API data, D52 live behavior and implementation review gates (Entry 239).
 - Stage 13 approved-Drive pre-run audit records the exact target paths, folder IDs and 259-byte
-  probe hash while leaving the private-sharing and fresh-runtime read-back gates open (Entry 235).
+  probe hash (Entry 235); PR #183 subsequently records Viewer sharing and a fresh CPU-runtime
+  read-back, while the separate D58 T4 and run-authorization gates remain open (Entry 236).
 - The D67 Enterprise design preview now uses local fonts, request IDs, API-shaped policy fixtures,
   local time labels and the D69 account cut line; the original approved visual remains unchanged
   (Entry 234).
@@ -33,6 +34,8 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   every other deterministic NPZ writer keeps its existing byte format (Entry 211).
 
 ### Changed
+- Stage 13 approved-target sharing and fresh CPU Colab read-back passed; the brief distinguishes
+  these from the still-open D58 T4 and run-authorization gates (Entry 236, PR #183; Entry 238).
 - Execution Plan v3.0 status updated for D69 and D70 (Markdown only; Entry 224).
 - D70 approved (PR #171, 26 Nov): staging removed (two environments, dev and production; the professor's staging
   request withdrawn in writing, 25 Nov); docs only (Entry 223).

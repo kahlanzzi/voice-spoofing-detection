@@ -9085,6 +9085,27 @@ pointers and synchronized PDF are reviewed.
   Complete sharing and fresh-runtime read-back, then F5-or-cutoff, run-session
   D58, reviewed invocation/configuration and all-four review before the claim.
 
+### Entry 236 — Stage 13 approved Drive read-back (2026-11-29)
+
+- **Owner:** Khalil Dridi. **Decision:** D35 / ADR 0007; preparation only.
+- **Verified:** The target was shared with Donia, Iheb, and Malak as Viewer; general
+  access remains restricted. A newly allocated CPU Colab runtime, separate from the
+  earlier scratch session, mounted Drive read-only and read the approved probe at
+  its exact root path. It reported 259 bytes and SHA-256
+  `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`, then
+  printed `APPROVED TARGET READ-BACK: PASS`. UTC time, runtime boot ID, Python
+  version, and notebook reference are recorded in the evidence README.
+- **Limits:** This checks fresh-session visibility and byte persistence only. It
+  does not pass the D58 T4 gate, verify the frozen model set, create a registry
+  claim, or authorize opening/scoring DEEP-VOICE. The official run still requires
+  the applicable D48 model set, D58 recheck in that run session, reviewed
+  invocation/configuration, and all-four review.
+- **Safety / AI assistance:** No external audio was opened or scored, no registry
+  claim was created, and the target bytes were not changed. Codex recorded the
+  observed Colab and sharing evidence; human review remains required.
+- **Gate:** Approved-target sharing and fresh-runtime read-back evidence recorded;
+  remaining Stage 13 gates remain open.
+
 ---
 
 ### Entry 236 — `/api/live` WebSocket contract (2026-11-29)
@@ -9113,9 +9134,46 @@ pointers and synchronized PDF are reviewed.
   it, checked its sources and wrote this entry; Iheb reviews.
 - **Gate:** **WAITING FOR REVIEW** (a reviewer merges: Khalil).
 
+### Entry 237 — Stage 13 log reference correction (2026-11-29)
+
+- **Owner:** Khalil Dridi. **Scope:** documentation consistency; no decision or run authorization.
+- **Correction:** two independently merged branches both used the append-only label
+  `Entry 236`: the approved-target read-back in PR #183 and Iheb's `/api/live`
+  contract in PR #181. Their content is retained unchanged. Refer to them by title
+  and PR number where the number alone would be ambiguous; do not renumber either
+  historical entry.
+- **Status correction:** PR #183 records that approved-target Viewer sharing and a
+  fresh CPU Colab read-back passed. The D58 T4 recheck, applicable D48 model set,
+  reviewed invocation/configuration, and all-four review remain open. The older
+  changelog line describing sharing/read-back as pending is superseded by this
+  later evidence.
+- **AI assistance:** Codex identified the collision after syncing merged `main`
+  and drafted this correction. Human review remains required.
+- **Gate:** documentation references reconciled; Stage 13 execution gates remain open.
+
 ---
 
-### Entry 237 — D67 Enterprise HANDOFF-v3 prepared (2026-11-29)
+### Entry 238 — Stage 13 brief reconciled with approved-target evidence (2026-11-29)
+
+- **Owner:** Khalil Dridi. **Scope:** documentation correction; no change to D35, D48, D58 or run authorization.
+- **What changed:** the Stage 13 brief and changelog now distinguish the completed approved-Drive
+  Viewer sharing and fresh CPU-runtime probe read-back (Entry 236 / PR #183) from the still-open
+  D58 T4 check in the actual run session. The brief also records that D52 val-B evidence exists,
+  while Donia's independent review and the Python runtime-version assessment remain pending.
+- **Evidence:** the approved-target audit records the exact paths, three Viewer accounts, 259-byte
+  probe and SHA-256 `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`; its separate
+  CPU Colab read-back printed `APPROVED TARGET READ-BACK: PASS`. No external audio was read, no
+  registry claim was created, and no Drive bytes were changed for this documentation correction.
+- **Checks:** `git diff --check`; documentation consistency against the merged PR #183 evidence
+  and the audit README. Tests were not run for this documentation-only change.
+- **AI assistance:** Codex compared the current Stage 13 brief with the merged evidence and edited
+  the brief, changelog, and this log entry.
+- **Gate:** peer review required; official Stage 13 remains blocked on its model, D58, invocation,
+  and all-four review gates.
+
+---
+
+### Entry 239 — D67 Enterprise HANDOFF-v3 prepared (2026-11-29)
 
 - **Owner:** Malak Ben Salem. **Decisions:** D67, D69, D70, D63, D52 and D55.
 - **Scope [doc]:** `docs/design/HANDOFF-v3.md` maps the approved Enterprise preview to the
@@ -9140,7 +9198,7 @@ pointers and synchronized PDF are reviewed.
 
 ## Open items
 
-**`/api/live` contract (Entry 236)**
+**`/api/live` contract (Entry 236, PR #181)**
 - [ ] L1 contract review by Khalil by Tue 1 Dec (`docs/api_design.md` §4.9; questions A, B and C in §10).
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
@@ -9160,7 +9218,7 @@ pointers and synchronized PDF are reviewed.
 - [x] D70 approval commit before merge (approved 26 Nov, PR #171); reviewer merges.
 - [ ] SRS v4.2 / SDD v2.x and deployment UML incorporate D70.
 
-**Stage 13 draft brief (Entry 225)**
+**Stage 13 draft brief (Entry 225; corrected Entry 238)**
 - [ ] Review `docs/stages/stage13-external-run.md`; Linux dependency-inclusive tests passed; check the final branch before push.
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
@@ -9169,7 +9227,7 @@ pointers and synchronized PDF are reviewed.
   merge in Entry 220)
 - [x] Execution Plan status update PR (docs/stage19-plan-status-w4), reviewer merges. (merged #169; post-merge review by Khalil)
 - [x] Prepare D67 prototype corrections (1)–(7) in the original-layout preview (Entries 233–234).
-- [x] Prepare `docs/design/HANDOFF-v3.md` from D67 and the current/target API (Entry 237).
+- [x] Prepare `docs/design/HANDOFF-v3.md` from D67 and the current/target API (Entry 239).
 - [ ] Visually review the corrected preview at a true 390 px width, run accessibility checks,
   and obtain reviewer sign-off on HANDOFF-v3 before implementation acceptance.
 - [ ] D68 threat-model and design notes (Iheb; D69: designed, not shipped).
@@ -9250,10 +9308,8 @@ pointers and synchronized PDF are reviewed.
 - [x] Review and merge the optional Torch guard for the two synthetic runner tests (Entry 196; PR #147).
 - [x] Match the D58 report hash and recorded T4 environment in a scratch session (Entry 198).
 - [x] Verify a dummy-file write and fresh-session read-back in personal My Drive (Entry 198).
-- [ ] Complete the approved-target gate from Entry 235: share the fixed target as Viewer with the
-  three reviewers, record their references, and verify the 259-byte probe from a new separate
-  Colab runtime. The target structure and hash are audited; durability/access have not passed.
-  Recheck D58 in the official run session (Entry 198).
+- [x] Complete approved-target Viewer sharing and fresh CPU Colab read-back; see Entry 236 (PR #183) and
+  `docs/audit_evidence/stage13_drive_target/README.md`. The separate-run D58 T4 recheck remains open.
 - [x] Implement the D35 per-window frozen preprocessing integration test (Entry 55); synthetic test verifies each complete window is independently preprocessed and the remainder is dropped (Entry 175).
 - [x] Add stored-score integrity checks, D33 eight-speaker summaries, D34 CNN file means and the D36 paired EER bootstrap (Entry 176; synthetic rows only).
 - [x] Add D34 source-speaker-clustered file-level intervals and strict JSON report export (Entry 177; synthetic rows only).
@@ -9270,7 +9326,7 @@ pointers and synchronized PDF are reviewed.
 - [x] Add and run synthetic tests for one-pass scoring, incomplete-claim finalization, D58 report/runtime verification, and H8 output (Entry 179; focused suite 33 passed; broad suite 1555 passed, 2 skipped with API/Compose tests excluded).
 - [x] Run full dependency-complete CI for the merged Stage 13 preparation: PR #134 head passed `checks`, `e2e` and `web`; the PR records `2002 passed, 2 skipped` and 88 governance tests. Local Entry 179 still records its separate `argon2` collection limitation.
 - [ ] Integrate and review the actual architecture-aware F5 loader once F5 is built; verify its real frozen record and smoke-check its model scorer on synthetic waveforms. Loader available: `load_bundle_model` (Entry 186); synthetic hand-over passes; the real F5 record remains.
-- [ ] Produce the passed D58 rehearsal report on the pinned runtime, verify durable claim behavior on the approved Drive target, then complete peer review and the Stage 13 brief.
+- [ ] Before the one-time run: confirm the applicable D48 model set, prepare and verify the passing D58 T4 report for the actual run session, finalize the reviewed invocation/configuration, and obtain all-four review. Approved-target Viewer sharing and fresh CPU probe read-back are complete (Entry 236 / PR #183); the guarded runner must verify the official claim before scoring. No preparation claim is to be created.
 - [x] Before Stage 13, approve and record the speaker-average undefined-value convention alongside
   the file-level view and governance allowlist decisions. No convention is approved by this update. (D33–D35 approved, PR #29, 2026-10-19)
 
@@ -9667,9 +9723,9 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-29 (through Entry 237)
+## Current status — updated 2026-11-29 (through Entry 239)
 
-**D67 Enterprise handoff (Entry 237):** the corrected preview merged in #179. HANDOFF-v3 now
+**D67 Enterprise handoff (Entry 239):** the corrected preview merged in #179. HANDOFF-v3 now
 specifies B1 + shell, the phased screen split and API boundaries. It is documentation for review,
 not a shipped UI. True 390 px and accessibility review, Khalil's review of the merged L1
 contract in `docs/api_design.md` §4.9, and D63 implementation are still open.
@@ -9686,8 +9742,7 @@ val-B results. Donia's independent evidence review and assessment of Python
 3.13.18 versus the documented 3.13.15 remain pending; D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
-**Stage 13 preparation brief (Entry 225):** draft now available in `docs/stages/`; the stage remains
-open. Runner/governance/v2-loader tests pass with Torch enabled (55 passed). Linux/PostgreSQL verification passed: 2,710 passed, one skipped, six warnings; Windows has an existing Unix executable-bit test failure. No official run or claim was performed. Review and the real-run gates remain pending.
+**Stage 13 preparation brief (Entry 225; status reconciled in Entry 238):** the approved-target sharing and separate CPU-runtime read-back are complete (#183); the brief no longer describes them as pending. The stage remains open. Runner/governance/v2-loader tests passed with Torch enabled (55 passed). The later full Linux/PostgreSQL verification at `bd0d1dd` passed (2,761 passed, 1 skipped, 6 warnings; Entry 232); the Windows executable-bit failure is a separate existing platform issue. No official run or claim was performed. Peer review and the model-set, run-session D58, reviewed invocation/configuration and all-four review gates remain pending.
 
 **Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
 verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
@@ -9744,9 +9799,13 @@ results PR, then F5. See the open items above and
 reported the full Torch-enabled suite as 2,002 passed and 2 skipped, plus 88 governance tests, with
 the required checks, e2e and web checks green. The optional Torch guard merged in PR #147
 (Entry 196). The D58 scratch runtime matched the rehearsal, and a personal Drive write passed
-a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
-exact paths and 259-byte probe hash, but the target remains private and the saved read-back notebook
-covers only the personal scratch folder. Viewer sharing and a new-runtime target read-back remain open.
+ a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
+exact paths and probe hash. The Stage 13 approved-target read-back (Entry 236, PR #183) records
+Viewer sharing and a separate CPU Colab read-back of the 259-byte approved probe with the pinned
+SHA-256. Iheb's `/api/live` contract is separately recorded as Entry 236 in PR #181. The D58 T4
+gate still needs a recheck in the
+official run session; the model-set, reviewed invocation/configuration and all-four review gates
+also remain before the one-time run.
 Before the single Stage 13 run, verify the applicable D48 model set (F5 verified by the cutoff,
 or v1 plus baseline after it) and recheck D58 in the run session. Complete any follow-up loader
 integration and all-four review before the run. A draft Stage 13 brief is prepared in Entry 225;
@@ -9759,7 +9818,7 @@ bundle in the process pool, on a Compose project and store of its own (`docs/set
 (vsd-real)"); until D63, its verdict uses the centre 2 s of the upload only.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
-merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 237), and the 390 px
+merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 239), and the 390 px
 and accessibility reviews remain. D68 (approved,
 Entry 220) adds email sign-in, server-side roles and member management; until its implementation is merged
 and running on the production host (D70; cut line Fri 18 Dec), D47 username sign-in stays in force. D69 (approved 26 Nov, PR #170, Entry 222)
