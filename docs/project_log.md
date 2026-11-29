@@ -9115,6 +9115,29 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 237 — D67 Enterprise HANDOFF-v3 prepared (2026-11-29)
+
+- **Owner:** Malak Ben Salem. **Decisions:** D67, D69, D70, D63, D52 and D55.
+- **Scope [doc]:** `docs/design/HANDOFF-v3.md` maps the approved Enterprise preview to the
+  current routes and API, separates D63 and L1 targets from shipped behavior, and specifies
+  B1 + shell, Phase 1 Analyse/Result/History/Live and Phase 2 Overview/Flagged reviews.
+  It records the D69 username/server-managed-account cut line and the no-filename rule.
+- **Boundary:** Documentation only. No app/API implementation, data access, official run or
+  claim. D67 corrected preview merged in #179; original approved prototype is unchanged.
+- **Source conflict [doc]:** SRS v4.1 FR-08/FR-30 still describe Direction D and an Overview
+  stub; approved D67 instead selects Enterprise and `GET /api/stats`. Khalil's reviewed SRS
+  v4.2 update must reconcile the requirement text. D70 likewise amends SDD staging references.
+- **Checks:** Source cross-check against ADR 0018, `docs/api_design.md`, SDD v2.0,
+  `web/src/api/types.ts` and `web/src/routing/routes.ts`; Markdown links and diff checked
+  locally. True 390 px review, accessibility checks, Khalil's review of the merged L1
+  contract in `docs/api_design.md` §4.9, and D63 implementation remain open before
+  the corresponding built screens are accepted.
+- **AI assistance:** Codex drafted and cross-checked the handoff; Malak and the screen
+  owners review the wording and implementation boundaries.
+- **Gate:** WAITING FOR REVIEW. The handoff is prepared for the team's diff review.
+
+---
+
 ## Open items
 
 **`/api/live` contract (Entry 236)**
@@ -9146,8 +9169,9 @@ pointers and synchronized PDF are reviewed.
   merge in Entry 220)
 - [x] Execution Plan status update PR (docs/stage19-plan-status-w4), reviewer merges. (merged #169; post-merge review by Khalil)
 - [x] Prepare D67 prototype corrections (1)–(7) in the original-layout preview (Entries 233–234).
-- [ ] Visually review the corrected preview at desktop and 390 px, run accessibility checks, then
-  write `docs/design/HANDOFF-v3.md` (Malak). Reviewer sign-off is still required.
+- [x] Prepare `docs/design/HANDOFF-v3.md` from D67 and the current/target API (Entry 237).
+- [ ] Visually review the corrected preview at a true 390 px width, run accessibility checks,
+  and obtain reviewer sign-off on HANDOFF-v3 before implementation acceptance.
 - [ ] D68 threat-model and design notes (Iheb; D69: designed, not shipped).
 - [x] D69 approval commit before merge (approved 26 Nov, PR #170); reviewer merges.
 - [ ] Malak: Stage 14 compute estimate (D69, Entry 222).
@@ -9643,7 +9667,12 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-29 (through Entry 236)
+## Current status — updated 2026-11-29 (through Entry 237)
+
+**D67 Enterprise handoff (Entry 237):** the corrected preview merged in #179. HANDOFF-v3 now
+specifies B1 + shell, the phased screen split and API boundaries. It is documentation for review,
+not a shipped UI. True 390 px and accessibility review, Khalil's review of the merged L1
+contract in `docs/api_design.md` §4.9, and D63 implementation are still open.
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
@@ -9730,7 +9759,8 @@ bundle in the process pool, on a Compose project and store of its own (`docs/set
 (vsd-real)"); until D63, its verdict uses the centre 2 s of the upload only.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
-are prepared in Entries 233–234; visual review and HANDOFF-v3 are next. D68 (approved,
+merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 237), and the 390 px
+and accessibility reviews remain. D68 (approved,
 Entry 220) adds email sign-in, server-side roles and member management; until its implementation is merged
 and running on the production host (D70; cut line Fri 18 Dec), D47 username sign-in stays in force. D69 (approved 26 Nov, PR #170, Entry 222)
 sets the delivery scope: no extension, D68 designed but not shipped, usability test on the production host (D70) or the local

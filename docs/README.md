@@ -58,7 +58,7 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | File | What goes here | Update when… |
 |---|---|---|
 | [api_design.md](api_design.md) | API contract between the backend (`api/`) and the web app (`web/`), Stage 17 (approved in PR #65; implementation partial) | an endpoint, error code or stored field changes |
-| [design/](design/) | HTML mock-data prototype and frontend/backend handoff; not a production React app | approved design or integration decisions change |
+| [design/](design/) | D67 Enterprise design and [HANDOFF-v3](design/HANDOFF-v3.md), with historical prototypes; not a production React app | approved design or integration decisions change |
 | [uml/](uml/) | Canonical midterm UML package: the SRS use-case model and SDD component, class and sequence figures, with editable sources and SVG exports | an approved requirement, decision or source-report figure changes |
 
 ## Results and audit evidence
