@@ -677,8 +677,8 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
   `blob:` URL (the CSP allows `blob:` for media only). The page converts float samples to s16 and sends
   about 100 ms per message (9,600 B at 48 kHz), far under the cap.
 - **Microphone and HTTPS:** browsers allow `getUserMedia` only on HTTPS or `localhost`, so the
-  production host needs its `https://….ts.net` origin (hosting amendment, in review) and the D69 (3) laptop fallback uses
-  `localhost`.
+  production host needs its `https://….ts.net` origin (hosting amendment, in review) and the D69 (3)
+  laptop fallback uses `localhost`.
 
 ## 5. Shapes
 
@@ -799,7 +799,8 @@ Rules:
 
 ## 7. Storage
 
-Six tables (the sixth, `live_session`, an L1 target), in PostgreSQL (D53 (4); `api/schema/0001_initial.sql`; setup: `docs/setup.md` "Database"):
+Six tables (the sixth, `live_session`, an L1 target), in PostgreSQL (D53 (4);
+`api/schema/0001_initial.sql`; setup: `docs/setup.md` "Database"):
 
 **D63 storage migration target:** add nullable `spoof_probability REAL`, `threshold REAL`, `half_width REAL`,
 `target_deferral REAL`, `deferral_on_fit REAL`, `n_spoof_fit INTEGER`,
