@@ -9087,7 +9087,40 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 236 — `/api/live` WebSocket contract (2026-11-29)
+
+- **Owner:** Iheb Zemzemi (Part E). **Branch:** `docs/stage17-live-contract`, from `64d9469`.
+  **Scope:** docs-only (`docs/api_design.md`, this log, `docs/CHANGELOG.md`).
+- **What:** the `/api/live` contract (D51 (b), D52, D53 (2), (6), D63; FR-22–FR-25, UC-12, UC-13) is
+  in `docs/api_design.md` §4.9 (not `docs/reference/SDD_v2.0.md`), with companion rows in §3, §6, §7,
+  §9 and review questions A, B and C in §10. It is due today for the Live check screen (D67), built
+  against it with a mock from Mon 30 Nov.
+- **Departure, recorded openly:** D67 says "SDD v2.0's streaming section"; the reference documents
+  are not edited in place (`docs/reference/README.md`), so the contract lives in §4.9 and SDD v2.1
+  (Fri 18 Dec) points to it.
+- **Not fixed by a decision:** everything else is marked *proposed* or *mock* for P4 (D53 (3),
+  NFR-15), including the six `live_*` keys in §9.
+- **Source check:** the §4.8 middleware does not cover WebSocket handshakes
+  (`api/session_guard.py:92`, `:124`); fixed in the contract, built in L1.
+- **Source check:** the trend comes from the server (`trend` message), because §1 makes the API the
+  only source of statistics.
+- **Source check:** §4.9 cites D39's exact F3 chain.
+- **Review:** Khalil by Tue 1 Dec (Live check screen builder, Execution Plan L1 card); review
+  questions A, B and C are in §10.
+- **Checks:** docs-only; `.venv` full suite, `vsd-p1` `tests/api tests/deploy` with
+  `REQUIRE_TORCH_TESTS=1`, and `tests/governance` in both, run on the final commit.
+- **AI assistance:** Claude (claude.ai) drafted the contract from the repository; Claude Code placed
+  it, checked its sources and wrote this entry; Iheb reviews.
+- **Gate:** **WAITING FOR REVIEW** (a reviewer merges: Khalil).
+
+---
+
 ## Open items
+
+**`/api/live` contract (Entry 236)**
+- [ ] L1 contract review by Khalil by Tue 1 Dec (`docs/api_design.md` §4.9; questions A, B and C in §10).
+- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
+- [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
 - [x] Entry 230: export reviewed and merged in #177; first val-B execution and evidence preservation recorded in Entry 231.
 - [ ] Entry 231: Donia independently verifies D52 evidence/hashes and reviews the Python runtime discrepancy, denominators and limitations; confirm reviewer Drive access. Acceptance remains pending.
@@ -9610,7 +9643,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-27 (through Entry 235)
+## Current status — updated 2026-11-29 (through Entry 236)
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
