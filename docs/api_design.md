@@ -519,13 +519,19 @@ contract (SDD v2.1 points here). The browser opens `wss://<host>/api/live`; on t
 
 #### Handshake
 
-- The handshake is an HTTP `GET` with `Upgrade: websocket`, so the section 4.8 middleware runs on it
-  unchanged, **before** the upgrade:
-  - `Origin` missing or not in `allowed_origins` → HTTP `403 origin_not_allowed`, no upgrade. (A
-    WebSocket handshake is not covered by the same-origin policy, so this check is what stops another
-    site from opening a socket with the analyst's cookie.)
+- The section 4.8 checks apply to the handshake, but today's middleware does not run them on it:
+  `SessionGuard` passes every non-`http` ASGI scope through (`api/session_guard.py:124`), and
+  `needs_origin()` checks only POST, PUT and DELETE (`api/session_guard.py:92`). L1 therefore checks
+  the handshake explicitly, before `accept`, in this order:
+  - `Origin` missing or not in `allowed_origins` → refused, no upgrade. (A WebSocket handshake is not
+    covered by the same-origin policy, so this check is what stops another site from opening a socket
+    with the analyst's cookie.)
   - No valid session (the `vsd_session` cookie, `Path=/api`, is sent by the browser on this
-    same-origin request) → HTTP `401 session_expired`, no upgrade.
+    same-origin request) → refused, no upgrade.
+
+  A refused handshake answers HTTP 403; a 401 for the session case only where the ASGI server supports
+  a denial response [to verify in L1]. L1 adds a test that a handshake with a foreign `Origin` is
+  refused.
 - A failed handshake gives the page no HTTP status (the browser reports only a failed connection), so
   the client calls `GET /session` first, as the session guard already does, and treats a failed
   handshake after a valid session as "service unavailable".
@@ -553,6 +559,7 @@ profile rate is the server's (D52 (1)).
 |---|---|---|
 | `ready` | `{"type": "ready", "session_id": "live_…", "window_s": 2, "warmup_kept_windows": 3, "max_message_bytes": 65536, "idle_timeout_s": 30, "max_session_s": 600, "is_mock": false}` | Once, after a valid `start`. The values come from config and D52; the client uses them, never constants. `is_mock` is true while the MockAnalyzer is active, so the screen shows its mock marker. |
 | `window_update` | D63 `LiveWindowUpdate`, unchanged (section 5) | Once per complete window, in index order. |
+| `trend` | `{"type": "trend", "window_index": 4, "last5_mean_p": 0.15 \| null}` | Right after each `window_update`, same `window_index`. No label (D52 (7)). |
 | `final` | `{"type": "final", "session_id": "live_…", "windows_total": 14, "windows_kept": 11, "running_result": RunningResult \| null}` | Once, after `stop`, when every complete window has its `window_update`. Then the server closes with 1000. |
 | `error` | `{"type": "error", "error": {"code": "…", "message": "…", "request_id": null}, "session_id": "live_…" \| null, "retry_after_s": 30}` | Once, then the server closes (table below). `retry_after_s` only with `analysis_unavailable`. No probability, verdict or window (FR-23). |
 
@@ -565,15 +572,17 @@ metadata record (section 7) and the log events, and nothing else.
   (exclusive), counted from the first audio message. `start_s = 2i`, `end_s = 2i + 2`: **stream time**,
   not wall-clock time; a pause in the stream does not create a gap.
 - A window is processed when its last sample has arrived. It goes through the same per-window path as
-  upload windows (D63): the frozen F3 profile on that window (mono, `soxr_hq` resampling, speech mask,
-  trim, loudness, length; D39, D52 (1)), then the deployed bundle. So a live session and an upload of
+  upload windows (D63): the frozen F3 profile on that window (D39: channel mean, `soxr_hq` to 16 kHz,
+  20 ms frame-RMS edge trim at −50 dBFS, centred pad/crop to 32,000 samples, loudness mode `none`;
+  D52 (1)), then the deployed bundle. So a live session and an upload of
   the same samples form the same windows with the same values (D52 (5)).
-- Kept if at least 50 % of the window's frames are speech by the F3 detector (D17, D52 (3)); otherwise
-  `p: null`, `label: "no_speech"`, still sent and still in the timeline, never in the mean.
+- Kept if at least 50 % of the window's frames are speech by the F3 speech detector (D17, D52 (3));
+  otherwise `p: null`, `label: "no_speech"`, still sent and still in the timeline, never in the mean.
 - `running_result` follows D52 (5)–(6) and D63: `null` until 3 kept windows, then the frozen threshold
-  and band applied to the unrounded mean `p` of all kept windows since `start`. The trend of the last 5
-  kept windows (D52 (7)) is drawn by the client from the windows it received, without a label; the
-  server sends no trend field.
+  and band applied to the unrounded mean `p` of all kept windows since `start`. The trend (D52 (7))
+  comes from the server as its own message, `trend`, sent right after each `window_update`: the
+  unrounded mean `p` of the last 5 kept windows, `null` until 5 windows are kept. The client draws it
+  without a label and computes nothing (section 1); D63's `window_update` is unchanged.
 - At `stop`, a remainder shorter than 2 s is dropped (D52 (2)). `final.running_result` is the last
   `running_result`, and **`null` if fewer than 3 windows were kept** (D52 (6); see section 10, question B).
 
@@ -636,12 +645,15 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
 → [binary 9,600 B] [binary 9,600 B] …        (100 ms per message at 48 kHz s16)
 ← {"type": "window_update", …, "window": {"index": 0, "start_s": 0, "end_s": 2, "p": null,
    "label": "no_speech"}, "running_result": null}
+← {"type": "trend", "window_index": 0, "last5_mean_p": null}
 ← {"type": "window_update", …, "window": {"index": 1, "start_s": 2, "end_s": 4, "p": 0.12,
    "label": "authentic"}, "running_result": null}
+← {"type": "trend", "window_index": 1, "last5_mean_p": null}
    … two more kept windows …
 ← {"type": "window_update", …, "window": {"index": 4, "start_s": 8, "end_s": 10, "p": 0.18,
    "label": "authentic"}, "running_result": {"spoof_probability": 0.15, "prediction": "authentic",
    "confidence": …, "risk_level": "LOW"}}
+← {"type": "trend", "window_index": 4, "last5_mean_p": null}
 → {"type": "stop"}
 ← {"type": "final", "session_id": "live_3f9c…", "windows_total": 5, "windows_kept": 4,
    "running_result": {"spoof_probability": 0.15, "prediction": "authentic", "confidence": …,
@@ -665,7 +677,7 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
   `blob:` URL (the CSP allows `blob:` for media only). The page converts float samples to s16 and sends
   about 100 ms per message (9,600 B at 48 kHz), far under the cap.
 - **Microphone and HTTPS:** browsers allow `getUserMedia` only on HTTPS or `localhost`, so the
-  production host needs its `https://….ts.net` origin (D71) and the D69 (3) laptop fallback uses
+  production host needs its `https://….ts.net` origin (hosting amendment, in review) and the D69 (3) laptop fallback uses
   `localhost`.
 
 ## 5. Shapes
@@ -787,7 +799,7 @@ Rules:
 
 ## 7. Storage
 
-Five tables, in PostgreSQL (D53 (4); `api/schema/0001_initial.sql`; setup: `docs/setup.md` "Database"):
+Six tables (the sixth, `live_session`, an L1 target), in PostgreSQL (D53 (4); `api/schema/0001_initial.sql`; setup: `docs/setup.md` "Database"):
 
 **D63 storage migration target:** add nullable `spoof_probability REAL`, `threshold REAL`, `half_width REAL`,
 `target_deferral REAL`, `deferral_on_fit REAL`, `n_spoof_fit INTEGER`,
@@ -898,7 +910,7 @@ All values come from config (`configs/api.yaml`, written in Stage 17), never fro
 | `lockout_minutes` | Lock length, and how long a failure counts | 15 | **Proposed, team to confirm in review** |
 | `password_min_chars` | Shortest password | 15 | **Proposed, team to confirm in review** |
 | `password_max_chars` | Longest password | 128 | **Proposed, team to confirm in review** |
-| `allowed_origins` | Origins accepted on requests that change data | — | Deployment setting |
+| `allowed_origins` | Origins accepted on requests that change data and on the `/live` handshake (§4.9) | — | Deployment setting |
 | `signin_rate_per_minute` / `signin_burst` | nginx `limit_req` on `POST /api/session`, per client IP, `nodelay` (nginx config, not `api.yaml`) | 10 / 5 | **Proposed, team to confirm in review** |
 | session ID length | Random bytes per session ID (fixed in code, not a config key) | 32 | **Proposed, team to confirm in review** |
 
@@ -942,3 +954,5 @@ For the reviewers of this note:
   whole recording, and D34 gives a result for one or two kept windows (uploads do, D63); D52 (6)
   says no verdict before 3 kept windows. This contract applies D52 (6): `final.running_result` is
   `null` below 3 kept windows. Khalil's D52 warm-up analysis is the evidence for either reading.
+- **C. Trend before 5 kept windows.** D52 (7) defines the trend as the mean of the last 5 kept windows;
+  this contract sends `null` until 5 windows are kept, rather than a mean of fewer.
