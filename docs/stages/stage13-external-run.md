@@ -92,18 +92,21 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 - [doc] #133 supplies guarded scoring/reporting; #147 corrects optional-Torch synthetic tests.
   #138 supplies the architecture-aware loader and synthetic handover test (Entry 186).
   Code availability does not establish verification of the future real F5 artifacts.
-- [doc] Entry 198 / #149 records scratch runtime and personal-Drive read-back evidence. It does
-  not establish completion of the approved-target persistence and sharing requirements.
-- [verified preparation audit] The approved folder, exact `registry/` and `output/` paths, and the
-  259-byte dummy probe are recorded in
-  [the target audit](../audit_evidence/stage13_drive_target/README.md). The probe hash matches, but
-  the target is still private and the saved read-back notebook covers only Entry 198's personal
-  scratch folder. A new-runtime target read-back and Viewer sharing with the three reviewers remain
-  required; this audit is not an execution authorization.
-- [doc] Remaining: reviewed invocation with real F5 or the applicable cutoff exclusion; D58
-  confirmation in the run session; approved-target durability/access evidence; D52 val-B warm-up;
-  final runner review and execution readiness. After execution, add score/report/claim hashes,
-  results PR and D32 teach-back evidence before accepting this brief.
+- [doc] Entry 198 / #149 records the earlier scratch-runtime and personal-Drive read-back. The later
+  approved-target audit and read-back are recorded separately below and in Entries 235–236.
+- [verified preparation audit] The approved folder, exact `registry/` and `output/` paths, probe,
+  sharing and read-back are recorded in [the target audit](../audit_evidence/stage13_drive_target/README.md).
+  PR #183 records Viewer access for the three reviewers and a byte-identical read-back from a
+  separately allocated, read-only CPU Colab runtime. The 259-byte probe hash is
+  `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`.
+  This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
+  runtime gate or authorize the external run.
+- [doc] Remaining before the one-time run: verify the applicable D48 model set (F5 by the cutoff,
+  or v1 plus baseline after it), recheck D58 in the actual run session, use the reviewed
+  invocation/configuration, and obtain all-four review. D52's val-B warm-up evidence exists, but
+  Donia's independent evidence review and the Python 3.13.18 versus documented 3.13.15 runtime
+  assessment remain open. After execution, add score/report/claim hashes, results PR and D32
+  teach-back evidence before accepting this brief.
 
 ## 6. Limitations
 
