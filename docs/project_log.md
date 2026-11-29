@@ -9085,6 +9085,27 @@ pointers and synchronized PDF are reviewed.
   Complete sharing and fresh-runtime read-back, then F5-or-cutoff, run-session
   D58, reviewed invocation/configuration and all-four review before the claim.
 
+### Entry 236 — Stage 13 approved Drive read-back (2026-11-29)
+
+- **Owner:** Khalil Dridi. **Decision:** D35 / ADR 0007; preparation only.
+- **Verified:** The target was shared with Donia, Iheb, and Malak as Viewer; general
+  access remains restricted. A newly allocated CPU Colab runtime, separate from the
+  earlier scratch session, mounted Drive read-only and read the approved probe at
+  its exact root path. It reported 259 bytes and SHA-256
+  `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`, then
+  printed `APPROVED TARGET READ-BACK: PASS`. UTC time, runtime boot ID, Python
+  version, and notebook reference are recorded in the evidence README.
+- **Limits:** This checks fresh-session visibility and byte persistence only. It
+  does not pass the D58 T4 gate, verify the frozen model set, create a registry
+  claim, or authorize opening/scoring DEEP-VOICE. The official run still requires
+  the applicable D48 model set, D58 recheck in that run session, reviewed
+  invocation/configuration, and all-four review.
+- **Safety / AI assistance:** No external audio was opened or scored, no registry
+  claim was created, and the target bytes were not changed. Codex recorded the
+  observed Colab and sharing evidence; human review remains required.
+- **Gate:** Approved-target sharing and fresh-runtime read-back evidence recorded;
+  remaining Stage 13 gates remain open.
+
 ---
 
 ## Open items
@@ -9193,10 +9214,8 @@ pointers and synchronized PDF are reviewed.
 - [x] Review and merge the optional Torch guard for the two synthetic runner tests (Entry 196; PR #147).
 - [x] Match the D58 report hash and recorded T4 environment in a scratch session (Entry 198).
 - [x] Verify a dummy-file write and fresh-session read-back in personal My Drive (Entry 198).
-- [ ] Complete the approved-target gate from Entry 235: share the fixed target as Viewer with the
-  three reviewers, record their references, and verify the 259-byte probe from a new separate
-  Colab runtime. The target structure and hash are audited; durability/access have not passed.
-  Recheck D58 in the official run session (Entry 198).
+- [x] Complete approved-target Viewer sharing and fresh CPU Colab read-back; see Entry 236 and
+  `docs/audit_evidence/stage13_drive_target/README.md`. The separate-run D58 T4 recheck remains open.
 - [x] Implement the D35 per-window frozen preprocessing integration test (Entry 55); synthetic test verifies each complete window is independently preprocessed and the remainder is dropped (Entry 175).
 - [x] Add stored-score integrity checks, D33 eight-speaker summaries, D34 CNN file means and the D36 paired EER bootstrap (Entry 176; synthetic rows only).
 - [x] Add D34 source-speaker-clustered file-level intervals and strict JSON report export (Entry 177; synthetic rows only).
@@ -9610,7 +9629,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-27 (through Entry 235)
+## Current status — updated 2026-11-29 (through Entry 236)
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
@@ -9682,9 +9701,11 @@ results PR, then F5. See the open items above and
 reported the full Torch-enabled suite as 2,002 passed and 2 skipped, plus 88 governance tests, with
 the required checks, e2e and web checks green. The optional Torch guard merged in PR #147
 (Entry 196). The D58 scratch runtime matched the rehearsal, and a personal Drive write passed
-a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
-exact paths and 259-byte probe hash, but the target remains private and the saved read-back notebook
-covers only the personal scratch folder. Viewer sharing and a new-runtime target read-back remain open.
+ a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
+exact paths and probe hash. Entry 236 records Viewer sharing and a separate CPU Colab read-back of
+the 259-byte approved probe with the pinned SHA-256. The D58 T4 gate still needs a recheck in the
+official run session; the model-set, reviewed invocation/configuration and all-four review gates
+also remain before the one-time run.
 Before the single Stage 13 run, verify the applicable D48 model set (F5 verified by the cutoff,
 or v1 plus baseline after it) and recheck D58 in the run session. Complete any follow-up loader
 integration and all-four review before the run. A draft Stage 13 brief is prepared in Entry 225;
