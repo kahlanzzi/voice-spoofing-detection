@@ -45,7 +45,7 @@ the three seeds, and the F5 build the bundle seed, each verified against this re
 
 ## How it was checked
 
-- [verified] Rehearsal before the search: all five checks (Entry 239).
+- [verified] Rehearsal before the search: all five checks (Entry 240).
 - [verified] AASIST faithfulness re-run independently by Iheb at `d5ffe18` before aasist started: 14 passed, max |port − reference| = 0.000e+00 (#129).
 - [verified] Notebook 08 section 16: `run_report.json` records `code_commit` = `d5ffe18`,
   `selection_set_sha256` = `7aaa69f9…` and `raw_train_cache_npz_sha256` = `026a917d…`; every report

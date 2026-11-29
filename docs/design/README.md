@@ -5,8 +5,9 @@ The [corrected design preview](voicecheck-enterprise-d67.html) keeps that visual
 shows all seven D67 corrections. Its sample scores and records are local preview fixtures;
 the application must obtain policy, versions, windows and records from the API. The preview
 does not authenticate, upload, capture audio or create accounts. The approved D69 cut line
-leaves member management on the server and username sign-in in place. HANDOFF-v3 and
-implementation checks remain separate work. The SHA-pinned original is unchanged.
+leaves member management on the server and username sign-in in place. Implementation checks
+remain separate work. The SHA-pinned original is unchanged.
+[`HANDOFF-v3.md`](HANDOFF-v3.md) specifies the D67 build, screen/API boundaries and review gates.
 Direction D and HANDOFF-v2 remain historical references.
 
 `analyst-console-prototype.html` is the clickable prototype of the analyst interface approved in
