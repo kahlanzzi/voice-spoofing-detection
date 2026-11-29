@@ -9153,6 +9153,26 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 238 — Stage 13 brief reconciled with approved-target evidence (2026-11-29)
+
+- **Owner:** Khalil Dridi. **Scope:** documentation correction; no change to D35, D48, D58 or run authorization.
+- **What changed:** the Stage 13 brief and changelog now distinguish the completed approved-Drive
+  Viewer sharing and fresh CPU-runtime probe read-back (Entry 236 / PR #183) from the still-open
+  D58 T4 check in the actual run session. The brief also records that D52 val-B evidence exists,
+  while Donia's independent review and the Python runtime-version assessment remain pending.
+- **Evidence:** the approved-target audit records the exact paths, three Viewer accounts, 259-byte
+  probe and SHA-256 `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`; its separate
+  CPU Colab read-back printed `APPROVED TARGET READ-BACK: PASS`. No external audio was read, no
+  registry claim was created, and no Drive bytes were changed for this documentation correction.
+- **Checks:** `git diff --check`; documentation consistency against the merged PR #183 evidence
+  and the audit README. Tests were not run for this documentation-only change.
+- **AI assistance:** Codex compared the current Stage 13 brief with the merged evidence and edited
+  the brief, changelog, and this log entry.
+- **Gate:** peer review required; official Stage 13 remains blocked on its model, D58, invocation,
+  and all-four review gates.
+
+---
+
 ## Open items
 
 **`/api/live` contract (Entry 236, PR #181)**
@@ -9175,7 +9195,7 @@ pointers and synchronized PDF are reviewed.
 - [x] D70 approval commit before merge (approved 26 Nov, PR #171); reviewer merges.
 - [ ] SRS v4.2 / SDD v2.x and deployment UML incorporate D70.
 
-**Stage 13 draft brief (Entry 225)**
+**Stage 13 draft brief (Entry 225; corrected Entry 238)**
 - [ ] Review `docs/stages/stage13-external-run.md`; Linux dependency-inclusive tests passed; check the final branch before push.
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
@@ -9282,7 +9302,7 @@ pointers and synchronized PDF are reviewed.
 - [x] Add and run synthetic tests for one-pass scoring, incomplete-claim finalization, D58 report/runtime verification, and H8 output (Entry 179; focused suite 33 passed; broad suite 1555 passed, 2 skipped with API/Compose tests excluded).
 - [x] Run full dependency-complete CI for the merged Stage 13 preparation: PR #134 head passed `checks`, `e2e` and `web`; the PR records `2002 passed, 2 skipped` and 88 governance tests. Local Entry 179 still records its separate `argon2` collection limitation.
 - [ ] Integrate and review the actual architecture-aware F5 loader once F5 is built; verify its real frozen record and smoke-check its model scorer on synthetic waveforms. Loader available: `load_bundle_model` (Entry 186); synthetic hand-over passes; the real F5 record remains.
-- [ ] Produce the passed D58 rehearsal report on the pinned runtime, verify durable claim behavior on the approved Drive target, then complete peer review and the Stage 13 brief.
+- [ ] Before the one-time run: confirm the applicable D48 model set, prepare and verify the passing D58 T4 report for the actual run session, finalize the reviewed invocation/configuration, and obtain all-four review. Approved-target Viewer sharing and fresh CPU probe read-back are complete (Entry 236 / PR #183); the guarded runner must verify the official claim before scoring. No preparation claim is to be created.
 - [x] Before Stage 13, approve and record the speaker-average undefined-value convention alongside
   the file-level view and governance allowlist decisions. No convention is approved by this update. (D33–D35 approved, PR #29, 2026-10-19)
 
@@ -9679,7 +9699,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-29 (through Entry 237)
+## Current status — updated 2026-11-29 (through Entry 238)
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
@@ -9693,8 +9713,7 @@ val-B results. Donia's independent evidence review and assessment of Python
 3.13.18 versus the documented 3.13.15 remain pending; D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
-**Stage 13 preparation brief (Entry 225):** draft now available in `docs/stages/`; the stage remains
-open. Runner/governance/v2-loader tests pass with Torch enabled (55 passed). Linux/PostgreSQL verification passed: 2,710 passed, one skipped, six warnings; Windows has an existing Unix executable-bit test failure. No official run or claim was performed. Review and the real-run gates remain pending.
+**Stage 13 preparation brief (Entry 225; status reconciled in Entry 238):** the approved-target sharing and separate CPU-runtime read-back are complete (#183); the brief no longer describes them as pending. The stage remains open. Runner/governance/v2-loader tests passed with Torch enabled (55 passed). The later full Linux/PostgreSQL verification at `bd0d1dd` passed (2,761 passed, 1 skipped, 6 warnings; Entry 232); the Windows executable-bit failure is a separate existing platform issue. No official run or claim was performed. Peer review and the model-set, run-session D58, reviewed invocation/configuration and all-four review gates remain pending.
 
 **Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
 verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
