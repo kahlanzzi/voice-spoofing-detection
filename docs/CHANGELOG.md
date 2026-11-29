@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Track V V3 search evidence in `docs/audit_evidence/v2_search/`: search, selection, run and rehearsal reports (byte copies of Drive, section 16 hashes); winner `crnn`, bundle seed 1 (validation only, D49) (Entry 239).
 - The `/api/live` WebSocket contract in `docs/api_design.md` §4.9, with companion rows in §3, §6, §7, §9 and review questions in §10; waiting for Khalil's review (Entry 236, PR #181).
 - Stage 13 approved-Drive pre-run audit records the exact target paths, folder IDs and 259-byte
   probe hash (Entry 235); PR #183 subsequently records Viewer sharing and a fresh CPU-runtime

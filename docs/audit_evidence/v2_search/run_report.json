@@ -1,0 +1,63 @@
+{
+  "augmentation_config_sha256": "8501b1ddf1b38cdb512c0d15df1d45735c57871851e164f4068d090338b8dcd2",
+  "batch_sizes": {
+    "aasist": 32,
+    "cnn-aug": 256,
+    "crnn": 256
+  },
+  "bundle_seed": 1,
+  "checkpoint_sha256": {
+    "aasist_seed0": "7dfd845d63e85eaf653ca9959848de966aedbb01cff4bbdc8f0289f48b028df9",
+    "cnn-aug_seed0": "c0306480f2328e6ad9e2d10580e5217f15362cf8a957de3276b6e6b9f2d2eba5",
+    "crnn_seed0": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+    "crnn_seed1": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+    "crnn_seed2": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533"
+  },
+  "code_commit": "d5ffe18da5912b4a4d4174f738dbe1b2d5603fcd",
+  "environment": {
+    "cuda_available": "true",
+    "cuda_version": "13.0",
+    "cudnn_version": "92700",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "numpy": "2.5.3",
+    "python": "3.13.16",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "wandb": "0.31.0"
+  },
+  "f2_manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+  "num_workers": 2,
+  "peak_gpu_memory_bytes": {
+    "model-v2-aasist-s0": 6985651200,
+    "model-v2-cnn-aug-s0": 1893527040,
+    "model-v2-crnn-s0": 1898573824,
+    "model-v2-crnn-s1": 1896939008,
+    "model-v2-crnn-s2": 1897988096
+  },
+  "profile_config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+  "profile_fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+  "raw_train_cache_npz_sha256": "026a917debfd262ff3e507ea073fa33ef14280fd8dbe235366906f549b4a75e8",
+  "schema_version": 1,
+  "selected": "crnn",
+  "selection_set_sha256": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+  "tie_rule_decided": false,
+  "train_stats_npz_sha256": {
+    "aasist_seed0": null,
+    "cnn-aug_seed0": "37b8915f6632bf8789eba922b02929170a0d8c2da5360feb6328aa95ae2ddda8",
+    "crnn_seed0": "37b8915f6632bf8789eba922b02929170a0d8c2da5360feb6328aa95ae2ddda8",
+    "crnn_seed1": "37b8915f6632bf8789eba922b02929170a0d8c2da5360feb6328aa95ae2ddda8",
+    "crnn_seed2": "37b8915f6632bf8789eba922b02929170a0d8c2da5360feb6328aa95ae2ddda8"
+  },
+  "v2_config_sha256": "5c946f15a46328f8f20a01d33b219fcf9d2f1106288263ccc608864948ceaa75",
+  "val_a_cache_npz_sha256": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+  "version": "model-v2",
+  "wandb_mode": "online",
+  "wandb_runs": [
+    "model-v2-aasist-s0",
+    "model-v2-cnn-aug-s0",
+    "model-v2-crnn-s0",
+    "model-v2-crnn-s1",
+    "model-v2-crnn-s2"
+  ]
+}

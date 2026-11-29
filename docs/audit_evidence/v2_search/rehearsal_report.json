@@ -1,0 +1,187 @@
+{
+  "batch_sizes": {
+    "aasist": 32,
+    "cnn-aug": 256,
+    "crnn": 256
+  },
+  "clean_transform": {
+    "indices": [
+      571,
+      911,
+      980,
+      1411,
+      1690,
+      1732,
+      2111,
+      2689,
+      2793,
+      2867,
+      3280,
+      4087,
+      4140,
+      5144,
+      5184,
+      5325,
+      6406,
+      6735,
+      7336,
+      7343,
+      8428,
+      8491,
+      8523,
+      9117,
+      10178,
+      10203,
+      10581,
+      10685,
+      11110,
+      11359,
+      11478,
+      11817
+    ],
+    "n_checked": 32,
+    "n_fake": 16,
+    "n_real": 16,
+    "n_rows": 12404,
+    "passed": true,
+    "seed": 2026
+  },
+  "cut_line": {
+    "deadline_utc": "2026-11-27T22:59:00+00:00",
+    "epoch_seconds": {
+      "aasist": 718.741195996,
+      "cnn-aug": 690.7906267500002,
+      "crnn": 690.0423605200003
+    },
+    "fits": true,
+    "fits_without_aasist": true,
+    "hours_until_deadline": 94.97549017833335,
+    "max_epochs": 30,
+    "now_utc": "2026-11-24T00:00:28+00:00",
+    "rule": "if the 5 runs do not fit, drop aasist first (Execution Plan v3.0 \u00a77); that is a team decision. Wall-clock hours, no Colab session gaps.",
+    "runs": 5,
+    "worst_case_hours": 29.475471460483337,
+    "worst_case_hours_without_aasist": 23.020118673083342
+  },
+  "determinism": {
+    "best_selection_m_equal": true,
+    "candidate": "crnn",
+    "determinism": {
+      "cublas_workspace_config": ":4096:8",
+      "cublas_workspace_config_preset": true,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_algorithms_warn_only": true,
+      "num_workers": 2,
+      "seed": 0,
+      "seeded": [
+        "random",
+        "numpy",
+        "torch",
+        "torch.cuda"
+      ]
+    },
+    "epochs": 2,
+    "history_equal_without_seconds": true,
+    "note": "observed only; D42: bit-reproducibility is not promised on GPU",
+    "run_1": {
+      "best_epoch": 2,
+      "best_selection_m": 0.08850746268656717,
+      "epochs_run": 2,
+      "peak_gpu_memory_bytes": 1899622400,
+      "weights_sha256": "12ad32f3a9defb0d344be43cb6c8f33cbd230c66619fc3ae2a4c66acfc3c67f0"
+    },
+    "run_2": {
+      "best_epoch": 2,
+      "best_selection_m": 0.08850746268656717,
+      "epochs_run": 2,
+      "peak_gpu_memory_bytes": 1899622400,
+      "weights_sha256": "12ad32f3a9defb0d344be43cb6c8f33cbd230c66619fc3ae2a4c66acfc3c67f0"
+    },
+    "seed": 0,
+    "weights_sha256_equal": true
+  },
+  "device": "cuda",
+  "environment": {
+    "cuda_available": "true",
+    "cuda_version": "13.0",
+    "cudnn_version": "92700",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "numpy": "2.5.3",
+    "python": "3.13.16",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "wandb": "0.31.0"
+  },
+  "epoch_timing": {
+    "aasist": {
+      "batch_size": 32,
+      "epoch_seconds": 718.741195996,
+      "items_per_second": 19.371704214092222,
+      "peak_gpu_memory_bytes": 6984864768,
+      "selection_m": 0.2650158299412031,
+      "selection_seconds": 78.4258234859999,
+      "train_seconds": 640.3153725100001
+    },
+    "cnn-aug": {
+      "batch_size": 256,
+      "epoch_seconds": 690.7906267500002,
+      "items_per_second": 17.98511684317372,
+      "peak_gpu_memory_bytes": 1893527040,
+      "selection_m": 0.1510492989597467,
+      "selection_seconds": 1.109258084999965,
+      "train_seconds": 689.6813686650003
+    },
+    "crnn": {
+      "batch_size": 256,
+      "epoch_seconds": 690.0423605200003,
+      "items_per_second": 17.997685080031694,
+      "peak_gpu_memory_bytes": 1898573824,
+      "selection_m": 0.11517412935323383,
+      "selection_seconds": 0.8426137280002877,
+      "train_seconds": 689.199746792
+    }
+  },
+  "forced_resume": {
+    "best_selection_m_equal_to_run_1": true,
+    "crash": "during epoch 2, after its training pass, before its state was written",
+    "epochs_trained_after_resume": [
+      2
+    ],
+    "history_equal_to_run_1_without_seconds": true,
+    "note": "observed only (D42); on CPU a resumed run equals an uninterrupted one (tested)",
+    "resumed": {
+      "best_epoch": 2,
+      "best_selection_m": 0.08850746268656717,
+      "epochs_run": 2,
+      "peak_gpu_memory_bytes": 1899622400,
+      "weights_sha256": "12ad32f3a9defb0d344be43cb6c8f33cbd230c66619fc3ae2a4c66acfc3c67f0"
+    },
+    "state_last_epoch_at_crash": 1,
+    "weights_sha256_equal_to_run_1": true
+  },
+  "inputs": {
+    "augmentation_config_sha256": "8501b1ddf1b38cdb512c0d15df1d45735c57871851e164f4068d090338b8dcd2",
+    "code_commit": "d5ffe18da5912b4a4d4174f738dbe1b2d5603fcd",
+    "f2_manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+    "profile_config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+    "profile_fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+    "raw_train_cache_npz_sha256": "026a917debfd262ff3e507ea073fa33ef14280fd8dbe235366906f549b4a75e8",
+    "resource_cache_npz_sha256": "becc00609a667a68eda02a5184466e42cdb9a232912607639ee69e67f2e393c8",
+    "selection_set_sha256": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+    "train_stats_npz_sha256": "37b8915f6632bf8789eba922b02929170a0d8c2da5360feb6328aa95ae2ddda8",
+    "v2_config_sha256": "5c946f15a46328f8f20a01d33b219fcf9d2f1106288263ccc608864948ceaa75",
+    "val_a_cache_npz_sha256": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81"
+  },
+  "kind": "v2_rehearsal",
+  "n_train": 12404,
+  "num_workers": 2,
+  "require_versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "schema_version": 1
+}
