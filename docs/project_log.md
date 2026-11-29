@@ -9196,6 +9196,128 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 240 — Track V notebook 08: V1c inputs (session A), T4 rehearsal (session B) and the V3 search (2026-11-22 to 2026-11-29)
+
+- **Owner:** Donia Mabrouk (Track V lead). Notebook `notebooks/08_trackV_v2_search.ipynb`,
+  `COMMIT = d5ffe18da5912b4a4d4174f738dbe1b2d5603fcd` (merge of #159), Colab T4, runtime 2026.10.
+- **Commit change and why [verified]:** the notebook first used `0914484`. There, section 11
+  failed while writing `training_resources.npz` (`RuntimeError: File size too large, try using
+  force_zip64`; fixed by #159, Entry 211). Moving to `d5ffe18` cost nothing: the caches of
+  sections 6–8 are verified by SHA-256 (their loaders check only the `code_commit` format), and no
+  rehearsal, search run or evidence existed yet. `d5ffe18` stayed fixed until the search finished,
+  because every search run's provenance includes the commit; `main` moved on without affecting it.
+- **Session A, sections 1–12 (Sun 22 Nov, ~22:00–22:37) [verified]:** Python 3.13.16, torch
+  2.11.0+cu130; `require_versions` numpy 2.5.3, scipy 1.18.1, soundfile 0.14.0; FFmpeg
+  `7:6.1.1-3ubuntu5`, `verify_pin` OK.
+  - Sections 6–8 verified only: raw train cache `026a917d…a75e8` (12,404 clips, 0 all-zero), FoR
+    archive `9bddb835…6540b46`, Stage 8 log-Mel train `37b8915f…ddda8` and val-A `4502eea2…62c81`.
+  - Section 9: MUSAN `86d1061c7e15…955ee1` and RIRS `3b50cfde915b…c05dc7` equal the pins.
+  - Section 10: selection set S built, `selection_set_sha256 = 7aaa69f9…c092e`, 1,330 rows; all
+    6,650 waveforms regenerated and matched to the D64 recipe `waveform_float32_sha256`.
+  - Section 11: training resource cache built, `npz_sha256 = becc0060…393c8` (noise 465, RIR
+    30,162, 0 all-zero); build, `verify` and `load_v2_resources` printed identical JSON.
+  - Section 12: V1c evidence on Drive `processed/v2/v1c_evidence/`: `selection_set_manifest.json`
+    `7aaa69f9…c092e`, `training_resources.json` `0afc6e43…aa24`, `v1c_build_report.json`
+    `dfd53330…ffff`. Committed by Malak in PR #163 (Entry 215, `docs/audit_evidence/trackV_v1c_build/`);
+    Claude re-hashed the three committed files on 24 Nov: equal.
+- **Session B, sections 1–12 (Sun 22 Nov, from ~23:00) [verified]:** verify only; section 12
+  printed the same three hashes and rewrote nothing.
+- **Rehearsal attempts without a report [verified from Drive]:**
+  - `20261122T221544Z` (Donia): steps (a)–(c) finished; the forced-resume state after epoch 1 of
+    (d) was saved at 23:43 UTC; the runtime then stopped. No `rehearsal_report.json`.
+  - `20261123T123058Z`, `20261123T124837Z` (Donia): marker only; stopped at the start (free Colab
+    GPU quota used up).
+  - `20261123T204156Z` (Khalil's first attempt): no report.
+  - All four folders were deleted (a folder without a report is ignored and never resumed by the
+    search, `refuse_rehearsal_folder`); Drive trash emptied. Section 16 found exactly one rehearsal
+    report on Drive.
+- **Rehearsal [verified from the report file]:** run by Khalil Dridi on his own free Colab T4,
+  Mon 23 Nov, ending 23:05 Africa/Tunis (Viewer on the project root, Editor on
+  `checkpoints/v2_search/` only), same `COMMIT`. Report
+  `checkpoints/v2_search/rehearsal/20261123T220530Z/rehearsal_report.json`, 5,628 bytes, SHA-256
+  `25fa23f91c9341dad2cfa7ce15228f0f57886c0d4d525e06764d017f686f32b3`.
+  (a) clean transform 32/32 (16 REAL / 16 FAKE, seed 2026) passed; (b) epoch seconds: cnn-aug
+  690.8, crnn 690.0, aasist 718.7; (c) determinism: M and weights SHA-256 identical (`12ad32f3…`),
+  observed only (D42); (d) forced resume identical to run 1; (e) cut line worst case **29.5 h**
+  (23.0 h without aasist) against the 95 h wall clock to Fri 27 Nov.
+- **Cut line decision [decided before any search result]:** aasist **kept**, on timing only
+  (rehearsal (e); cut-line rule: Execution Plan v3.0 §7 and `docs/v2_training.md` "Cut line").
+  Team review of the report: Donia (Claude checked the file), 23–24 Nov.
+- **Independent checks before the search [verified]:** AASIST faithfulness re-run by Iheb at
+  `d5ffe18` on CPU (Linux, Python 3.14.6, torch 2.11.0+cpu) against clovaai/aasist `a04c986`:
+  `14 passed`, max |port − reference| = 0.000e+00, as Entry 170 (#129, comment 7130135177).
+  Post-merge reviews of #127, #129, #130, #137, #156 by Iheb and Khalil: no blocking finding
+  (Iheb's R1 corrected, comment 7130194825).
+- **Search (section 15) sessions:** resumed per epoch (`src.training.v2_resume`), the W&B run id
+  reused at each resume; each runner used their own W&B API key (Colab secret `WANDB_API_KEY`) with
+  the team role Admin. Every resume state handed over between accounts was re-hashed by Claude
+  (`state.safetensors` = `state.json` value). Sources: notebook output and Drive [verified] unless a
+  cell says otherwise; resume `state.json` files hold no timestamps, so times not seen in an output
+  are marked "not recorded".
+
+  | # | Account | Start → end (Africa/Tunis) | Section 15 line | Saved epochs | Ended by |
+  |---|---|---|---|---|---|
+  | 1 | Donia | Tue 24 Nov 08:44 → ~11:45 | started `cnn-aug_seed0` (W&B `model-v2-cnn-aug-s0`, `kfmbqjrh`) | cnn-aug 1–16 | free GPU limit |
+  | 2 | Donia | Wed 25 Nov 08:31 → ~10:45 | `cnn-aug_seed0 resumes after epoch 16` | cnn-aug 17–25 (last save 10:13; `c7f2bc9d…5a26`) | free GPU limit |
+  | 3 | Malak | Thu 26 Nov ~12:50 → after 17:46 | first run stopped at section 6 (`processed/v2/raw_train_cache` `FileNotFoundError`, solved), then `wandb.init` refused ("member role does not have Update Run permission"), nothing written; rerun 14:12 after W&B role → Admin: `cnn-aug_seed0 resumes after epoch 25`, W&B `kfmbqjrh` | cnn-aug 26–30 (`max_epochs`; complete 15:07); crnn 1–14 (W&B `model-v2-crnn-s0`, `nt6uc2er`; `750950e8…6cb7`) | free GPU limit |
+  | 4 | Donia | Thu 26 Nov ~19:2x → after 22:55 | `crnn_seed0 resumes after epoch 14`; accidental keypress interrupted section 15 at ~21:00 (epoch 22 lost); rerun 21:02: `crnn_seed0 resumes after epoch 21`; one search process checked with `ps` (PID 229868 + 2 DataLoader workers) | crnn 15–30 (`max_epochs`; complete 22:44); aasist 1 (W&B `model-v2-aasist-s0`, `ibhky8s1`; last save 22:55; `cb932b18…c812`) | free GPU limit |
+  | 5 | Iheb | Fri 27 Nov ~10:05 (first attempt) → after 15:08 | ~10:05 refused ("No backend with GPU available", cancelled); ~10:35 section 4 probe failed (`ImportError: scipy._cyutility does not export expected C function slice_memviewslice`, mixed SciPy install; nothing written), runtime recreated as 2026.10; 10:56: `aasist_seed0 resumes after epoch 1`, W&B `ibhky8s1` | aasist 2–22 (last save ≈15:08, from the epoch times; `95a1b861…6858`) | free GPU limit |
+  | 6 | Malak | Fri 27 Nov, times not recorded | `aasist_seed0 resumes after epoch 22`, W&B `ibhky8s1` | aasist 23–27 (`e7a99159…820a`; epochs 1–22 unchanged) | free GPU limit |
+  | 7–8 | Donia, then Khalil (order stated by Donia) | Fri 27 Nov night → Sat 28 Nov, times not recorded | not recorded | aasist 28–30 (`max_epochs`); seed-0 search complete, selection written (crnn); crnn seed 1 1–28 (W&B `model-v2-crnn-s1`, `37poq3ra`; early stop, best epoch 23), one unbroken stretch ~22:20 → ~03:05 by W&B wall time [from W&B]; crnn seed 2 1–4 (W&B `model-v2-crnn-s2`, `kiu8i7hx`) | free GPU limits |
+  | 9 | Iheb | Sat 28 Nov 20:40 → after ~22:10 | `crnn_seed2 resumes after epoch 4`, W&B `kiu8i7hx` (resumed 19:40:35 UTC) | crnn seed 2 5–12 (last save ≈22:10; `31230337…76c0`) | free GPU limit |
+  | 10 | Malak | Sun 29 Nov 19:30 → ~22:55 | `crnn_seed2 resumes after epoch 12`, W&B `kiu8i7hx` (resumed 18:30:22 UTC) | crnn seed 2 13–30 (`max_epochs`); reports written | search complete |
+
+  Refused connections (no cell run, nothing written): Donia Tue 24 11:58 (quota); Khalil Tue 24
+  ~12:55 ("Cannot connect to GPU backend", usage limits); Iheb Fri 27 ~10:05 ("No backend with GPU
+  available"); all four accounts at their GPU limit Fri 27 ~16:10.
+- **Incidents and their handling:**
+  - W&B: a team **Member** cannot update a run another member created; the runners were made team
+    **Admin**. No API-key sharing and no offline or disabled mode (D40; `v2_wandb_logger.py` l. 81–84 refuses
+    a resume in disabled mode).
+  - Section 6 `FileNotFoundError`: each runner's My Drive needs a shortcut named exactly
+    `voice-spoofing-detection` (notebook `DRIVE_ROOT`).
+  - The search's saves count against the runner's own Drive quota; runners checked ≥ 1 GB free.
+  - `determinism.cublas_workspace_config_preset` is `true` when a run is not the first in its search
+    process and `false` when it is (`src/training/determinism.py` l. 32–35); the value used is `:4096:8`
+    in every session.
+- **Free-GPU constraint and rule:** sessions lasted from about 1 h to 5 h of saved epochs (setup about
+  10 min; the epoch in progress at the cut is lost and redone). Sessions rotated between the team members'
+  own accounts, one at a time, announced before connecting. A request to use a second account of the same
+  person after a usage limit was **refused** (Colab FAQ: using multiple accounts to work around resource
+  usage restrictions is disallowed). No CPU runtime and no other GPU provider (D58 (1)).
+- **Environment [verified]:** `run_report.json` environment: Python 3.13.16, torch 2.11.0+cu130, CUDA
+  13.0, cuDNN 92700, numpy 2.5.3, safetensors 0.8.0, wandb 0.31.0, Tesla T4. Recorded in session 2 (Wed 25,
+  09:45, Colab Terminal): `libmp3lame0 3.100-6build1`, `libopus0 1.4-1build1` (not blocking: FFmpeg pinned;
+  S matched all 6,650 D64 waveform hashes).
+- **Section 16 (Malak, Sun 29 Nov) [verified]:** the cell asserted `run_report.json` `code_commit` =
+  `d5ffe18…`, `selection_set_sha256` = `7aaa69f9…` and `raw_train_cache_npz_sha256` = `026a917d…`,
+  hashed the reports, the V1c evidence and the rehearsal report, flushed and remounted Drive, and
+  found every hash unchanged: `search_report.json` `2b7a4b03…dba53`, `selection_report.json`
+  `129a23d2…c0766`, `run_report.json` `36bbb0db…3ed5`; V1c `7aaa69f9…`, `0afc6e43…aa24`,
+  `dfd53330…ffff`; rehearsal `25fa23f9…32b3`. Donia downloaded the four files and `certutil` gave
+  the same four SHA-256; Claude re-hashed the uploaded copies: equal.
+- **Search results [verified from the committed reports]:** selected **crnn** (single lowest mean val-A
+  EER over S; `tie_rule_decided` false), bundle seed **1** (median of seeds 0–2, D49). Seeds: 0 = the
+  search run (best epoch 30 of 30), 1 (best epoch 23, 28 epochs, early stop), 2 (best epoch 27 of 30).
+  Trainable parameters: cnn-aug 97,761, crnn 319,585, aasist 297,705. W&B runs `model-v2-aasist-s0`
+  (`ibhky8s1`), `model-v2-cnn-aug-s0` (`kfmbqjrh`), `model-v2-crnn-s0` (`nt6uc2er`), `-s1` (`37poq3ra`),
+  `-s2` (`kiu8i7hx`). `checkpoint_sha256`: aasist_seed0 `7dfd845d…8df9`, cnn-aug_seed0 `c0306480…eba5`,
+  crnn_seed0 `b362e59d…7d2d`, crnn_seed1 `682c445a…75e2` (bundle), crnn_seed2 `7aad9154…1533`. Every
+  input hash in `run_report.json` equals the committed evidence (README "Inputs"). The four files are
+  committed byte for byte in `docs/audit_evidence/v2_search/` (README there). No M value was acted on
+  beyond the D49 rule. The winner takes log-Mel input, so the F5 swap comes before L1 (D69 (6)); Iheb
+  informed on 28 Nov.
+- **Data/governance:** no dataset, audio, checkpoint or cache committed (AGENTS.md rule 7); no FoR
+  test, val-B or DEEP-VOICE access (D9); the rehearsal logs nothing to W&B.
+- **AI assistance:** Claude reviewed each step's output against the committed code and evidence,
+  re-hashed the V1c evidence, every handed-over resume state and the four committed reports,
+  checked each `state.json` (structure, provenance) by script without acting on M values, and drafted
+  this record and the evidence README; Donia checked every value against the notebook output, Drive and W&B.
+- **Gate:** V3 (Execution Plan v3.0 §9: selection results committed, every candidate's val-A table
+  reported) → **WAITING FOR APPROVAL** in this PR. Next: notebook 10 (risk-v2) at this PR's merge commit.
+
+---
+
 ## Open items
 
 **`/api/live` contract (Entry 236, PR #181)**
@@ -9723,7 +9845,11 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-29 (through Entry 239)
+## Current status — updated 2026-11-29 (through Entry 240)
+
+**Track V V3 search (Entry 240):** winner `crnn` (log-Mel), bundle seed 1; evidence in
+`docs/audit_evidence/v2_search/`. Next: notebook 10 (risk-v2) at this PR's merge commit, then
+notebook 09, then F5 by Fri 4 Dec 23:59 (D48 (4)).
 
 **D67 Enterprise handoff (Entry 239):** the corrected preview merged in #179. HANDOFF-v3 now
 specifies B1 + shell, the phased screen split and API boundaries. It is documentation for review,

@@ -18,7 +18,8 @@
 | **DONE** | Track V code and rehearsal | V1 corpora, augmentation, S and the training resource cache (evidence #163, Entry 215); V2 candidates and training code; V4–V7 code and notebooks 09–10 (PRs #129–#159). T4 rehearsal by Khalil 23 Nov (`rehearsal/20261123T220530Z/`): all five checks passed, cut line 29.5 h (23.0 h without `aasist`) against 95 h; `aasist` kept on timing (D48 (6)), decided before any search result [stated by Donia]. |
 | **DONE** | P1 and P2 | P2a PostgreSQL (#155, Entry 207); P2b process pool (#162, Entry 214); P1 F4 bundle in the process pool (#165, Entry 217). |
 | **DONE** | Decisions | D63 (calibrated p) and D65 (UI Direction D) approved 17 Nov; SRS v4.1 adopted (Entry 206); D67 (VoiceCheck Enterprise, replaces Direction D) and D68 (identity and roles) approved 25 Nov (#167, #168, Entries 219–220); D69 (delivery scope) and D70 (staging removed; the professor's request withdrawn in writing, 25 Nov) approved 26 Nov (#170, #171, Entries 222–223). |
-| **NOW** | Track V search (V3) | Running by relay from `d5ffe18`, fixed until the search ends: session 1 Tue 24 Nov (`cnn-aug` epochs 1–16), session 2 Wed 25 Nov (epochs 17–25, resumed after epoch 16) [stated by Donia]. Selection target Fri 27 Nov, may slip to Sat 28 Nov (estimate of 25 Nov). |
+| **DONE** | Track V search (V3) | Relay from `d5ffe18`, Tue 24 – Sun 29 Nov: winner `crnn` (log-Mel), bundle seed 1 (median of seeds 0–2, D49); reports committed in `docs/audit_evidence/v2_search/` (Entry 240). |
+| **NOW** | Track V V4 | Notebook 10 (risk-v2) at the search evidence merge commit, then notebook 09 (v2 Stage 11, dry run then once), then F5 by Fri 4 Dec 23:59 (D48 (4)). |
 | **NOW** | Stage 14 v1 | Follow-up merged (#164, Entry 216); **official run waits** for review and the all-four H6 approval. |
 | **NOW** | D55 build (P5) | Phase 1, by Thu 10 Dec: prototype corrections, HANDOFF-v3, B1 + shell, note filter, Analyse, Result, History, Live check (D67; prototype #166, Entry 218). |
 | **LATE** | Track P hosting (P3) | Iheb's D54 (9) hosting amendment is in progress (not merged): one free VM (D70 (5)); Vercel cannot run the stack [stated by Iheb, 26 Nov]. The production host follows it (no staging, D70), then P4 and production acceptance. |
@@ -257,7 +258,7 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
   - Unit tests (shapes, one logit, determinism); short compute benchmark → batch sizes in `configs/` before training.
 - **Dates:** Merged Fri 20 Nov. Review Khalil and Iheb.
 
-#### V3 · Training and selection on val-A — NOW (rehearsal done 23 Nov; search running since 24 Nov, `cnn-aug` epoch 25 saved 25 Nov)
+#### V3 · Training and selection on val-A — DONE (search 24–29 Nov; `crnn`, bundle seed 1; Entry 240)
 
 - **Tasks:**
   - Seed 0 per candidate, max 30 epochs, early stopping on the mean val-A EER over S (patience 5); W&B for every run.
@@ -266,7 +267,7 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 - **Dates:** Selection Fri 27 Nov (may slip to Sat 28) · winner seeds 1–2 (≈ 12 h) Sat 28 – Mon 30 Nov · then the search evidence PR. Estimate of 25 Nov [stated by Donia]: about 9 saved epochs per session; seed-0 remainder ≈ 12.75 h (~7 sessions).
 - **Gate:** Selection results committed (validation only); every candidate's val-A table reported.
 
-#### V4 · v2 risk policy and v2 Stage 11 — CODE DONE (PRs #141, #142, #150; notebooks 09–10); runs after V3
+#### V4 · v2 risk policy and v2 Stage 11 — NOW (code: PRs #141, #142, #150; notebooks 09–10)
 
 - **Tasks:**
   - Protocol §6 method unchanged on clean val-B, bundle seed only (D45 rule).

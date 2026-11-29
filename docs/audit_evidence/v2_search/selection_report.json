@@ -1,0 +1,33 @@
+{
+  "bundle_seed": 1,
+  "seeds": {
+    "0": {
+      "best_epoch": 30,
+      "best_selection_m": 0.01919945725915874,
+      "epochs_run": 30,
+      "reused_search_run": true
+    },
+    "1": {
+      "best_epoch": 23,
+      "best_selection_m": 0.019995477159656255,
+      "epochs_run": 28,
+      "reused_search_run": false
+    },
+    "2": {
+      "best_epoch": 27,
+      "best_selection_m": 0.02132066938037086,
+      "epochs_run": 30,
+      "reused_search_run": false
+    }
+  },
+  "selected": "crnn",
+  "selected_selection_m": 0.01919945725915874,
+  "tie_rule": [
+    "trainable_parameters_ascending",
+    "candidate_order"
+  ],
+  "tie_rule_decided": false,
+  "tied_candidates": [
+    "crnn"
+  ]
+}
