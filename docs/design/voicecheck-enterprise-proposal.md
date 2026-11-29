@@ -2,7 +2,8 @@
 
 **Status: original visual prototype, adopted by D67 with required corrections.** The file below
 remains byte-identical to the reviewed PR #166 candidate. The [corrected design preview](voicecheck-enterprise-d67.html)
-shows D67 corrections 1–7; HANDOFF-v3 and implementation checks remain open.
+shows D67 corrections 1–7; [HANDOFF-v3](HANDOFF-v3.md) is prepared for review, while
+implementation checks remain open.
 
 The corrected preview keeps sample records so the team can inspect the screens, but the built
 app must use API responses for policy numbers, versions, windows and records. Request IDs replace
