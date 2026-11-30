@@ -9402,9 +9402,10 @@ pointers and synchronized PDF are reviewed.
 
 ### Entry 243 — Production host, repo side: GHCR publish, release workflow, prod override and Funnel sidecar (2026-12-01)
 
-- **Owner:** Iheb Zemzemi (Part E). **Branch:** `deploy/stage19-prod-host` from `main` at `9a2ebbb` (after #188).
+- **Owner:** Iheb Zemzemi (Part E). **Branch:** `feat/stage19-prod-host` from `main` at `9a2ebbb` (after #188).
   **Scope:** CI and deploy files, tests, docs. No API, web or research code changed; no `docker` command was run on
-  the development laptop. Entry number provisional: numbers are taken at merge (Execution Plan v3.0 §5.1).
+  the development laptop. Entry number provisional: numbers are taken at merge (Execution Plan v3.0 §5.1,
+  `Execution_Plan_v3.0.md:141`).
 - **What was added and why** (D70 (2); D71 (2), (3), (5); the "Needed in later code PRs" list of
   [ADR 0020](decisions/0020-hosting-production-host.md), l.286–292):
   - `.github/workflows/ci.yml`: top-level `permissions: contents: read` (before, jobs had the repository's default
@@ -9412,7 +9413,9 @@ pointers and synchronized PDF are reviewed.
     `vsd-web` to GHCR tagged with the full commit SHA only (no `latest`, no branch tag), so each `main` commit is
     built once and never rebuilt (D70 (2)); `docker/login-action` v4.8.0, `setup-buildx-action` v4.4.1 and
     `build-push-action` v7.4.0 pinned by full commit SHA, because they receive a token with `packages: write`;
-    an `e2e` step that runs `docker compose ... config --quiet` on the prod override with dummy values, to prove
+    in `publish` only, `actions/checkout` is pinned by SHA (v4) with `persist-credentials: false`, and both images
+    carry the label `org.opencontainers.image.source` (the repository URL), which links the packages to the
+    repository so `GITHUB_TOKEN` can write them (GitHub Docs, Container registry); an `e2e` step that runs `docker compose ... config --quiet` on the prod override with dummy values, to prove
     that real Compose accepts `!reset`.
   - `.github/workflows/release.yml`: tag `v*.*.*` → `verify` (strict `vX.Y.Z`, tagged commit on `origin/main`,
     both SHA images present in GHCR) → `promote` in GitHub Environment `production` (the required-reviewer gate of
@@ -9430,13 +9433,15 @@ pointers and synchronized PDF are reviewed.
     no tailnet name is in the repo.
   - `.env.example`: the names `VSD_IMAGE_PREFIX`, `VSD_IMAGE_TAG`, `VSD_TS_HOSTNAME`, without values;
     `TS_AUTHKEY` is deliberately absent.
-  - `tests/deploy/test_deploy_prod.py` (21 tests): the prod file (read with a loader that keeps `!reset`), no bind
+  - `tests/deploy/test_deploy_prod.py` (22 tests): the prod file (read with a loader that keeps `!reset`), no bind
     mount in it, the sidecar, `serve.json`, both workflows and the SHA pins. README "Production (D70, D71)".
 - **Bind-mount rule and its source:** nothing in `docker-compose.prod.yml` that the running stack reads is a bind
   mount; every volume is a named volume with a fixed `name:`. On the host the repo sits in the WSL2 home, which is
   empty after a reboot until Ubuntu starts; the Funnel test of 30 Nov passed the reboot only after `serve.json`
   moved into a named volume (ADR 0020 l.268). The base file's db bind mount `./deploy/postgres-init` still applies
-  to the merged prod stack (it is read only when `vsd-pg` is first created); see Open items.
+  to the merged prod stack, but the init folder is read only by the postgres entrypoint when `vsd-pg` is empty, so
+  after the first setup a reboot does not depend on it; the 30 Nov reboot test brought the containers back with
+  this same base file ("after sign-in all four containers came back by themselves", ADR 0020 l.267).
 - **Left out, and why:** the SSH deploy job (D71 (4)): the CI-to-host path is still TBD-CHECKS in ADR 0020, so
   code for it would be written against an unverified path, and the release summary says the host deploy is
   manual; sidecar hardening (`cap_drop`, `read_only`): not tested on the host yet; the bundle volume: the F5 swap
@@ -9444,15 +9449,21 @@ pointers and synchronized PDF are reviewed.
   `api.yaml` (with the `https://….ts.net` origin) is filled on the host, not committed.
 - **Checks:** full suite without the two torch-only modules (`tests/evaluation/test_robustness.py`,
   `tests/evaluation/test_stage14_run.py`, which fail to import without torch on this laptop): baseline at `9a2ebbb`
-  1664 passed, 424 skipped; governance 202 passed; results after the change are in the PR report. The real Compose
+  1664 passed, 424 skipped; governance 202 passed; after the change (with the review fixes) 1686 passed, 424
+  skipped (375 of them database tests, no PostgreSQL server on this laptop); governance 202 passed. The real Compose
   parse of the prod file runs only in CI (`e2e`), never on this laptop.
 - **Process: #188** (facts from `gh pr view 188`): approved by Donia (`Doniaa00`) at 21:32:19 UTC and by Khalil
-  (`dridi-khalil`) at 21:35:59 UTC on 30 Nov, two of the three reviewers Entry 242's gate named; a review request
-  to Malak (`malakbensalemm`) is still listed as pending; merged by Donia at 21:43:45 UTC as `9a2ebbb`. The last
-  branch commit (`f4fd625`, 21:29:07 UTC) predates both approvals, so there was no approval commit before the merge;
-  D71 stays proposed. The rules: `main` needs 1 approval (Execution Plan v3.0 §5.1,
-  `Execution_Plan_v3.0.md:138`); decision PRs need all four approvals and an approval commit before merge
-  (`:140`); a reviewer merges after the diff review (risk table, `:399`), which #188 followed.
+  (`dridi-khalil`) at 21:35:59 UTC on 30 Nov, two of the three reviewers Entry 242's gate named (this log, l.9398);
+  a review request to Malak (`malakbensalemm`) is still listed as pending; merged by Donia at 21:43:45 UTC as
+  `9a2ebbb`, by a reviewer after the diff review, as the risk table requires (`Execution_Plan_v3.0.md:399`). The
+  rules: `main` needs 1 approval (Execution Plan v3.0 §5.1, `Execution_Plan_v3.0.md:138`); decision PRs need all
+  four approvals in the PR and then an approval commit on the branch before merge (`:140`). Departures, recorded
+  openly:
+  1. Approvals: two (Donia, Khalil), where `:140` requires all four for a decision PR.
+  2. No approval commit before the merge (`:140`): the last branch commit (`f4fd625`, 21:29:07 UTC) predates both
+     approvals.
+
+  Consequence: D71 stays proposed.
 - **AI assistance:** Claude Code (Opus 5.5) drafted all files of this branch and this entry from Iheb's
   instructions, and ran the checks; human review remains required.
 - **Gate:** PR review (the consumer reviews the producer, D26); a reviewer merges (`Execution_Plan_v3.0.md:399`);
@@ -9463,11 +9474,11 @@ pointers and synchronized PDF are reviewed.
 ## Open items
 
 **Production host, repo side (Entry 243)**
-- [ ] Create GitHub Environment `production` with a required reviewer and self-review disabled **before the first `v*` tag** (D70 (2)); GitHub creates a missing environment without protection when a job names it [doc, GitHub Actions docs; not re-checked here].
-- [ ] After the first `publish` run on `main`: check that both GHCR packages are linked to the repository (so `release.yml` can add a tag) and decide how the host pulls them (public packages or a read-only token on the host) [hypothesis: new GHCR packages start private].
-- [ ] A tag ruleset so that only maintainers can push `v*` tags.
+- [ ] Create GitHub Environment `production` with a required reviewer, self-review disabled, no admin bypass and the tag rule `v*.*.*` **before the first `v*` tag** (D70 (2)); GitHub creates a missing environment without protection when a job names it [doc, GitHub Docs 'Managing environments for deployment', checked 30 Nov].
+- [ ] GHCR: packages published by a workflow with `GITHUB_TOKEN` are linked to the repository [doc]; source label added; after the first publish run: check visibility; the repository is public, so the host pulls public packages with no token (decision: Iheb).
+- [ ] A tag ruleset: only the repository admin creates, moves or deletes `v*` tags.
 - [ ] On the host: fill `vsd-prod-config` (production `api.yaml`, `allowed_origins` = the sidecar origin) and `vsd-ts-config` (`deploy/tailscale/serve.json`) before the first start; write the host runbook.
-- [ ] The base file's db bind mount `./deploy/postgres-init` remains in the merged prod stack (bind-mount rule, Entry 243): decide whether the prod override replaces it.
+- [ ] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`).
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
@@ -10004,7 +10015,8 @@ pointers and synchronized PDF are reviewed.
 **Production host, repo side (Entry 243):** GHCR publish job in CI (full-SHA tags after `checks`, `web`, `e2e`),
 `release.yml` (tag → Environment `production`, retag only), `docker-compose.prod.yml` (GHCR images, no host port,
 Funnel sidecar, named volumes only) and `deploy/tailscale/serve.json`. No SSH deploy yet (D71 (4) TBD-CHECKS);
-Environment `production` must exist before the first tag. Waiting for review.
+Environment `production` must exist before the first tag, with required reviewers, self-review prevented, no admin
+bypass and the tag rule `v*.*.*`; GitHub creates a missing environment unprotected. Waiting for review.
 
 **Notebooks 09/10 test gate (Entry 241):** section 7 now sets up PostgreSQL 18 and the AASIST
 reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged); the f5 evidence test

@@ -278,8 +278,9 @@ docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml up -d --w
 - **Images:** each green `main` commit is pushed to GHCR as `vsd-api` and `vsd-web`, tagged with its full commit
   SHA (`publish` job in `.github/workflows/ci.yml`). A tag `vX.Y.Z` on `main` runs
   `.github/workflows/release.yml`, which waits for the reviewer of GitHub Environment `production` and then adds the
-  release tag to the same images; nothing is rebuilt. Create that environment, with its required reviewer, before
-  the first tag.
+  release tag to the same images; nothing is rebuilt. Create that environment before the first tag, with required
+  reviewers, self-review prevented, no admin bypass and the tag rule `v*.*.*`: GitHub creates a missing environment
+  unprotected.
 - **Host `.env`:** the three secrets above plus `VSD_IMAGE_PREFIX`, `VSD_IMAGE_TAG` and `VSD_TS_HOSTNAME`
   (`.env.example`). The Tailscale auth key is never stored in a file.
 - **Config:** the production `api.yaml` and `deploy/tailscale/serve.json` live in named volumes, not in the repo
