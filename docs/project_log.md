@@ -9374,6 +9374,32 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 242 — D71 hosting rewrite and the 30 Nov Funnel test (2026-11-30)
+
+- **Owner:** Iheb Zemzemi (Part E). **Branch:** `docs/stage19-d71-hosting`, rebased onto `6b33f51` (after #187).
+  **Scope:** docs-only (`docs/decisions/0020-hosting-production-host.md`, `docs/decisions/README.md`,
+  this log, `docs/CHANGELOG.md`). Entry number provisional: numbers are taken at merge (Execution
+  Plan v3.0 §5.1).
+- **D71 (commit `059c11f`, [ADR 0020](decisions/0020-hosting-production-host.md)):** after the team
+  decisions of 30 Nov, the production host is Khalil's PC in fixed windows (amends D70 (5)); the
+  Funnel test of 30 Nov (mock stack, `6d43b50`) passed with the serve config in a Docker named
+  volume, after the first reboot attempt failed; behind Funnel all visitors share one sign-in bucket,
+  and the fix is proposed in point 7. D71 stays proposed.
+- **Process departure, recorded openly:** Entry 236 (`/api/live` WebSocket contract, PR #181)'s gate
+  named Khalil as the merger; #181 was merged by Iheb at 14:48:51 UTC on 29 Nov, about 9 minutes
+  (8 min 52 s) after Khalil's approval (14:39:59 UTC), with `checks`, `web` and `e2e` green.
+- **Process departure, recorded openly:** #165 (P1, Entry 217) was approved by Malak at 09:31:40 UTC
+  on 25 Nov and merged by its author, Iheb, at 09:47:55 UTC, not by a reviewer (Execution Plan v3.0
+  risk table, `Execution_Plan_v3.0.md:399`).
+- **Process departure, recorded openly:** #166 was merged at 11:08:26 UTC on 25 Nov; Iheb's last
+  review (approved) was posted at 11:25:40 UTC, after the merge.
+- **AI assistance:** Claude Code drafted this entry and commits 3–4 from Iheb's instructions; Claude
+  (chat) checked the test outputs. Human review remains required.
+- **Gate:** PR review by three reviewers; a reviewer merges (Execution Plan v3.0 risk table,
+  `Execution_Plan_v3.0.md:399`); entry number taken at merge (Execution Plan v3.0 §5.1).
+
+---
+
 ## Open items
 
 **Notebooks 09/10 test gate (Entry 241)**
@@ -9457,7 +9483,7 @@ pointers and synchronized PDF are reviewed.
 - [ ] V6 official run: notebook 09 with `MODE = 'official'` (once; target Wed 2 Dec), then the results PR (`docs/audit_evidence/run_registry.jsonl`, `docs/audit_evidence/stage11_v2_run/`, `docs/results/stage11_v2_for_test.md`), then F5 (Entry 210).
 - [x] V4c review: reword `run`'s aasist refusal message ("none exists yet") now that the source exists, or keep it (Entry 199). Reworded at review.
 - [x] Draft the extension authentication design and security-review text in SDD v2.0 before implementation (D51; Entry 165; human approval and merge pending).
-- [ ] Choose the hosting provider and record it (D54 (9)); load test on staging, then record K, L, `analysis_timeout_s` and `L_MAX` (D53 (3)).
+- [ ] Choose the hosting provider and record it (D54 (9)); load test on the production host before acceptance, then record K, L, `analysis_timeout_s` and `L_MAX` (D53 (3)).
 - [x] SRS v4.0 Markdown/PDF pair and version index merged in PR #121 (Entry 164).
 - [x] Khalil reviews SRS v4.0 against the current approved decisions and prepares the synchronized
   v4.1 owner-review draft without changing v4.0 history (Entry 200).
@@ -9789,14 +9815,14 @@ pointers and synchronized PDF are reviewed.
 - [ ] Remove the read-only `vsd-var` mount (and the volume) once the SQLite rollback window ends; until then `docker compose exec api python -m api.migrate_sqlite /app/var/api.sqlite` imports it once (SDD v2.0 §5.4; Entry 207).
 - [ ] SDD v2.1 note: PostgreSQL is used in every environment, including local and tests (SDD v2.0 §5.1, §11.3 speak of a local SQLite adapter and "the same suite as SQLite"), and the deployment figure's "SQLite local compatibility" store; propose with the next SDD revision (Entry 207).
 - [x] P2b (D53 (2)): bounded process pool, 503 + `Retry-After` when full, kill on timeout; needs a value for K before the P4 load test (D53 (3), SDD §3.4); plan after P2a merges (Entry 207). Built with K = 2 as a mock, not measured value (agreed as provisional by Donia, 2026-11-23); review of Entry 214. (Merged, PR #162; approved by Donia, 2026-11-24, Entry 217)
-- [ ] P4 (D53 (3)): set K (`analysis_workers`) and `analysis_retry_after_s` from the load test on the staging host with the real bundle and record them by decision; until then both are mock, not measured values; worker RSS with the real bundle was measured in P1 (Entry 217); re-measure `analysis_worker_start_timeout_s` there too; a replacement worker that takes over 20 s marks the pool broken until the API restarts; the replacement under load is not measured; P4 measures it on the staging host; the tmpfs table in Entry 214 gives the compose sizes for K = 1–4 (Entry 214).
+- [ ] P4 (D53 (3)): set K (`analysis_workers`) and `analysis_retry_after_s` from the load test on the production host before acceptance with the real bundle and record them by decision; until then both are mock, not measured values; worker RSS with the real bundle was measured in P1 (Entry 217); re-measure `analysis_worker_start_timeout_s` there too; a replacement worker that takes over 20 s marks the pool broken until the API restarts; the replacement under load is not measured; P4 measures it on the production host before acceptance; the tmpfs table in Entry 214 gives the compose sizes for K = 1–4 (Entry 214).
 - [x] P1: `analysis_worker_start_timeout_s` (was mock; one worker's start-up hook; set from the measured bundle load time in P1); also check the API healthcheck start period against that load time (Entry 214). (20 s and start period 50 s, measured; Entry 217)
 - [x] P1: measure one real worker's RSS and peak (`VmRSS`, `VmHWM` from `/proc/<pid>/status` in the api container, after a warm-up of maximum-size uploads) to choose K; a MockAnalyzer worker under uvicorn measured 30828 kB and 30088 kB VmRSS idle at `d765720` (Entry 214). (Measured, Entry 217; K is chosen in P4)
 - [x] P1: re-check the api `/tmp` tmpfs sizing once torch and librosa are in the image (numba cache, torch temp files); the read-only root filesystem may also need `NUMBA_CACHE_DIR` (Entry 214). (96m kept, numba cache on its own tmpfs; Entry 217)
 - [ ] P4: nothing bounds how many request bodies nginx buffers (`/var/cache/nginx` is sized for 2K bodies as an assumption); decide whether to add `limit_conn` on `POST /api/analyses` (Entry 214).
-- [ ] P4 on staging: observe a full pool behind nginx (the API's own `503` with request ID after the drain, not nginx's) (Entry 214).
-- [ ] Align the image's Python (3.13.15) with the test environment (3.14.6), after P1: logits differ by at most 3.81e-06, every `risk_level` equal (Entry 217).
-- [ ] Decide a decoded-size bound (Q1) before staging is reachable by others: a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217).
+- [ ] P4 on the production host before acceptance: observe a full pool behind nginx (the API's own `503` with request ID after the drain, not nginx's) (Entry 214).
+- [ ] Move the test environment from Python 3.14.6 to 3.13, the image's 3.13.15 (D15), after P1: logits differ by at most 3.81e-06, every `risk_level` equal (Entry 217).
+- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217).
 - [ ] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217).
 - [ ] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217).
 - [ ] Pin librosa's transitive dependencies (numba, soxr and the others): today they match `vsd-p1` by resolution, not by pin; only `filelock` differs (Entry 217).
@@ -9904,11 +9930,13 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-30 (through Entry 241)
+## Current status — updated 2026-11-30 (through Entry 242)
 
 **Notebooks 09/10 test gate (Entry 241):** section 7 now sets up PostgreSQL 18 and the AASIST
 reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged); the f5 evidence test
 no longer skips. Waiting for Iheb's review, then the notebook 10 rerun.
+
+D71 (proposed) rewritten for Khalil's PC in fixed windows; Funnel test passed 30 Nov with the named-volume fix; shared sign-in bucket behind Funnel, fix proposed (Entry 242).
 
 **Track V V3 search (Entry 240):** winner `crnn` (log-Mel), bundle seed 1; evidence in
 `docs/audit_evidence/v2_search/`. Next: notebook 10 (risk-v2) at this PR's merge commit, then
