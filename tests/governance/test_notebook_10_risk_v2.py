@@ -270,6 +270,7 @@ def test_section_7_runs_the_database_and_aasist_tests_instead_of_skipping():
     assert "VERSION_CODENAME" in src and "https://apt.postgresql.org/pub/repos/apt {CODENAME}-pgdg main" in src
     assert "'pg_createcluster', PG_MAJOR, PG_CLUSTER, '-p', PG_PORT, '-d', str(PG_DATA)" in text
     assert "PG_HBA.write_text('host all all 127.0.0.1/32 trust\\n')" in text  # 127.0.0.1 only
+    assert "listen_addresses" not in src  # the default (localhost); pg_createcluster -o wrote it unquoted
     for action in ("start", "stop"):  # server commands run as the postgres user
         assert f"['runuser', '-u', 'postgres', '--', 'pg_ctlcluster', PG_MAJOR, PG_CLUSTER, '{action}']" in lists
     assert "PG_BIN / 'pg_isready'" in text and "SELECT version()" in text

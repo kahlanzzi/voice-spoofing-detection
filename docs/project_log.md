@@ -9360,8 +9360,13 @@ pointers and synchronized PDF are reviewed.
     assertion that the only other installs are `apt-get install postgresql-18` and two `install -d`.
 - **Drive:** the stopped run wrote nothing to Drive (it stopped before the run and export sections).
 - **Checks:** `pytest -q tests/governance tests/bundle/test_f5_evidence.py` (see the PR report). The
-  section 7 setup itself (apt, PGDG, cluster, AASIST clone) runs only in Colab and is **not yet run**
-  [hypothesis until the next notebook 10 run]; a failure there stops the cell before pytest.
+  section 7 setup itself (apt, PGDG, cluster, AASIST clone) runs only in Colab and was
+  run on a scratch Colab CPU runtime 2026.10 (Ubuntu 24.04), 30 Nov, from this branch: the first run
+  failed to start the cluster (unquoted listen_addresses written by pg_createcluster -o), so the
+  option was removed (default localhost); the second run gave PostgreSQL 18.7 (Ubuntu
+  18.7-1.pgdg24.04+5), AASIST reference a04c9863f63d44471dde8a6abcb3b082b07cd1d1, {'tests': 2764,
+  'failures': 0, 'errors': 0, 'skipped': 0}. The T4 runtime is confirmed by the next notebook 10
+  run; a failure there stops the cell before pytest.
 - **AI assistance:** Claude Code (Claude Opus 5.5) found the three causes in the code, wrote the
   test rewrite, the section 7 cells, the governance assertions and this entry; Donia and the reviewer
   check them before acceptance.
