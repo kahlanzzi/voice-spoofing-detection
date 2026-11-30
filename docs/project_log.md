@@ -9318,7 +9318,66 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 241 — Notebooks 09/10 test gate: PostgreSQL and AASIST reference in Colab (D46 (2) unchanged) (2026-11-30)
+
+- **Owner:** Donia Mabrouk. **Decisions:** D46 (2) (no failure, error or skip), D53 (4) (PostgreSQL),
+  D61 (1) (AASIST reference). No decision, threshold, metric or protocol change.
+- **Trigger:** the notebook 10 (risk-v2) run of 30 Nov stopped before section 7 (full test suite)
+  finished. Claude (claude.ai) ran the suite at 6d43b50 in a Linux sandbox without PostgreSQL and
+  without torch (two modules that import torch at collection ignored): 1,662 passed, 424 skipped —
+  375 database tests, the f5 test, and torch tests (in Colab REQUIRE_TORCH_TESTS=1 makes those
+  failures, not skips; there the AASIST reference test also skips).
+  Section 7 of notebooks 10 and 09 asserts 0 skips, so the gate could not pass in Colab.
+- **Causes [verified in the code at `6d43b50`]:**
+  1. The PostgreSQL API tests (`tests/api/conftest.py`, from #155, after the notebooks were written)
+     skip without a server and fail with `REQUIRE_POSTGRES_TESTS=1`; CI runs them on `postgres:18.7`,
+     port 55432. The notebooks set neither a server nor the variable.
+  2. `tests/models/test_aasist.py` faithfulness test skips when `AASIST_REF_DIR` is not set.
+  3. `tests/bundle/test_f5_evidence.py::test_real_repository_refuses_f5_before_the_v2_evidence`
+     was `skipif` the v2 search report exists, which is true since #186.
+- **Fix (branch `fix/stageV4-notebook-test-gate`):**
+  - `test_f5_evidence.py`: the test now always runs, on an empty fake repository under `tmp_path`
+    (`expected_from_evidence` reads `v2_search/run_report.json` first, so nothing else is needed),
+    and asserts `ValueError` "v2_search/run_report.json is missing". Renamed
+    `test_repository_without_the_v2_evidence_refuses_f5`.
+  - Notebooks 10 and 09, section 7 (code and markdown only; every other cell byte-identical, checked
+    by comparing every cell): before pytest, PostgreSQL 18 from the PGDG apt repository (codename
+    from `/etc/os-release`), cluster `18 vsdtest` in `/content/pgtest` on 127.0.0.1:55432 (`--locale=C
+    --encoding=UTF8` as CI; `pg_hba.conf` trusts 127.0.0.1 only), started and stopped as the `postgres`
+    user, `pg_isready` wait, `SELECT version()` printed and asserted `PostgreSQL 18.`; the AASIST
+    reference cloned to `/content/aasist_ref` at the commit `configs/v2_candidates.yaml` pins
+    (read from the clone, since the governance tests forbid a typed SHA), `git rev-parse HEAD`
+    asserted equal. pytest gets `REQUIRE_POSTGRES_TESTS=1`, `VSD_TEST_DATABASE_URL` and
+    `AASIST_REF_DIR`; the existing `tests > 0`, `failures == errors == skipped == 0` and
+    `assert_clean()` lines are kept; the cluster is stopped after the assertions.
+  - Governance tests for both notebooks: a new test pins the section 7 environment (the pytest env,
+    `postgresql-18`, the CI image major and port, 127.0.0.1-only trust, `runuser -u postgres`,
+    the AASIST pin equal to `test_aasist.py`'s `REFERENCE_COMMIT`, the order of the steps, still
+    `COUNTS['skipped'] == 0`). Allowlists extended: `/content/pgtest`, `/content/aasist_ref`; in
+    notebook 09 the two local writes `PGDG_LIST`, `PG_HBA`. Two selectors narrowed (existing
+    assertions unchanged): the repository clone is found by `'git', 'clone', REPO_URL` (section 7
+    also clones AASIST), and the single-install check now selects the pip install, with a new
+    assertion that the only other installs are `apt-get install postgresql-18` and two `install -d`.
+- **Drive:** the stopped run wrote nothing to Drive (it stopped before the run and export sections).
+- **Checks:** `pytest -q tests/governance tests/bundle/test_f5_evidence.py` (see the PR report). The
+  section 7 setup itself (apt, PGDG, cluster, AASIST clone) runs only in Colab and was
+  run on a scratch Colab CPU runtime 2026.10 (Ubuntu 24.04), 30 Nov, from this branch: the first run
+  failed to start the cluster (unquoted listen_addresses written by pg_createcluster -o), so the
+  option was removed (default localhost); the second run gave PostgreSQL 18.7 (Ubuntu
+  18.7-1.pgdg24.04+5), AASIST reference a04c9863f63d44471dde8a6abcb3b082b07cd1d1, {'tests': 2764,
+  'failures': 0, 'errors': 0, 'skipped': 0}. The T4 runtime is confirmed by the next notebook 10
+  run; a failure there stops the cell before pytest.
+- **AI assistance:** Claude Code (Claude Opus 5.5) found the three causes in the code, wrote the
+  test rewrite, the section 7 cells, the governance assertions and this entry; Donia and the reviewer
+  check them before acceptance.
+- **Gate:** **WAITING FOR REVIEW** (Iheb). Then notebook 10 is rerun from the merge commit.
+
+---
+
 ## Open items
+
+**Notebooks 09/10 test gate (Entry 241)**
+- [ ] Review by Iheb; after merge, the notebook 10 rerun shows section 7 with PostgreSQL 18 and the AASIST reference, and 0 skips.
 
 **`/api/live` contract (Entry 236, PR #181)**
 - [ ] L1 contract review by Khalil by Tue 1 Dec (`docs/api_design.md` §4.9; questions A, B and C in §10).
@@ -9845,7 +9904,11 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-11-29 (through Entry 240)
+## Current status — updated 2026-11-30 (through Entry 241)
+
+**Notebooks 09/10 test gate (Entry 241):** section 7 now sets up PostgreSQL 18 and the AASIST
+reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged); the f5 evidence test
+no longer skips. Waiting for Iheb's review, then the notebook 10 rerun.
 
 **Track V V3 search (Entry 240):** winner `crnn` (log-Mel), bundle seed 1; evidence in
 `docs/audit_evidence/v2_search/`. Next: notebook 10 (risk-v2) at this PR's merge commit, then

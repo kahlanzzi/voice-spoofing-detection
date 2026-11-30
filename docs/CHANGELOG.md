@@ -31,6 +31,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   explicit leftovers, provenance and SHA-256 output; existing files are not overwritten.
 
 ### Fixed
+- Notebooks 09 and 10 section 7 set up PostgreSQL 18 and the pinned AASIST reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged), and the f5 evidence test no longer skips (Entry 241).
 - The V1c training-half resource cache writes its oversized packed RIR member with ZIP64, while
   every other deterministic NPZ writer keeps its existing byte format (Entry 211).
 
