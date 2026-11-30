@@ -180,8 +180,11 @@ jobs:
       contents: read
       packages: write
     steps:
+      # Pinned by SHA and no token left in .git/config: this job's token can write packages, and it runs no git command.
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Image prefix (GHCR needs a lowercase owner)
         id: names
@@ -203,6 +206,8 @@ jobs:
           context: .
           file: deploy/api.Dockerfile
           tags: ${{ steps.names.outputs.prefix }}/vsd-api:${{ github.sha }}
+          # Links the package to this repository, so GITHUB_TOKEN can write it (release.yml retags with it).
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           push: true
 
       - name: Build and push the web image
@@ -211,4 +216,5 @@ jobs:
           context: .
           file: deploy/web.Dockerfile
           tags: ${{ steps.names.outputs.prefix }}/vsd-web:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           push: true

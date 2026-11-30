@@ -192,11 +192,21 @@ def test_publish_pushes_both_images_tagged_with_the_full_sha_only():
         assert build["with"]["push"] is True
         assert build["with"]["tags"] == f"${{{{ steps.names.outputs.prefix }}}}/{name}:${{{{ github.sha }}}}"
         assert "provenance" not in build["with"]
+        # the source label links the package to the repository, so GITHUB_TOKEN can retag it in release.yml
+        assert build["with"]["labels"] == "org.opencontainers.image.source=https://github.com/${{ github.repository }}"
     prefix = step(publish, "Image prefix")
     assert prefix["run"].strip() == 'echo "prefix=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"'
     login = step(publish, "Log in to GHCR")["with"]
     assert login == {"registry": "ghcr.io", "username": "${{ github.actor }}",
                      "password": "${{ secrets.GITHUB_TOKEN }}"}
+
+
+def test_publish_checkout_is_sha_pinned_and_keeps_no_token():
+    checkout = step(CI["jobs"]["publish"], "Check out code")
+    action, ref = checkout["uses"].split("@", 1)
+    assert action == "actions/checkout"
+    assert FULL_SHA.fullmatch(ref), checkout["uses"]
+    assert checkout["with"]["persist-credentials"] is False
 
 
 def test_e2e_checks_that_compose_accepts_the_prod_override_before_the_stack_starts():
