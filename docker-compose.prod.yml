@@ -1,0 +1,53 @@
+# Production host (D70 (2); D71 (2), (3), (5); ADR 0020): the GHCR images of one main commit or release tag, no
+# published host port, and a Tailscale sidecar (Funnel on 443) as the only way in. Always added to the base file,
+# in its own Compose project:
+#
+#   docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml up -d --wait
+#
+# Rule for this file: nothing the running stack reads is a bind mount. On the host the repo sits in the WSL2 home,
+# which is empty after a reboot until Ubuntu starts (Funnel test 30 Nov, ADR 0020 l.268); named volumes with a
+# fixed name live in Docker's own storage and come back with Docker. tests/deploy/test_deploy_prod.py checks it.
+# vsd-prod-config holds the production api.yaml (its allowed_origins is the sidecar's https origin, D71 (2)) and
+# vsd-ts-config holds deploy/tailscale/serve.json; both are filled once on the host before the first start.
+# The model bundle volume is not here: the F5 swap PR adds it.
+
+services:
+  api:
+    build: !reset null
+    image: ${VSD_IMAGE_PREFIX:?set VSD_IMAGE_PREFIX in .env (see .env.example)}/vsd-api:${VSD_IMAGE_TAG:?set VSD_IMAGE_TAG in .env (see .env.example)}
+    environment:
+      VSD_API_CONFIG: /etc/vsd/api.yaml   # api/config.py; the base keys (secrets) are kept
+    volumes:
+      - vsd-prod-config:/etc/vsd:ro
+
+  web:
+    build: !reset null
+    image: ${VSD_IMAGE_PREFIX:?set VSD_IMAGE_PREFIX in .env (see .env.example)}/vsd-web:${VSD_IMAGE_TAG:?set VSD_IMAGE_TAG in .env (see .env.example)}
+    ports: !reset []   # D71 (2): no published host port; only the sidecar reaches web
+
+  # Funnel sidecar (D71 (3)). TS_AUTHKEY is set only for the first start (from the shell, never in a file), then the
+  # container is recreated without it and starts from its saved state (ADR 0020 l.117-118). Userspace networking:
+  # no /dev/net/tun, no NET_ADMIN. Hardening follow-up: cap_drop and read_only once tested on the host.
+  ts-vsd:
+    image: tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_HOSTNAME: ${VSD_TS_HOSTNAME:?set VSD_TS_HOSTNAME in .env (see .env.example)}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_EXTRA_ARGS: --advertise-tags=tag:vsd
+      TS_USERSPACE: "true"
+    volumes:
+      - vsd-ts-state:/var/lib/tailscale
+      - vsd-ts-config:/config:ro
+    depends_on: [web]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+volumes:
+  vsd-prod-config:
+    name: vsd-prod-config   # production api.yaml
+  vsd-ts-state:
+    name: vsd-ts-state      # the sidecar's node key and state (host disk, ADR 0020 point 6)
+  vsd-ts-config:
+    name: vsd-ts-config     # serve.json
