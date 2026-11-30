@@ -11,6 +11,10 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege: every job only reads, except publish, which adds packages: write for itself.
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -122,6 +126,15 @@ jobs:
             echo "$name=$k" >> "$GITHUB_ENV"
           done
 
+      # The production override (D71 (2)) uses Compose's !reset, which plain YAML tests cannot prove; this real Compose
+      # parse prints nothing and fails on an error. Dummy values: no image is pulled, no sidecar starts.
+      - name: Check the production override (Compose accepts !reset)
+        env:
+          VSD_IMAGE_PREFIX: ghcr.io/example
+          VSD_IMAGE_TAG: "0000000"
+          VSD_TS_HOSTNAME: ci-dummy
+        run: docker compose -f docker-compose.yml -f docker-compose.prod.yml config --quiet
+
       - name: Start the stack
         run: docker compose up -d --build --wait --wait-timeout 240
 
@@ -154,3 +167,48 @@ jobs:
       - name: Stop the stack
         if: always()
         run: docker compose down -v
+
+  # GHCR images (D70 (2), D71; ADR 0020): built once per main commit, only after checks, web and e2e are green, tagged
+  # with the full 40-character commit SHA only (no latest, no branch tag) and never rebuilt; release.yml only adds
+  # the vX.Y.Z tag to these manifests. The docker/* actions get a token with packages: write, so each is pinned by
+  # full commit SHA (version in the comment).
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, web, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Image prefix (GHCR needs a lowercase owner)
+        id: names
+        run: echo "prefix=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build and push the api image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/api.Dockerfile
+          tags: ${{ steps.names.outputs.prefix }}/vsd-api:${{ github.sha }}
+          push: true
+
+      - name: Build and push the web image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/web.Dockerfile
+          tags: ${{ steps.names.outputs.prefix }}/vsd-web:${{ github.sha }}
+          push: true
