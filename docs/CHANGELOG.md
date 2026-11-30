@@ -36,6 +36,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   every other deterministic NPZ writer keeps its existing byte format (Entry 211).
 
 ### Changed
+- D71 (proposed) rewritten for Khalil's PC in fixed windows; the 30 Nov Funnel test recorded in ADR 0020 (Entry 242).
 - Stage 13 approved-target sharing and fresh CPU Colab read-back passed; the brief distinguishes
   these from the still-open D58 T4 and run-authorization gates (Entry 236, PR #183; Entry 238).
 - Execution Plan v3.0 status updated for D69 and D70 (Markdown only; Entry 224).
