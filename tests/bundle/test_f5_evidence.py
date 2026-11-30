@@ -1,8 +1,8 @@
 """f5 layering and the state of the REAL committed evidence. No torch, no Drive, no data.
 
-The v2 evidence (search, risk-v2, v2 Stage 11) is not committed yet; until it is, F5 must be refused
-by expected_from_evidence. The freeze PR replaces that test with one pinning the real values (as
-test_f4_evidence.py does for F4).
+Without the v2 evidence (search, risk-v2, v2 Stage 11), F5 must be refused by expected_from_evidence;
+that is checked on a fake repository under tmp_path, so the test runs whatever is committed. The freeze
+PR adds a test pinning the real values (as test_f4_evidence.py does for F4).
 """
 from __future__ import annotations
 
@@ -50,7 +50,9 @@ def test_registry_parser_agrees_with_run_registry_on_the_real_file():
     assert parsed == expected and len(parsed) >= 2
 
 
-@pytest.mark.skipif((ROOT / f5.SEARCH_REPORT).exists(), reason="v2 evidence committed: pin its values instead")
-def test_real_repository_refuses_f5_before_the_v2_evidence():
+def test_repository_without_the_v2_evidence_refuses_f5(tmp_path):
+    # Always runs (D46 (2): no skip). expected_from_evidence reads the v2 search run report first, so a
+    # fake repository holding nothing stands for one before the v2 evidence: F5 must be refused there.
+    assert not (tmp_path / f5.SEARCH_REPORT).exists()
     with pytest.raises(ValueError, match="v2_search/run_report.json is missing"):
-        f5.expected_from_evidence(ROOT)
+        f5.expected_from_evidence(tmp_path)

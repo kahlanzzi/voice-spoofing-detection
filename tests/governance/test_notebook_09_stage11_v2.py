@@ -21,6 +21,8 @@ import json
 import re
 from pathlib import Path
 
+import yaml
+
 from tests.governance.test_for_test_access import file_hits
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +30,7 @@ REL = "notebooks/09_stage11_v2_for_test.ipynb"
 NOTEBOOK = REPO_ROOT / REL
 NOTEBOOK_08 = REPO_ROOT / "notebooks" / "08_trackV_v2_search.ipynb"
 CLONE = "/content/voice-spoofing-detection"  # where the notebook clones the repo in Colab
+REPO_CLONE = "'git', 'clone', REPO_URL"  # the repository clone (section 7 also clones AASIST)
 RUNNER = "src.evaluation.stage11_v2_run"
 REPORT = "src.evaluation.stage11_v2_report"
 CANDIDATES = ("cnn-aug", "crnn", "aasist")
@@ -191,7 +194,7 @@ def test_parameters_are_the_placeholder_commit_dry_run_and_fixed_versions():
         "RESULTS_REF": "docs/results/stage11_v2_for_test.md",
     }
     assert _asserted(params) == ["MODE in ('dry_run', 'official')"]
-    clone = _cell_tree("'git', 'clone'")
+    clone = _cell_tree(REPO_CLONE)
     assert "len(COMMIT) == 40" in _asserted(clone)
     assert "'--detach', COMMIT" in ast.unparse(clone) and "assert head == COMMIT" in ast.unparse(clone)
 
@@ -224,12 +227,17 @@ def test_the_for_held_out_guard_finds_nothing():
 def test_torch_is_never_installed():
     text = "\n".join(_source(c) for c in _cells())
     assert not re.search(r"(pip|uv|conda)\b.*\binstall\b.*torch", text, re.IGNORECASE)
-    installs = [n for tree in _trees() for n in ast.walk(tree)
-                if isinstance(n, ast.List) and "install" in _strings(n)]
+    lists = [_strings(n) for tree in _trees() for n in ast.walk(tree)
+             if isinstance(n, ast.List) and "install" in _strings(n)]
+    installs = [words for words in lists if "pip" in words]
     assert len(installs) == 1
-    words = _strings(installs[0])
+    words = installs[0]
     assert not any("torch" in w.lower() for w in words), words
     assert {"requirements.txt", "requirements-cnn.txt"} <= set(words)
+    # The only other installs: section 7's PostgreSQL 18 from apt and two folders (install -d).
+    assert sorted(words for words in lists if "pip" not in words) == sorted([
+        ["apt-get", "install", "-y", "-qq", "postgresql-18"], ["install", "-d"],
+        ["install", "-d", "-o", "postgres", "-g", "postgres", "-m", "2775", "/var/run/postgresql"]])
 
 
 def test_python_torch_and_t4_are_asserted():
@@ -298,6 +306,51 @@ def test_pytest_counts_come_from_junit_and_must_be_clean():
     assert "COUNTS['tests'] > 0" in asserted
     src = _code()[_cell_index("'pytest'")]
     assert "'REQUIRE_TORCH_TESTS': '1'" in src and "--junitxml=" in src
+
+
+SECTION_7_ENV = ("{**os.environ, 'REQUIRE_TORCH_TESTS': '1', 'REQUIRE_POSTGRES_TESTS': '1', "
+                 "'VSD_TEST_DATABASE_URL': 'postgresql://postgres@127.0.0.1:55432/postgres', "
+                 "'AASIST_REF_DIR': '/content/aasist_ref'}")
+
+
+def test_section_7_runs_the_database_and_aasist_tests_instead_of_skipping():
+    # D46 (2) unchanged: the test environment (CI parity) makes these tests run; any skip still stops the run.
+    (src,) = [s for s in _code() if "'pytest'" in s]
+    tree = ast.parse(src)
+    text = ast.unparse(tree)
+    lists = [ast.unparse(n) for n in ast.walk(tree) if isinstance(n, ast.List)]
+    (run,) = [n for n in _calls(tree, "stream") if "'pytest'" in ast.unparse(n)]
+    assert [ast.unparse(k.value) for k in run.keywords if k.arg == "env"] == [SECTION_7_ENV]
+    asserted = _asserted(tree)
+    assert "COUNTS['tests'] > 0" in asserted
+    assert "COUNTS['failures'] == COUNTS['errors'] == COUNTS['skipped'] == 0" in asserted
+    # PostgreSQL 18 (the major CI and Compose pin) from PGDG for this Ubuntu release, outside the clone.
+    ci = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "image: postgres:18." in ci and "- 55432:5432" in ci
+    assert "VSD_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:55432/postgres" in ci
+    assert "PG_MAJOR, PG_CLUSTER, PG_PORT = ('18', 'vsdtest', '55432')" in text
+    assert "PG_DATA = Path('/content/pgtest')" in text and "AASIST_REF = Path('/content/aasist_ref')" in text
+    assert "['apt-get', 'install', '-y', '-qq', 'postgresql-18']" in lists
+    assert "VERSION_CODENAME" in src and "https://apt.postgresql.org/pub/repos/apt {CODENAME}-pgdg main" in src
+    assert "'pg_createcluster', PG_MAJOR, PG_CLUSTER, '-p', PG_PORT, '-d', str(PG_DATA)" in text
+    assert "PG_HBA.write_text('host all all 127.0.0.1/32 trust\\n')" in text  # 127.0.0.1 only
+    for action in ("start", "stop"):  # server commands run as the postgres user
+        assert f"['runuser', '-u', 'postgres', '--', 'pg_ctlcluster', PG_MAJOR, PG_CLUSTER, '{action}']" in lists
+    assert "PG_BIN / 'pg_isready'" in text and "SELECT version()" in text
+    # The AASIST reference at the commit the repository pins (the one test_aasist.py checks).
+    assert "['git', 'clone', '--quiet', AASIST_PIN['repository'], str(AASIST_REF)]" in lists
+    assert "AASIST_HEAD == AASIST_PIN['commit']" in asserted
+    config = yaml.safe_load((REPO_ROOT / "configs" / "v2_candidates.yaml").read_text(encoding="utf-8"))
+    (pin,) = [entry["reference"] for entry in config["candidates"].values() if "reference" in entry]
+    test_aasist = (REPO_ROOT / "tests" / "models" / "test_aasist.py").read_text(encoding="utf-8")
+    assert pin["repository"] == "https://github.com/clovaai/aasist"
+    assert f'\nREFERENCE_COMMIT = "{pin["commit"]}"\n' in test_aasist
+    # Order: set up, check the clone, pytest, the count assertions, stop the cluster, check the clone again.
+    markers = ["'apt-get', 'install'", "PG_CLUSTER, 'start'", "'pg_isready'", "AASIST_HEAD == ",
+               "assert_clean()\nstream(", "'pytest'", "COUNTS['skipped'] == 0", "PG_CLUSTER, 'stop'"]
+    positions = [src.find(m) for m in markers]
+    assert -1 not in positions and positions == sorted(positions), dict(zip(markers, positions))
+    assert src.endswith("PG_CLUSTER, 'stop'], check=True)\nassert_clean()")
 
 
 # --- Winner from evidence ---------------------------------------------------------------------------
@@ -423,14 +476,15 @@ def test_artifacts_are_copied_outside_the_clone_and_never_loaded_here():
 def test_no_output_inside_the_clone():
     allowed_content = ("/content/drive", CLONE, "/content/data", "/content/cache_a", "/content/cache_b",
                        "/content/stage11_v2_artifacts", "/content/stage11_v2_rehearsal",
-                       "/content/stage11_v2_report", "/content/pytest_stage11_v2.xml")
+                       "/content/stage11_v2_report", "/content/pytest_stage11_v2.xml",
+                       "/content/pgtest", "/content/aasist_ref")  # section 7 test environment
     for tree in _trees():
         for node in ast.walk(tree):
             if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div) and ast.unparse(node.left) == "REPO":
                 assert ast.literal_eval(node.right).startswith(("docs/", "configs/", "data/manifests/")), ast.unparse(node)
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value.startswith("/content"):
                 assert node.value.startswith(allowed_content), node.value
-    assert [ast.unparse(v) for v in _assigned(_cell_tree("'git', 'clone'"), "REPO")] == [f"Path('{CLONE}')"]
+    assert [ast.unparse(v) for v in _assigned(_cell_tree(REPO_CLONE), "REPO")] == [f"Path('{CLONE}')"]
 
 
 # --- Drive layout -----------------------------------------------------------------------------------
@@ -478,7 +532,8 @@ def test_output_root_is_stage11_v2_and_v1_stage11_run_is_never_written():
                 writes.append(ast.unparse(node.func.value))
     assert sorted(set(writes)) == sorted({
         "cache", "RISK_LOCAL", "DATA_ROOT", "DRY_RUN_DEST", "DRY_RUN_MANIFEST_PATH", "RUN_DEST / 'rehearsal'",
-        "MANIFEST_PATH"}), writes
+        "MANIFEST_PATH",
+        "PGDG_LIST", "PG_HBA"}), writes  # the last two: section 7's apt source and pg_hba.conf (local, not Drive)
     assert [ast.unparse(v) for v in _assigned(_cell_tree("EXPORT_MANIFEST = "), "MANIFEST_PATH")] == [
         "RUN_DEST / 'stage11_v2_export_manifest.json'"]
     assert [ast.unparse(v) for v in _assigned(_cell_tree("DRY_RUN_MANIFEST = "), "DRY_RUN_MANIFEST_PATH")] == [
