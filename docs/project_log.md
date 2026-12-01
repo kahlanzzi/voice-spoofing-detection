@@ -9906,6 +9906,54 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 255 — Track P P4: `tools/loadtest/` part 1 (uploads), code only (2026-12-01)
+
+- **Owner:** Donia Mabrouk (P4 owner, from Iheb, 25 Nov). **Scope [doc]:** D53 (2), (3), D69 (5), D70 (3),
+  (4), D71 (7)–(10); Execution Plan v3.0 P4; Iheb's P4 brief of 30 Nov (claude.ai doc "P4 brief: load-test spec
+  for the tools/loadtest PR"). Code and tests only: no run, no production access, no decision. **Branch:**
+  `feat/p4-loadtest-part1`. Entry number provisional: numbers are taken at merge (Execution Plan v3.0 §5.1).
+- **What changed:**
+  - `tools/loadtest/` (client, `python -m tools.loadtest`): `preflight` (stops on `mock`, an unknown bundle
+    hash or a state other than `ready`; F4/F5 hashes read from the committed records; one short upload, one
+    maximum WAV for the upload speed), `u1`, `u2`, `u3`, `u7` (client side), `summarize` (U4), `audio`. One
+    sign-in per run, password at a hidden prompt, sign-out at the end; results as JSON Lines outside the repo,
+    header per the brief.
+  - `tools/loadtest/host.py` (host, standard library only): `config` (the deployed config values, tmpfs
+    sizes, images), `sample` (memory.current/peak and `docker stats` every 2 s; with `--tmpfs`, U6's `df`
+    every 0.3 s; safety stop at 3.3 GiB), `u5`, `u7` (worker VmHWM after a fresh restart per file),
+    `export-purge` (`processing_ms` of the run's 201s, then a typed-confirmation delete of exactly those rows).
+  - `tests/loadtest/` (38 tests, no network) and `tools/loadtest/README.md` (run order on two machines,
+    safety rules, how to stop).
+- **Choices beyond the brief, posted as comments in the brief for Iheb's answer [stated by Donia]:**
+  (1) U5 and U7's memory run in the host script, not the client (only the host can restart the api and read
+  worker memory). (2) Every non-201 is labelled `api` / `nginx` / `edge`: nginx turns its own 502 and its
+  60 s read timeout into `503 analysis_unavailable` with `Retry-After`, the API's full-pool code
+  (`deploy/nginx.conf` l. 62, 132–139); the only markers are `request_id: null` and no `X-Request-ID`
+  (api_design §6); U4 counts nginx 503s with the 504s. (3) Upload time is recorded apart from the total
+  (`send_s`), and `processing_ms` (stored, not returned, api_design §5) is exported on the host, because a
+  20.9 MB body through the client's uplink may bound U2. (4) The database is not emptied (that would delete
+  every account and note): `export-purge` deletes the run's rows only, after the backup. (5) Audio is a
+  seeded 27-tone signal made with integer arithmetic, not text-to-speech: D17's filter is an energy rule
+  (−50 dBFS per 20 ms frame, `configs/preprocessing.yaml` "silence"), and a test runs F3's mono, resample
+  and `speech_mask` on every file. (6) Part 2 (V1–V6) in a second PR after L1, with the WebSocket library L1
+  pins. The maximum FLAC has 2 signal and 6 silent channels: with 8 signal channels it is 34.8 MB, above the
+  20 MiB limit; the decoded size (92,160,000 samples) is unchanged.
+- **Checks [verified, Claude, Linux sandbox, Python 3.13.18]:** `pytest -q tests/loadtest`: 38 passed;
+  `pytest -q tests/governance tests/deploy`: 294 passed. End to end against the real API (`uvicorn
+  api.main:app`, mock analyzer, K = 2, local PostgreSQL 16) with `--allow-mock --allow-dirty`: preflight,
+  U1 (2 repeats), U2 (levels 1 and 3), U3 (2 rounds: one `503 analysis_unavailable` labelled `api` per round),
+  Ctrl+C during U2 (summary written, `stopped`), and `export-purge` on the real schema (4 of 4 exported,
+  4 deleted, 114 → 110 rows). No password, cookie or address in any result file.
+- **Not done:** no run on the production host (it runs the mock until the F5 swap, after D63, D69 (6)); the
+  host commands that call `docker` were tested with fakes only (no Docker in the sandbox).
+- **Decisions:** none.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read the brief and the code it rests on, wrote the
+  tool, the tests, the README and this entry, ran the checks above, and posted the comments in the brief for
+  Donia. Donia and Iheb (reviewer) review every line; AI does not approve, push or merge.
+- **Gate:** review by Iheb (D69 (5)); the reviewer merges. Iheb's answers to the brief comments may change it.
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9922,6 +9970,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
 - [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`). (Both verified `64d7464e…`, 2026-12-01, Entry 250)
 - [ ] D63, then the API swap F4 → F5 (D48 (5)) rebased on it (both change `api/bundle_analyzer.py`), in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253).
+
+**Track P P4 tools (Entry 255)**
+- [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
+- [ ] Before the run: the account `loadtest` (Khalil, start of the window); the host commands' first real `docker` run (`config`, `sample`) on the host.
+- [ ] Part 2 PR (V1–V6) after L1 merges, with L1's WebSocket library.
 
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
@@ -10465,7 +10518,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 254)
+## Current status — updated 2026-12-01 (through Entry 255)
+
+**P4 tools (Entry 255):** `tools/loadtest/` part 1 (preflight, U1–U7, host sampler, `export-purge`) written,
+38 tests; waiting for Iheb's review and his answers in the brief. Part 1 runs Mon 7 – Tue 8 Dec on the
+deployed bundle (F5 after the swap; else F4, P4 card).
 
 **Track V done (Entry 254):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
 Entry 253) accepted after the D32 teach-back (Khalil, Iheb and Malak, face to face, 1 Dec; no
