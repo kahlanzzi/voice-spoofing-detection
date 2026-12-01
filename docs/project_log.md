@@ -9492,7 +9492,7 @@ pointers and synchronized PDF are reviewed.
   (`malakbensalemm`) at 08:58:52 UTC on 1 Dec, both on `08ce43a`; no PR or inline comments; a review request to
   Khalil (`dridi-khalil`) is still listed as pending, and GitHub holds no review from him; merged by its author,
   Iheb (`kahlanzzi`), at 10:55:18 UTC as `ad8f2a2`. Khalil's finding above was given after the merge, outside
-  GitHub [stated by Iheb, 1 Dec]. Departures, recorded openly:
+  GitHub [stated by Khalil to Iheb, 1 Dec; not on GitHub; to be posted on #189]. Departures, recorded openly:
   1. #189 was merged by its author, against "Reviewer merges after the diff review" (`Execution_Plan_v3.0.md:399`)
      and Entry 243's gate.
   2. The consumer review (Khalil, the host owner; D26) came after the merge.
