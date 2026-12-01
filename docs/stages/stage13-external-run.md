@@ -114,6 +114,11 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   Donia's independent evidence review and the Python 3.13.18 versus documented 3.13.15 runtime
   assessment remain open. After execution, add score/report/claim hashes, results PR and D32
   teach-back evidence before accepting this brief.
+- [verified from source and test at `44ddf80`] `prepare_guarded_run` now refuses a v1-only setup
+  because D66 froze F5 before the D48 cutoff. A regression test exercises dates before and after
+  the cutoff; the guard fails before D58 checks or claim creation. This fix awaits peer review and
+  merge. On this Windows host, two log-Mel scorer checks remain unverified because Application
+  Control blocks the `soxr_ext` DLL; they need a permitted Linux test environment before the run.
 
 ## 6. Limitations
 
