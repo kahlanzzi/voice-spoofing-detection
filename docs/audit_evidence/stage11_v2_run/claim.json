@@ -1,0 +1,227 @@
+{
+  "architecture": "crnn",
+  "bundle_seed": 1,
+  "code_commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+  "counts": {
+    "label": {
+      "FAKE": 1338,
+      "REAL": 1320
+    },
+    "subgroup": {
+      "FAKE_mp3": 1139,
+      "FAKE_other": 199,
+      "REAL": 1320
+    }
+  },
+  "dataset": "for",
+  "environment_files": {
+    "environment.json": "4b88efc276eab5acf708b8072db04244cd2c8bf6732a20f7e02f77bc87c0f543",
+    "pip_freeze.txt": "518cb5edbe0c0cc745dda87caf740310310847fbcbf4ce58ea6a97189bf9b9ad"
+  },
+  "evaluation_purpose": "stage11_test",
+  "model_ids": [
+    "crnn-v2-seed0",
+    "crnn-v2-seed1",
+    "crnn-v2-seed2"
+  ],
+  "pre_claim_checks": {
+    "batch_size": {
+      "actual": 256,
+      "expected": 256,
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.seed": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.selection_m": {
+      "actual": 0.01919945725915874,
+      "expected": 0.01919945725915874,
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.sha256": {
+      "actual": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "expected": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.seed": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.selection_m": {
+      "actual": 0.019995477159656255,
+      "expected": 0.019995477159656255,
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.sha256": {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.seed": {
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.selection_m": {
+      "actual": 0.02132066938037086,
+      "expected": 0.02132066938037086,
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.sha256": {
+      "actual": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "expected": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "passed": true
+    },
+    "code_commit": {
+      "actual": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "expected": "full 40-hex SHA",
+      "passed": true
+    },
+    "environment.python": {
+      "actual": "3.13",
+      "expected": "3.13",
+      "passed": true
+    },
+    "environment.torch": {
+      "actual": "2.11.0",
+      "expected": "2.11.0",
+      "passed": true
+    },
+    "f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "f2_manifest_sha256_approved": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "profile_config_sha256": {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "passed": true
+    },
+    "profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "registry.v1_pair_only": {
+      "actual": [
+        [
+          "d5306a55a77d4e9c85d237d959e3dbae",
+          "started",
+          "stage11_test",
+          [
+            "baseline-v1",
+            "cnn-v1-seed0",
+            "cnn-v1-seed1",
+            "cnn-v1-seed2"
+          ]
+        ],
+        [
+          "d5306a55a77d4e9c85d237d959e3dbae",
+          "completed",
+          "stage11_test",
+          [
+            "baseline-v1",
+            "cnn-v1-seed0",
+            "cnn-v1-seed1",
+            "cnn-v1-seed2"
+          ]
+        ]
+      ],
+      "expected": "the v1 pair ['baseline-v1', 'cnn-v1-seed0', 'cnn-v1-seed1', 'cnn-v1-seed2'], no v2 record",
+      "passed": true
+    },
+    "reproduction.log_mel.val-A.builds_identical": {
+      "actual": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "expected": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "passed": true
+    },
+    "reproduction.log_mel.val-A.npz_sha256": {
+      "actual": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "expected": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "passed": true
+    },
+    "risk_policy.sha256": {
+      "actual": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "expected": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "passed": true
+    },
+    "v2_config_sha256": {
+      "actual": "5c946f15a46328f8f20a01d33b219fcf9d2f1106288263ccc608864948ceaa75",
+      "expected": "5c946f15a46328f8f20a01d33b219fcf9d2f1106288263ccc608864948ceaa75",
+      "passed": true
+    }
+  },
+  "registry_sha256": "45aa8fd36c8368c9a6de483c8d1ff55805bd925bc52d95421099c9f68f22dd63",
+  "results_ref": "docs/results/stage11_v2_for_test.md",
+  "run_id": "2f296c2913e547238046ab3b46482c93",
+  "schema_version": 1,
+  "split": "test"
+}

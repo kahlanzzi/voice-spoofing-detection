@@ -1,0 +1,148 @@
+{
+  "bundle_seed": 1,
+  "cache_sha256": {
+    "cache_a": {
+      "log_mel/val-A/val-A.json": "0da3ad76a13101ef0c4b17c9563879e77ce1f5f46709919d4d6b316d4a694e5f",
+      "log_mel/val-A/val-A.npz": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "log_mel/val-B/val-B.json": "915c11b2ac85ee7dd35024658365b229a6dfe0c9e9124101a33b029fb5fd084c",
+      "log_mel/val-B/val-B.npz": "2cff949dae029515acde26392da84e6ef8587b8d6d8d536ea3d27ef879c568d7"
+    },
+    "cache_b": {
+      "log_mel/val-A/val-A.json": "0da3ad76a13101ef0c4b17c9563879e77ce1f5f46709919d4d6b316d4a694e5f",
+      "log_mel/val-A/val-A.npz": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81"
+    }
+  },
+  "commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+  "created_utc": "2026-12-01T17:07:23+00:00",
+  "f3": {
+    "config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+    "fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2"
+  },
+  "files": [
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/claim.json",
+      "sha256": "e0cbeb7f44a3fd33e817c5848b11d807068d6b97858dcffba329ace4f61aba49",
+      "size": 7980
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/clip_scores/crnn-v2-seed0.csv",
+      "sha256": "be368e88147ab33ba448cc9fd7cbdc83e5833cc966f71f15bc9670ea41a35b9c",
+      "size": 261466
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/clip_scores/crnn-v2-seed0.json",
+      "sha256": "2bd4d187d303c4e424e9f70887f1be4c87d6014b2641b47a0c7588e611c878fe",
+      "size": 532
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/clip_scores/crnn-v2-seed1.csv",
+      "sha256": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+      "size": 336669
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/clip_scores/crnn-v2-seed1.json",
+      "sha256": "8ac62128234ce837df821654f300083340061041ac74019f684725b0964bec43",
+      "size": 560
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/clip_scores/crnn-v2-seed2.csv",
+      "sha256": "d14553e8157d22b7dee848a980fe56728a9dab82009865e97738efea02696c17",
+      "size": 260952
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/clip_scores/crnn-v2-seed2.json",
+      "sha256": "3ae6a0a948015c7657623f122e7f0dc05ae126539cc1641e13974cb493df9142",
+      "size": 532
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/environment.json",
+      "sha256": "4b88efc276eab5acf708b8072db04244cd2c8bf6732a20f7e02f77bc87c0f543",
+      "size": 1213
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/environment_score.json",
+      "sha256": "4b88efc276eab5acf708b8072db04244cd2c8bf6732a20f7e02f77bc87c0f543",
+      "size": 1213
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/features.json",
+      "sha256": "a2f6b63857e03f1559b1286e0429f97d5b856b0c882a732fe00738fc492319e8",
+      "size": 599
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/pip_freeze.txt",
+      "sha256": "518cb5edbe0c0cc745dda87caf740310310847fbcbf4ce58ea6a97189bf9b9ad",
+      "size": 14447
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/run_report.json",
+      "sha256": "65b7a039fdbb7e611fb8ae3d2a750e3d39619ce80b38131636f431a98aff032b",
+      "size": 9443
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/runner/scoring_started.json",
+      "sha256": "a446541c1694ad578a84beb8870cf89ca09497e819cb9fd6a917d89bc5be836f",
+      "size": 95
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/metrics_report.json",
+      "sha256": "e5dacb00779edf0acf37500805d5e250be4c1a8a062bbc6a5efef6b5b9891750",
+      "size": 30372
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/metrics_report.md",
+      "sha256": "44d24cf7ef39435fd8b2b190fecd86ccf5f7153d1e1c482bcc4abf912834bd72",
+      "size": 5186
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/rehearsal/rehearsal_report.json",
+      "sha256": "65e631bf4000cbf9f3c78117d67ae2c3ee1b336fddb8524b5405b682d2e1ae0f",
+      "size": 249853
+    },
+    {
+      "path": "processed/metadata/stage11_v2/run/rehearsal/pip_freeze.txt",
+      "sha256": "518cb5edbe0c0cc745dda87caf740310310847fbcbf4ce58ea6a97189bf9b9ad",
+      "size": 14447
+    }
+  ],
+  "for_archive_sha256_observed": "9bddb83503ab442e9c7f54a1b7b9c02bc0ce32ed93f7863f28de5f59b6540b46",
+  "for_revision": "ff8c82c79e7bbefef811941bac9775c9328e9055",
+  "gpu_name": "Tesla T4",
+  "input_kind": "logmel",
+  "mode": "official",
+  "numpy": "2.5.3",
+  "pytest_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2787
+  },
+  "python": "3.13.16",
+  "registry": {
+    "lines": 4,
+    "path": "processed/metadata/stage11/run_registry.jsonl",
+    "sha256": "7fde1fae8436aa65afac3b841c3840070c83cddaac93d8ce3c6364c6e8d7f27b"
+  },
+  "registry_pre_check": {
+    "committed": {
+      "lines": 2,
+      "sha256": "b0133fc8d76f318a2d45001bcdf04ef41051b15927d1b13627bb1871af93b66d"
+    },
+    "drive": {
+      "lines": 2,
+      "sha256": "b0133fc8d76f318a2d45001bcdf04ef41051b15927d1b13627bb1871af93b66d"
+    }
+  },
+  "rehearsal_passed": true,
+  "require_versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "results_ref": "docs/results/stage11_v2_for_test.md",
+  "risk_version": "risk-v2",
+  "run_id": "2f296c2913e547238046ab3b46482c93",
+  "search_version": "model-v2",
+  "torch": "2.11.0+cu130",
+  "winner": "crnn"
+}

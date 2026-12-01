@@ -1,0 +1,996 @@
+{
+  "architecture": "crnn",
+  "checks": {
+    "claim.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "claim.bundle_seed": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "claim.code_commit": {
+      "actual": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "expected": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "passed": true
+    },
+    "claim.dataset": {
+      "actual": "for",
+      "expected": "for",
+      "passed": true
+    },
+    "claim.evaluation_purpose": {
+      "actual": "stage11_test",
+      "expected": "stage11_test",
+      "passed": true
+    },
+    "claim.model_ids": {
+      "actual": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "expected": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "passed": true
+    },
+    "claim.results_ref": {
+      "actual": "docs/results/stage11_v2_for_test.md",
+      "expected": "non-empty string",
+      "passed": true
+    },
+    "claim.run_id": {
+      "actual": "2f296c2913e547238046ab3b46482c93",
+      "expected": "2f296c2913e547238046ab3b46482c93",
+      "passed": true
+    },
+    "claim.sha256": {
+      "actual": "e0cbeb7f44a3fd33e817c5848b11d807068d6b97858dcffba329ace4f61aba49",
+      "expected": "e0cbeb7f44a3fd33e817c5848b11d807068d6b97858dcffba329ace4f61aba49",
+      "passed": true
+    },
+    "claim.split": {
+      "actual": "test",
+      "expected": "test",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.csv_sha256": {
+      "actual": "be368e88147ab33ba448cc9fd7cbdc83e5833cc966f71f15bc9670ea41a35b9c",
+      "expected": "be368e88147ab33ba448cc9fd7cbdc83e5833cc966f71f15bc9670ea41a35b9c",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.evaluation_purpose": {
+      "actual": "stage11_test",
+      "expected": "stage11_test",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.model_artifact_sha256": {
+      "actual": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "expected": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.model_role": {
+      "actual": "v2_other_seed",
+      "expected": "v2_other_seed",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.n_rows": {
+      "actual": 2658,
+      "expected": 2658,
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.run_id": {
+      "actual": "2f296c2913e547238046ab3b46482c93",
+      "expected": "2f296c2913e547238046ab3b46482c93",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed0.sidecar_sha256": {
+      "actual": "2bd4d187d303c4e424e9f70887f1be4c87d6014b2641b47a0c7588e611c878fe",
+      "expected": "2bd4d187d303c4e424e9f70887f1be4c87d6014b2641b47a0c7588e611c878fe",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.csv_sha256": {
+      "actual": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+      "expected": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.evaluation_purpose": {
+      "actual": "stage11_test",
+      "expected": "stage11_test",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.model_artifact_sha256": {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.model_role": {
+      "actual": "v2_bundle_seed",
+      "expected": "v2_bundle_seed",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.n_rows": {
+      "actual": 2658,
+      "expected": 2658,
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.run_id": {
+      "actual": "2f296c2913e547238046ab3b46482c93",
+      "expected": "2f296c2913e547238046ab3b46482c93",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed1.sidecar_sha256": {
+      "actual": "8ac62128234ce837df821654f300083340061041ac74019f684725b0964bec43",
+      "expected": "8ac62128234ce837df821654f300083340061041ac74019f684725b0964bec43",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.csv_sha256": {
+      "actual": "d14553e8157d22b7dee848a980fe56728a9dab82009865e97738efea02696c17",
+      "expected": "d14553e8157d22b7dee848a980fe56728a9dab82009865e97738efea02696c17",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.evaluation_purpose": {
+      "actual": "stage11_test",
+      "expected": "stage11_test",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.model_artifact_sha256": {
+      "actual": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "expected": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.model_role": {
+      "actual": "v2_other_seed",
+      "expected": "v2_other_seed",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.n_rows": {
+      "actual": 2658,
+      "expected": 2658,
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.run_id": {
+      "actual": "2f296c2913e547238046ab3b46482c93",
+      "expected": "2f296c2913e547238046ab3b46482c93",
+      "passed": true
+    },
+    "clip_scores.crnn-v2-seed2.sidecar_sha256": {
+      "actual": "3ae6a0a948015c7657623f122e7f0dc05ae126539cc1641e13974cb493df9142",
+      "expected": "3ae6a0a948015c7657623f122e7f0dc05ae126539cc1641e13974cb493df9142",
+      "passed": true
+    },
+    "clip_scores.folder": {
+      "actual": "clip_scores",
+      "expected": "clip_scores",
+      "passed": true
+    },
+    "clip_scores.folder_files": {
+      "actual": [
+        "crnn-v2-seed0.csv",
+        "crnn-v2-seed0.json",
+        "crnn-v2-seed1.csv",
+        "crnn-v2-seed1.json",
+        "crnn-v2-seed2.csv",
+        "crnn-v2-seed2.json"
+      ],
+      "expected": [
+        "crnn-v2-seed0.csv",
+        "crnn-v2-seed0.json",
+        "crnn-v2-seed1.csv",
+        "crnn-v2-seed1.json",
+        "crnn-v2-seed2.csv",
+        "crnn-v2-seed2.json"
+      ],
+      "passed": true
+    },
+    "clip_scores.models": {
+      "actual": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "expected": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "passed": true
+    },
+    "f2.counts": {
+      "actual": {
+        "label": {
+          "FAKE": 1338,
+          "REAL": 1320
+        },
+        "subgroup": {
+          "FAKE_mp3": 1139,
+          "FAKE_other": 199,
+          "REAL": 1320
+        }
+      },
+      "expected": {
+        "label": {
+          "FAKE": 1338,
+          "REAL": 1320
+        },
+        "subgroup": {
+          "FAKE_mp3": 1139,
+          "FAKE_other": 199,
+          "REAL": 1320
+        }
+      },
+      "passed": true
+    },
+    "f2.group": {
+      "actual": "8425071f161e163e1f376ef94fbd7d2f50501e7f4afbf0616c3ab025c46fe5b7",
+      "expected": "8425071f161e163e1f376ef94fbd7d2f50501e7f4afbf0616c3ab025c46fe5b7",
+      "passed": true
+    },
+    "f2.n_rows": {
+      "actual": 2658,
+      "expected": 2658,
+      "passed": true
+    },
+    "f2.rows": {
+      "actual": "2658 clips found",
+      "expected": "every clip in F2 with the run's split and label",
+      "passed": true
+    },
+    "manifest.columns": {
+      "actual": [
+        "path",
+        "label",
+        "subgroup",
+        "group",
+        "split",
+        "hash"
+      ],
+      "expected": [
+        "path",
+        "label",
+        "subgroup",
+        "group",
+        "split",
+        "hash"
+      ],
+      "passed": true
+    },
+    "manifest.sha256_approved": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "manifest.sha256_risk_v2": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "manifest.unique_paths": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "rederive.bundle.p_bytes": {
+      "actual": "7d8de5895034f2c72614a48ecb454a7ebc4b531ec2e86b8b667d7cbab081e6e9",
+      "expected": "7d8de5895034f2c72614a48ecb454a7ebc4b531ec2e86b8b667d7cbab081e6e9",
+      "passed": true
+    },
+    "rederive.bundle.prediction_mismatches": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "rederive.crnn-v2-seed0.p_and_prediction_absent": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "rederive.crnn-v2-seed2.p_and_prediction_absent": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "registry.completed.code_commit": {
+      "actual": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "expected": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "passed": true
+    },
+    "registry.completed.key": {
+      "actual": [
+        "for",
+        "test",
+        "stage11_test",
+        [
+          "crnn-v2-seed0",
+          "crnn-v2-seed1",
+          "crnn-v2-seed2"
+        ]
+      ],
+      "expected": [
+        "for",
+        "test",
+        "stage11_test",
+        [
+          "crnn-v2-seed0",
+          "crnn-v2-seed1",
+          "crnn-v2-seed2"
+        ]
+      ],
+      "passed": true
+    },
+    "registry.completed.results_ref": {
+      "actual": "docs/results/stage11_v2_for_test.md",
+      "expected": "docs/results/stage11_v2_for_test.md",
+      "passed": true
+    },
+    "registry.records": {
+      "actual": [
+        "completed",
+        "started"
+      ],
+      "expected": [
+        "completed",
+        "started"
+      ],
+      "passed": true
+    },
+    "registry.started.code_commit": {
+      "actual": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "expected": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "passed": true
+    },
+    "registry.started.key": {
+      "actual": [
+        "for",
+        "test",
+        "stage11_test",
+        [
+          "crnn-v2-seed0",
+          "crnn-v2-seed1",
+          "crnn-v2-seed2"
+        ]
+      ],
+      "expected": [
+        "for",
+        "test",
+        "stage11_test",
+        [
+          "crnn-v2-seed0",
+          "crnn-v2-seed1",
+          "crnn-v2-seed2"
+        ]
+      ],
+      "passed": true
+    },
+    "risk_policy.sha256": {
+      "actual": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "expected": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "passed": true
+    },
+    "risk_v2.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "risk_v2.bundle_seed": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "risk_v2.checkpoint_sha256": {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "passed": true
+    },
+    "risk_v2.policy_version": {
+      "actual": "risk-v2",
+      "expected": "risk-v2",
+      "passed": true
+    },
+    "risk_v2.v2_search_evidence": {
+      "actual": {
+        "run_report.json": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+        "selection_report.json": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+      },
+      "expected": {
+        "run_report.json": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+        "selection_report.json": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+      },
+      "passed": true
+    },
+    "run_report.architecture": {
+      "actual": "crnn",
+      "expected": "one of ['cnn-aug', 'crnn', 'aasist']",
+      "passed": true
+    },
+    "run_report.bundle_seed": {
+      "actual": 1,
+      "expected": "one of [0, 1, 2]",
+      "passed": true
+    },
+    "run_report.bundle_seed_role": {
+      "actual": "v2_bundle_seed",
+      "expected": "v2_bundle_seed",
+      "passed": true
+    },
+    "run_report.code_commit": {
+      "actual": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "expected": "40 lowercase hex",
+      "passed": true
+    },
+    "run_report.dataset": {
+      "actual": "for",
+      "expected": "for",
+      "passed": true
+    },
+    "run_report.evaluation_purpose": {
+      "actual": "stage11_test",
+      "expected": "stage11_test",
+      "passed": true
+    },
+    "run_report.model_set.ids": {
+      "actual": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "expected": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "passed": true
+    },
+    "run_report.model_set.roles": {
+      "actual": [
+        "v2_bundle_seed",
+        "v2_other_seed",
+        "v2_other_seed"
+      ],
+      "expected": [
+        "v2_bundle_seed",
+        "v2_other_seed",
+        "v2_other_seed"
+      ],
+      "passed": true
+    },
+    "run_report.run_id": {
+      "actual": "2f296c2913e547238046ab3b46482c93",
+      "expected": "32 lowercase hex",
+      "passed": true
+    },
+    "run_report.schema_version": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "run_report.split": {
+      "actual": "test",
+      "expected": "non-empty string",
+      "passed": true
+    },
+    "same_clips.crnn-v2-seed1.clip_id": {
+      "actual": "d41c6243f303295695960b5a5e6a7a8232fa6aacbbec8583255d4983b516ca14",
+      "expected": "d41c6243f303295695960b5a5e6a7a8232fa6aacbbec8583255d4983b516ca14",
+      "passed": true
+    },
+    "same_clips.crnn-v2-seed1.group_id": {
+      "actual": "8425071f161e163e1f376ef94fbd7d2f50501e7f4afbf0616c3ab025c46fe5b7",
+      "expected": "8425071f161e163e1f376ef94fbd7d2f50501e7f4afbf0616c3ab025c46fe5b7",
+      "passed": true
+    },
+    "same_clips.crnn-v2-seed1.label": {
+      "actual": "37715e84a1302571e51f1a1162f8620e436ffb4162173ffddf9c537dd16d8532",
+      "expected": "37715e84a1302571e51f1a1162f8620e436ffb4162173ffddf9c537dd16d8532",
+      "passed": true
+    },
+    "same_clips.crnn-v2-seed2.clip_id": {
+      "actual": "d41c6243f303295695960b5a5e6a7a8232fa6aacbbec8583255d4983b516ca14",
+      "expected": "d41c6243f303295695960b5a5e6a7a8232fa6aacbbec8583255d4983b516ca14",
+      "passed": true
+    },
+    "same_clips.crnn-v2-seed2.group_id": {
+      "actual": "8425071f161e163e1f376ef94fbd7d2f50501e7f4afbf0616c3ab025c46fe5b7",
+      "expected": "8425071f161e163e1f376ef94fbd7d2f50501e7f4afbf0616c3ab025c46fe5b7",
+      "passed": true
+    },
+    "same_clips.crnn-v2-seed2.label": {
+      "actual": "37715e84a1302571e51f1a1162f8620e436ffb4162173ffddf9c537dd16d8532",
+      "expected": "37715e84a1302571e51f1a1162f8620e436ffb4162173ffddf9c537dd16d8532",
+      "passed": true
+    },
+    "search.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "search.bundle_seed": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "search.checkpoint_sha256.crnn-v2-seed0": {
+      "actual": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "expected": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "passed": true
+    },
+    "search.checkpoint_sha256.crnn-v2-seed1": {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "passed": true
+    },
+    "search.checkpoint_sha256.crnn-v2-seed2": {
+      "actual": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "expected": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "passed": true
+    }
+  },
+  "conventions": {
+    "1_model": "the model = the bundle-seed v2 model (role v2_bundle_seed, seed from run_report.json); the other two seeds at score level only (Protocol \u00a75, D45)",
+    "2_score_level": "EER and ROC-AUC on raw_score for all three seeds, never on p",
+    "3_subgroups": "as D57 (3): score level: REAL vs FAKE_mp3 and REAL vs FAKE_other; decision level: each subgroup alone (binary_metrics / three_way_metrics on the subset)",
+    "4_decision_level": "bundle-seed v2 model: forced binary = binary_metrics(labels, p, risk-v2 threshold), three-way = three_way_metrics(labels, stored prediction); no baseline row (baseline-v1 was scored in the v1 claim)",
+    "5_h5": "not applicable: no hypothesis is tested at v2 Stage 11 (hypotheses_note)",
+    "6_h1": "not applicable: no hypothesis is tested at v2 Stage 11 (hypotheses_note)",
+    "7_ci": "as D57 (7) for the bundle-seed v2 model only: bootstrap_ci defaults (95% percentile, 2,000 resamples, seed 2026), clusters = group_id (D14), on all rows; overall EER, ROC-AUC, forced-binary FPR and FNR; counts, n_invalid and collapsed (low == high) reported; subgroup rows: point estimates with counts, no CIs",
+    "8_seeds": "as D57 (8): seed_summary of test EER and ROC-AUC over v2 seeds 0, 1, 2 (mean, sample SD, values), a separate row next to the bundle-seed CIs",
+    "9_undefined": "as D57 (9): undefined rates (denominator 0) are JSON null; strict JSON; the EER threshold is descriptive only; realised FPR/FNR are at the frozen risk-v2 threshold",
+    "decision": "D57",
+    "scope": "D57 applied to the v2 model set as written, with no hypothesis (Donia, option A, 2026-11-17, before any v2 test result; Protocol \u00a77 addendum)"
+  },
+  "hypotheses": null,
+  "hypotheses_note": "No hypothesis is tested at v2 Stage 11: H1 and H5 are v1 hypotheses (Protocol \u00a71); v2 is compared with v1 in H8 (Stage 13) and H9 (Stage 14).",
+  "inputs": {
+    "claim_sha256": "e0cbeb7f44a3fd33e817c5848b11d807068d6b97858dcffba329ace4f61aba49",
+    "clip_scores": {
+      "crnn-v2-seed0": {
+        "csv_sha256": "be368e88147ab33ba448cc9fd7cbdc83e5833cc966f71f15bc9670ea41a35b9c",
+        "sidecar_sha256": "2bd4d187d303c4e424e9f70887f1be4c87d6014b2641b47a0c7588e611c878fe"
+      },
+      "crnn-v2-seed1": {
+        "csv_sha256": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+        "sidecar_sha256": "8ac62128234ce837df821654f300083340061041ac74019f684725b0964bec43"
+      },
+      "crnn-v2-seed2": {
+        "csv_sha256": "d14553e8157d22b7dee848a980fe56728a9dab82009865e97738efea02696c17",
+        "sidecar_sha256": "3ae6a0a948015c7657623f122e7f0dc05ae126539cc1641e13974cb493df9142"
+      }
+    },
+    "manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+    "registry": {
+      "lines": 4,
+      "sha256": "7fde1fae8436aa65afac3b841c3840070c83cddaac93d8ce3c6364c6e8d7f27b"
+    },
+    "risk_policy_sha256": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+    "run_report_sha256": "65b7a039fdbb7e611fb8ae3d2a750e3d39619ce80b38131636f431a98aff032b",
+    "v2_risk_run_report_sha256": "92ed02254baa61d8e1d704480cd5e275d752c5fc79f6300ff09aba483869eb4c",
+    "v2_search_run_report_sha256": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+    "v2_search_selection_report_sha256": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+  },
+  "models": {
+    "crnn-v2-seed0": {
+      "role": "v2_other_seed",
+      "score_level": {
+        "REAL_vs_FAKE_mp3": {
+          "eer": 0.0008779631255487752,
+          "n_bonafide": 1320,
+          "n_spoof": 1139,
+          "roc_auc": 0.9999920185170404,
+          "threshold_at_eer_point_descriptive": 1.5106672878533278
+        },
+        "REAL_vs_FAKE_other": {
+          "eer": 0.0,
+          "n_bonafide": 1320,
+          "n_spoof": 199,
+          "roc_auc": 1.0,
+          "threshold_at_eer_point_descriptive": 4.131181716918945
+        },
+        "overall": {
+          "eer": 0.0007575757575757576,
+          "n_bonafide": 1320,
+          "n_spoof": 1338,
+          "roc_auc": 0.9999932055985867,
+          "threshold_at_eer_point_descriptive": 1.5289526776833609
+        }
+      }
+    },
+    "crnn-v2-seed1": {
+      "ci": {
+        "eer": {
+          "collapsed": false,
+          "confidence": 0.95,
+          "counts": {
+            "n_bonafide": 1320,
+            "n_spoof": 1338
+          },
+          "estimate": 0.0015151515151515152,
+          "high": 0.0037286303382416588,
+          "low": 0.0,
+          "n_groups": 2658,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        },
+        "fnr": {
+          "collapsed": true,
+          "confidence": 0.95,
+          "counts": {
+            "fn": 0,
+            "n_spoof": 1338
+          },
+          "estimate": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "n_groups": 2658,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        },
+        "fpr": {
+          "collapsed": false,
+          "confidence": 0.95,
+          "counts": {
+            "fp": 6,
+            "n_bonafide": 1320
+          },
+          "estimate": 0.004545454545454545,
+          "high": 0.00844935494530092,
+          "low": 0.0015014733413083001,
+          "n_groups": 2658,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        },
+        "roc_auc": {
+          "collapsed": false,
+          "confidence": 0.95,
+          "counts": {
+            "n_bonafide": 1320,
+            "n_spoof": 1338
+          },
+          "estimate": 0.9999926393984689,
+          "high": 1.0,
+          "low": 0.9999784851735843,
+          "n_groups": 2658,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        }
+      },
+      "forced_binary": {
+        "FAKE_mp3": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": null,
+          "n_bonafide": 0,
+          "n_spoof": 1139,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 1139
+        },
+        "FAKE_other": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": null,
+          "n_bonafide": 0,
+          "n_spoof": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 199
+        },
+        "REAL": {
+          "accuracy": 0.9954545454545455,
+          "f1": 0.0,
+          "fn": 0,
+          "fnr": null,
+          "fp": 6,
+          "fpr": 0.004545454545454545,
+          "n_bonafide": 1320,
+          "n_spoof": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 1314,
+          "tp": 0
+        },
+        "overall": {
+          "accuracy": 0.9977426636568849,
+          "f1": 0.9977628635346756,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 6,
+          "fpr": 0.004545454545454545,
+          "n_bonafide": 1320,
+          "n_spoof": 1338,
+          "precision": 0.9955357142857143,
+          "recall": 1.0,
+          "tn": 1314,
+          "tp": 1338
+        }
+      },
+      "frozen": {
+        "half_width": 0.4288160673715899,
+        "policy_version": "risk-v2",
+        "threshold_on_p": 0.5691620221947037
+      },
+      "role": "v2_bundle_seed",
+      "score_level": {
+        "REAL_vs_FAKE_mp3": {
+          "eer": 0.0017559262510974394,
+          "n_bonafide": 1320,
+          "n_spoof": 1139,
+          "roc_auc": 0.9999913533934605,
+          "threshold_at_eer_point_descriptive": 2.212595209937235
+        },
+        "REAL_vs_FAKE_other": {
+          "eer": 0.0,
+          "n_bonafide": 1320,
+          "n_spoof": 199,
+          "roc_auc": 1.0,
+          "threshold_at_eer_point_descriptive": 2.901111125946045
+        },
+        "overall": {
+          "eer": 0.0015151515151515152,
+          "n_bonafide": 1320,
+          "n_spoof": 1338,
+          "roc_auc": 0.9999926393984689,
+          "threshold_at_eer_point_descriptive": 2.377337650819263
+        }
+      },
+      "three_way": {
+        "FAKE_mp3": {
+          "confusion": {
+            "bonafide": [
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "authentic",
+              "synthetic",
+              "uncertain"
+            ],
+            "spoof": [
+              0,
+              953,
+              186
+            ]
+          },
+          "coverage": 0.8366988586479368,
+          "deferral_rate": 0.16330114135206322,
+          "deferral_rate_bonafide": null,
+          "deferral_rate_spoof": 0.16330114135206322,
+          "n": 1139,
+          "n_deferred": 186,
+          "non_deferred": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fnr": 0.0,
+            "fp": 0,
+            "fpr": null,
+            "n_bonafide": 0,
+            "n_spoof": 953,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tn": 0,
+            "tp": 953
+          }
+        },
+        "FAKE_other": {
+          "confusion": {
+            "bonafide": [
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "authentic",
+              "synthetic",
+              "uncertain"
+            ],
+            "spoof": [
+              0,
+              132,
+              67
+            ]
+          },
+          "coverage": 0.6633165829145728,
+          "deferral_rate": 0.33668341708542715,
+          "deferral_rate_bonafide": null,
+          "deferral_rate_spoof": 0.33668341708542715,
+          "n": 199,
+          "n_deferred": 67,
+          "non_deferred": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fnr": 0.0,
+            "fp": 0,
+            "fpr": null,
+            "n_bonafide": 0,
+            "n_spoof": 132,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tn": 0,
+            "tp": 132
+          }
+        },
+        "REAL": {
+          "confusion": {
+            "bonafide": [
+              1298,
+              0,
+              22
+            ],
+            "columns": [
+              "authentic",
+              "synthetic",
+              "uncertain"
+            ],
+            "spoof": [
+              0,
+              0,
+              0
+            ]
+          },
+          "coverage": 0.9833333333333333,
+          "deferral_rate": 0.016666666666666666,
+          "deferral_rate_bonafide": 0.016666666666666666,
+          "deferral_rate_spoof": null,
+          "n": 1320,
+          "n_deferred": 22,
+          "non_deferred": {
+            "accuracy": 1.0,
+            "f1": null,
+            "fn": 0,
+            "fnr": null,
+            "fp": 0,
+            "fpr": 0.0,
+            "n_bonafide": 1298,
+            "n_spoof": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 1298,
+            "tp": 0
+          }
+        },
+        "overall": {
+          "confusion": {
+            "bonafide": [
+              1298,
+              0,
+              22
+            ],
+            "columns": [
+              "authentic",
+              "synthetic",
+              "uncertain"
+            ],
+            "spoof": [
+              0,
+              1085,
+              253
+            ]
+          },
+          "coverage": 0.8965387509405568,
+          "deferral_rate": 0.10346124905944319,
+          "deferral_rate_bonafide": 0.016666666666666666,
+          "deferral_rate_spoof": 0.1890881913303438,
+          "n": 2658,
+          "n_deferred": 275,
+          "non_deferred": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "fn": 0,
+            "fnr": 0.0,
+            "fp": 0,
+            "fpr": 0.0,
+            "n_bonafide": 1298,
+            "n_spoof": 1085,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tn": 1298,
+            "tp": 1085
+          }
+        }
+      }
+    },
+    "crnn-v2-seed2": {
+      "role": "v2_other_seed",
+      "score_level": {
+        "REAL_vs_FAKE_mp3": {
+          "eer": 0.0007575757575757576,
+          "n_bonafide": 1320,
+          "n_spoof": 1139,
+          "roc_auc": 0.9999946790113603,
+          "threshold_at_eer_point_descriptive": 3.2719900064395686
+        },
+        "REAL_vs_FAKE_other": {
+          "eer": 0.0007575757575757576,
+          "n_bonafide": 1320,
+          "n_spoof": 199,
+          "roc_auc": 0.9999847723465815,
+          "threshold_at_eer_point_descriptive": 2.5606402162349577
+        },
+        "overall": {
+          "eer": 0.0007575757575757576,
+          "n_bonafide": 1320,
+          "n_spoof": 1338,
+          "roc_auc": 0.9999932055985868,
+          "threshold_at_eer_point_descriptive": 2.4672606890851316
+        }
+      }
+    }
+  },
+  "report_code_commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+  "run": {
+    "bundle_model_id": "crnn-v2-seed1",
+    "bundle_seed": 1,
+    "code_commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+    "counts": {
+      "label": {
+        "FAKE": 1338,
+        "REAL": 1320
+      },
+      "subgroup": {
+        "FAKE_mp3": 1139,
+        "FAKE_other": 199,
+        "REAL": 1320
+      }
+    },
+    "dataset": "for",
+    "evaluation_purpose": "stage11_test",
+    "n_clips": 2658,
+    "n_groups": 2658,
+    "run_id": "2f296c2913e547238046ab3b46482c93",
+    "split": "test"
+  },
+  "schema_version": 1,
+  "seeds": {
+    "eer": {
+      "mean": 0.00101010101010101,
+      "n_seeds": 3,
+      "sd": 0.0004373865675678983,
+      "values": {
+        "0": 0.0007575757575757576,
+        "1": 0.0015151515151515152,
+        "2": 0.0007575757575757576
+      }
+    },
+    "note": "score level on raw_score; sample SD (ddof 1) of 3 seeds, a rough spread (Protocol \u00a75)",
+    "roc_auc": {
+      "mean": 0.9999930168652141,
+      "n_seeds": 3,
+      "sd": 3.2689579045379406e-07,
+      "values": {
+        "0": 0.9999932055985867,
+        "1": 0.9999926393984689,
+        "2": 0.9999932055985868
+      }
+    }
+  }
+}
