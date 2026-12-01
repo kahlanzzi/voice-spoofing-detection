@@ -9821,6 +9821,45 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 253 — Track V V4: v2 Stage 11 brief drafted (D32) (2026-12-02)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** D32 brief for the v2 Stage 11 run, docs
+  only; the run and its evidence are merged (#194, Entry 248). Closure as v1 (Execution Plan v3.0 §9
+  V4: brief → v2 section → teach-back, Khalil required → closeout). **Branch:**
+  `docs/stageV4-stage11-v2-brief` from `main` at `6e1a2cb`. Entry number provisional: numbers are
+  taken at merge (Execution Plan v3.0 §5.1).
+- **What we did:**
+  - `docs/stages/stage11-for-test.md`: a header row for the v2 run (status draft, reviewers, related
+    PRs) and section 9 in the shape of sections 1–8: paragraph, inputs/outputs with consumers (F5,
+    Stage 14, Stage 19), the work in order (runner #142, report #148 with option A, notebook 09 #158
+    and #187, the D48 (7) / D66 condition 2 order, the run, the results PR), decisions D48 (5)–(7),
+    D57 option A, D45, D49, evidence with sources (no number that is not in the committed evidence),
+    limitations, 10 teach-back questions with answers, and a verification snippet. Sections 1–8 (v1,
+    accepted) are unchanged.
+  - Stage index row: v2 run draft, teach-back pending.
+  - Open items: the API line now follows D69 (6): D63 first, then the F5 swap rebased on it. Entry
+    250 recorded Iheb's order of 1 Dec as swap first, then D63 [stated by Iheb]; Iheb has since said
+    he opens D63 on Wed 2 Dec after the production window and the swap follows on top of it, which is
+    the D69 (6) order [stated by Iheb to Donia]. Entry 250 itself is not edited (history).
+- **Evidence:**
+  - [verified] The brief's verification snippet, run from the repo root on a clone of `main` at
+    `6e1a2cb`, printed `True` on every line (10 evidence files against the export manifest, registry
+    hash, 4 lines and hash chain, `claim.json` `registry_sha256` = first 3 lines, 83 checks, no
+    hypothesis) (Claude).
+  - [verified] Selection values in §9.5 and Q5 from `docs/audit_evidence/v2_search/search_report.json`
+    and `selection_report.json`; band edges 0.1403 and 0.9980 computed from the threshold and
+    half-width in `docs/results/stage11_v2_for_test.md`; 2,383 non-deferred = 2,658 − 275.
+- **Not done:** no data, Drive or code touched; the v2 section is not accepted and `AGENTS.md` is
+  unchanged (the v2 run closes only after the teach-back and a closeout PR, as Entry 163).
+- **Decisions:** none.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read the v1 brief, the committed v2 evidence,
+  Entries 197, 240, 245, 248–250 and D45, D48, D49, D57, D69, drafted section 9 and this entry, and ran
+  the snippet. Donia reviews every line; AI does not approve, push or merge.
+- **Gate:** D32 teach-back (Khalil required; Iheb and Malak), then a closeout PR that marks the v2 run
+  accepted and V4 done. **WAITING FOR HUMAN REVIEW.**
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9836,12 +9875,12 @@ pointers and synchronized PDF are reviewed.
 **Track V V5 F5 (Entry 249)**
 - [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
 - [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`). (Both verified `64d7464e…`, 2026-12-01, Entry 250)
-- [ ] API swap F4 → F5 (D48 (5)), then D63 on top of it (both change `api/bundle_analyzer.py`); Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250).
+- [ ] D63, then the API swap F4 → F5 (D48 (5)) rebased on it (both change `api/bundle_analyzer.py`), in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253).
 
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
 - [x] F5 build and verify from a clean `main` holding Entry 248, by Fri 4 Dec 23:59 (D48 (4)); then D66. (Built and verified 1 Dec at `c022bc8`, Entry 249)
-- [ ] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required).
+- [ ] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required). (v2 section drafted, Entry 253; teach-back and closeout open)
 
 **Track V V4 risk-v2 (Entry 245)**
 - [x] Review of `docs/audit_evidence/v2_risk/`; merged by Iheb in #192.
@@ -10380,7 +10419,11 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 252)
+## Current status — updated 2026-12-02 (through Entry 253)
+
+**Track V V4 v2 Stage 11 brief (Entry 253):** section 9 of `docs/stages/stage11-for-test.md` drafted
+(10 teach-back questions; snippet `True` on every line). Next: D32 teach-back (Khalil required; Iheb
+and Malak), then the closeout PR. API order per D69 (6): D63, then the F5 swap rebased on it.
 
 **Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
 Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13
