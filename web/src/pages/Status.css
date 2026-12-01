@@ -6,7 +6,7 @@
    screen needs them (HANDOFF lines 142-151). The page head, panel and tags are in styles/page.css (PR A, Q25). */
 
 .updated { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--muted); }
-.kicker { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sum .kicker { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
 .sum { display: flex; gap: var(--sp-4); align-items: flex-start; padding: var(--sp-5); border-left: 6px solid var(--sum-mark); }
 .sum-ready { --sum-mark: var(--ok-mark); }
