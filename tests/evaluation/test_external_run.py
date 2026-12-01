@@ -438,65 +438,16 @@ def test_external_manifest_rejects_unapproved_counts(tmp_path):
         external_run.load_external_manifest(path, digest)
 
 
-def test_prepare_guarded_run_verifies_prerequisites_then_claims_before_return(
-    monkeypatch, tmp_path
+@pytest.mark.parametrize(
+    "now",
+    [
+        datetime(2026, 11, 15, tzinfo=ZoneInfo("Africa/Tunis")),
+        datetime(2026, 12, 5, tzinfo=ZoneInfo("Africa/Tunis")),
+    ],
+)
+def test_prepare_guarded_run_refuses_v1_only_for_selected_d48_model_set(
+    monkeypatch, tmp_path, now
 ):
-    calls = []
-    artifacts = _fake_artifacts()
-    _stub_prepare_gates(monkeypatch, calls)
-    manifest_files = (
-        external_run.ManifestFile("AUDIO/REAL/a.wav", "REAL", "a", None, 2.0),
-    )
-    monkeypatch.setattr(
-        external_run,
-        "load_external_manifest",
-        lambda path, digest: calls.append("manifest") or (manifest_files, digest),
-    )
-    monkeypatch.setattr(
-        external_run,
-        "verify_f4_artifacts",
-        lambda *args, **kwargs: calls.append("frozen-artifacts") or artifacts,
-    )
-
-    def claim(*args, **kwargs):
-        calls.append("durable-claim")
-        path = tmp_path / "claim.json"
-        path.write_text("{}", encoding="utf-8")
-        return path, "c" * 64
-
-    monkeypatch.setattr(external_run, "claim_dataset_once", claim)
-    monkeypatch.setattr(
-        external_run,
-        "_tunis_now",
-        lambda: datetime(2026, 12, 5, tzinfo=ZoneInfo("Africa/Tunis")),
-    )
-    monkeypatch.setattr(
-        external_run,
-        "verify_d58_rehearsal_report",
-        lambda *args, **kwargs: calls.append("d58") or "e" * 64,
-    )
-    prepared = external_run.prepare_guarded_run(
-        {
-            "dataset": "DEEP-VOICE",
-            "registry_dir": tmp_path,
-            "bundle_dir": tmp_path,
-            "baseline_dir": tmp_path,
-            "f4_record": tmp_path,
-            "manifest_path": tmp_path,
-            "manifest_sha256": "d" * 64,
-            "d58_rehearsal_report": tmp_path / "d58.json",
-            "d58_rehearsal_report_sha256": "e" * 64,
-        },
-        run_id="1" * 32,
-    )
-    assert calls == ["manifest", "frozen-artifacts", "d58", "scorers", "durable-claim"]
-    assert prepared.artifacts is artifacts
-    assert prepared.manifest_files == manifest_files
-    assert prepared.claim_sha256 == "c" * 64
-    assert prepared.model_set == ("bundle-v1", "baseline-v1")
-
-
-def test_prepare_guarded_run_refuses_v1_only_before_d48_cutoff(monkeypatch, tmp_path):
     calls = []
     manifest_files = (
         external_run.ManifestFile("AUDIO/REAL/a.wav", "REAL", "a", None, 2.0),
@@ -522,10 +473,10 @@ def test_prepare_guarded_run_refuses_v1_only_before_d48_cutoff(monkeypatch, tmp_
     monkeypatch.setattr(
         external_run,
         "_tunis_now",
-        lambda: datetime(2026, 11, 15, tzinfo=ZoneInfo("Africa/Tunis")),
+        lambda: now,
     )
 
-    with pytest.raises(RuntimeError, match="D48 requires verified F5"):
+    with pytest.raises(RuntimeError, match="D48 selected the v1\\+v2\\+baseline model set"):
         external_run.prepare_guarded_run(
             {
                 "dataset": "DEEP-VOICE",
