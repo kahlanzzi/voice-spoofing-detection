@@ -50,7 +50,7 @@ the three seeds, and the F5 build the bundle seed, each verified against this re
 - [verified] Notebook 08 section 16: `run_report.json` records `code_commit` = `d5ffe18`,
   `selection_set_sha256` = `7aaa69f9…` and `raw_train_cache_npz_sha256` = `026a917d…`; every report
   re-hashed after a Drive flush and remount.
-- [verified] Review: `<who>` re-hashed the committed files against section 16's printout; the
+- [verified] Review: Iheb (reviewer of #186, which he merged) re-hashed the committed files against section 16's printout; the
   winner and bundle seed agree between `run_report.json` and `selection_report.json` (the rule
   `v2_risk_run.bundle_checkpoint` applies).
 - Cut line decided on timing before any result (Execution Plan v3.0 §7, `docs/v2_training.md` "Cut line"): aasist kept (rehearsal, 29.5 h ≤ 95 h).

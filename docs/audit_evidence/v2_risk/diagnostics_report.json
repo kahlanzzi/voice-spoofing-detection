@@ -1,0 +1,73 @@
+{
+  "counts": {
+    "n_bonafide": 660,
+    "n_spoof": 669
+  },
+  "decisions": {
+    "bonafide": {
+      "authentic": 654,
+      "synthetic": 0,
+      "uncertain": 6
+    },
+    "spoof": {
+      "authentic": 0,
+      "synthetic": 543,
+      "uncertain": 126
+    }
+  },
+  "forced_binary": {
+    "false_negatives": 2,
+    "false_positives": 1
+  },
+  "policy": {
+    "a": 0.9779200901959347,
+    "b": -0.7009220385439703,
+    "deferral_on_fit": 0.09932279909706546,
+    "half_width": 0.4288160673715899,
+    "target_deferral": 0.1,
+    "threshold": 0.5691620221947037
+  },
+  "purpose": "descriptive only; not used for the calibration, threshold, band or any decision (pre-declared 2026-10-28)",
+  "score_level": {
+    "n_p_equal_0": {
+      "bonafide": 0,
+      "spoof": 0
+    },
+    "n_p_equal_1": {
+      "bonafide": 0,
+      "spoof": 0
+    },
+    "p": {
+      "eer": 0.0015151515151515152,
+      "roc_auc": 0.9999932055985868
+    },
+    "raw": {
+      "eer": 0.0015151515151515152,
+      "roc_auc": 0.9999932055985868
+    }
+  },
+  "separation": {
+    "max_bonafide_p": 0.6029972545819479,
+    "max_bonafide_raw": 1.1441543102264404,
+    "min_spoof_p": 0.4310599905634811,
+    "min_spoof_raw": 0.4329538941383362,
+    "separable": false
+  },
+  "subgroups": {
+    "REAL_vs_FAKE_mp3": {
+      "eer": 0.0015151515151515152,
+      "n_bonafide": 660,
+      "n_spoof": 569
+    },
+    "REAL_vs_FAKE_other": {
+      "eer": 0.0,
+      "n_bonafide": 660,
+      "n_spoof": 100
+    },
+    "counts": {
+      "FAKE_mp3": 569,
+      "FAKE_other": 100,
+      "REAL": 660
+    }
+  }
+}

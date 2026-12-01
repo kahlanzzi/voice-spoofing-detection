@@ -9514,6 +9514,67 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 245 — Track V V4: risk-v2 policy fit (notebook 10) and its evidence (2026-12-01)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Run by:** Khalil Dridi, on his own free Colab account
+  (T4, runtime 2026.10), Tue 1 Dec; export manifest written 11:28:43 UTC (12:28 Africa/Tunis);
+  session start not recorded. Notebook `notebooks/10_trackV_risk_v2.ipynb`, `COMMIT =
+  6b33f517a6c654b6d53a12f76b5033eacc9525f0` (merge of #187; holds `docs/audit_evidence/v2_search/`;
+  `main` had moved to `9a2ebbb`, docs only). **Decisions:** Protocol v1.0 §6 unchanged, D45 rule
+  (bundle seed only), D46 (2), D58 (1). No decision, threshold, metric or protocol change.
+  **Branch:** `docs/stageV4-risk-v2-evidence`. Entry number provisional: numbers are taken at merge
+  (Execution Plan v3.0 §5.1).
+- **Why Khalil ran it [stated by Donia]:** on 1 Dec the free Colab GPU was refused to Donia, Iheb
+  and Malak; the rota added Khalil. Execution Plan v3.0 §9 V4 said both notebooks are operated by
+  Donia only; this is recorded openly as a departure for notebook 10 (the plan's V4 dates line is
+  updated in this PR). Notebook 09 stays with Donia.
+- **Run, section by section [verified from the notebook output pasted by Khalil]:**
+  - Section 3: `HEAD 6b33f51…`. Section 4: Python 3.13.16, numpy 2.5.3, torch 2.11.0+cu130,
+    Tesla T4; `require_versions` numpy 2.5.3, scipy 1.18.1, soundfile 0.14.0.
+  - Section 5: winner `crnn`, bundle seed 1, `checkpoint_sha256` `682c445a…75e2`, input `logmel`
+    (= `v2_search/run_report.json` `checkpoint_sha256.crnn_seed1`).
+  - Section 6: FoR archive `9bddb835…6540b46` (observed only, never compared; same as 30 Nov).
+  - Section 7: PostgreSQL 18.7 (Ubuntu 18.7-1.pgdg24.04+5), AASIST reference `a04c9863…`;
+    `2764 passed in 2009.47s`, `{'tests': 2764, 'failures': 0, 'errors': 0, 'skipped': 0}` (the
+    Entry 241 gate, first T4 run).
+  - Section 8: `val-B log-Mel cache equals the Stage 10 known answer: 2cff949d…68d7`; both builds
+    identical (manifest `cache_a` = `cache_b`).
+  - Section 9: bundle-seed checkpoint (`checkpoint.json`, `weights.safetensors`) and S copied.
+  - Sections 10–11: the runner ended without error (on failure it removes its output; section 12
+    asserts the four files). Its own check lines were not in the paste [to add if Khalil sends
+    them]. `run_report.json`: M reproduced on CPU, 0.019995477159656255 = `seeds.1.best_selection_m`
+    of `v2_search/selection_report.json`; F2, F3 and S provenance checks equal; policy SHA-256
+    `acd9ed07…cf908`; val-B scores `a0076c59…800f0` (1,329 rows).
+  - Sections 12–13: export manifest printed; `Drive verified after remount: 5 files match the
+    manifest.` (4 exports + the manifest).
+- **Policy (headline, for the record):** `a` 0.97792, `b` −0.70092, threshold 0.56916, half-width
+  0.42882, deferral on fit 0.09932 (132 / 1,329; target 0.10). Diagnostics (descriptive only,
+  [risk_run.md](risk_run.md) Why (e)): val-B EER 0.0015, not separable, 6 bonafide and 126 spoof
+  uncertain. Nothing was changed because of them.
+- **Evidence committed [verified]:** `docs/audit_evidence/v2_risk/` (README, `.gitattributes`
+  `* -text`, `run_report.json`, `risk_policy.json`, `diagnostics_report.json`,
+  `v2_risk_export_manifest.json`). Donia downloaded the four files and checked them with
+  `certutil`; Claude (claude.ai) re-hashed them (sizes, SHA-256, LF only), checked that the
+  manifest bytes are its canonical `json.dumps(indent=2, sort_keys=True)` form (its hash
+  `d9ad76d8…260d4` is observed only), and checked the bindings to `v2_search/` and `stage10_risk/`
+  listed in the README. `val_b_scores.npz` stays on Drive (AGENTS.md rule 7).
+- **F5 evidence reader:** with these files, `src.bundle.f5.expected_from_evidence` passes the
+  risk-v2 checks (architecture, seed, checkpoint, F2/F3, search-evidence hashes, policy SHA-256 and
+  version) and stops at the missing `stage11_v2_run/run_report.json`.
+- **Doc debt closed:** `v2_search/README.md` review line `<who>` → Iheb (reviewer and merger of
+  #186) [Donia to confirm against his #186 review].
+- **Checks:** `pytest -q tests/governance tests/bundle tests/evaluation/test_stage11_v2_report.py
+  tests/tuning` in a Linux sandbox without torch: 410 passed, 23 skipped (torch tests), on this
+  branch.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) checked the pasted output against the
+  committed evidence and the notebook code, re-hashed the downloads, and drafted this entry, the
+  README and the status lines. Donia and the reviewer check them before acceptance.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer re-hashes the committed files against the README
+  table; a reviewer merges (Execution Plan v3.0 risk table). Then notebook 09 (dry run) at the merge
+  commit.
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9526,8 +9587,12 @@ pointers and synchronized PDF are reviewed.
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
+**Track V V4 risk-v2 (Entry 245)**
+- [ ] Review of `docs/audit_evidence/v2_risk/` (re-hash against the README table); reviewer merges.
+- [ ] Notebook 09 dry run, then the official run (once), at the merge commit; then F5 by Fri 4 Dec 23:59 (D48 (4)).
+
 **Notebooks 09/10 test gate (Entry 241)**
-- [ ] Review by Iheb; after merge, the notebook 10 rerun shows section 7 with PostgreSQL 18 and the AASIST reference, and 0 skips.
+- [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
 - [ ] L1 contract review by Khalil by Tue 1 Dec (`docs/api_design.md` §4.9; questions A, B and C in §10).
@@ -10054,7 +10119,12 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 244)
+## Current status — updated 2026-12-01 (through Entry 245)
+
+**Track V V4 risk-v2 (Entry 245):** notebook 10 ran Tue 1 Dec at `6b33f51` (Khalil's account, T4
+2026.10): 2,764 tests with 0 skips, M reproduced exactly, policy `acd9ed07…cf908` fitted on val-B
+(Protocol §6 unchanged); evidence in `docs/audit_evidence/v2_risk/`, waiting for review. Next:
+notebook 09 (v2 Stage 11), then F5 by Fri 4 Dec 23:59 (D48 (4)).
 
 **Production host, repo side (Entries 243, 244):** merged in #189: GHCR publish job in CI (full-SHA tags after
 `checks`, `web`, `e2e`), `release.yml` (tag → Environment `production`, retag only), `docker-compose.prod.yml`
@@ -10064,9 +10134,8 @@ bypass, tag rule `v*.*.*`); both GHCR packages are public. No SSH deploy yet (D7
 09:00–13:00 Tunis on 2, 3, 7–8 and 11–13 Dec; later windows to agree with Khalil. The init-folder fix (Entry 244)
 waits for Khalil's review.
 
-**Notebooks 09/10 test gate (Entry 241):** section 7 now sets up PostgreSQL 18 and the AASIST
-reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged); the f5 evidence test
-no longer skips. Waiting for Iheb's review, then the notebook 10 rerun.
+**Notebooks 09/10 test gate (Entry 241):** merged in #187; confirmed on the T4 by the notebook 10
+run (Entry 245).
 
 D71 (proposed) rewritten for Khalil's PC in fixed windows; Funnel test passed 30 Nov with the named-volume fix; shared sign-in bucket behind Funnel, fix proposed (Entry 242).
 
