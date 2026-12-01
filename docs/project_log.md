@@ -9679,6 +9679,59 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 249 — Track V V5: F5 built and verified; D66 proposed (2026-12-01)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** Protocol v1.0 §12; D42, D48 (4), (5),
+  (7), D49, D59, D61 (6), D66 (proposed); SRS v4.1 FR-29, PC-04. The build read the two bundle-seed
+  checkpoint files (downloaded from Drive) and committed evidence only: no dataset, cache, audio,
+  W&B, FoR test or DEEP-VOICE access, no scoring. **Branch:** `docs/stageV5-f5-freeze`. Entry number
+  provisional: numbers are taken at merge (Execution Plan v3.0 §5.1).
+- **Facts (Donia's run, 2026-12-01; checked in review):**
+  - Built from `main` at `c022bc8377b429245226b179c0ec420184b71da8` (merge of #194, which holds the
+    v2 Stage 11 evidence and the 4-line registry), clean tree (`git status --porcelain` empty), locally
+    as F4 (Windows 11, Python 3.14.7, torch 2.11.0+cpu, numpy 2.5.3, safetensors 0.8.0), outside the
+    repository. D66 condition 2 (order: search → risk-v2 → v2 Stage 11 merged → build) holds.
+  - Downloaded `checkpoints/v2_search/model-v2/runs/crnn_seed1/checkpoint/`: `checkpoint.json`
+    1,458 B `b5cbc521…a9480e`, `weights.safetensors` 1,282,412 B `1d0462b8…a40438`; their combined
+    hash `682c445a…a075e2` = `checkpoint_sha256['crnn_seed1']` (checked by the build).
+  - `python -m src.bundle.f5 build … --out <outside>\f5_build\out\bundle-v2` → `architecture: crnn
+    (bundle seed 1)`, **`manifest_sha256`
+    `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`**, `created_at`
+    2026-12-01T17:46:39Z, `F5 build OK`; 54/54 checks `ok`. Manifest copy = in-bundle manifest
+    (certutil).
+  - Uploaded to Drive `checkpoints/bundle/bundle-v2/`; downloaded again (zip), extracted, `verify` →
+    `architecture: crnn`, same `manifest_sha256`, `F5 verify OK` (D66 condition 3), Tue 1 Dec, before
+    the Fri 4 Dec 23:59 cut-off (D48 (4), D66 condition 1).
+  - Review (Claude, Linux, at `c022bc8`): the manifest is reproduced byte for byte from the committed
+    evidence plus `code_commit`, `created_at` and the two per-file checkpoint hashes; the 8
+    `evidence_sha256` equal the committed files; `f5.expected_from_evidence` gives the record's values
+    (26 checks, all `ok`); no local path, no CRLF; record and manifest canonical JSON.
+- **What we did:**
+  - **D66 (proposed)** in `docs/decisions/README.md`: F5 = `bundle-v2`, `64d7464e…8ba484`, every
+    value copied from `f5_record.json` and the committed evidence.
+  - `docs/audit_evidence/v2_bundle/`: `bundle_manifest.json` (`64d7464e…`), `f5_record.json`
+    (`3828467b…`), `.gitattributes` (`* -text`), README (Drive layout and hashes, checks, how Iheb
+    and Khalil verify and load F5).
+  - `tests/bundle/test_f5_evidence.py`: pins the expected values from the real evidence and the two
+    committed files (doc debt of `test_f5_evidence.py`, as `test_f4_evidence.py` for F4).
+  - `docs/model_bundle.md` F5: built, with the link; Execution Plan V5; AGENTS.md roadmap; Open items;
+    Current status; CHANGELOG.
+- **Checks:** `pytest -q tests/governance tests/bundle` in a Linux sandbox without torch: 289 passed,
+  4 skipped (torch-only tests, `tests/_torch.py`); the two new F5 tests pass. CI runs them with torch.
+- **Not done:** hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13,
+  `external_run.verify_f5_artifacts`) each run `verify` on their own copy and report the
+  `manifest_sha256`, recorded in a later entry as Entry 174 did for F4. v2 Stage 11 closure (brief,
+  v2 section in `docs/stages/stage11-for-test.md`, teach-back, Khalil required).
+- **Decisions:** D66 proposed (Donia author); approval by Iheb, Malak and Khalil in this PR, recorded
+  in an approval commit before merge (as D60).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) guided the build step by step, checked the
+  record and manifest independently, and wrote the D66 row, the README, the test and this entry as a
+  patch. Donia ran the build, upload and verify. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR APPROVAL** (D66). A reviewer re-hashes the two committed files against the
+  README; a reviewer merges.
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9691,9 +9744,13 @@ pointers and synchronized PDF are reviewed.
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
+**Track V V5 F5 (Entry 249)**
+- [ ] D66 approval (Iheb, Malak, Khalil) and its approval commit; reviewer merges.
+- [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`).
+
 **Track V V4 v2 Stage 11 (Entry 248)**
-- [ ] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy (re-hash against the README table); reviewer merges.
-- [ ] F5 build and verify from a clean `main` holding Entry 248, by Fri 4 Dec 23:59 (D48 (4)); then D66.
+- [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
+- [x] F5 build and verify from a clean `main` holding Entry 248, by Fri 4 Dec 23:59 (D48 (4)); then D66. (Built and verified 1 Dec at `c022bc8`, Entry 249)
 - [ ] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required).
 
 **Track V V4 risk-v2 (Entry 245)**
@@ -9797,7 +9854,7 @@ pointers and synchronized PDF are reviewed.
 - [ ] Stage 13 runner (D35) and Stage 11 runner (PR #68) accept the v2 model set (D48 (3), (7)). Stage 11 part: V4b code done (`src/evaluation/stage11_v2_run.py`, Entry 190; merged, PR #142, incl. the `ALLOWED` access-rule change for Khalil).
 - [x] V4b follow-up (item 8): v2 Stage 11 metrics report code, `src/evaluation/stage11_v2_report.py`; D57 applied to the v2 set with no hypothesis (Donia, option A) (PR V6a, Entry 197; merged, PR #148).
 - [ ] V4b follow-ups: the v2 Stage 11 run (after risk-v2, before F5; target Wed 2 Dec) and its notebook (09), which also produces the real v2 metrics report on the run's platform (Entries 190, 197). Notebook code done (Entry 210); the runs are the two V6 items above.
-- [ ] V5: V5b code done (`src/bundle/f5.py`, Entry 192; merged, PR #144); F5 build on Colab after the v2 Stage 11 run, the freeze decision (next free D) and the hand-over still open (cut-off Fri 4 Dec 23:59 Tunis, D48 (4)).
+- [ ] V5: V5b code done (`src/bundle/f5.py`, Entry 192; merged, PR #144); F5 built locally and verified 1 Dec (`bundle-v2`, `64d7464e…`, Entry 249); D66 (proposed) and the hand-over still open (cut-off Fri 4 Dec 23:59 Tunis, D48 (4)).
 
 
 - [ ] Status probe is read-only; a write-capability check is part of open decision 7 (Entry 117).
@@ -10232,12 +10289,17 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 248)
+## Current status — updated 2026-12-01 (through Entry 249)
+
+**Track V V5 F5 (Entry 249):** F5 built and verified Tue 1 Dec at `c022bc8`: `bundle-v2`, manifest
+SHA-256 `64d7464e…8ba484` (`crnn`, bundle seed 1, `risk-v2`), on Drive `checkpoints/bundle/bundle-v2/`
+(Drive copy verified); evidence in `docs/audit_evidence/v2_bundle/`; D66 (F5 freeze) proposed. Next:
+D66 approval, hand-over to Iheb (API swap, D48 (5)) and Khalil (Stage 13), v2 Stage 11 closure.
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
-hypothesis tested); registry now 4 lines. Evidence in `docs/audit_evidence/stage11_v2_run/`, waiting
-for review. Next: F5 by Fri 4 Dec 23:59 (D48 (4)), then D66.
+hypothesis tested); registry now 4 lines. Evidence in `docs/audit_evidence/stage11_v2_run/`, merged
+in #194.
 
 **Track V V4 risk-v2 (Entry 245):** policy `acd9ed07…cf908` fitted on val-B (Protocol §6 unchanged);
 evidence merged in #192.

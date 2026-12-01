@@ -262,7 +262,8 @@ builder then feeds the log-Mel (normalized with `mean`/`std`) to `cnn-aug`/`crnn
 frozen-profile waveform to `aasist`. The API must branch on `architecture` the same way.
 
 ## F5 (ModelBundle v2)
-**Tool ready, not built** (PR V5b, Entry 192). F5 = the v2 search winner's bundle-seed checkpoint,
+**Built 2026-12-01** (Entry 249, D66 proposed): `bundle-v2`, manifest SHA-256 `64d7464e…8ba484`; evidence
+and how to verify a copy: [audit_evidence/v2_bundle/](audit_evidence/v2_bundle/README.md). Tool: PR V5b, Entry 192. F5 = the v2 search winner's bundle-seed checkpoint,
 the F3 profile and `risk-v2`, in the D59 layout, `bundle_version` `bundle-v2`, verified by
 `load_bundle_model` (D48 (4), (7); D59 (7)). It must be verified by **Fri 4 Dec 23:59 Tunis**
 (D48 (4)), or v2 gets no DEEP-VOICE result. The tool is `src/bundle/f5.py`, the v2 counterpart of
@@ -333,8 +334,9 @@ recorded. On any failure nothing is left behind.
 bundle_loader=load_bundle_model)`; `test_build_then_verify_and_hand_over` runs exactly that on a
 built synthetic F5 for `crnn` and `aasist`.
 
-**Still open.** The real build (after the v2 Stage 11 run is committed), the freeze decision with
-the real hashes (next free D-ID, as D60 for F4) and the hand-over. Until the v2 evidence is
+**Done (Entry 249).** The real build (locally, as F4; from `c022bc8`, the merge of #194) and D66
+(proposed) with the real hashes; `tests/bundle/test_f5_evidence.py` pins them. **Still open:** D66
+approval and the hand-over. Until the v2 evidence is
 committed, `expected_from_evidence` on the real repository refuses
 (`test_real_repository_refuses_f5_before_the_v2_evidence`); the freeze PR replaces that test with
 one pinning the real values.
