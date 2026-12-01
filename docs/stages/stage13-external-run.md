@@ -13,9 +13,10 @@
 
 [doc] Stage 13 measures how frozen models trained on FoR TTS speech generalize to RVC voice
 conversion in DEEP-VOICE. Khalil runs the frozen v1 bundle, frozen v2 bundle and baseline together
-under one dataset-wide claim. D48 permits the v1-plus-baseline fallback only after its cutoff if
-F5 was not verified in time. Stored scores support the primary speech-filtered results, unfiltered
-sensitivity results, speaker summaries and secondary file-level results without further inference.
+under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run uses v1, v2 and
+`baseline-v1`; the fallback is not applicable. Stored scores support the primary speech-filtered
+results, unfiltered sensitivity results, speaker summaries and secondary file-level results without
+further inference.
 This draft explains preparation; it contains no external performance results and does not close
 the stage. See [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
@@ -24,7 +25,7 @@ the stage. See [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 | | Artifact | Source / consumer |
 |---|---|---|
 | In | Verified F4 bundle and frozen baseline | Donia → Khalil; [F4 evidence](../audit_evidence/stage12_bundle/README.md) |
-| In | Verified F5 bundle and freeze record, or D48 cutoff exclusion | Donia → Khalil; [D48](../decisions/0012-model-v2-track-and-joint-external-run.md) |
+| In | Verified F5 bundle and freeze record | Donia → Khalil; [F5 hand-off](../audit_evidence/v2_bundle/README.md), [D48](../decisions/0012-model-v2-track-and-joint-external-run.md) |
 | In | Hash-pinned metadata manifest | [Frozen manifest](../../data/manifests/deepvoice_frozen_manifest.csv) |
 | In | Passing, hash-pinned D58 evidence matching the run runtime | [Config template](../../configs/external_run.yaml) and runner verification |
 | In | Reviewed paths, approved durable registry/output target and execution readiness | Team → Khalil |
@@ -89,6 +90,12 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 - [verified from committed record] Baseline artifact SHA-256:
   `42cc4d53a7cd881f56e4fa54fcf4797de8885b404d0a2b31c293555c868df10a`.
   Both identities are in [f4_record.json](../audit_evidence/stage12_bundle/f4_record.json).
+- [verified by Khalil, 2026-12-01] F5 hand-off from an independently downloaded Drive copy:
+  `python -m src.bundle.f5 verify` printed `architecture: crnn`, manifest SHA-256
+  `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`, and `F5 verify OK`.
+  `external_run.verify_f5_artifacts` also accepted the copy and printed the same manifest SHA-256
+  and architecture `crnn`. The check ran on clean current main `b52f292` with local CPU Python
+  3.13.16; it verifies the hand-off, not the D58 runtime gate.
 - [doc] #133 supplies guarded scoring/reporting; #147 corrects optional-Torch synthetic tests.
   #138 supplies the architecture-aware loader and synthetic handover test (Entry 186).
   Code availability does not establish verification of the future real F5 artifacts.
@@ -101,9 +108,9 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`.
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
-- [doc] Remaining before the one-time run: verify the applicable D48 model set (F5 by the cutoff,
-  or v1 plus baseline after it), recheck D58 in the actual run session, use the reviewed
-  invocation/configuration, and obtain all-four review. D52's val-B warm-up evidence exists, but
+- [doc] Remaining before the one-time run: recheck D58 in the actual run session, use the reviewed
+  invocation/configuration, and obtain all-four review. Iheb's F5 hand-off/API integration remains
+  separate. D52's val-B warm-up evidence exists, but
   Donia's independent evidence review and the Python 3.13.18 versus documented 3.13.15 runtime
   assessment remain open. After execution, add score/report/claim hashes, results PR and D32
   teach-back evidence before accepting this brief.
