@@ -9606,6 +9606,21 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 247 — Stage 18 post-merge sign-in test timing (2026-12-01)
+
+- **Owner:** Malak Ben Salem. PR #190 merged as `6d8ceb7`. Its main CI run passed `checks`
+  and `e2e`, but `web` failed 1 of 1,394 tests: `SignIn.test.tsx` expected four fetch calls
+  and saw two. The dependent `publish` job was skipped.
+- **Cause and fix:** the History heading can render before the shell effect issues
+  `GET /api/status` and `GET /api/limits`. The test now waits for those two requests, then
+  checks that neither carries the password. Application behavior is unchanged.
+- **Local checks:** focused sign-in suite: 32 passed; full web suite: 44 files and 1,394
+  passed. Typecheck, lint and build exited 0. CI and human review remain the merge gate.
+- **AI assistance:** Codex inspected the main CI log, isolated the timing issue and prepared
+  this test change. Malak and reviewers must check the diff and CI result.
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -10113,9 +10128,11 @@ pointers and synchronized PDF are reviewed.
 - [x] Approve D65 (Donia, Malak, Khalil) and add its approval commit (Entry 191). Approved; recorded in Entry 193.
 - [ ] Overview (S9): summary endpoint and charts (uncertain rate vs 10% target, version-change markers); check whether p and clip duration are stored (D65, Entry 191).
 - [ ] D55 build B3 shows real `p` and per-window values once the D63 fields ship. Until then, show "Score not available" (HANDOFF-v2 §5.9; Entries 191, 195).
-- [ ] D55 build B1: review the Enterprise shell branch and its CI; built shell 390 px layout and
-  light/dark accessibility scans passed locally (Entry 246). The old `--line` border issue on `.quiet` buttons and window
-  cells still needs a built-screen check (Entry 191).
+- [ ] D55 build B1: PR #190 merged as `6d8ceb7`; post-merge main CI exposed a sign-in
+  test timing failure in `web` (Entry 247). Review and merge the follow-up after green CI.
+  Built shell 390 px layout and light/dark accessibility scans passed locally (Entry 246).
+  The old `--line` border issue on `.quiet` buttons and window cells still needs a
+  built-screen check (Entry 191).
 - [ ] NFR-10: Linux fresh-clone flow passed (Entry 148). Malak's Windows fresh clone reached healthy
   containers, `{"ok":true}` and account creation (Entry 149); record browser sign-in, upload, result
   and History to complete the Windows test. macOS remains untested.
@@ -10152,7 +10169,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 246)
+## Current status — updated 2026-12-01 (through Entry 247)
 
 **Track V V4 risk-v2 (Entry 245):** notebook 10 ran Tue 1 Dec at `6b33f51` (Khalil's account, T4
 2026.10): 2,764 tests with 0 skips, M reproduced exactly, policy `acd9ed07…cf908` fitted on val-B
@@ -10176,12 +10193,12 @@ D71 (proposed) rewritten for Khalil's PC in fixed windows; Funnel test passed 30
 `docs/audit_evidence/v2_search/`. Next: notebook 10 (risk-v2) at this PR's merge commit, then
 notebook 09, then F5 by Fri 4 Dec 23:59 (D48 (4)).
 
-**D67 Enterprise handoff and shell (Entries 239, 246):** the corrected preview merged in #179;
-HANDOFF-v3 merged in #182. Malak's B1 shell branch prepares tokens, self-hosted fonts, rail,
-breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout and
-light/dark axe checks passed. The local Python suite completed with 382 environment-related
-skips; it remains unaccepted until human review and CI. Phase 1 and Phase 2 screens are still
-separate work; Khalil's L1 contract review and D63 implementation remain open.
+**D67 Enterprise handoff and shell (Entries 239, 246, 247):** the corrected preview merged in #179;
+HANDOFF-v3 merged in #182; B1 shell merged in #190. The shell provides tokens, self-hosted fonts,
+rail, breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout
+and light/dark axe checks passed. Post-merge main CI passed `checks` and `e2e`, but `web` found a
+sign-in test timing failure; a test-only follow-up awaits review and green CI. Phase 1 and Phase 2
+screens are separate work; Khalil's L1 contract review and D63 implementation remain open.
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
