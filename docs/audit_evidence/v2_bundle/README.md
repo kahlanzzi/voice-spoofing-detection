@@ -1,7 +1,7 @@
 # Track V V5 F5 evidence (`bundle-v2`, ModelBundle v2)
 
 **Freeze record, not a result.** F5 is the frozen v2 ModelBundle (Protocol v1.0 §12; D48 (4), (7);
-D59 layout; D66 freeze, proposed). No dataset, cache or audio was read to build it, and nothing was
+D59 layout; D66 freeze, approved in PR #195). No dataset, cache or audio was read to build it, and nothing was
 scored.
 
 The F5 build: `python -m src.bundle.f5 build` (V5b tool, PR #144), locally on Windows 11 (Python

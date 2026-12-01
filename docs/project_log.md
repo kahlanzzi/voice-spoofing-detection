@@ -9722,13 +9722,13 @@ pointers and synchronized PDF are reviewed.
   `external_run.verify_f5_artifacts`) each run `verify` on their own copy and report the
   `manifest_sha256`, recorded in a later entry as Entry 174 did for F4. v2 Stage 11 closure (brief,
   v2 section in `docs/stages/stage11-for-test.md`, teach-back, Khalil required).
-- **Decisions:** D66 proposed (Donia author); approval by Iheb, Malak and Khalil in this PR, recorded
-  in an approval commit before merge (as D60).
+- **Decisions:** D66 proposed (Donia author); approved 2026-12-01 on PR #195: Malak by GitHub review;
+  Iheb and Khalil in person [stated by Donia]; approval commit before merge (as D60).
 - **AI assistance:** Claude (claude.ai, Claude Opus 5.5) guided the build step by step, checked the
   record and manifest independently, and wrote the D66 row, the README, the test and this entry as a
   patch. Donia ran the build, upload and verify. AI does not approve, push or merge.
-- **Gate:** **WAITING FOR APPROVAL** (D66). A reviewer re-hashes the two committed files against the
-  README; a reviewer merges.
+- **Gate:** D66 approved (PR #195, 2026-12-01); merge pending. A reviewer re-hashes the two committed
+  files against the README; a reviewer merges.
 
 ---
 
@@ -9745,7 +9745,7 @@ pointers and synchronized PDF are reviewed.
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
 **Track V V5 F5 (Entry 249)**
-- [ ] D66 approval (Iheb, Malak, Khalil) and its approval commit; reviewer merges.
+- [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
 - [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`).
 
 **Track V V4 v2 Stage 11 (Entry 248)**
@@ -9854,7 +9854,7 @@ pointers and synchronized PDF are reviewed.
 - [ ] Stage 13 runner (D35) and Stage 11 runner (PR #68) accept the v2 model set (D48 (3), (7)). Stage 11 part: V4b code done (`src/evaluation/stage11_v2_run.py`, Entry 190; merged, PR #142, incl. the `ALLOWED` access-rule change for Khalil).
 - [x] V4b follow-up (item 8): v2 Stage 11 metrics report code, `src/evaluation/stage11_v2_report.py`; D57 applied to the v2 set with no hypothesis (Donia, option A) (PR V6a, Entry 197; merged, PR #148).
 - [ ] V4b follow-ups: the v2 Stage 11 run (after risk-v2, before F5; target Wed 2 Dec) and its notebook (09), which also produces the real v2 metrics report on the run's platform (Entries 190, 197). Notebook code done (Entry 210); the runs are the two V6 items above.
-- [ ] V5: V5b code done (`src/bundle/f5.py`, Entry 192; merged, PR #144); F5 built locally and verified 1 Dec (`bundle-v2`, `64d7464e…`, Entry 249); D66 (proposed) and the hand-over still open (cut-off Fri 4 Dec 23:59 Tunis, D48 (4)).
+- [ ] V5: V5b code done (`src/bundle/f5.py`, Entry 192; merged, PR #144); F5 built locally and verified 1 Dec (`bundle-v2`, `64d7464e…`, Entry 249); D66 approved (PR #195); the hand-over still open (cut-off Fri 4 Dec 23:59 Tunis, D48 (4)).
 
 
 - [ ] Status probe is read-only; a write-capability check is part of open decision 7 (Entry 117).
@@ -10293,8 +10293,8 @@ pointers and synchronized PDF are reviewed.
 
 **Track V V5 F5 (Entry 249):** F5 built and verified Tue 1 Dec at `c022bc8`: `bundle-v2`, manifest
 SHA-256 `64d7464e…8ba484` (`crnn`, bundle seed 1, `risk-v2`), on Drive `checkpoints/bundle/bundle-v2/`
-(Drive copy verified); evidence in `docs/audit_evidence/v2_bundle/`; D66 (F5 freeze) proposed. Next:
-D66 approval, hand-over to Iheb (API swap, D48 (5)) and Khalil (Stage 13), v2 Stage 11 closure.
+(Drive copy verified); evidence in `docs/audit_evidence/v2_bundle/`; D66 (F5 freeze) approved (PR #195). Next:
+merge, hand-over to Iheb (API swap, D48 (5)) and Khalil (Stage 13), v2 Stage 11 closure.
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
