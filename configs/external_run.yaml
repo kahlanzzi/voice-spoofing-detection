@@ -6,8 +6,8 @@ registry_dir: <durable-drive-registry-directory>
 bundle_dir: <verified-bundle-v1-directory>
 baseline_dir: <frozen-baseline-v1-directory>
 f4_record: docs/audit_evidence/stage12_bundle/f4_record.json
-v2_bundle_dir: null  # required before the D48 cutoff; set with f5_record after F5 is frozen
-f5_record: null
+v2_bundle_dir: null  # placeholder only: current D48 set requires the verified F5 bundle
+f5_record: null  # supply together with v2_bundle_dir; F5 froze before the cutoff
 manifest_path: data/manifests/deepvoice_frozen_manifest.csv
 manifest_sha256: 7c7a3e52ef254841f53bc08018bd3f9fe7ad83d6cd84531832513c616695355f
 d58_rehearsal_report: docs/audit_evidence/stage11_run/rehearsal/rehearsal_report.json

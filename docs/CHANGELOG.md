@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Stage 13 F5 hand-off verification: Khalil's Drive copy passed both the F5 verifier and `external_run.verify_f5_artifacts` at clean main `b52f292`; D58 and run authorization remain open (Entry 250).
 - F5 (ModelBundle v2, `bundle-v2`, manifest `64d7464e…8ba484`): built with `python -m src.bundle.f5 build` from clean `main` `c022bc8`, Drive copy verified; `docs/audit_evidence/v2_bundle/` (manifest, F5 record, README), D66 (approved, PR #195) and `tests/bundle/test_f5_evidence.py` pinning the real values (Entry 249).
 - v2 Stage 11 official run on the FoR test split (run `2f296c29…`, model v2 set crnn seeds 0–2): registry byte copy (4 lines), `docs/audit_evidence/stage11_v2_run/` and `docs/results/stage11_v2_for_test.md` (byte copies of Drive, section 17 hashes); reported whatever the outcome, no hypothesis (Entry 248).
 - Production host, repo side (D70 (2), D71 (2), (3), (5)): GHCR publish job in CI (full-SHA tags, after `checks`, `web`, `e2e`), `release.yml` (tag `vX.Y.Z` → Environment `production`, retag only), `docker-compose.prod.yml` (GHCR images, no host port, Tailscale sidecar, named volumes only) and `deploy/tailscale/serve.json`; no SSH deploy yet (Entry 243).
@@ -38,12 +39,14 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   explicit leftovers, provenance and SHA-256 output; existing files are not overwritten.
 
 ### Fixed
+- Stage 13's current D48 model-set gate now requires verified F5 even after the cutoff, because F5 froze on time; regression coverage checks both sides of the cutoff (Entry 251).
 - `docker-compose.prod.yml` documents the base file's read-only db init folder as the one bind mount of the prod stack (read only on first setup), and a test pins it as the only one (Entry 244).
 - Notebooks 09 and 10 section 7 set up PostgreSQL 18 and the pinned AASIST reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged), and the f5 evidence test no longer skips (Entry 241).
 - The V1c training-half resource cache writes its oversized packed RIR member with ZIP64, while
   every other deterministic NPZ writer keeps its existing byte format (Entry 211).
 
 ### Changed
+- Stage 13's run template and operator brief now explicitly require the verified F5 bundle and record, matching the selected D48 model-set guard (Entry 252).
 - D71 (proposed) rewritten for Khalil's PC in fixed windows; the 30 Nov Funnel test recorded in ADR 0020 (Entry 242).
 - Stage 13 approved-target sharing and fresh CPU Colab read-back passed; the brief distinguishes
   these from the still-open D58 T4 and run-authorization gates (Entry 236, PR #183; Entry 238).

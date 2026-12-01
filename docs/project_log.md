@@ -9730,6 +9730,64 @@ pointers and synchronized PDF are reviewed.
 - **Gate:** D66 approved (PR #195, 2026-12-01); merge pending. A reviewer re-hashes the two committed
   files against the README; a reviewer merges.
 
+### Entry 250 — Stage 13 F5 hand-off verification (2026-12-01)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** Stage 13 preparation, D48 (3)–(5), D66 condition 4.
+- **Facts [verified]:** From clean current `main` `b52f292`, Khalil verified his own downloaded Drive
+  copy of `bundle-v2` against the committed F5 record. `python -m src.bundle.f5 verify` printed
+  `architecture: crnn`, manifest SHA-256
+  `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`, and `F5 verify OK`.
+  `external_run.verify_f5_artifacts` independently accepted the copy and returned the same manifest
+  SHA-256 and `crnn` architecture. This was a local CPU check using Python 3.13.16, not the D58
+  T4-runtime check.
+- **What changed:** the Stage 13 brief now records the verified F5 hand-off and the selected
+  `v1 + v2 + baseline-v1` model set, because F5 was verified before the D48 cutoff. Source review
+  also found that the runner permits the v1-only fallback after the cutoff without checking the
+  frozen F5 state; fix that guard before claim creation. D58's actual run-session check, the reviewed
+  invocation/configuration, Iheb's API hand-off and all-four Stage 13 review remain open. No
+  DEEP-VOICE audio was opened or scored, and no claim was created.
+- **Checks:** F5 verifier passed; Stage 13 `verify_f5_artifacts` passed; `git diff --check` passed.
+- **AI assistance:** Codex Desktop checked the copied bundle with the F5 verifier and Stage 13
+  integration helper, then updated the brief and this log entry. This entry and the brief await
+  human review; verification is evidence, not team acceptance.
+- **Gate:** Khalil's local verification is complete; he still needs to report the output to Donia.
+  Iheb's own-copy verification/API hand-off and all Stage 13 gates remain open. Wait for review of
+  this documentation PR; do not create a claim or score external data yet.
+
+### Entry 251 — Enforce Stage 13's selected D48 model set (2026-12-01)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** Stage 13, D48 (3)–(4), D66.
+- **Finding [verified at `b52f292`]:** `prepare_guarded_run` refused a v1-only configuration before
+  the cutoff but accepted it after the cutoff. F5 had already been frozen and verified on 1 Dec,
+  so this fallback was not valid for the selected run model set.
+- **Change:** commit `44ddf80` makes the runner refuse any v1-only configuration for the current
+  D48 selection (`bundle-v1`, `bundle-v2`, `baseline-v1`). The check happens before D58 validation
+  and before a durable claim can be created. The regression test covers dates before and after the
+  cutoff. The Stage 13 brief now records this guard and its remaining review gate.
+- **Checks:** `pytest -q tests/evaluation/test_external_run.py` → `29 passed in 5.87s`;
+  `pytest -q tests/governance/test_deepvoice_access.py` → `4 passed in 0.83s`;
+  `git diff --check` passed. The combined evaluation and v2-loader run reported 49 passed and 2
+  failed: Windows Application Control blocked `soxr_ext` while the `cnn-aug` and `crnn` scorer
+  tests imported log-Mel dependencies. Those two scorer tests still need a permitted Linux run.
+- **AI assistance:** Codex Desktop found the post-cutoff fallback gap, updated the guard and its
+  regression test, and revised the Stage 13 brief and log. Peer review is still required.
+- **Gate:** review and merge this branch; complete the two blocked Linux scorer tests, D58's actual
+  T4 check, the reviewed invocation/configuration, Iheb's F5 hand-off, and all-four review before
+  any claim or external scoring. No external data was opened or scored, and no claim was created.
+
+### Entry 252 — Align Stage 13 run instructions with the frozen model set (2026-12-01)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** Stage 13, D48 (3)–(5), D66.
+- **Change:** the run-config comments, `prepare_guarded_run` docstring and Stage 13 brief now state
+  that this run requires the verified F5 bundle and record because F5 froze before the D48 cutoff.
+  The template keeps its path fields as placeholders; no local Drive path was added.
+- **Checks:** `pytest -q tests/evaluation/test_external_run.py` → `28 passed, 1 skipped`; the skip
+  is optional-dependency coverage. `git diff --check` passed.
+- **AI assistance:** Codex Desktop aligned the operator-facing text with the selected model-set
+  guard. Peer review remains required.
+- **Gate:** this documentation follow-up does not authorize a run. D58's actual-session T4 check,
+  two Linux-only scorer tests, reviewed invocation, Iheb's API hand-off and all-four review remain.
+
 ---
 
 ### Entry 250 — Track V V5: F5 hand-over verified by Iheb and Khalil (D66 condition 4) (2026-12-01)
@@ -9814,6 +9872,7 @@ pointers and synchronized PDF are reviewed.
 
 **Stage 13 draft brief (Entry 225; corrected Entry 238)**
 - [ ] Review `docs/stages/stage13-external-run.md`; Linux dependency-inclusive tests passed; check the final branch before push.
+- [ ] Review and merge the D48 model-set guard fix (`44ddf80`); run the blocked `cnn-aug` and `crnn` scorer tests in a permitted Linux environment (Entry 251).
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
@@ -10321,16 +10380,19 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 250)
+## Current status — updated 2026-12-01 (through Entry 252)
 
-**Track V V5 F5 hand-over (Entry 250):** Iheb (API) and Khalil (Stage 13, also through
-`verify_f5_artifacts`) each verified their own copy: `64d7464e…8ba484`, `F5 verify OK`. V5 done. Next:
-Iheb's API swap F4 → F5 then D63; the v2 Stage 11 closure (brief, teach-back).
+**Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
+Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13
+`verify_f5_artifacts` both returned architecture `crnn` and manifest SHA-256
+`64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`. Khalil still needs to send
+Donia the output; the local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's API
+hand-off and v2 Stage 11 closure remain.
 
-**Track V V5 F5 (Entry 249):** F5 built and verified Tue 1 Dec at `c022bc8`: `bundle-v2`, manifest
-SHA-256 `64d7464e…8ba484` (`crnn`, bundle seed 1, `risk-v2`), on Drive `checkpoints/bundle/bundle-v2/`
-(Drive copy verified); evidence in `docs/audit_evidence/v2_bundle/`; D66 (F5 freeze) approved and merged (PR #195);
-handed over (Entry 250).
+**Stage 13 D48 gate (Entries 251–252):** the selected set is `bundle-v1 + bundle-v2 + baseline-v1`.
+The runner refuses v1-only configuration, and the run template and brief now say the verified F5
+bundle and record are required. The branch awaits peer review; Linux scorer checks, D58's run-session
+T4 check, reviewed invocation, Iheb's API hand-off and all-four review remain open.
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
@@ -10353,9 +10415,10 @@ run (Entry 245).
 
 D71 (proposed) rewritten for Khalil's PC in fixed windows; Funnel test passed 30 Nov with the named-volume fix; shared sign-in bucket behind Funnel, fix proposed (Entry 242).
 
-**Track V V3 search (Entry 240):** winner `crnn` (log-Mel), bundle seed 1; evidence in
-`docs/audit_evidence/v2_search/`. Next: notebook 10 (risk-v2) at this PR's merge commit, then
-notebook 09, then F5 by Fri 4 Dec 23:59 (D48 (4)).
+**Track V V3 search (Entry 240):** complete; winner `crnn` (log-Mel), bundle seed 1; evidence in
+`docs/audit_evidence/v2_search/`. Risk-v2 and the v2 Stage 11 run are also complete (Entries 245
+and 248); F5 is frozen (Entry 249). The current Track V hand-off items are Iheb's API integration
+and v2 Stage 11 closure.
 
 **D67 Enterprise handoff and shell (Entries 239, 246, 247):** the corrected preview merged in #179;
 HANDOFF-v3 merged in #182; B1 shell merged in #190. The shell provides tokens, self-hosted fonts,
@@ -10376,7 +10439,7 @@ val-B results. Donia's independent evidence review and assessment of Python
 3.13.18 versus the documented 3.13.15 remain pending; D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
-**Stage 13 preparation brief (Entry 225; status reconciled in Entry 238):** the approved-target sharing and separate CPU-runtime read-back are complete (#183); the brief no longer describes them as pending. The stage remains open. Runner/governance/v2-loader tests passed with Torch enabled (55 passed). The later full Linux/PostgreSQL verification at `bd0d1dd` passed (2,761 passed, 1 skipped, 6 warnings; Entry 232); the Windows executable-bit failure is a separate existing platform issue. No official run or claim was performed. Peer review and the model-set, run-session D58, reviewed invocation/configuration and all-four review gates remain pending.
+**Stage 13 preparation brief (Entries 225, 238, 250–251):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). Commit `44ddf80` closes the post-cutoff v1-only runner gap and is awaiting review. The local Windows run passed `tests/evaluation/test_external_run.py` (29 passed); two CNN log-Mel scorer tests are still blocked by Application Control on `soxr_ext` and need a permitted Linux run. The Stage 13 run remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's F5 hand-off completed, and all-four review obtained. No official run or claim was performed.
 
 **Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
 verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
@@ -10407,26 +10470,21 @@ check that binds the V1c resource cache to the committed V1b inventories and arc
 rehearsal, and notebook 08, which builds or verifies every search input on one fixed commit (Stage 8
 log-Mel caches, S and the resource cache with Malak's V1c builders, unchanged) and then runs the
 rehearsal and the search. The real V1c builds are complete and their small evidence is Entry 215.
-Open: the rehearsal (reviewed before the search) and the search itself (selection Fri 27 Nov; cut
-line: drop `aasist` first, Execution Plan v3.0 §7). Then risk-v2 (Mon 30 Nov), the v2 Stage 11 run
-and notebook 09, and F5 before the Fri 4 Dec 23:59 cut-off.
+The rehearsal and search are complete (Entry 240; winner `crnn`, bundle seed 1). Risk-v2 and v2
+Stage 11 are also complete (Entries 245 and 248); F5 was frozen before the cutoff (Entry 249).
 
-**V7, risk-v2 notebook (Entry 209; merged, PR #157).** Notebook 10 runs `v2_risk_run` once from
-one fixed commit after the search evidence PR: winner and bundle seed from the committed search
-evidence, T4 runtime 2026.10 (Donia's choice over the brief's "no GPU", because only the T4
-reproduces the Stage 10 val-B log-Mel bytes; scoring stays on CPU), val-B cache equal to the Stage 10
-hash for log-Mel winners, outputs in `checkpoints/risk/risk-v2/` and `processed/metadata/v2_risk/`.
-Not yet run.
+**V7, risk-v2 notebook (Entry 209; merged, PR #157).** Notebook 10 ran once from a fixed commit
+after the search evidence PR, using the committed winner and bundle seed and the T4 2026.10 runtime.
+The run and evidence are complete (Entry 245); the protocol is unchanged.
 
-**V6, v2 Stage 11 notebook (Entry 210, waiting for approval).** Notebook 09 runs the separate v2
+**V6, v2 Stage 11 notebook (Entry 210; merged, PR #187).** Notebook 09 runs the separate v2
 `stage11_test` claim (D48 (7)) in notebook 06's order: dry run by default (rehearsal, then stop);
 official: rehearse → claim → flush/remount → score → `stage11_v2_report` → export → results view.
 Winner, input kind and bundle seed from the committed search evidence; `require_versions` (D64) in a
 fresh process; log-Mel caches only for `cnn-aug`/`crnn`; a read-only check that the Drive registry
-equals the committed one before the rehearsal; outputs in `processed/metadata/stage11_v2/`. Not yet
-run: after the risk-v2 results PR, dry run, then the official run (target Wed 2 Dec), then its
-results PR, then F5. See the open items above and
-[Execution Plan v3.0](reference/Execution_Plan_v3.0.md).
+equals the committed one before the rehearsal; outputs in `processed/metadata/stage11_v2/`. The
+official run and evidence merged in #194 (Entry 248); the Stage 11 brief and teach-back remain open.
+See the open items above and [Execution Plan v3.0](reference/Execution_Plan_v3.0.md).
 
 **Khalil / Stage 13 — preparation merged; external run not ready.** Runner preparation from Entries
 175–179 merged in PR #133. The synthetic Stage 13 suite reported 33 passed; PR #134 subsequently
@@ -10514,11 +10572,11 @@ implementation and single migration with Iheb.
 The D52 warm-up evidence is awaiting review (Entry 231); Stages 15–16 follow later in the plan.
 
 **What is next:**
-1. Track V: run notebook 08 from the merged commit (V1c builds, rehearsal, team review of the
-   rehearsal report, search), then the V1c and search evidence PRs; notebook 10 (risk-v2) and its
-   results PR; review and merge PR V6, then notebook 09 (dry run, official run) and its results PR;
-   then F5.
-2. Review and merge the SRS v4.1 adoption update, then coordinate D63 implementation with Iheb and
-   keep Stage 13 within its gates.
-3. D67/D68 approved (Entry 220): Execution Plan status update PR, then HANDOFF-v3 and the D68 implementation.
+1. Stage 13: send Donia the F5 verification output; push and open a PR for the D48 guard; get a
+   peer review; run the two blocked scorer tests in Linux; complete the actual-session D58 check,
+   reviewed invocation/configuration, Iheb hand-off and all-four review.
+2. Track V hand-off: Iheb verifies his F5 Drive copy and completes the API swap; close the v2
+   Stage 11 brief/teach-back.
+3. Coordinate D63 implementation with Iheb. D68 stays designed, not shipped (D69); HANDOFF-v3
+   and the Execution Plan status update are already merged (#182 and #169).
 4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.

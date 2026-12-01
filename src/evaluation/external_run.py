@@ -2,8 +2,8 @@
 
 This module is the only code path permitted to reference the external dataset. It provides
 synthetic-testable windowing, frozen-artifact preflight, and a dataset-wide one-shot claim.
-It does not start a run by itself; the real run remains gated on F5 or the D48 cut-off and team
-review. No dataset audio is opened by importing or testing this module.
+It does not start a run by itself; the real run remains gated on the selected F5 model set, matching
+D58 evidence, and team review. No dataset audio is opened by importing or testing this module.
 """
 
 from __future__ import annotations
@@ -50,7 +50,6 @@ D58_MFCC_REFERENCE_SHA256 = {
 }
 D58_MFCC_RTOL = 1e-5
 D58_MFCC_ATOL = 1e-6
-D48_CUTOFF = datetime(2026, 12, 4, 23, 59, tzinfo=ZoneInfo("Africa/Tunis"))
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 SCORE_COLUMNS = (
     "file",
@@ -1991,7 +1990,7 @@ def prepare_guarded_run(
     f5_verifier: Callable[[Path], Any] | None = None,
     f5_loader: Callable[[Path], Any] | None = None,
 ) -> PreparedRun:
-    """Verify the manifest and both F4 artifacts, then persist the one-shot claim.
+    """Verify the manifest, F4 artifacts, and selected F5 model set before claiming.
 
     This is the required gate before a caller may open manifest-listed audio or invoke a scorer.
     Any failed check aborts before the claim; once claimed, any later failure consumes the run.
@@ -2032,10 +2031,9 @@ def prepare_guarded_run(
         raise ValueError("v2_bundle_dir and f5_record must be supplied together")
     v2_model, v2_manifest_sha256 = None, None
     if v2_dir is None:
-        if _tunis_now() <= D48_CUTOFF:
-            raise RuntimeError(
-                "D48 requires verified F5 before the cutoff; no claim was created"
-            )
+        raise RuntimeError(
+            "D48 selected the v1+v2+baseline model set; verified F5 is required, no claim was created"
+        )
     else:
         if f5_verifier is None or f5_loader is None:
             raise RuntimeError(
