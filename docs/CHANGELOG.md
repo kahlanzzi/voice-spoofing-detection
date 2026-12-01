@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Changed
+- Stage 13 status records the merged D48 guard and passing full Linux CI suite (Entry 254).
+
 ### Added
 - v2 Stage 11 closed (D32, Entry 254): §9 of `docs/stages/stage11-for-test.md` accepted after the teach-back (Khalil, Iheb and Malak, face to face, 2026-12-01; no corrections); `AGENTS.md` roadmap: Track V done; Execution Plan v3.0 V4 done.
 - v2 Stage 11 brief, §9 of `docs/stages/stage11-for-test.md` (D32, Entry 253, PR #198): the v2 model set's one FoR test run (D48 (5)–(7), D57 option A, D45, D49), evidence with sources, limitations, 10 teach-back questions and a verification snippet; docs only.

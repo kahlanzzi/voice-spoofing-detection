@@ -9858,6 +9858,24 @@ pointers and synchronized PDF are reviewed.
 - **Gate:** D32 teach-back (Khalil required; Iheb and Malak), then a closeout PR that marks the v2 run
   accepted and V4 done. **WAITING FOR HUMAN REVIEW.**
 
+### Entry 254 — Stage 13 D48 guard and Linux CI status (2026-12-01)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** Stage 13, D48 (3)–(4), D66; status correction only.
+- **Change:** the D48 model-set guard (`44ddf80`) is merged in PR #197. The frozen selection remains
+  `bundle-v1 + bundle-v2 + baseline-v1`; no model set or runner behavior was changed in this entry.
+- **Evidence [verified, GitHub Actions]:** PR #198 ran the required `checks`, `web` and `e2e` jobs
+  successfully. Its full Linux `pytest -q` run on Ubuntu 26.04 at head
+  `7cd6cce6377c2f845890f8252b7d1034b449a92f` reported **2,788 passed, 1 skipped, 6 warnings** in
+  974.94 s (16:14). This satisfies the dependency-inclusive Linux suite gate for the merged code;
+  it is not a separate per-test report. The required publish job was skipped.
+- **Not done:** no Stage 13 run, external data access, scoring or claim was performed.
+- **AI assistance:** Codex Desktop checked the merged main and GitHub Actions result, then updated
+  this entry, Open items, Current status and CHANGELOG. No application code or run configuration
+  changed.
+- **Gate:** the D48 code and Linux-suite gates are complete. The actual-session D58 T4 check,
+  reviewed invocation/configuration, Iheb's API hand-off and required all-four review remain open
+  before the one-time run.
+
 ---
 
 ### Entry 254 — Track V V4: v2 Stage 11 closed (D32) (2026-12-01)
@@ -9938,8 +9956,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] SRS v4.2 / SDD v2.x and deployment UML incorporate D70.
 
 **Stage 13 draft brief (Entry 225; corrected Entry 238)**
-- [ ] Review `docs/stages/stage13-external-run.md`; Linux dependency-inclusive tests passed; check the final branch before push.
-- [ ] Review and merge the D48 model-set guard fix (`44ddf80`); run the blocked `cnn-aug` and `crnn` scorer tests in a permitted Linux environment (Entry 251).
+- [ ] Review `docs/stages/stage13-external-run.md` and check the final branch before push.
+- [x] Merge the D48 model-set guard (`44ddf80`, PR #197) and pass the dependency-inclusive Linux CI suite (PR #198; Entry 254).
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
@@ -10461,10 +10479,11 @@ Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 veri
 Donia the output; the local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's API
 hand-off and v2 Stage 11 closure remain.
 
-**Stage 13 D48 gate (Entries 251–252):** the selected set is `bundle-v1 + bundle-v2 + baseline-v1`.
-The runner refuses v1-only configuration, and the run template and brief now say the verified F5
-bundle and record are required. The branch awaits peer review; Linux scorer checks, D58's run-session
-T4 check, reviewed invocation, Iheb's API hand-off and all-four review remain open.
+**Stage 13 D48 gate (Entries 251–252; verified in Entry 254):** the selected set is
+`bundle-v1 + bundle-v2 + baseline-v1`. The runner refuses v1-only configuration, and the run
+template and brief require the verified F5 bundle and record. The guard merged in #197; the full
+dependency-inclusive Linux CI suite passed on PR #198. Remaining gates are D58's actual-session T4
+check, reviewed invocation/configuration, Iheb's API hand-off and all-four review.
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
@@ -10511,7 +10530,7 @@ val-B results. Donia's independent evidence review and assessment of Python
 3.13.18 versus the documented 3.13.15 remain pending; D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
-**Stage 13 preparation brief (Entries 225, 238, 250–251):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). Commit `44ddf80` closes the post-cutoff v1-only runner gap and is awaiting review. The local Windows run passed `tests/evaluation/test_external_run.py` (29 passed); two CNN log-Mel scorer tests are still blocked by Application Control on `soxr_ext` and need a permitted Linux run. The Stage 13 run remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's F5 hand-off completed, and all-four review obtained. No official run or claim was performed.
+**Stage 13 preparation brief (Entries 225, 238, 250–251, 254):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Entry 254), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's API hand-off completed, and all-four review obtained. No official run or claim was performed.
 
 **Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
 verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
