@@ -36,7 +36,7 @@ class AnalysisResponse(_Strict):
 class PolicyProvenance(_Strict):
     """Copied from the verified RiskPolicy and bundle manifest of the response's policy_version (ADR 0016)."""
     threshold: float = Field(ge=0.0, le=1.0)
-    half_width: float = Field(ge=0.0)
+    half_width: float = Field(ge=0.0, le=1.0)
     target_deferral: float = Field(ge=0.0, le=1.0)
     deferral_on_fit: float = Field(ge=0.0, le=1.0)
     n_spoof_fit: int = Field(gt=0)

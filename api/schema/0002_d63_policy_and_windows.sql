@@ -16,7 +16,8 @@
 ALTER TABLE analysis_record
     ADD COLUMN spoof_probability      DOUBLE PRECISION CHECK (spoof_probability BETWEEN 0 AND 1),
     ADD COLUMN threshold              DOUBLE PRECISION CHECK (threshold BETWEEN 0 AND 1),
-    ADD COLUMN half_width             DOUBLE PRECISION CHECK (half_width >= 0),
+    -- BETWEEN rejects NaN and +/-Infinity (PostgreSQL orders NaN above every number, so >= 0 accepted them); 1 is the fitter's domain (src/tuning/risk_fit.py:29).
+    ADD COLUMN half_width             DOUBLE PRECISION CHECK (half_width BETWEEN 0 AND 1),
     ADD COLUMN target_deferral        DOUBLE PRECISION CHECK (target_deferral BETWEEN 0 AND 1),
     ADD COLUMN deferral_on_fit        DOUBLE PRECISION CHECK (deferral_on_fit BETWEEN 0 AND 1),
     ADD COLUMN n_spoof_fit            INTEGER          CHECK (n_spoof_fit > 0),

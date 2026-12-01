@@ -155,3 +155,18 @@ def test_history_and_stats_do_not_load_windows_but_the_detail_does(repo):
     assert figures.awaiting_recent == [(summary, None)]
     assert repo.get_stored(REAL.request_id) == (uncertain, None)
     assert repo.get(REAL.request_id).windows_json == WINDOWS
+
+
+@pytest.mark.parametrize("half_width", [float("nan"), float("inf"), 1.5], ids=["nan", "inf", "1.5"])
+def test_half_width_outside_0_1_is_rejected_by_the_database(repo, half_width):
+    # BETWEEN 0 AND 1: PostgreSQL orders NaN above every number, so a ">= 0" CHECK would have taken NaN and +inf.
+    with pytest.raises(IntegrityViolation, match="CheckViolation"):
+        repo.add(dataclasses.replace(REAL, half_width=half_width))
+    assert repo.count() == 0
+
+
+@pytest.mark.parametrize("half_width", [0.0, 1.0])
+def test_half_width_bounds_0_and_1_are_stored(repo, half_width):
+    record = dataclasses.replace(REAL, half_width=half_width)
+    repo.add(record)
+    assert repo.get(record.request_id).half_width == half_width

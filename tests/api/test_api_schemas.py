@@ -86,3 +86,14 @@ def test_note_has_text_updated_at_and_a_nullable_updated_by():
     assert Note(text="ok", updated_at="2026-10-30T09:20:11Z", updated_by=None).updated_by is None
     with pytest.raises(ValidationError):  # always present, null for notes saved before sign-in (§4.6)
         Note(text="ok", updated_at="2026-10-30T09:20:11Z")
+
+
+@pytest.mark.parametrize("half_width", [float("inf"), float("nan"), 1.5, -0.1])
+def test_policy_provenance_half_width_is_in_0_1(half_width):
+    from api.schemas import PolicyProvenance
+
+    fields = {"threshold": 0.633, "half_width": 0.364, "target_deferral": 0.1, "deferral_on_fit": 0.0993,
+              "n_spoof_fit": 100, "n_bonafide_fit": 120, "model_version": "m", "bundle_manifest_sha256": "a" * 64}
+    assert PolicyProvenance(**{**fields, "half_width": 1.0}).half_width == 1.0
+    with pytest.raises(ValidationError):
+        PolicyProvenance(**{**fields, "half_width": half_width})
