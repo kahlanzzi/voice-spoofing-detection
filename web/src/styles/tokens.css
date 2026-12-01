@@ -1,27 +1,23 @@
-/* Design tokens (Stage 18 PR 1b). The only file with raw values (HANDOFF.md line 93).
-   Sources: H = docs/design/HANDOFF.md §4 (lines 100-114, 120-126), copied exactly; 4 values
-   changed for WCAG 1.4.11 (non-text 3:1), Entry 131, are marked where they are set.
-   P = docs/design/analyst-console-prototype.html (lines 14-69), for tokens HANDOFF names without a
-   value ("see prototype", line 113; --elev-*, --r-pill, lines 123-124) or does not list. Each P token
-   is cited at its first (light) definition; the dark values are prototype lines 42-68.
-   Theme selectors match web/src/theme.ts and P lines 42, 55, 69. */
+/* D67 Enterprise B1 tokens. The light/dark shell palette and Public Sans come from
+   docs/design/voicecheck-enterprise-d67.html; existing semantic verdict and system
+   tokens remain until their screen owners port those components. Raw colours live here
+   so component styles can use named tokens. Theme selectors match web/src/theme.ts. */
 :root {
-  /* Neutral surfaces and text: H 100-104 */
-  --bg: #F2F4F8; --surface: #FFFFFF; --surface-2: #F7F9FC; --line: #DAE0E8;
-  --line-strong: #7C8FA6; /* H 103 #B4BFCC; changed for WCAG 1.4.11, Entry 131 */
-  --ink: #132033; --ink-2: #364457; --muted: #576476;
-  /* Navigation rail: H 109 */
-  --nav: #13233A; --nav-2: #1C3050; --nav-ink: #E2E9F2; --nav-indicator: #8FB0FF;
-  --nav-ink-strong: #FFFFFF; /* P 19 */
-  --nav-muted: #A3B2C6; /* P 19 */
-  --nav-line: #2A3F5F; /* P 19 */
-  /* Rail status line marks, Ready / Ready with a notice / Unavailable (Stage 18 PR 7): P 143's literal values, the
-     same in both themes as there. Tokens because HANDOFF line 93 allows raw values here only. */
-  --nav-ok: #3DBB6F; --nav-warn: #E3A32C; --nav-err: #F0857A; /* P 143 */
-  /* Actions and focus: H 105-108 */
-  --accent: #1F49B6; --accent-hover: #193C97; --accent-active: #132E75; --accent-soft: #E7EDFB;
-  --link: #1F49B6; --focus: #1F49B6;
-  --danger: #A8231A; --danger-soft: #FBEAE8;
+  /* Neutral surfaces and text */
+  --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F8FAFC; --line: #E2E8F0;
+  --line-strong: #64748B;
+  --ink: #0F172A; --ink-2: #334155; --muted: #64748B;
+  /* Navigation rail */
+  --nav: #FFFFFF; --nav-2: #EEF2FF; --nav-ink: #334155; --nav-indicator: #4F46E5;
+  --nav-ink-strong: #0F172A;
+  --nav-muted: #475569;
+  --nav-line: #64748B;
+  /* Rail status marks */
+  --nav-ok: #15803D; --nav-warn: #B45309; --nav-err: #B91C1C;
+  /* Actions and focus */
+  --accent: #4F46E5; --accent-hover: #4338CA; --accent-active: #3730A3; --accent-soft: #EEF2FF;
+  --link: #4338CA; --focus: #4F46E5;
+  --danger: #B91C1C; --danger-soft: #FEF2F2;
   --accent-ink: #FFFFFF; /* P 21 */
   /* Verdicts: surface, text, mark: H 110-112 */
   --syn-bg: #FBE9E4; --syn-fg: #872A13; --syn-mark: #B23A1C;
@@ -39,7 +35,7 @@
   --elev-1: 0 1px 2px rgba(19,32,51,.06); /* P 31 */
   --elev-2: 0 1px 2px rgba(19,32,51,.05), 0 8px 24px rgba(19,32,51,.10); /* P 31 */
   /* Type: H 120-121 (fallback stacks P 33-34) */
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --fs-xs: 12px; --fs-sm: 13px; --fs-base: 15px; --fs-md: 17px; --fs-lg: 20px; --fs-xl: 26px; --fs-2xl: 28px;
   --fs-verdict-sm: 23px; /* the verdict title at 640 px and below: H 86, P 418 */
@@ -52,29 +48,26 @@
   /* Radii: H 123 */
   --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
   --r-pill: 999px; /* P 38 */
-  /* Sizes: H 125 (--rail-w 232 below 1281 px, see media query) */
-  --target: 44px; --rail-w: 248px; --content-max: 1120px;
+  /* Shell sizes */
+  --target: 44px; --rail-w: 232px; --content-max: 1480px;
   /* Motion: H 126 (off under prefers-reduced-motion: base.css). Drawer 180 ms waits for the Drawer PR. */
   --dur: 150ms; --ease: ease-out;
 }
-
-/* H 83-84 (1101-1280 px: rail 232) and P 400 */
-@media (max-width: 1280px) { :root { --rail-w: 232px; } }
 
 /* B4: text inputs 16 px on phones only. 640 px = the phone row of H §3 (line 86) and P 415. */
 @media (max-width: 640px) { :root { --fs-input: 16px; } }
 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0D1522; --surface: #142033; --surface-2: #19283E; --line: #283A54;
-  --line-strong: #52729F; /* H 103 #3A5070; changed for WCAG 1.4.11, Entry 131 */
-  --ink: #E5ECF5; --ink-2: #C3CEDC; --muted: #9AA9BC;
-  --nav: #0A111C; --nav-2: #162741; --nav-ink: #E2E9F2; --nav-indicator: #8FB0FF;
-  --nav-ink-strong: #FFFFFF; --nav-muted: #94A5BB; --nav-line: #22344F;
-  --nav-ok: #3DBB6F; --nav-warn: #E3A32C; --nav-err: #F0857A;
-  --accent: #3460D6; --accent-hover: #2A50BE; --accent-active: #21409A; --accent-soft: #1A2B4D;
-  --link: #9DB6FF; --focus: #9DB6FF;
-  --danger: #F2958B; --danger-soft: #3A1714;
-  --accent-ink: #FFFFFF;
+  --bg: #0B1120; --surface: #0F172A; --surface-2: #172033; --line: #293548;
+  --line-strong: #94A3B8;
+  --ink: #F1F5F9; --ink-2: #CBD5E1; --muted: #94A3B8;
+  --nav: #0F172A; --nav-2: #242C50; --nav-ink: #F1F5F9; --nav-indicator: #A5B4FC;
+  --nav-ink-strong: #FFFFFF; --nav-muted: #CBD5E1; --nav-line: #94A3B8;
+  --nav-ok: #86EFAC; --nav-warn: #FCD34D; --nav-err: #FCA5A5;
+  --accent: #A5B4FC; --accent-hover: #C7D2FE; --accent-active: #818CF8; --accent-soft: #242C50;
+  --link: #A5B4FC; --focus: #A5B4FC;
+  --danger: #FCA5A5; --danger-soft: #3B1E27;
+  --accent-ink: #0B1120;
   --syn-bg: #3A1A12; --syn-fg: #F5BBA8; --syn-mark: #E0674A;
   --unc-bg: #382A0D; --unc-fg: #F3D08A; --unc-mark: #E3A32C;
   --auth-bg: #0F2D39; --auth-fg: #98D5EA; --auth-mark: #3BAFD3;
@@ -89,16 +82,16 @@
 
 /* Same values as the block above (tokens.test.ts checks they stay identical). */
 :root[data-theme="dark"] {
-  --bg: #0D1522; --surface: #142033; --surface-2: #19283E; --line: #283A54;
-  --line-strong: #52729F; /* H 103 #3A5070; changed for WCAG 1.4.11, Entry 131 */
-  --ink: #E5ECF5; --ink-2: #C3CEDC; --muted: #9AA9BC;
-  --nav: #0A111C; --nav-2: #162741; --nav-ink: #E2E9F2; --nav-indicator: #8FB0FF;
-  --nav-ink-strong: #FFFFFF; --nav-muted: #94A5BB; --nav-line: #22344F;
-  --nav-ok: #3DBB6F; --nav-warn: #E3A32C; --nav-err: #F0857A;
-  --accent: #3460D6; --accent-hover: #2A50BE; --accent-active: #21409A; --accent-soft: #1A2B4D;
-  --link: #9DB6FF; --focus: #9DB6FF;
-  --danger: #F2958B; --danger-soft: #3A1714;
-  --accent-ink: #FFFFFF;
+  --bg: #0B1120; --surface: #0F172A; --surface-2: #172033; --line: #293548;
+  --line-strong: #94A3B8;
+  --ink: #F1F5F9; --ink-2: #CBD5E1; --muted: #94A3B8;
+  --nav: #0F172A; --nav-2: #242C50; --nav-ink: #F1F5F9; --nav-indicator: #A5B4FC;
+  --nav-ink-strong: #FFFFFF; --nav-muted: #CBD5E1; --nav-line: #94A3B8;
+  --nav-ok: #86EFAC; --nav-warn: #FCD34D; --nav-err: #FCA5A5;
+  --accent: #A5B4FC; --accent-hover: #C7D2FE; --accent-active: #818CF8; --accent-soft: #242C50;
+  --link: #A5B4FC; --focus: #A5B4FC;
+  --danger: #FCA5A5; --danger-soft: #3B1E27;
+  --accent-ink: #0B1120;
   --syn-bg: #3A1A12; --syn-fg: #F5BBA8; --syn-mark: #E0674A;
   --unc-bg: #382A0D; --unc-fg: #F3D08A; --unc-mark: #E3A32C;
   --auth-bg: #0F2D39; --auth-fg: #98D5EA; --auth-mark: #3BAFD3;
