@@ -21,7 +21,10 @@
 .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
 .btn-danger:hover:not([disabled]) { background: var(--danger-soft); }
 .btn-sm { min-height: 36px; padding: 0 var(--sp-3); font-size: var(--fs-sm); }
-.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn[disabled] {
+  background: var(--surface-2); color: var(--ink-2); border-color: var(--line-strong);
+  cursor: not-allowed;
+}
 .btn-link {
   display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 36px; padding: 0 2px; background: none;
   border: none; color: var(--link); cursor: pointer; font-weight: 600; text-decoration: underline;

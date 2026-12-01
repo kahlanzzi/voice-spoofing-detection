@@ -21,6 +21,7 @@ it('scans every source file on disk', async () => {
     readdirSync(path: string, options: { recursive: true }): string[]
   }
   const onDisk = readdirSync('src', { recursive: true })
+    .map((path) => path.replaceAll('\\', '/'))
     .filter((path) => /\.(ts|tsx|css)$/.test(path) && !/\.test\.tsx?$/.test(path) && path !== 'styles/tokens.css')
     .map((path) => `/src/${path}`)
   expect(Object.keys(files).sort()).toEqual(onDisk.sort())

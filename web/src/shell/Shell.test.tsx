@@ -96,7 +96,8 @@ function renderAt(path: string) {
 
 const rail = () => screen.getByRole('complementary', { name: 'Main menu' })
 const nav = () => within(rail()).getByRole('navigation', { name: 'Pages' })
-const menu = () => screen.getByRole('button', { name: 'Menu', hidden: true })
+const menu = () => document.querySelector<HTMLButtonElement>('header.topbar button.menu')!
+const newAnalysisButtons = () => [...document.querySelectorAll<HTMLButtonElement>('button[aria-label="New analysis"]')]
 const main = () => screen.getByRole('main')
 
 describe('layout and landmarks', () => {
@@ -109,13 +110,13 @@ describe('layout and landmarks', () => {
     expect(document.querySelector('header.topbar')?.contains(menu())).toBe(true)
   })
 
-  it('the rail: brand, New analysis, then Analyze, History, Overview, System status (HANDOFF line 40)', () => {
+  it('the Enterprise rail keeps the existing routes and New analysis action', () => {
     renderAt('/analyze')
-    expect(within(rail()).getByText('Voice Check')).toBeTruthy()
+    expect(within(rail()).getByText('VoiceCheck')).toBeTruthy()
     expect(within(rail()).getByRole('button', { name: 'New analysis' })).toBeTruthy()
     const links = within(nav()).getAllByRole('link')
-    expect(links.map((link) => link.textContent)).toEqual(['Analyze', 'History', 'Overview', 'System status'])
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/analyze', '/history', '/overview', '/status'])
+    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Analyze', 'History', 'System status'])
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/overview', '/analyze', '/history', '/status'])
   })
 
   it('the rail foot holds the analyst, the theme and Sign out (PR 6b; the status line is PR 7)', () => {
@@ -170,7 +171,7 @@ describe('skip link and keyboard order', () => {
       order.push(active instanceof HTMLSelectElement ? `select ${active.id}` : (active?.textContent ?? null))
     }
     expect(order).toEqual([
-      'Skip to main content', 'New analysis', 'Analyze', 'History', 'Overview', 'System status',
+      'Skip to main content', 'New analysis', 'Overview', 'Analyze', 'History', 'System status',
       'Service status: Ready for analysis (mock)', 'select rail-theme', 'Sign out',
     ])
   })
@@ -179,7 +180,7 @@ describe('skip link and keyboard order', () => {
 describe('New analysis', () => {
   it.each([0, 1])('button %i (top bar, rail) goes to /analyze', async (index) => {
     const router = renderAt('/history')
-    const buttons = screen.getAllByRole('button', { name: 'New analysis', hidden: true })
+    const buttons = newAnalysisButtons()
     expect(buttons).toHaveLength(2)
     await userEvent.click(buttons[index]!)
     expect(router.state.location.pathname).toBe('/analyze')
@@ -194,7 +195,7 @@ describe('New analysis', () => {
   it.each([0, 1])('button %i clears the File draft from another page', async (index) => {
     renderAt('/history')
     setFileDraft(FILE)
-    await userEvent.click(screen.getAllByRole('button', { name: 'New analysis', hidden: true })[index]!)
+    await userEvent.click(newAnalysisButtons()[index]!)
     expect(getFileDraft()).toBeNull()
   })
 
@@ -367,7 +368,7 @@ describe('the drawer (≤ 860 px)', () => {
     await userEvent.click(menu())
     expect(menu().getAttribute('aria-expanded')).toBe('true')
     expect(rail().classList.contains('open')).toBe(true)
-    expect(document.activeElement).toBe(within(nav()).getByRole('link', { name: 'Analyze' }))
+    expect(document.activeElement).toBe(within(nav()).getByRole('link', { name: 'Overview' }))
     expect(main().hasAttribute('inert')).toBe(true)
     expect(document.querySelector('header.topbar')?.hasAttribute('inert')).toBe(true)
     expect(document.querySelector('.scrim')).not.toBeNull()
@@ -420,7 +421,7 @@ describe('the drawer (≤ 860 px)', () => {
   it('without matchMedia the wide layout is assumed', async () => {
     window.matchMedia = undefined as unknown as typeof window.matchMedia
     renderNarrow('/history')
-    await userEvent.click(menu())
+    expect(document.querySelector('header.topbar')?.classList.contains('mobile')).toBe(false)
     expect(main().hasAttribute('inert')).toBe(false)
   })
 })

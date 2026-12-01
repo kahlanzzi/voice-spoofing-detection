@@ -1,9 +1,6 @@
-/* App shell (Stage 18 PR 6a). Tokens only; from the prototype (docs/design/analyst-console-prototype.html): skip
-   link 92-93, shell and rail 125-153, ≤ 860 px drawer and top bar 403-414, ≤ 640 px h1 417. Changes: min-height
-   100dvh (the prototype's -40px is its own banner, line 126); every shell target is at least --target (44 px) at
-   every width (HANDOFF lines 86 and 245); the prototype's 16 / 14 / 22 px text uses the nearest tokens (as in
-   Entry 134). Layout sizes with no token (36 px brand mark, 48 px New analysis, 288 px / 86vw drawer, z-index
-   24-60) are the prototype's. .btn and .btn-primary come from components/Button.css (PR 8a). */
+/* D67 Enterprise shell on the existing guarded routes. The left rail is 232 px at
+   desktop widths; at 860 px and below, the existing accessible drawer takes over.
+   Colours and type come from tokens.css, with 44 px targets throughout the shell. */
 
 .skip {
   position: absolute; left: var(--sp-2); top: -100px; z-index: 60; background: var(--surface); color: var(--link);
@@ -15,11 +12,12 @@
 .shell { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
 .rail {
   background: var(--nav); color: var(--nav-ink); padding: var(--sp-5) var(--sp-3);
+  border-right: 1px solid var(--line);
   display: flex; flex-direction: column; gap: var(--sp-5);
 }
 .brand { display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-2); }
 .brand-mark {
-  width: 36px; height: 36px; border-radius: var(--r-md); background: var(--nav-ink); color: var(--nav);
+  width: 36px; height: 36px; border-radius: var(--r-md); background: var(--accent); color: var(--accent-ink);
   display: grid; place-items: center; flex: none;
 }
 .rail .brand-name { font-weight: 700; font-size: var(--fs-md); color: var(--nav-ink-strong); }
@@ -70,7 +68,16 @@
 .rail .btn-out:hover:not([disabled]) { background: var(--nav-2); }
 .rail .btn-out[disabled] { opacity: .5; cursor: not-allowed; }
 .rail-foot .banner-err { margin: 0; }
-.topbar { display: none; }
+.workspace { min-width: 0; }
+.topbar {
+  display: flex; align-items: center; min-height: 67px; padding: 0 var(--sp-6);
+  background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink);
+}
+.breadcrumb { display: flex; align-items: center; gap: var(--sp-3); color: var(--muted); font-size: var(--fs-sm); }
+.breadcrumb strong { color: var(--ink); font-weight: 600; }
+.topbar .menu, .topbar .btn { display: none; }
+.topbar.mobile .menu, .topbar.mobile .btn { display: inline-flex; }
+.topbar.mobile .breadcrumb { display: none; }
 
 .main {
   min-width: 0; padding-block: var(--sp-6) var(--sp-8);
@@ -93,16 +100,16 @@
   .rail.open { transform: none; visibility: visible; box-shadow: var(--elev-2); }
   .scrim { position: fixed; inset: 0; z-index: 24; background: var(--scrim); }
   .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
-    background: var(--nav); color: var(--nav-ink); padding-block: var(--sp-2);
+    justify-content: space-between; gap: var(--sp-3); padding-block: var(--sp-2);
     padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px));
   }
+  .topbar .breadcrumb { display: none; }
   .topbar .menu {
     min-height: var(--target); padding: 0 var(--sp-3); border-radius: var(--r-sm); background: transparent;
     border: 1px solid var(--nav-line); color: var(--nav-ink); cursor: pointer; display: inline-flex; gap: var(--sp-2);
     align-items: center;
   }
-  .topbar .btn { padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+  .topbar .btn { display: inline-flex; padding: 0 var(--sp-3); font-size: var(--fs-sm); }
   .main { padding-block: var(--sp-5) var(--sp-7); }
   .wrap { padding-inline: 0; }
 }

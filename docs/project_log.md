@@ -9572,6 +9572,36 @@ pointers and synchronized PDF are reviewed.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer re-hashes the committed files against the README
   table; a reviewer merges (Execution Plan v3.0 risk table). Then notebook 09 (dry run) at the merge
   commit.
+---
+
+### Entry 246 — D67 Enterprise B1 shell preparation (2026-12-01)
+
+- **Owner:** Malak Ben Salem. **Scope [verified from diff]:** `web/` shell, shared button,
+  design tokens, self-hosted fonts and focused tests only. PR #182 (HANDOFF-v3) is merged in `main` before this
+  branch. No API, model, dataset or decision-policy behavior is changed.
+- **Work [verified locally]:** the existing guarded routes use a 232 px desktop rail, an Enterprise
+  breadcrumb and the existing mobile drawer. Navigation puts Overview first and preserves
+  Analyze, History and System status. The light/dark palette uses named tokens; the app serves
+  Public Sans 400/600 and IBM Plex Mono 400/600 from its own origin. The four built font files
+  equal the approved preview copies. Disabled buttons retain readable text in both themes.
+  The skip link, menu semantics, focus management and New analysis action stay in the existing shell.
+- **Checks [verified locally]:** `vitest run --maxWorkers=2 --testTimeout=15000`: 44 files,
+  **1394 passed**. `npm run typecheck`, `npm run lint` and `npm run build` exited 0. Token and
+  color tests passed; the build emitted all four font assets. These runs used local Node 24.21.0,
+  while `web/package.json` requires Node 26.13.0; CI on the pinned version remains the gate.
+  In a disposable Python 3.13 Linux container with the pinned CPU torch, the repository-wide
+  `pytest -q` completed: `2404 passed, 382 skipped, 6 warnings in 595.49s` (381 database tests
+  skipped because no PostgreSQL test server was attached; one other test skipped). The separate
+  D20 governance test reported `4 passed in 3.93s`.
+  A headless Chrome check of the built app at 1440, 1024 and 390 CSS px found no horizontal page
+  scroll; axe found zero WCAG 2.0/2.1 A/AA and 2.2 AA violations in light and dark, and zero in
+  the open 390 px drawer. The 390 px Menu target measured 91 × 44 px.
+- **Open [to verify]:** CI with PostgreSQL and pinned Node 26.13.0, plus human review of this B1
+  branch. The corrected Result preview's 390 px decision board was inspected separately; this
+  branch does not implement the Phase 1 or Phase 2 screens.
+- **AI assistance:** Codex prepared the shell changes, checked the local tests and drafted this
+  record; Malak and the team must review the diff and UI before acceptance.
+- **Gate:** WAITING FOR REVIEW after CI checks.
 
 ---
 
@@ -10082,7 +10112,9 @@ pointers and synchronized PDF are reviewed.
 - [x] Approve D65 (Donia, Malak, Khalil) and add its approval commit (Entry 191). Approved; recorded in Entry 193.
 - [ ] Overview (S9): summary endpoint and charts (uncertain rate vs 10% target, version-change markers); check whether p and clip duration are stored (D65, Entry 191).
 - [ ] D55 build B3 shows real `p` and per-window values once the D63 fields ship. Until then, show "Score not available" (HANDOFF-v2 §5.9; Entries 191, 195).
-- [ ] D55 build B1: decide the `--line` border on `.quiet` buttons and window cells (1.23 / 1.32 on `--surface`; HANDOFF-v2 §3; Entry 191).
+- [ ] D55 build B1: review the Enterprise shell branch and its CI; built shell 390 px layout and
+  light/dark accessibility scans passed locally (Entry 246). The old `--line` border issue on `.quiet` buttons and window
+  cells still needs a built-screen check (Entry 191).
 - [ ] NFR-10: Linux fresh-clone flow passed (Entry 148). Malak's Windows fresh clone reached healthy
   containers, `{"ok":true}` and account creation (Entry 149); record browser sign-in, upload, result
   and History to complete the Windows test. macOS remains untested.
@@ -10119,7 +10151,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 245)
+## Current status — updated 2026-12-01 (through Entry 246)
 
 **Track V V4 risk-v2 (Entry 245):** notebook 10 ran Tue 1 Dec at `6b33f51` (Khalil's account, T4
 2026.10): 2,764 tests with 0 skips, M reproduced exactly, policy `acd9ed07…cf908` fitted on val-B
@@ -10143,10 +10175,13 @@ D71 (proposed) rewritten for Khalil's PC in fixed windows; Funnel test passed 30
 `docs/audit_evidence/v2_search/`. Next: notebook 10 (risk-v2) at this PR's merge commit, then
 notebook 09, then F5 by Fri 4 Dec 23:59 (D48 (4)).
 
-**D67 Enterprise handoff (Entry 239):** the corrected preview merged in #179. HANDOFF-v3 now
-specifies B1 + shell, the phased screen split and API boundaries. It is documentation for review,
-not a shipped UI. True 390 px and accessibility review, Khalil's review of the merged L1
-contract in `docs/api_design.md` §4.9, and D63 implementation are still open.
+**D67 Enterprise handoff and shell (Entries 239, 246):** the corrected preview merged in #179;
+HANDOFF-v3 merged in #182. Malak's B1 shell branch prepares tokens, self-hosted fonts, rail,
+breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout and
+light/dark axe checks passed. The local Python suite completed with 382 environment-related
+skips; it remains unaccepted until human review and CI. Phase 1 and Phase 2 screens are still
+separate work; Khalil's L1 contract review and
+D63 implementation remain open.
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records

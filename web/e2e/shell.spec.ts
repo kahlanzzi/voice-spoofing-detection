@@ -82,7 +82,7 @@ test('390 px: top bar, drawer with focus in, inert page, Escape back to Menu, ax
   await menu.click()
   await expect(menu).toHaveAttribute('aria-expanded', 'true')
   await expect(rail(page)).toBeVisible()
-  await expect(rail(page).getByRole('link', { name: 'Analyze' })).toBeFocused()
+  await expect(rail(page).getByRole('link', { name: 'Overview' })).toBeFocused()
   await expect(page.locator('main')).toHaveAttribute('inert', '')
   await expectNoAxeViolations(page, 'shell at 390 px, drawer open')
 

@@ -17,23 +17,26 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import Button from '../components/Button'
 import Icon, { type IconName } from '../components/Icon'
 import { checkStatus } from '../status/status'
+import { useAnalysis } from '../upload/useAnalysis'
 import { loadLimits } from '../upload/limits'
+import { pageName } from './pageNames'
 import RailFoot from './RailFoot'
 import './Shell.css'
 import { useNarrow } from './useNarrow'
 import { useNewAnalysis } from './useNewAnalysis'
 
 const NAV: readonly { to: string; label: string; icon: IconName }[] = [
+  { to: '/overview', label: 'Overview', icon: 'grid' },
   { to: '/analyze', label: 'Analyze', icon: 'upload' },
   { to: '/history', label: 'History', icon: 'history' },
-  { to: '/overview', label: 'Overview', icon: 'grid' },
   { to: '/status', label: 'System status', icon: 'server' },
 ]
 
 type FocusTarget = 'drawer' | 'menu'
 
 export default function Shell() {
-  const { key } = useLocation()
+  const { key, pathname } = useLocation()
+  const showsResult = useAnalysis().status === 'result'
   const startNewAnalysis = useNewAnalysis()
   const narrow = useNarrow()
   const [openAt, setOpenAt] = useState<string | null>(null)
@@ -91,7 +94,7 @@ export default function Shell() {
   }
 
   const newAnalysis = (
-    <Button variant="primary" icon={<Icon name="plus" size={18} />} onClick={startNewAnalysis}>
+    <Button variant="primary" aria-label="New analysis" icon={<Icon name="plus" size={18} />} onClick={startNewAnalysis}>
       New analysis
     </Button>
   )
@@ -101,20 +104,6 @@ export default function Shell() {
       <a className="skip" href="#main" onClick={skip}>
         Skip to main content
       </a>
-      <header className="topbar" inert={open}>
-        <button
-          type="button"
-          className="menu"
-          ref={menuRef}
-          aria-expanded={open}
-          aria-controls="rail"
-          onClick={toggle}
-        >
-          <Icon name="menu" />
-          Menu
-        </button>
-        {newAnalysis}
-      </header>
       {open && <div className="scrim" onClick={close} />}
       <div className="shell">
         <aside className={open ? 'rail open' : 'rail'} id="rail" aria-label="Main menu" ref={railRef}>
@@ -123,7 +112,7 @@ export default function Shell() {
               <Icon name="wave" size={20} />
             </div>
             <div>
-              <div className="brand-name">Voice Check</div>
+              <div className="brand-name">VoiceCheck</div>
               <div className="brand-sub">Analyst console</div>
             </div>
           </div>
@@ -142,11 +131,33 @@ export default function Shell() {
           </nav>
           <RailFoot />
         </aside>
-        <main className="main" id="main" ref={mainRef} inert={open}>
-          <div className="wrap">
-            <Outlet />
-          </div>
-        </main>
+        <div className="workspace">
+          <header className={narrow ? 'topbar mobile' : 'topbar'} inert={open}>
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <span>Workspace</span>
+              <span aria-hidden="true">/</span>
+              <strong>{pageName(pathname, showsResult)}</strong>
+            </nav>
+            <button
+              type="button"
+              className="menu"
+              aria-label="Menu"
+              ref={menuRef}
+              aria-expanded={open}
+              aria-controls="rail"
+              onClick={toggle}
+            >
+              <Icon name="menu" />
+              Menu
+            </button>
+            {newAnalysis}
+          </header>
+          <main className="main" id="main" ref={mainRef} inert={open}>
+            <div className="wrap">
+              <Outlet />
+            </div>
+          </main>
+        </div>
       </div>
     </>
   )
