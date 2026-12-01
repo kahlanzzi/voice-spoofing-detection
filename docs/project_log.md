@@ -9954,14 +9954,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 255 — D63 in the API: windowed analysis, calibrated probability, 422 no_speech, schema 0002 (2026-12-01)
+### Entry 256 — D63 in the API: windowed analysis, calibrated probability, 422 no_speech, schema 0002 (2026-12-01)
 
 - **Owner:** Iheb Zemzemi (Part E). **Scope [doc]:** D63 ([ADR 0016](decisions/0016-calibrated-spoof-probability.md)),
   D5, D17, D34; SRS v4.1 FR-06, FR-09, NFR-16. Uploads only: the live `/api/live` envelope (L1) and the
   web app's `no_speech` screen are not in this PR. No dataset, FoR test, DEEP-VOICE or W&B access.
   **Branch:** `feat/stage17-d63-api` from `main` `b52f292`. Entry number provisional: numbers are taken at
   merge (`docs/reference/Execution_Plan_v3.0.md:141`); written as Entry 250, renumbered to 255 after
-  merging `main` `ef2cc87` (`4e13177`), which already holds Entries 250–254.
+  merging `main` `ef2cc87` (`4e13177`), which already holds Entries 250–254, then to 256 after merging
+  `main` `9fb3194` (`1344242`), which holds Entry 255.
 - **Commits:**
   - `c821618` feat(preprocessing): `src/preprocessing/windows.py` (complete 2 s windows, short tail
     dropped; D17 keep rule) and `src/risk/aggregate.py` (window labels and the file decision with
@@ -10149,13 +10150,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   update, synchronized regeneration and current-version pointers.
 - [x] Obtain all-four approval for revised D63/ADR 0016, including the D34 mean for uploads with one or two kept windows (PR #146, Entry 195).
 - [ ] D63 API implementation and its one migration (schema 0002): PR open, awaiting review
-  (`feat/stage17-d63-api`, Entry 255).
+  (`feat/stage17-d63-api`, Entry 256).
 - [ ] Web: handle `no_speech` as the 11th S5 error kind (D63; until then the app shows it as an
-  unexpected service error) (Entry 255).
+  unexpected service error) (Entry 256).
 - [ ] L1: the `/api/live` `window_update` envelope must carry the D63 fields (`docs/api_design.md` §5
-  "D63 live event") (Entry 255).
+  "D63 live event") (Entry 256).
 - [ ] ADR 0016 still has stale SRS v4.0 lines (`:12`, `:110-111`, `:122`); SRS v4.1 is current (Entry 206).
-  A docs follow-up, not an ADR decision change (Entry 255).
+  A docs follow-up, not an ADR decision change (Entry 256).
 - [x] SDD v2.0 Markdown/PDF pair and version index merged in PR #122 (Entry 165).
 - [ ] Iheb confirms the SDD v2.0 owner review and all four reviewers explicitly accept the D51 extension-authentication design before extension implementation; PR #122 currently records Donia's approvals only.
 - [ ] Stage 13 runner (D35) and Stage 11 runner (PR #68) accept the v2 model set (D48 (3), (7)). Stage 11 part: V4b code done (`src/evaluation/stage11_v2_run.py`, Entry 190; merged, PR #142, incl. the `ALLOWED` access-rule change for Khalil).
@@ -10489,7 +10490,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217).
 - [ ] Pin librosa's transitive dependencies (numba, soxr and the others): today they match `vsd-p1` by resolution, not by pin; only `filelock` differs (Entry 217).
 - [ ] P4: test concurrency by script (a manual two-tab test did not produce overlapping uploads; no `/tmp` sample showed two at once) and measure the replacement worker under load (Entry 217).
-- [x] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file). Done: §7 describes schema 0002 in PostgreSQL; `migrate_sqlite` reads the schema-1 columns only (`a98d62c`, Entry 255).
+- [x] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file). Done: §7 describes schema 0002 in PostgreSQL; `migrate_sqlite` reads the schema-1 columns only (`a98d62c`, Entry 256).
 
 **Stage 18 web (Part E, Entries 127–137)**
 - [x] PR 1a: `web/` scaffold, theme storage, CI `web` job, pytest pin guards (merged in PR #88, `86cc77d`; Entry 127).
@@ -10596,13 +10597,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 255)
+## Current status — updated 2026-12-01 (through Entry 256)
 
 **P4 tools (Entry 255):** `tools/loadtest/` part 1 (preflight, U1–U7, host sampler, `export-purge`) written,
 38 tests; waiting for Iheb's review and his answers in the brief. Part 1 runs Mon 7 – Tue 8 Dec on the
 deployed bundle (F5 after the swap; else F4, P4 card).
 
-**D63 in the API (Entry 255):** PR #202 from `feat/stage17-d63-api` open, awaiting review. With the real bundle
+**D63 in the API (Entry 256):** PR #202 from `feat/stage17-d63-api` open, awaiting review. With the real bundle
 the API scores every complete 2 s window (D17, calibrated once per kept window, verdict on the unrounded
 mean), returns and stores `spoof_probability`, the policy values and windows, and answers `422 no_speech`
 when no window is kept, including recordings shorter than 2 s. Schema 0002 is forward-only (rollback in
@@ -10740,7 +10741,7 @@ No DEEP-VOICE audio was opened or scored, and no external-run claim was created 
 **Application status.** The default React Docker stack still displays mock analyzer results; the mock
 verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) serves the frozen F4
 bundle in the process pool, on a Compose project and store of its own (`docs/setup.md` "Real model stack
-(vsd-real)"); until the D63 PR merges (Entry 255), its verdict uses only the centre 2 s of the upload after
+(vsd-real)"); until the D63 PR merges (Entry 256), its verdict uses only the centre 2 s of the upload after
 its silent edges are trimmed.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
@@ -10802,7 +10803,7 @@ approval in PR #151 and is adopted as the current SRS in Entry 206; v4.0 remains
 Continue Stage 13 preparation only within the gates above.
 D63 has all four decision approvals (Entry 195). One or two kept upload windows use D34’s mean, and
 zero kept upload windows return `422 no_speech` without a stored analysis. Its API implementation and
-single migration are in review (Entry 255).
+single migration are in review (Entry 256).
 The D52 warm-up evidence is awaiting review (Entry 231); Stages 15–16 follow later in the plan.
 
 **What is next:**
@@ -10813,5 +10814,5 @@ The D52 warm-up evidence is awaiting review (Entry 231); Stages 15–16 follow l
    Stage 11 brief/teach-back.
 3. Coordinate D63 implementation with Iheb. D68 stays designed, not shipped (D69); HANDOFF-v3
    and the Execution Plan status update are already merged (#182 and #169).
-   Update: the D63 API PR #202 (`feat/stage17-d63-api`) is open, awaiting review (Entry 255).
+   Update: the D63 API PR #202 (`feat/stage17-d63-api`) is open, awaiting review (Entry 256).
 4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.
