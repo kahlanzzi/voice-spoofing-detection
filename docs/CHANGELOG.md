@@ -46,6 +46,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   every other deterministic NPZ writer keeps its existing byte format (Entry 211).
 
 ### Changed
+- Stage 13's run template and operator brief now explicitly require the verified F5 bundle and record, matching the selected D48 model-set guard (Entry 252).
 - D71 (proposed) rewritten for Khalil's PC in fixed windows; the 30 Nov Funnel test recorded in ADR 0020 (Entry 242).
 - Stage 13 approved-target sharing and fresh CPU Colab read-back passed; the brief distinguishes
   these from the still-open D58 T4 and run-authorization gates (Entry 236, PR #183; Entry 238).

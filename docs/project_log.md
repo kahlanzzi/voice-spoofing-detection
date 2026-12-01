@@ -9775,6 +9775,19 @@ pointers and synchronized PDF are reviewed.
   T4 check, the reviewed invocation/configuration, Iheb's F5 hand-off, and all-four review before
   any claim or external scoring. No external data was opened or scored, and no claim was created.
 
+### Entry 252 — Align Stage 13 run instructions with the frozen model set (2026-12-01)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** Stage 13, D48 (3)–(5), D66.
+- **Change:** the run-config comments, `prepare_guarded_run` docstring and Stage 13 brief now state
+  that this run requires the verified F5 bundle and record because F5 froze before the D48 cutoff.
+  The template keeps its path fields as placeholders; no local Drive path was added.
+- **Checks:** `pytest -q tests/evaluation/test_external_run.py` → `28 passed, 1 skipped`; the skip
+  is optional-dependency coverage. `git diff --check` passed.
+- **AI assistance:** Codex Desktop aligned the operator-facing text with the selected model-set
+  guard. Peer review remains required.
+- **Gate:** this documentation follow-up does not authorize a run. D58's actual-session T4 check,
+  two Linux-only scorer tests, reviewed invocation, Iheb's API hand-off and all-four review remain.
+
 ---
 
 ## Open items
@@ -10337,7 +10350,7 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 251)
+## Current status — updated 2026-12-01 (through Entry 252)
 
 **Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
 Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13
@@ -10345,6 +10358,11 @@ Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 veri
 `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`. Khalil still needs to send
 Donia the output; the local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's API
 hand-off and v2 Stage 11 closure remain.
+
+**Stage 13 D48 gate (Entries 251–252):** the selected set is `bundle-v1 + bundle-v2 + baseline-v1`.
+The runner refuses v1-only configuration, and the run template and brief now say the verified F5
+bundle and record are required. The branch awaits peer review; Linux scorer checks, D58's run-session
+T4 check, reviewed invocation, Iheb's API hand-off and all-four review remain open.
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
