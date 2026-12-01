@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- v2 Stage 11 official run on the FoR test split (run `2f296c29…`, model v2 set crnn seeds 0–2): registry byte copy (4 lines), `docs/audit_evidence/stage11_v2_run/` and `docs/results/stage11_v2_for_test.md` (byte copies of Drive, section 17 hashes); reported whatever the outcome, no hypothesis (Entry 248).
 - Production host, repo side (D70 (2), D71 (2), (3), (5)): GHCR publish job in CI (full-SHA tags, after `checks`, `web`, `e2e`), `release.yml` (tag `vX.Y.Z` → Environment `production`, retag only), `docker-compose.prod.yml` (GHCR images, no host port, Tailscale sidecar, named volumes only) and `deploy/tailscale/serve.json`; no SSH deploy yet (Entry 243).
 - Track V V4 risk-v2 evidence in `docs/audit_evidence/v2_risk/`: run, policy and diagnostics reports and the export manifest (byte copies of Drive, section 13 hashes); policy of `crnn` seed 1 fitted on val-B, Protocol §6 unchanged (validation only) (Entry 245).
 - The D67 Enterprise B1 shell prepares the 232 px rail, breadcrumb, responsive drawer and

@@ -1,0 +1,16 @@
+{
+  "features": {
+    "arrays": {
+      "log_mel": "ac6f1389f8c9fdaa130b1c08041d69374b1eb7554e5297d5dfc123cd32e43261"
+    },
+    "features_sha256": "47ce24a2249f5987b88796189b95806d1714661a1e6c19eefd95709019331a35",
+    "input": "logmel",
+    "n_clips": 2658
+  },
+  "v1_log_mel_comparison": {
+    "equal": true,
+    "v1_log_mel_sha256": "ac6f1389f8c9fdaa130b1c08041d69374b1eb7554e5297d5dfc123cd32e43261",
+    "v1_run_report_sha256": "cb2bfb9ec01e7b7a7868ff1eefa174c612dacf3232e87f419a3ad7e41db6099f",
+    "v2_log_mel_sha256": "ac6f1389f8c9fdaa130b1c08041d69374b1eb7554e5297d5dfc123cd32e43261"
+  }
+}

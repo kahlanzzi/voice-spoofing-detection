@@ -1,0 +1,251 @@
+{
+  "architecture": "crnn",
+  "bundle_seed": 1,
+  "claim_sha256": "e0cbeb7f44a3fd33e817c5848b11d807068d6b97858dcffba329ace4f61aba49",
+  "clip_scores": {
+    "files": {
+      "crnn-v2-seed0": {
+        "csv_sha256": "be368e88147ab33ba448cc9fd7cbdc83e5833cc966f71f15bc9670ea41a35b9c",
+        "n_rows": 2658,
+        "sidecar_sha256": "2bd4d187d303c4e424e9f70887f1be4c87d6014b2641b47a0c7588e611c878fe"
+      },
+      "crnn-v2-seed1": {
+        "csv_sha256": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+        "n_rows": 2658,
+        "sidecar_sha256": "8ac62128234ce837df821654f300083340061041ac74019f684725b0964bec43"
+      },
+      "crnn-v2-seed2": {
+        "csv_sha256": "d14553e8157d22b7dee848a980fe56728a9dab82009865e97738efea02696c17",
+        "n_rows": 2658,
+        "sidecar_sha256": "3ae6a0a948015c7657623f122e7f0dc05ae126539cc1641e13974cb493df9142"
+      }
+    },
+    "folder": "clip_scores"
+  },
+  "code_commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+  "counts": {
+    "label": {
+      "FAKE": 1338,
+      "REAL": 1320
+    },
+    "subgroup": {
+      "FAKE_mp3": 1139,
+      "FAKE_other": 199,
+      "REAL": 1320
+    }
+  },
+  "dataset": "for",
+  "environment_files": {
+    "environment.json": "4b88efc276eab5acf708b8072db04244cd2c8bf6732a20f7e02f77bc87c0f543",
+    "pip_freeze.txt": "518cb5edbe0c0cc745dda87caf740310310847fbcbf4ce58ea6a97189bf9b9ad"
+  },
+  "environment_same_as_claim": true,
+  "environment_score_sha256": "4b88efc276eab5acf708b8072db04244cd2c8bf6732a20f7e02f77bc87c0f543",
+  "evaluation_purpose": "stage11_test",
+  "features": {
+    "arrays": {
+      "log_mel": "ac6f1389f8c9fdaa130b1c08041d69374b1eb7554e5297d5dfc123cd32e43261"
+    },
+    "features_sha256": "47ce24a2249f5987b88796189b95806d1714661a1e6c19eefd95709019331a35",
+    "input": "logmel",
+    "n_clips": 2658
+  },
+  "features_json_sha256": "a2f6b63857e03f1559b1286e0429f97d5b856b0c882a732fe00738fc492319e8",
+  "input": "logmel",
+  "model_set": {
+    "crnn-v2-seed0": {
+      "artifact_sha256": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "role": "v2_other_seed"
+    },
+    "crnn-v2-seed1": {
+      "artifact_sha256": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "role": "v2_bundle_seed"
+    },
+    "crnn-v2-seed2": {
+      "artifact_sha256": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "role": "v2_other_seed"
+    }
+  },
+  "pre_scoring_checks": {
+    "batch_size": {
+      "actual": 256,
+      "expected": 256,
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.seed": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.selection_m": {
+      "actual": 0.01919945725915874,
+      "expected": 0.01919945725915874,
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "passed": true
+    },
+    "checkpoint.crnn_seed0.sha256": {
+      "actual": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "expected": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.seed": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.selection_m": {
+      "actual": 0.019995477159656255,
+      "expected": 0.019995477159656255,
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "passed": true
+    },
+    "checkpoint.crnn_seed1.sha256": {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.seed": {
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.selection_m": {
+      "actual": 0.02132066938037086,
+      "expected": 0.02132066938037086,
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "passed": true
+    },
+    "checkpoint.crnn_seed2.sha256": {
+      "actual": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "expected": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "passed": true
+    },
+    "code_commit": {
+      "actual": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+      "expected": "full 40-hex SHA",
+      "passed": true
+    },
+    "environment.python": {
+      "actual": "3.13",
+      "expected": "3.13",
+      "passed": true
+    },
+    "environment.torch": {
+      "actual": "2.11.0",
+      "expected": "2.11.0",
+      "passed": true
+    },
+    "f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "f2_manifest_sha256_approved": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "profile_config_sha256": {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "passed": true
+    },
+    "profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "reproduction.log_mel.val-A.builds_identical": {
+      "actual": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "expected": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "passed": true
+    },
+    "reproduction.log_mel.val-A.npz_sha256": {
+      "actual": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "expected": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "passed": true
+    },
+    "risk_policy.sha256": {
+      "actual": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "expected": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "passed": true
+    },
+    "v2_config_sha256": {
+      "actual": "5c946f15a46328f8f20a01d33b219fcf9d2f1106288263ccc608864948ceaa75",
+      "expected": "5c946f15a46328f8f20a01d33b219fcf9d2f1106288263ccc608864948ceaa75",
+      "passed": true
+    }
+  },
+  "run_id": "2f296c2913e547238046ab3b46482c93",
+  "schema_version": 1,
+  "scoring": {
+    "batch_size": 256,
+    "device": "cpu",
+    "passes": 2
+  },
+  "scoring_marker_sha256": "a446541c1694ad578a84beb8870cf89ca09497e819cb9fd6a917d89bc5be836f",
+  "split": "test",
+  "v1_log_mel_comparison": {
+    "equal": true,
+    "v1_log_mel_sha256": "ac6f1389f8c9fdaa130b1c08041d69374b1eb7554e5297d5dfc123cd32e43261",
+    "v1_run_report_sha256": "cb2bfb9ec01e7b7a7868ff1eefa174c612dacf3232e87f419a3ad7e41db6099f",
+    "v2_log_mel_sha256": "ac6f1389f8c9fdaa130b1c08041d69374b1eb7554e5297d5dfc123cd32e43261"
+  }
+}

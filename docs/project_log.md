@@ -9621,6 +9621,64 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 248 — Track V V4: v2 Stage 11 official run on the FoR test split (notebook 09) and its evidence (2026-12-01)
+
+- **Owner:** Donia Mabrouk (Track V lead), who ran notebook 09 (dry run and official run) on her own
+  free Colab T4, runtime 2026.10. `COMMIT = 534935fc4828cc1f16cdfdcd6c9fa5727e884623` (merge of #192;
+  holds `v2_search/` and `v2_risk/`). **Decisions:** D31 (test split once), D46 (2), (4), (5), (6), (8),
+  D48 (7), D57 (applied to the v2 set with no hypothesis, Protocol §7 addendum). No decision,
+  threshold, metric or protocol change. **Branch:** `docs/stageV4-stage11-v2-results`. Entry number
+  provisional: numbers are taken at merge (Execution Plan v3.0 §5.1).
+- **Registry rule [stated by Donia]:** Malak confirmed no Stage 14 official run between the
+  pre-check and the export; the Drive registry was the committed 2-line copy (`b0133fc8…`) at both
+  pre-checks.
+- **Dry run [verified from the notebook output]:** sections 2–12 as expected (HEAD `534935f`; Python
+  3.13.16, torch 2.11.0+cu130, T4; `require_versions` OK; crnn / seed 1 / `682c445a…`; FoR archive
+  `9bddb835…` observed; 2,787 tests, 0 failures, errors, skips; val-A log-Mel `4502eea2…` both builds,
+  val-B `2cff949d…`; 3 seed checkpoints, `val_b_scores.npz`, S; registry pre-check 2 lines;
+  `Rehearsal passed.`; dry-run manifest `created_utc` 13:28:58 UTC, `Drive verified after remount: 3
+  files`, `Dry run complete.`); section 13 stopped on its `assert MODE == 'official'` guard, as
+  designed. The `val-B.json` sidecar hash differs from notebook 10's (`915c11b2…` vs `1925d506…`)
+  because it records the `code_commit` (`src/features/logmel_cache.py` l. 67–79); the `.npz` (the
+  compared file) is identical. Reviewed with Claude before switching `MODE`.
+- **Official run [verified from the notebook output]:** sections 2–11 identical to the dry run
+  (2,787 tests; rehearsal passed, its report byte-identical to the dry run's, `65e631bf…`). Section 13:
+  claim `e0cbeb7f…`, pre-claim check `registry.v1_pair_only` passed, run_id
+  `2f296c2913e547238046ab3b46482c93`, `started` 17:03:06 UTC. Section 14: `Claim verified on Drive
+  after remount`. Section 15: scoring marker 17:03:32 UTC, `Scored and completed`, `completed`
+  17:06:34 UTC; 2,658 test clips × 3 seeds, CPU, 2 passes; scoring environment = claim environment;
+  the test log-Mel arrays equal v1's (`ac6f1389…`, `v1_log_mel_comparison.equal` true). Section 16:
+  the two report paths only. Section 17: export manifest 17:07:23 UTC, `Drive verified after remount:
+  18 files match the manifest.`, registry `7fde1fae…`, 4 lines. Report: 83 of 83 integrity checks
+  passed.
+- **Results (reported whatever the outcome; nothing changes because of them, D57, D48 (5)):** no
+  hypothesis is tested at v2 Stage 11 (H8 at Stage 13, H9 at Stage 14). Bundle seed crnn-v2-seed1:
+  EER 0.0015, 95% CI [0.0000, 0.0037] (group-clustered bootstrap, 2,000 resamples); forced binary at
+  the frozen risk-v2 threshold: FP 6 / 1,320, FN 0 / 1,338; three-way: deferral 0.1035 (bonafide
+  0.0167, spoof 0.1891), no error on the non-deferred cases. Seeds 0–2 EER 0.0008 / 0.0015 / 0.0008
+  (mean 0.0010 ± 0.0004). Full report: [results/stage11_v2_for_test.md](results/stage11_v2_for_test.md).
+- **Evidence committed [verified]:** the registry byte copy (`docs/audit_evidence/run_registry.jsonl`,
+  4 lines), `docs/audit_evidence/stage11_v2_run/` (README, `.gitattributes` `* -text`, the 7 runner
+  files, `rehearsal_report.json`, `metrics_report.json`, the export manifest, the dry-run manifest),
+  `docs/results/stage11_v2_for_test.md` (byte copy of `metrics_report.md`) with its
+  `docs/results/.gitattributes` line. Claude (claude.ai) checked the download: 17 of 17 manifest files
+  equal (hash and size), both manifests canonical, the registry a 4-line extension of the committed
+  copy whose first 3 lines hash to `claim.json` `registry_sha256`, `RunRegistry.records()` reads the
+  4 records (hash chain and rules). The per-clip CSVs stay on Drive (AGENTS.md rule 7).
+- **F5 evidence reader:** with these files, `src.bundle.f5.expected_from_evidence` passes every check
+  (winner, seed, checkpoint, policy, provenance, the completed v2 `stage11_test` record, D48 (7)).
+- **Checks:** `pytest -q tests/governance tests/bundle tests/tuning tests/evaluation tests/deploy` in a
+  Linux sandbox without torch: 967 passed, 33 skipped, 2 collection errors (modules that import torch).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) checked each notebook section against the
+  committed evidence and the code, re-hashed the download, and drafted this entry and the README.
+  Donia and the reviewer check them before acceptance.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer re-hashes the committed files against the README
+  table; a reviewer merges. Then F5 from a clean `main` holding this PR, by Fri 4 Dec 23:59 (D48 (4));
+  then the v2 Stage 11 closure (brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back,
+  Khalil required; Execution Plan v3.0 §9 V4).
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9633,9 +9691,14 @@ pointers and synchronized PDF are reviewed.
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
+**Track V V4 v2 Stage 11 (Entry 248)**
+- [ ] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy (re-hash against the README table); reviewer merges.
+- [ ] F5 build and verify from a clean `main` holding Entry 248, by Fri 4 Dec 23:59 (D48 (4)); then D66.
+- [ ] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required).
+
 **Track V V4 risk-v2 (Entry 245)**
-- [ ] Review of `docs/audit_evidence/v2_risk/` (re-hash against the README table); reviewer merges.
-- [ ] Notebook 09 dry run, then the official run (once), at the merge commit; then F5 by Fri 4 Dec 23:59 (D48 (4)).
+- [x] Review of `docs/audit_evidence/v2_risk/`; merged by Iheb in #192.
+- [x] Notebook 09 dry run, then the official run (once), at the merge commit (Entry 248).
 
 **Notebooks 09/10 test gate (Entry 241)**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
@@ -10169,12 +10232,15 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 247)
+## Current status — updated 2026-12-01 (through Entry 248)
 
-**Track V V4 risk-v2 (Entry 245):** notebook 10 ran Tue 1 Dec at `6b33f51` (Khalil's account, T4
-2026.10): 2,764 tests with 0 skips, M reproduced exactly, policy `acd9ed07…cf908` fitted on val-B
-(Protocol §6 unchanged); evidence in `docs/audit_evidence/v2_risk/`, waiting for review. Next:
-notebook 09 (v2 Stage 11), then F5 by Fri 4 Dec 23:59 (D48 (4)).
+**Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
+`534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
+hypothesis tested); registry now 4 lines. Evidence in `docs/audit_evidence/stage11_v2_run/`, waiting
+for review. Next: F5 by Fri 4 Dec 23:59 (D48 (4)), then D66.
+
+**Track V V4 risk-v2 (Entry 245):** policy `acd9ed07…cf908` fitted on val-B (Protocol §6 unchanged);
+evidence merged in #192.
 
 **Production host, repo side (Entries 243, 244):** merged in #189: GHCR publish job in CI (full-SHA tags after
 `checks`, `web`, `e2e`), `release.yml` (tag → Environment `production`, retag only), `docker-compose.prod.yml`

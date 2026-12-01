@@ -1,0 +1,66 @@
+{
+  "bundle_seed": 1,
+  "cache_sha256": {
+    "cache_a": {
+      "log_mel/val-A/val-A.json": "0da3ad76a13101ef0c4b17c9563879e77ce1f5f46709919d4d6b316d4a694e5f",
+      "log_mel/val-A/val-A.npz": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81",
+      "log_mel/val-B/val-B.json": "915c11b2ac85ee7dd35024658365b229a6dfe0c9e9124101a33b029fb5fd084c",
+      "log_mel/val-B/val-B.npz": "2cff949dae029515acde26392da84e6ef8587b8d6d8d536ea3d27ef879c568d7"
+    },
+    "cache_b": {
+      "log_mel/val-A/val-A.json": "0da3ad76a13101ef0c4b17c9563879e77ce1f5f46709919d4d6b316d4a694e5f",
+      "log_mel/val-A/val-A.npz": "4502eea2f77cfd83d7e2b1d777e392fa460a13e805a936faa2788df8e7862c81"
+    }
+  },
+  "commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623",
+  "created_utc": "2026-12-01T13:28:58+00:00",
+  "f3": {
+    "config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+    "fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2"
+  },
+  "files": [
+    {
+      "path": "processed/metadata/stage11_v2/dry_run/20261201T124308Z/rehearsal/pip_freeze.txt",
+      "sha256": "518cb5edbe0c0cc745dda87caf740310310847fbcbf4ce58ea6a97189bf9b9ad",
+      "size": 14447
+    },
+    {
+      "path": "processed/metadata/stage11_v2/dry_run/20261201T124308Z/rehearsal/rehearsal_report.json",
+      "sha256": "65e631bf4000cbf9f3c78117d67ae2c3ee1b336fddb8524b5405b682d2e1ae0f",
+      "size": 249853
+    }
+  ],
+  "for_archive_sha256_observed": "9bddb83503ab442e9c7f54a1b7b9c02bc0ce32ed93f7863f28de5f59b6540b46",
+  "for_revision": "ff8c82c79e7bbefef811941bac9775c9328e9055",
+  "gpu_name": "Tesla T4",
+  "input_kind": "logmel",
+  "mode": "dry_run",
+  "numpy": "2.5.3",
+  "pytest_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2787
+  },
+  "python": "3.13.16",
+  "registry_pre_check": {
+    "committed": {
+      "lines": 2,
+      "sha256": "b0133fc8d76f318a2d45001bcdf04ef41051b15927d1b13627bb1871af93b66d"
+    },
+    "drive": {
+      "lines": 2,
+      "sha256": "b0133fc8d76f318a2d45001bcdf04ef41051b15927d1b13627bb1871af93b66d"
+    }
+  },
+  "rehearsal_passed": true,
+  "require_versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "risk_version": "risk-v2",
+  "search_version": "model-v2",
+  "torch": "2.11.0+cu130",
+  "winner": "crnn"
+}
