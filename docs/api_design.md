@@ -701,8 +701,6 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
 
 ## 5. Shapes
 
-| Shape | Fields | Notes |
-|---|---|---|
 Every shape forbids unknown fields (`api/schemas.py`).
 
 | Shape | Fields | Notes |
@@ -730,7 +728,7 @@ Every shape forbids unknown fields (`api/schemas.py`).
   `deferral_on_fit` in `[0, 1]` (the rate achieved on the fit data), `n_spoof_fit` and `n_bonafide_fit`
   integers above 0, `model_version`, `bundle_manifest_sha256` (64 lower-case hexadecimal characters).
   Copied from the verified bundle's `RiskPolicy` and manifest of the response's `policy_version`, never
-  typed by hand. `RiskPolicy` has no EER-point field.
+  typed by hand.
 - `AnalysisWindow`: `index` integer from 0, `start_s` ≥ 0 (inclusive), `end_s` > 0 (exclusive), both in
   seconds from the start of the recording; `p` number in `[0, 1]` or `null`, required (never omitted),
   unrounded; `label` one of `synthetic`, `uncertain`, `authentic`, `no_speech`. `p` is `null` if and only
