@@ -8,7 +8,13 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Changed
+- Stage 13 status records the merged D48 guard and passing full Linux CI suite (Entry 254).
+
 ### Added
+- v2 Stage 11 closed (D32, Entry 254): §9 of `docs/stages/stage11-for-test.md` accepted after the teach-back (Khalil, Iheb and Malak, face to face, 2026-12-01; no corrections); `AGENTS.md` roadmap: Track V done; Execution Plan v3.0 V4 done.
+- v2 Stage 11 brief, §9 of `docs/stages/stage11-for-test.md` (D32, Entry 253, PR #198): the v2 model set's one FoR test run (D48 (5)–(7), D57 option A, D45, D49), evidence with sources, limitations, 10 teach-back questions and a verification snippet; docs only.
+- Stage 13 F5 hand-off verification: Khalil's Drive copy passed both the F5 verifier and `external_run.verify_f5_artifacts` at clean main `b52f292`; D58 and run authorization remain open (Entry 250).
 - D63 in the API: the real analyzer scores every complete 2 s window (D17 filter, calibrated once per kept window, file verdict on the unrounded mean); responses and storage carry `spoof_probability`, the policy values and provenance, and the ordered windows (`AnalysisDetail`; History `AnalysisSummary`); no kept window, including any recording shorter than 2 s, is `422 no_speech` with nothing stored; schema 0002 (forward-only, rollback in `docs/setup.md`) (Entry 250).
 - F5 (ModelBundle v2, `bundle-v2`, manifest `64d7464e…8ba484`): built with `python -m src.bundle.f5 build` from clean `main` `c022bc8`, Drive copy verified; `docs/audit_evidence/v2_bundle/` (manifest, F5 record, README), D66 (approved, PR #195) and `tests/bundle/test_f5_evidence.py` pinning the real values (Entry 249).
 - v2 Stage 11 official run on the FoR test split (run `2f296c29…`, model v2 set crnn seeds 0–2): registry byte copy (4 lines), `docs/audit_evidence/stage11_v2_run/` and `docs/results/stage11_v2_for_test.md` (byte copies of Drive, section 17 hashes); reported whatever the outcome, no hypothesis (Entry 248).
@@ -39,12 +45,14 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   explicit leftovers, provenance and SHA-256 output; existing files are not overwritten.
 
 ### Fixed
+- Stage 13's current D48 model-set gate now requires verified F5 even after the cutoff, because F5 froze on time; regression coverage checks both sides of the cutoff (Entry 251).
 - `docker-compose.prod.yml` documents the base file's read-only db init folder as the one bind mount of the prod stack (read only on first setup), and a test pins it as the only one (Entry 244).
 - Notebooks 09 and 10 section 7 set up PostgreSQL 18 and the pinned AASIST reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged), and the f5 evidence test no longer skips (Entry 241).
 - The V1c training-half resource cache writes its oversized packed RIR member with ZIP64, while
   every other deterministic NPZ writer keeps its existing byte format (Entry 211).
 
 ### Changed
+- Stage 13's run template and operator brief now explicitly require the verified F5 bundle and record, matching the selected D48 model-set guard (Entry 252).
 - D71 (proposed) rewritten for Khalil's PC in fixed windows; the 30 Nov Funnel test recorded in ADR 0020 (Entry 242).
 - Stage 13 approved-target sharing and fresh CPU Colab read-back passed; the brief distinguishes
   these from the still-open D58 T4 and run-authorization gates (Entry 236, PR #183; Entry 238).

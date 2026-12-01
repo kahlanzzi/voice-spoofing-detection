@@ -335,8 +335,8 @@ bundle_loader=load_bundle_model)`; `test_build_then_verify_and_hand_over` runs e
 built synthetic F5 for `crnn` and `aasist`.
 
 **Done (Entry 249).** The real build (locally, as F4; from `c022bc8`, the merge of #194) and D66
-(approved in PR #195) with the real hashes; `tests/bundle/test_f5_evidence.py` pins them. **Still open:**
-the hand-over. Until the v2 evidence is
+(approved in PR #195) with the real hashes; `tests/bundle/test_f5_evidence.py` pins them. Hand-over done
+(Entry 250: Iheb and Khalil each verified `64d7464e…`). Until the v2 evidence is
 committed, `expected_from_evidence` on the real repository refuses
 (`test_real_repository_refuses_f5_before_the_v2_evidence`); the freeze PR replaces that test with
 one pinning the real values.

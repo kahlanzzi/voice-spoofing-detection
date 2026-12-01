@@ -8,6 +8,9 @@
 | **Status** | Accepted — D32 teach-back: Khalil (required), Iheb and Malak, face to face, 2026-11-10; Donia attended as author, correcting only; no corrections to the brief; confirmed by approval of the closeout PR |
 | **Date** | 2026-11-10 |
 | **Related PRs** | #62 (D41 storage), #67 and #112 (D46), #68 (runner), #114 (report, D57), #116 (D56, ordering gate), #117 (D58), #115 (notebook 06), #118 (evidence and results) |
+| **v2 run (§9)** | Accepted — D32 teach-back: Khalil (required), Iheb and Malak (consumers: F5 swap, Stage 14), face to face, 2026-12-01; Donia attended as author, correcting only; no corrections to §9; confirmed by approval of the closeout PR. Related PRs: #142 (v2 runner), #148 (v2 report), #158 (notebook 09), #187 (test gate), #192 (risk-v2; the run commit), #194 (evidence and results) |
+
+Sections 1–8 are the v1 run (accepted, unchanged). Section 9 is the v2 model set's own run (D48 (7)).
 
 ## 1. In one paragraph
 
@@ -217,3 +220,174 @@ print("H1/H5", m["hypotheses"]["H1"]["outcome"] == m["hypotheses"]["H5"]["outcom
 The run itself cannot be repeated (D31). The report can be recomputed from the stored files with
 `python -m src.evaluation.stage11_report` (command in the evidence README); byte-identical output
 needs the run's platform (Colab T4, runtime 2026.10).
+
+## 9. Model v2 run (Track V V4, D48 (7))
+
+### 9.1 In one paragraph
+
+Model v2 (D48–D50) gets its own single FoR test run: the same split, the same 2,658 clips and the
+same guards as v1, but its own `stage11_test` claim for the v2 model set (D48 (7), Protocol §7
+addendum). The set is the three seeds of the selected candidate `crnn` (D49), with the bundle seed
+(seed 1) also passed through its own risk policy `risk-v2`. The run was pre-registered before the v1
+claim (D48 (6)) and took place after v2 selection and risk-v2 and before F5, so no test number could
+choose the architecture, the seed, the threshold or the deployed model (D48 (5): once F5 is
+verified, v2 is deployed whatever its results). **No hypothesis is tested here** (Donia, option A,
+2026-11-17, before any v2 result; Entry 197): H1 and H5 are v1 hypotheses, and v2 is compared with
+v1 only in H8 (Stage 13) and H9 (Stage 14). Like v1, the result is in-domain and near the ceiling.
+
+### 9.2 Inputs → outputs
+
+| | What | From / to | Path |
+|---|---|---|---|
+| In | `crnn` seeds 0–2 (`checkpoint_sha256`, bundle seed 1 `682c445a…`), selection M per seed | V3 search (Track V, Entry 240) | Drive `checkpoints/v2_search/…`; `docs/audit_evidence/v2_search/` |
+| In | `risk-v2` (`acd9ed07…`: threshold 0.56916, half-width 0.42882) | V4 risk-v2, notebook 10 (Entry 245) | `docs/audit_evidence/v2_risk/risk_policy.json` |
+| In | F2 manifest (test split), F3 profile, condition set S, the committed 2-line v1 registry | Stages 5–6 (Malak), D50, §1–8 | as §2; `docs/audit_evidence/run_registry.jsonl` |
+| Out | Per-clip scores, 3 models × 2,658 rows (`p` and prediction for seed 1 only, D45) | Stage 14 (Malak), third model set (D48 (8)) | Drive `processed/metadata/stage11_v2/run/runner/clip_scores/` (bound by `run_report.json`) |
+| Out | Registry lines 3–4 (`started`, `completed`), run evidence, metrics report | Reviewers; the F5 evidence reader; Stage 19 | `docs/audit_evidence/run_registry.jsonl` (4 lines), `docs/audit_evidence/stage11_v2_run/` |
+| Out | Results | F5 (D66 condition 2), Stage 19 | [results/stage11_v2_for_test.md](../results/stage11_v2_for_test.md) |
+
+### 9.3 How it works, step by step
+
+1. **Runner for the v2 set** (PR #142, Entry 190): `src/evaluation/stage11_v2_run.py`, the same
+   `rehearse` / `claim` / `score` steps as v1 for `<winner>-v2-seed0..2`, reusing the v1 runner. A
+   pre-claim check `registry.v1_pair_only` refuses the claim unless the registry holds exactly the
+   v1 pair.
+2. **Report code fixed before any v2 result** (PR #148, Entry 197): `src/evaluation/stage11_v2_report.py`
+   applies D57 as written to the v2 set (option A): no baseline row, no H1/H5, CIs for the bundle
+   seed only; integrity checks bind the run to the v2 search and risk-v2 evidence before any metric.
+3. **Notebook 09** (PR #158; test gate #187): dry run, then official, as notebook 06; the full test
+   suite runs before the claim (2,787 tests, 0 failures, errors or skips).
+4. **Order (D48 (7), D66 condition 2):** search and selection (val-A only) → risk-v2 (val-B, bundle
+   seed only) merged in #192 → the run at that merge commit (`534935f`) → F5 built from `main`
+   holding the results (#194).
+5. **The run** (Tue 1 Dec, Entry 248): dry run passed and stopped at its guard; official run:
+   rehearsal passed (report byte-identical to the dry run's), claim 17:03:06 UTC, claim verified after
+   a remount, scoring 17:03:32 → `completed` 17:06:34 UTC, report, export verified after a remount
+   (18 files). No incident.
+6. **Results PR** (#194, Entry 248): evidence committed byte for byte, re-hashed by a second person,
+   merged by Iheb.
+
+### 9.4 Key decisions and why
+
+- **D48 (7)** — v2 gets its own claim, all three seeds stored: the D31 registry is keyed by model
+  set, so one run per set stays one run; without it v2 would have no clean test score for Stage 14.
+- **D48 (6)** — the v2 design was fixed and merged before the v1 claim: no FoR test result (v1 or
+  v2) could shape v2.
+- **D48 (5)** — the deployed model was fixed in advance (v2 once F5 is verified): the test cannot be
+  used to pick the model that ships.
+- **D57, option A** — the same reporting rules, no hypothesis: H1 and H5 are v1's; the v1–v2
+  comparison is pre-registered as H8 and H9, so adding one here would be a new, unplanned analysis.
+- **D45** — calibrated `p` and decisions for the bundle seed only: only it has a policy.
+- **D49** — `crnn` won on the selection metric M (mean val-A EER over S), not on test data.
+
+### 9.5 Evidence
+
+All from `docs/audit_evidence/stage11_v2_run/` and [results/stage11_v2_for_test.md](../results/stage11_v2_for_test.md)
+(Entry 248). **Test results, in-domain; reported whatever the outcome.**
+
+- [verified] Run `2f296c2913e547238046ab3b46482c93`, commit `534935f`, Colab T4 runtime 2026.10
+  (Python 3.13.16, torch 2.11.0+cu130), CPU scoring, two passes — `run_report.json`, export manifest.
+- [verified] Registry: 4 lines, the v1 pair unchanged (byte prefix = the old `b0133fc8…` copy),
+  hash chain intact, SHA-256 `7fde1fae…`; the first 3 lines hash to `claim.json` `registry_sha256`.
+  Report: 83 of 83 integrity checks; `hypotheses` null — `metrics_report.json`.
+- [verified] Same test input as v1: the v2 test log-Mel arrays (`ac6f1389…`) equal v1's —
+  `run_report.json` `v1_log_mel_comparison`.
+- [verified] Selection (seed 0, val-A, before the run): M = cnn-aug 0.0291, **crnn 0.0192**, aasist
+  0.0446; crnn seeds M 0.0192 / 0.0200 / 0.0213 → bundle seed 1 (median) — `v2_search/search_report.json`,
+  `selection_report.json`.
+- [verified] Bundle seed (crnn-v2-seed1): EER 0.0015, 95% CI [0.0000, 0.0037]; ROC-AUC 1.0000
+  (rounded; 0.99999 in the JSON) — `models`, `ci`.
+- [verified] Forced binary at the risk-v2 threshold (p ≥ 0.5692): 6 FP / 1,320 REAL (FPR 0.0045,
+  CI [0.0015, 0.0084]), 0 FN / 1,338 (recall 1.0 on FAKE_mp3 and FAKE_other).
+- [verified] Three-way (band 0.1403 to 0.9980): bonafide 1,298 authentic / 0 synthetic / 22
+  uncertain; spoof 0 / 1,085 / 253; deferral 10.35% overall, 1.67% of REAL, 18.9% of spoof (FAKE_mp3
+  16.3%, FAKE_other 33.7%); no error on the 2,383 non-deferred clips.
+- [verified] Seeds (score level): EER 0.0008 / 0.0015 / 0.0008, mean 0.0010 ± 0.0004 (sample SD) —
+  `seeds`.
+
+### 9.6 Limitations
+
+- [doc] **In-domain only, as v1** (§6): an upper bound, not real-world behaviour. The v2 questions
+  (does augmentation help on other recordings and on unseen noise?) are H8 (Stage 13) and H9 (Stage 14).
+- [doc] **No v1–v2 comparison at this stage** (option A). Both runs sit at the ceiling (EERs of one or
+  two clips); a difference here would be inside the CIs and is not reported as a finding.
+- [verified] **All 6 forced-binary false positives fall in the band**: in three-way, no REAL clip is
+  called synthetic (bonafide synthetic = 0). The deployed system shows these as "uncertain", not as
+  "synthetic".
+- [inference] **Asymmetric deferral, as v1, and uneven by subgroup:** FAKE_other is deferred about
+  twice as often as FAKE_mp3 (33.7% vs 16.3%). Descriptive only: no hypothesis covers v2 subgroups at
+  Stage 11, and nothing changes because of it (D57, D48 (5)); a point for the report's discussion.
+- [verified] **Each test clip is its own D14 group** (2,658 groups), so the cluster bootstrap is a row
+  bootstrap, as v1.
+
+### 9.7 Questions the professor may ask
+
+1. **Q:** D31 says the test split is used once. Why was it used a second time for v2?
+   **A:** Once per frozen model set. D48 (7) pre-registered a separate v2 claim on 10 Nov, before the
+   v1 claim. The registry keys claims by model set; the v2 claim required the registry to hold
+   exactly the v1 pair (`registry.v1_pair_only`), and a second v2 claim is refused like a second v1
+   one. Each model set was still tested once.
+2. **Q:** Could the v1 test results have influenced how v2 was designed?
+   **A:** No. D48 (6) required v2's design (candidates, selection metric, augmentation, policy method)
+   to be approved and merged before the v1 claim. Selection then used val-A only and risk-v2 val-B
+   only; a later change would have needed a logged decision, labelled exploratory.
+3. **Q:** Why does the v2 report test no hypothesis?
+   **A:** H1 and H5 are v1 hypotheses in Protocol §1. The v1–v2 comparisons are H8 (DEEP-VOICE, Stage
+   13) and H9 (held-out noise, Stage 14). Adding a comparison on FoR test would be a new analysis
+   after the plan. Option A was chosen on 17 Nov, before any v2 result.
+4. **Q:** So is v2 better than v1?
+   **A:** Not shown here, and not meant to be: on FoR test both are near perfect, so the data cannot
+   separate them. v2 was built for robustness to other recordings and noise, which is what H8 and H9
+   test.
+5. **Q:** Why `crnn`, and why seed 1?
+   **A:** D49: lowest M (mean val-A EER over the clean and four degraded copies in S) with seed 0:
+   crnn 0.0192, cnn-aug 0.0291, aasist 0.0446. Then seeds 1 and 2 were trained; the bundle seed is
+   the one with the median M (seed 1, 0.0200). No test data was involved.
+6. **Q:** Forced binary has 6 false positives. Will the app call 6 genuine callers synthetic?
+   **A:** No. All 6 are inside the uncertain band (bonafide synthetic = 0 in three-way), so the app
+   shows them as uncertain. Forced binary is the D4 reporting view, not what the app shows.
+7. **Q:** Why are 34% of FAKE_other clips deferred, against 16% of FAKE_mp3?
+   **A:** It is a description, not a test. The band was fitted on clean val-B to defer about 10%
+   overall; on test it defers 10.35%. Fakes without an MP3 step get less extreme scores more often,
+   so more of them land in the band. None is called authentic, and no rule changes because of it.
+8. **Q:** How do we know v2 saw exactly the same test input as v1?
+   **A:** The runner compared the hash of the v2 test log-Mel arrays with v1's from v1's
+   `run_report.json`: both `ac6f1389…`, `equal: true`.
+9. **Q:** If v2's test results had been bad, would F5 still ship?
+   **A:** Yes. D48 (5) fixed it in advance: once F5 is verified, v2 is deployed whatever its Stage 11
+   or Stage 13 results; v1 stays the reference. The results are reported whatever they are.
+10. **Q:** What does the v2 run hand on?
+    **A:** The completed v2 record lets the F5 build pass its evidence check (D66 condition 2; F5
+    `64d7464e…`, Entry 249). Stage 14 reads the stored clean v2 scores as its third model set (D48
+    (8)), with no second clean pass. Stage 13 runs F5 once on DEEP-VOICE for H8.
+
+### 9.8 How to verify it
+
+Tests (synthetic, no data): `python -m pytest -q tests/evaluation/test_stage11_v2_run.py
+tests/evaluation/test_stage11_v2_report.py`. Check the committed evidence (prints `True` on every line):
+
+```python
+import hashlib, json
+from pathlib import Path
+d = Path("docs/audit_evidence/stage11_v2_run"); h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+man = json.loads((d / "stage11_v2_export_manifest.json").read_bytes())
+local = {"run/runner/" + n: d / n for n in ("claim.json", "environment.json", "environment_score.json",
+         "features.json", "pip_freeze.txt", "scoring_started.json", "run_report.json")}
+local |= {"run/metrics_report.json": d / "metrics_report.json", "run/metrics_report.md": Path("docs/results/stage11_v2_for_test.md"),
+          "run/rehearsal/rehearsal_report.json": d / "rehearsal_report.json"}
+for f in man["files"]:
+    key = f["path"].split("stage11_v2/", 1)[1]
+    if key in local: print(key, h(local[key]) == f["sha256"])
+reg = Path("docs/audit_evidence/run_registry.jsonl")
+lines = reg.read_bytes().splitlines(keepends=True)
+print("registry", h(reg) == man["registry"]["sha256"] and len(lines) == 4,
+      all(json.loads(lines[i])["prev_sha256"] == hashlib.sha256(lines[i - 1]).hexdigest() for i in (1, 2, 3)))
+claim = json.loads((d / "claim.json").read_bytes())
+print("claim", claim["registry_sha256"] == hashlib.sha256(b"".join(lines[:3])).hexdigest())
+m = json.loads((d / "metrics_report.json").read_bytes())
+print("checks", len(m["checks"]) == 83 and all(c["passed"] for c in m["checks"].values()))
+print("no hypothesis", m["hypotheses"] is None)
+```
+
+The run cannot be repeated (D31). The report can be recomputed from the stored files with
+`python -m src.evaluation.stage11_v2_report` (command in `docs/stage11_report.md` "v2 model set").

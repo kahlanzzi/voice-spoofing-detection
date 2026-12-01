@@ -19,7 +19,7 @@
 | **DONE** | P1 and P2 | P2a PostgreSQL (#155, Entry 207); P2b process pool (#162, Entry 214); P1 F4 bundle in the process pool (#165, Entry 217). |
 | **DONE** | Decisions | D63 (calibrated p) and D65 (UI Direction D) approved 17 Nov; SRS v4.1 adopted (Entry 206); D67 (VoiceCheck Enterprise, replaces Direction D) and D68 (identity and roles) approved 25 Nov (#167, #168, Entries 219–220); D69 (delivery scope) and D70 (staging removed; the professor's request withdrawn in writing, 25 Nov) approved 26 Nov (#170, #171, Entries 222–223). |
 | **DONE** | Track V search (V3) | Relay from `d5ffe18`, Tue 24 – Sun 29 Nov: winner `crnn` (log-Mel), bundle seed 1 (median of seeds 0–2, D49); reports committed in `docs/audit_evidence/v2_search/` (Entry 240). |
-| **NOW** | Track V V4–V5 | Notebook 10 (risk-v2) done Tue 1 Dec (Entry 245); notebook 09 (v2 Stage 11) dry run and official run done Tue 1 Dec at `534935f` (Entry 248; evidence in `docs/audit_evidence/stage11_v2_run/`); F5 built and verified Tue 1 Dec at `c022bc8` (`bundle-v2`, `64d7464e…`; Entry 249, evidence in `docs/audit_evidence/v2_bundle/`); D66 approved (PR #195); next hand-over (Iheb API swap, Khalil Stage 13), then the v2 Stage 11 closure. |
+| **DONE** | Track V V4–V5 | Notebook 10 (risk-v2) done Tue 1 Dec (Entry 245); notebook 09 (v2 Stage 11) dry run and official run done Tue 1 Dec at `534935f` (Entry 248; evidence in `docs/audit_evidence/stage11_v2_run/`); F5 built and verified Tue 1 Dec at `c022bc8` (`bundle-v2`, `64d7464e…`; Entry 249, evidence in `docs/audit_evidence/v2_bundle/`); D66 approved (PR #195); handed over to Iheb and Khalil 1 Dec (Entry 250); v2 Stage 11 closed 1 Dec (brief accepted after the teach-back, Entry 254). Next (Track L): Iheb's D63, then the API swap F4 → F5 on top of it, from Wed 2 Dec (D69 (6); Entry 253). |
 | **NOW** | Stage 14 v1 | Follow-up merged (#164, Entry 216); **official run waits** for review and the all-four H6 approval. |
 | **NOW** | D55 build (P5) | Phase 1, by Thu 10 Dec: prototype corrections, HANDOFF-v3, B1 + shell, note filter, Analyse, Result, History, Live check (D67; prototype #166, Entry 218). |
 | **LATE** | Track P hosting (P3) | Iheb's D54 (9) hosting amendment is in progress (not merged): one free VM (D70 (5)); Vercel cannot run the stack [stated by Iheb, 26 Nov]. The production host follows it (no staging, D70), then P4 and production acceptance. |
@@ -267,7 +267,7 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 - **Dates:** Selection Fri 27 Nov (may slip to Sat 28) · winner seeds 1–2 (≈ 12 h) Sat 28 – Mon 30 Nov · then the search evidence PR. Estimate of 25 Nov [stated by Donia]: about 9 saved epochs per session; seed-0 remainder ≈ 12.75 h (~7 sessions).
 - **Gate:** Selection results committed (validation only); every candidate's val-A table reported.
 
-#### V4 · v2 risk policy and v2 Stage 11 — NOW (code: PRs #141, #142, #150; notebooks 09–10; risk-v2 done 1 Dec, Entry 245; v2 Stage 11 run done 1 Dec, Entry 248; closure open)
+#### V4 · v2 risk policy and v2 Stage 11 — DONE (code: PRs #141, #142, #150; notebooks 09–10; risk-v2 done 1 Dec, Entry 245; v2 Stage 11 run done 1 Dec, Entry 248; closed 1 Dec, brief #198, Entry 254)
 
 - **Tasks:**
   - Protocol §6 method unchanged on clean val-B, bundle seed only (D45 rule).
@@ -275,7 +275,7 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
   - Closure (D32, no amendment): brief after the results → v2 section in `docs/stages/stage11-for-test.md` → teach-back (Khalil required) → closeout, as v1 (Entry 163); agreed by Iheb, Khalil and Malak.
 - **Dates:** Notebook 10 (risk-v2) done Tue 1 Dec (run by Khalil on his own Colab account, no free T4 on the other accounts; Entry 245) · notebook 09 dry run and official run done Tue 1 Dec, operated by Donia (Entry 248).
 
-#### V5 · ModelBundle v2 freeze (F5) — BUILT 1 Dec (PRs #138, #144; Entry 249; D66 approved, PR #195); hand-over open
+#### V5 · ModelBundle v2 freeze (F5) and hand-over — DONE (F5 1 Dec; PRs #138, #144, #195; D66; Entries 249, 250)
 
 - **Tasks:**
   - Assemble and verify F5 with the existing loader; hand over to Iheb (deployment) and Khalil (Stage 13).
