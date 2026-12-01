@@ -1,0 +1,114 @@
+# Release (D70 (2), D71 (4); ADR 0020): a tag vX.Y.Z on a main commit whose images the CI publish job pushed to
+# GHCR. verify checks the tag, that the commit is on main and that both images exist for it; promote waits for the
+# required reviewer of GitHub Environment production, then adds the release tag to the existing manifests (no
+# rebuild, D70 (2)). The environment is created in the GitHub UI, with its reviewer, before the first tag.
+# No deploy step yet: the CI-to-host SSH path (D71 (4)) is TBD-CHECKS, so the host deploy is manual until it is
+# verified. Values reach run: through env:, never as ${{ }} inside the script.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+# Two tags must not race: they run one after the other, none is cancelled.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+      prefix: ${{ steps.commit.outputs.prefix }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # all branches, so the commit can be checked against origin/main
+
+      - name: Tag is vX.Y.Z
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::tag $GITHUB_REF_NAME is not vX.Y.Z"
+            exit 1
+          fi
+
+      - name: Tagged commit is on main
+        id: commit
+        run: |
+          sha=$(git rev-list -n1 "refs/tags/$GITHUB_REF_NAME")
+          if ! git merge-base --is-ancestor "$sha" origin/main; then
+            echo "::error::$sha is not on main: production only from main (D70 (2))"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "prefix=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR (read)
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Both images exist for this commit
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+          PREFIX: ${{ steps.commit.outputs.prefix }}
+        run: |
+          for image in vsd-api vsd-web; do
+            if ! docker buildx imagetools inspect "$PREFIX/$image:$SHA" > /dev/null; then
+              echo "::error::$PREFIX/$image:$SHA is missing: the CI publish job has not pushed this commit"
+              exit 1
+            fi
+          done
+
+  promote:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production   # the required-reviewer gate of D70 (2)
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Add the release tag to both images (no rebuild)
+        env:
+          SHA: ${{ needs.verify.outputs.sha }}
+          PREFIX: ${{ needs.verify.outputs.prefix }}
+        run: |
+          for image in vsd-api vsd-web; do
+            docker buildx imagetools create -t "$PREFIX/$image:$GITHUB_REF_NAME" "$PREFIX/$image:$SHA"
+          done
+
+      - name: Summary
+        env:
+          SHA: ${{ needs.verify.outputs.sha }}
+          PREFIX: ${{ needs.verify.outputs.prefix }}
+        run: |
+          {
+            echo "### Release $GITHUB_REF_NAME"
+            echo "- Tag: \`$GITHUB_REF_NAME\`"
+            echo "- Commit: \`$SHA\`"
+            echo "- \`$PREFIX/vsd-api:$GITHUB_REF_NAME\` = \`$PREFIX/vsd-api:$SHA\`"
+            echo "- \`$PREFIX/vsd-web:$GITHUB_REF_NAME\` = \`$PREFIX/vsd-web:$SHA\`"
+            echo
+            echo "Host deploy is manual until the tag:vsd-host SSH path is verified (D71 (4), ADR 0020 TBD-CHECKS)."
+          } >> "$GITHUB_STEP_SUMMARY"

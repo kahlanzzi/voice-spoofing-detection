@@ -266,6 +266,29 @@ More detail: [Running with Docker Compose](docs/setup.md#running-with-docker-com
 [nginx](docs/setup.md#nginx-the-web-service), [API accounts](docs/setup.md#api-accounts-stage-17-d47)
 and the [API design](docs/api_design.md).
 
+## Production (D70, D71)
+
+The production host runs the CI-built images, never a local build (D70 (2)), and is reached only through a
+Tailscale Funnel sidecar, with no published host port (D71 (2), (3)):
+
+```bash
+docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml up -d --wait
+```
+
+- **Images:** each green `main` commit is pushed to GHCR as `vsd-api` and `vsd-web`, tagged with its full commit
+  SHA (`publish` job in `.github/workflows/ci.yml`). A tag `vX.Y.Z` on `main` runs
+  `.github/workflows/release.yml`, which waits for the reviewer of GitHub Environment `production` and then adds the
+  release tag to the same images; nothing is rebuilt. Create that environment before the first tag, with required
+  reviewers, self-review prevented, no admin bypass and the tag rule `v*.*.*`: GitHub creates a missing environment
+  unprotected.
+- **Host `.env`:** the three secrets above plus `VSD_IMAGE_PREFIX`, `VSD_IMAGE_TAG` and `VSD_TS_HOSTNAME`
+  (`.env.example`). The Tailscale auth key is never stored in a file.
+- **Config:** the production `api.yaml` and `deploy/tailscale/serve.json` live in named volumes, not in the repo
+  folder, so the stack comes back after a reboot.
+- **Deploy:** by hand on the host until the CI-to-host SSH path is checked (D71 (4)).
+
+Details, risks and open checks: [ADR 0020](docs/decisions/0020-hosting-production-host.md).
+
 ## Getting started
 
 Commands below use Bash (Git Bash on Windows). See [the setup guide](docs/setup.md) for
