@@ -9732,6 +9732,70 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 250 — D63 in the API: windowed analysis, calibrated probability, 422 no_speech, schema 0002 (2026-12-01)
+
+- **Owner:** Iheb Zemzemi (Part E). **Scope [doc]:** D63 ([ADR 0016](decisions/0016-calibrated-spoof-probability.md)),
+  D5, D17, D34; SRS v4.1 FR-06, FR-09, NFR-16. Uploads only: the live `/api/live` envelope (L1) and the
+  web app's `no_speech` screen are not in this PR. No dataset, FoR test, DEEP-VOICE or W&B access.
+  **Branch:** `feat/stage17-d63-api` from `main` `b52f292`. Entry number provisional: numbers are taken at
+  merge (`docs/reference/Execution_Plan_v3.0.md:141`); if another entry merges first, this one is renumbered then.
+- **Commits:**
+  - `c821618` feat(preprocessing): `src/preprocessing/windows.py` (complete 2 s windows, short tail
+    dropped; D17 keep rule) and `src/risk/aggregate.py` (window labels and the file decision with
+    `three_way_decisions` on the unrounded float64 mean; never calibrates). No `src.evaluation` import (D35).
+  - `a98d62c` feat(api): `api/schema/0002_d63_policy_and_windows.sql` (ten nullable columns, CHECKs,
+    all-or-none), `api/windows_schema.py`, `AnalysisRecord` D63 fields, JSONB windows; `migrate_sqlite`
+    reads the schema-1 columns only.
+  - `b4d3e03` feat(api): windowed `BundleAnalyzer.analyze` (each window preprocessed once, each kept window
+    calibrated once, `decide()` never called on `p`), `NoSpeech` through the pool, `422 no_speech`,
+    `AnalysisSummary`/`AnalysisDetail`/`StoredAnalysisDetail`, config cap check; `no_speech` in the web
+    `ERROR_CODES` (17 → 18) and the §6 row.
+  - `7119173` fix(api): `half_width` bounded to `[0, 1]` in 0002 and `PolicyProvenance`;
+    `deploy/image_check.py` passes `max_duration_s`.
+  - This commit: `docs/api_design.md` (§4.3–§4.5, §4.7, §5–§10), `docs/setup.md` "Rolling back schema 0002",
+    `tests/api/test_api_rollback_0002.py`, CHANGELOG, this entry.
+- **Decisions applied (Iheb, 1 Dec):**
+  - G1: `no_speech` added to `ERROR_CODES` (`web/src/api/types.ts`), 17 → 18 codes in `types.test.ts`; no UI work.
+  - G2: `D5_WINDOW_SECONDS` in `api/config.py`, pinned to `configs/preprocessing.yaml` by a test (the API
+    image does not ship that file); two start checks refuse more than 30 windows: the config loader and
+    the bundle analyzer against its own profile.
+  - G3: 0002 is forward-only; rollback in `docs/setup.md` (restore the pre-deploy `pg_dump`, D71 (6), or the
+    documented SQL, tested); backup before deploy.
+  - G4: one INFO line on the `api` logger, `analysis rejected: request_id=req_… error=no_speech`.
+  - G6: D63 before the F5 swap; the swap PR rebases on this one (D69 (6)).
+  - G8: web tests run locally because `web/node_modules` exists (no install).
+- **Review findings fixed before the PR:**
+  - 0002's `half_width >= 0` accepted NaN and +Infinity (PostgreSQL orders NaN above every number); now
+    `BETWEEN 0 AND 1`, the fitter's domain (`src/tuning/risk_fit.py:29`), and bounded in `PolicyProvenance`.
+  - `deploy/image_check.py` still called `BundleAnalyzer` without the new required `max_duration_s`; the
+    e2e job (`.github/workflows/ci.yml:143`) would have failed. It now passes `load_api_config().max_duration_s`;
+    a test binds the call to the real signature.
+  - Commit 3's first full run was red on a test pinning the bundle factory's keywords
+    (`test_the_config_selects_the_analyzer`); fixed before the commit.
+- **Behaviour change:** with the real bundle, the verdict is the mean over every kept 2 s window, not the
+  centre 2 s; a recording with no kept window, including any recording shorter than 2 s (intake has no
+  minimum, `api/intake.py:172`), now gets `422 no_speech` and nothing is stored. The mock analyzer is
+  unchanged; its results carry every D63 field as `null`.
+- **Web:** `web/src/api/*.ts` has no strict response-key check (the parsers keep the 8 §11 fields and ignore
+  the rest), so the added response fields do not break the app; the CI e2e job is the full check.
+- **Latency [verified, dev machine only]:** F5 `crnn` (`bundle-v2`), torch 1 thread: 0.51 s for 30 windows
+  (preprocess + forward; median 15.5 ms per window). Synthetic test bundle: one 60 s 44.1 kHz stereo upload
+  through `analyze()`, decoding included: 2,175 ms median of 3. P4 measures the production host.
+- **Due date:** the Execution Plan set D63 for Wed 2 Dec; the PR opens Wed 2 Dec, after the production-host
+  window.
+- **Checks (this commit, Linux, project `.venv` Python 3.14.6; PostgreSQL 18.7 throwaway test database):**
+  - `tests/api/test_api_rollback_0002.py`: 2 passed.
+  - `tests/api` with `REQUIRE_POSTGRES_TESTS=1 -rs`: 657 passed, 2 skipped (the two torch-only modules).
+  - Full suite, `tests/evaluation/test_robustness.py` and `test_stage14_run.py` ignored (torch at import):
+    2187 passed, 50 skipped (49 torch-only, 1 wandb).
+  - `tests/governance`: 202 passed. `web`: `npm run test` 44 files, 1394 tests passed; `npm run typecheck` exit 0.
+  - Torch tests (commit 3, `vsd-p1` with `REQUIRE_TORCH_TESTS=1`): 56 passed, 0 skipped.
+- **AI assistance:** Claude Code (Claude Opus 5.5) wrote the code, tests and these docs, step by step
+  on Iheb's briefs; Iheb reviewed each part with Claude (chat). AI does not push, approve or merge.
+- **Gate:** PR open, awaiting review (Donia, Malak, Khalil; D26: the consumers review). A reviewer merges.
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9846,9 +9910,14 @@ pointers and synchronized PDF are reviewed.
   Donia and Iheb on 2026-11-17; Malak and Khalil on 2026-11-18. Entry 206 records the approval
   update, synchronized regeneration and current-version pointers.
 - [x] Obtain all-four approval for revised D63/ADR 0016, including the D34 mean for uploads with one or two kept windows (PR #146, Entry 195).
-- [ ] Coordinate the approved D63 full API contract and one database migration with Iheb. The
-  synchronized SRS v4.1 pair is approved and current; implementation remains separate (Entries 195,
-  200, 206).
+- [ ] D63 API implementation and its one migration (schema 0002): PR open, awaiting review
+  (`feat/stage17-d63-api`, Entry 250).
+- [ ] Web: handle `no_speech` as the 11th S5 error kind (D63; until then the app shows it as an
+  unexpected service error) (Entry 250).
+- [ ] L1: the `/api/live` `window_update` envelope must carry the D63 fields (`docs/api_design.md` §5
+  "D63 live event") (Entry 250).
+- [ ] ADR 0016 still has stale SRS v4.0 lines (`:12`, `:110-111`, `:122`); SRS v4.1 is current (Entry 206).
+  A docs follow-up, not an ADR decision change (Entry 250).
 - [x] SDD v2.0 Markdown/PDF pair and version index merged in PR #122 (Entry 165).
 - [ ] Iheb confirms the SDD v2.0 owner review and all four reviewers explicitly accept the D51 extension-authentication design before extension implementation; PR #122 currently records Donia's approvals only.
 - [ ] Stage 13 runner (D35) and Stage 11 runner (PR #68) accept the v2 model set (D48 (3), (7)). Stage 11 part: V4b code done (`src/evaluation/stage11_v2_run.py`, Entry 190; merged, PR #142, incl. the `ALLOWED` access-rule change for Khalil).
@@ -10182,7 +10251,7 @@ pointers and synchronized PDF are reviewed.
 - [ ] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217).
 - [ ] Pin librosa's transitive dependencies (numba, soxr and the others): today they match `vsd-p1` by resolution, not by pin; only `filelock` differs (Entry 217).
 - [ ] P4: test concurrency by script (a manual two-tab test did not produce overlapping uploads; no `/tmp` sample showed two at once) and measure the replacement worker under load (Entry 217).
-- [ ] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file)
+- [x] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file). Done: §7 describes schema 0002 in PostgreSQL; `migrate_sqlite` reads the schema-1 columns only (`a98d62c`, Entry 250).
 
 **Stage 18 web (Part E, Entries 127–137)**
 - [x] PR 1a: `web/` scaffold, theme storage, CI `web` job, pytest pin guards (merged in PR #88, `86cc77d`; Entry 127).
@@ -10289,7 +10358,14 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 249)
+## Current status — updated 2026-12-01 (through Entry 250)
+
+**D63 in the API (Entry 250):** PR from `feat/stage17-d63-api` open, awaiting review. With the real bundle
+the API scores every complete 2 s window (D17, calibrated once per kept window, verdict on the unrounded
+mean), returns and stores `spoof_probability`, the policy values and windows, and answers `422 no_speech`
+when no window is kept, including recordings shorter than 2 s. Schema 0002 is forward-only (rollback in
+`docs/setup.md`). Next: review and merge, then the F5 swap rebased on it (D69 (6)); the web `no_speech`
+kind and the L1 envelope stay open.
 
 **Track V V5 F5 (Entry 249):** F5 built and verified Tue 1 Dec at `c022bc8`: `bundle-v2`, manifest
 SHA-256 `64d7464e…8ba484` (`crnn`, bundle seed 1, `risk-v2`), on Drive `checkpoints/bundle/bundle-v2/`
@@ -10413,7 +10489,7 @@ No DEEP-VOICE audio was opened or scored, and no external-run claim was created 
 **Application status.** The default React Docker stack still displays mock analyzer results; the mock
 verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) serves the frozen F4
 bundle in the process pool, on a Compose project and store of its own (`docs/setup.md` "Real model stack
-(vsd-real)"); until D63, its verdict uses the centre 2 s of the upload only.
+(vsd-real)"); until the D63 PR merges (Entry 250), its verdict uses the centre 2 s of the upload only.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
 merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 239), and the 390 px
@@ -10473,8 +10549,8 @@ T4; Entry 215 records the result and closes the blocker.
 approval in PR #151 and is adopted as the current SRS in Entry 206; v4.0 remains unchanged as history.
 Continue Stage 13 preparation only within the gates above.
 D63 has all four decision approvals (Entry 195). One or two kept upload windows use D34’s mean, and
-zero kept upload windows return `422 no_speech` without a stored analysis. Coordinate its
-implementation and single migration with Iheb.
+zero kept upload windows return `422 no_speech` without a stored analysis. Its API implementation and
+single migration are in review (Entry 250).
 The D52 warm-up evidence is awaiting review (Entry 231); Stages 15–16 follow later in the plan.
 
 **What is next:**
@@ -10482,7 +10558,6 @@ The D52 warm-up evidence is awaiting review (Entry 231); Stages 15–16 follow l
    rehearsal report, search), then the V1c and search evidence PRs; notebook 10 (risk-v2) and its
    results PR; review and merge PR V6, then notebook 09 (dry run, official run) and its results PR;
    then F5.
-2. Review and merge the SRS v4.1 adoption update, then coordinate D63 implementation with Iheb and
-   keep Stage 13 within its gates.
+2. Review and merge the D63 API PR (Entry 250) and keep Stage 13 within its gates.
 3. D67/D68 approved (Entry 220): Execution Plan status update PR, then HANDOFF-v3 and the D68 implementation.
 4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.

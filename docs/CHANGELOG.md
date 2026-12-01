@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- D63 in the API: the real analyzer scores every complete 2 s window (D17 filter, calibrated once per kept window, file verdict on the unrounded mean); responses and storage carry `spoof_probability`, the policy values and provenance, and the ordered windows (`AnalysisDetail`; History `AnalysisSummary`); no kept window, including any recording shorter than 2 s, is `422 no_speech` with nothing stored; schema 0002 (forward-only, rollback in `docs/setup.md`) (Entry 250).
 - F5 (ModelBundle v2, `bundle-v2`, manifest `64d7464e…8ba484`): built with `python -m src.bundle.f5 build` from clean `main` `c022bc8`, Drive copy verified; `docs/audit_evidence/v2_bundle/` (manifest, F5 record, README), D66 (approved, PR #195) and `tests/bundle/test_f5_evidence.py` pinning the real values (Entry 249).
 - v2 Stage 11 official run on the FoR test split (run `2f296c29…`, model v2 set crnn seeds 0–2): registry byte copy (4 lines), `docs/audit_evidence/stage11_v2_run/` and `docs/results/stage11_v2_for_test.md` (byte copies of Drive, section 17 hashes); reported whatever the outcome, no hypothesis (Entry 248).
 - Production host, repo side (D70 (2), D71 (2), (3), (5)): GHCR publish job in CI (full-SHA tags, after `checks`, `web`, `e2e`), `release.yml` (tag `vX.Y.Z` → Environment `production`, retag only), `docker-compose.prod.yml` (GHCR images, no host port, Tailscale sidecar, named volumes only) and `deploy/tailscale/serve.json`; no SSH deploy yet (Entry 243).
