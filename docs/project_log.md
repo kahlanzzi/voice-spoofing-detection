@@ -9572,6 +9572,7 @@ pointers and synchronized PDF are reviewed.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer re-hashes the committed files against the README
   table; a reviewer merges (Execution Plan v3.0 risk table). Then notebook 09 (dry run) at the merge
   commit.
+
 ---
 
 ### Entry 246 — D67 Enterprise B1 shell preparation (2026-12-01)
@@ -10180,8 +10181,7 @@ HANDOFF-v3 merged in #182. Malak's B1 shell branch prepares tokens, self-hosted 
 breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout and
 light/dark axe checks passed. The local Python suite completed with 382 environment-related
 skips; it remains unaccepted until human review and CI. Phase 1 and Phase 2 screens are still
-separate work; Khalil's L1 contract review and
-D63 implementation remain open.
+separate work; Khalil's L1 contract review and D63 implementation remain open.
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
