@@ -9471,12 +9471,56 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 244 — Prod stack: the db init bind mount as the one exception; #189 review, GHCR visibility, host windows (2026-12-01)
+
+- **Owner:** Iheb Zemzemi (Part E). **Branch:** `fix/stage19-prod-initdb` from `main` at `ad8f2a2` (after #189).
+  **Scope:** a comment in `docker-compose.prod.yml`, one test, README, this log, CHANGELOG. No change to what any
+  container runs; no `docker` command was run on the development laptop. Entry number provisional
+  (`Execution_Plan_v3.0.md:141`).
+- **The fix and why:** Khalil's finding (1 Dec): the merged prod stack still has the base file's db bind mount
+  `./deploy/postgres-init:/docker-entrypoint-initdb.d:ro`, against Entry 243's "named volumes only". Decision
+  (Iheb): keep it and document it as the one exception, in the header of `docker-compose.prod.yml` and in the README.
+  The postgres entrypoint reads the folder only when `vsd-pg` is empty (first setup, with the repo folder
+  present), so a reboot does not depend on it; the 30 Nov reboot test brought all four containers back after
+  sign-in with this mount (ADR 0020 l.267). Rejected: resetting db's volumes in the prod file, because
+  `10-app-role.sh` creates the `vsd_app` role on first start, and moving it would need a seeded volume or a custom
+  db image the day before setup. New test: the merged base + prod services have exactly one bind mount, db's
+  read-only init folder; any other bind mount fails it (checked with an in-memory mutant that binds the sidecar's
+  config folder: the test fails).
+- **Review of #189** (facts from `gh api .../pulls/189/reviews`, `.../pulls/189/comments`,
+  `.../issues/189/comments` and `gh pr view 189`): approved by Donia (`Doniaa00`) at 07:15:52 UTC and by Malak
+  (`malakbensalemm`) at 08:58:52 UTC on 1 Dec, both on `08ce43a`; no PR or inline comments; a review request to
+  Khalil (`dridi-khalil`) is still listed as pending, and GitHub holds no review from him; merged by its author,
+  Iheb (`kahlanzzi`), at 10:55:18 UTC as `ad8f2a2`. Khalil's finding above was given after the merge, outside
+  GitHub [stated by Khalil to Iheb, 1 Dec; not on GitHub; to be posted on #189]. Departures, recorded openly:
+  1. #189 was merged by its author, against "Reviewer merges after the diff review" (`Execution_Plan_v3.0.md:399`)
+     and Entry 243's gate.
+  2. The consumer review (Khalil, the host owner; D26) came after the merge.
+- **GHCR packages `vsd-api` and `vsd-web`:** public [decided by Iheb, 1 Dec], after a `git grep` of the three
+  config files the api image bakes in (`configs/api.yaml`, `configs/api.bundle.yaml`, `configs/api_logging.yaml`,
+  `deploy/api.Dockerfile:41`) found no secret values; an anonymous manifest request for `ad8f2a2` returned 200 for
+  both images [run by Iheb, 1 Dec].
+- **Host windows** [stated by Khalil, 1 Dec]: 09:00–13:00 Tunis time on Wed 2, Thu 3, Mon 7–Tue 8 and Fri 11–Sun
+  13 Dec, each confirmed on the day. The host is not continuously available until 23 Dec, only in agreed fixed
+  windows, which is consistent with D71's fixed windows. The two ADR 0020 TBD-CHECKS on this are updated in the D71
+  acceptance docs PR, not here.
+- **Checks:** full suite without the two torch-only modules: 1687 passed, 424 skipped (375 database tests, no
+  PostgreSQL server on this laptop); governance 202 passed.
+  The real Compose parse of the prod file runs only in CI (`e2e`).
+- **AI assistance:** Claude Code (Opus 5.5) drafted the comment, test, README sentence and this entry from Iheb's
+  instructions, read the #189 facts with `gh` and ran the checks; human review remains required.
+- **Gate:** PR review, Khalil as the consumer (D26), before the merge; a reviewer merges
+  (`Execution_Plan_v3.0.md:399`).
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
-- [ ] Create GitHub Environment `production` with a required reviewer, self-review disabled, no admin bypass and the tag rule `v*.*.*` **before the first `v*` tag** (D70 (2)); GitHub creates a missing environment without protection when a job names it [doc, GitHub Docs 'Managing environments for deployment', checked 30 Nov].
-- [ ] GHCR: packages published by a workflow with `GITHUB_TOKEN` are linked to the repository [doc]; source label added; after the first publish run: check visibility; the repository is public, so the host pulls public packages with no token (decision: Iheb).
+- [x] Create GitHub Environment `production` with a required reviewer, self-review disabled, no admin bypass and the tag rule `v*.*.*` **before the first `v*` tag** (D70 (2)); GitHub creates a missing environment without protection when a job names it [doc, GitHub Docs 'Managing environments for deployment', checked 30 Nov]. Done [verified with gh api, 30 Nov 23:51: no admin bypass, 3 reviewers, self-review prevented, tag rule v*.*.*] (Entry 244).
+- [x] GHCR: packages published by a workflow with `GITHUB_TOKEN` are linked to the repository [doc]; source label added; after the first publish run: check visibility; the repository is public, so the host pulls public packages with no token (decision: Iheb). Done: both packages public, anonymous manifest request 200 for `ad8f2a2` (Entry 244).
 - [ ] A tag ruleset: only the repository admin creates, moves or deletes `v*` tags.
+- [ ] Windows after 13 Dec (Sun 20 rehearsals, Wed 23 final checks and the professor's access) to agree with Khalil (Entry 244).
 - [ ] On the host: fill `vsd-prod-config` (production `api.yaml`, `allowed_origins` = the sidecar origin) and `vsd-ts-config` (`deploy/tailscale/serve.json`) before the first start; write the host runbook.
 - [ ] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`).
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
@@ -10010,13 +10054,15 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 243)
+## Current status — updated 2026-12-01 (through Entry 244)
 
-**Production host, repo side (Entry 243):** GHCR publish job in CI (full-SHA tags after `checks`, `web`, `e2e`),
-`release.yml` (tag → Environment `production`, retag only), `docker-compose.prod.yml` (GHCR images, no host port,
-Funnel sidecar, named volumes only) and `deploy/tailscale/serve.json`. No SSH deploy yet (D71 (4) TBD-CHECKS);
-Environment `production` must exist before the first tag, with required reviewers, self-review prevented, no admin
-bypass and the tag rule `v*.*.*`; GitHub creates a missing environment unprotected. Waiting for review.
+**Production host, repo side (Entries 243, 244):** merged in #189: GHCR publish job in CI (full-SHA tags after
+`checks`, `web`, `e2e`), `release.yml` (tag → Environment `production`, retag only), `docker-compose.prod.yml`
+(GHCR images, no host port, Funnel sidecar, named volumes plus one documented exception, the db init folder) and
+`deploy/tailscale/serve.json`. Environment `production` is set up (3 reviewers, self-review prevented, no admin
+bypass, tag rule `v*.*.*`); both GHCR packages are public. No SSH deploy yet (D71 (4) TBD-CHECKS). Host windows
+09:00–13:00 Tunis on 2, 3, 7–8 and 11–13 Dec; later windows to agree with Khalil. The init-folder fix (Entry 244)
+waits for Khalil's review.
 
 **Notebooks 09/10 test gate (Entry 241):** section 7 now sets up PostgreSQL 18 and the AASIST
 reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged); the f5 evidence test

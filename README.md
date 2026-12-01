@@ -284,7 +284,8 @@ docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml up -d --w
 - **Host `.env`:** the three secrets above plus `VSD_IMAGE_PREFIX`, `VSD_IMAGE_TAG` and `VSD_TS_HOSTNAME`
   (`.env.example`). The Tailscale auth key is never stored in a file.
 - **Config:** the production `api.yaml` and `deploy/tailscale/serve.json` live in named volumes, not in the repo
-  folder, so the stack comes back after a reboot.
+  folder, so the stack comes back after a reboot. The one exception is the db init folder from the base file,
+  read-only and read only on first setup (see the header of `docker-compose.prod.yml`).
 - **Deploy:** by hand on the host until the CI-to-host SSH path is checked (D71 (4)).
 
 Details, risks and open checks: [ADR 0020](docs/decisions/0020-hosting-production-host.md).
