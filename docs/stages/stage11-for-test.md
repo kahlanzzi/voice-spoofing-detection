@@ -8,7 +8,7 @@
 | **Status** | Accepted — D32 teach-back: Khalil (required), Iheb and Malak, face to face, 2026-11-10; Donia attended as author, correcting only; no corrections to the brief; confirmed by approval of the closeout PR |
 | **Date** | 2026-11-10 |
 | **Related PRs** | #62 (D41 storage), #67 and #112 (D46), #68 (runner), #114 (report, D57), #116 (D56, ordering gate), #117 (D58), #115 (notebook 06), #118 (evidence and results) |
-| **v2 run (§9)** | Draft, 2026-12-02 — D32 teach-back: Khalil (required), Iheb and Malak (consumers: F5 swap, Stage 14). Related PRs: #142 (v2 runner), #148 (v2 report), #158 (notebook 09), #187 (test gate), #192 (risk-v2; the run commit), #194 (evidence and results) |
+| **v2 run (§9)** | Accepted — D32 teach-back: Khalil (required), Iheb and Malak (consumers: F5 swap, Stage 14), face to face, 2026-12-01; Donia attended as author, correcting only; no corrections to §9; confirmed by approval of the closeout PR. Related PRs: #142 (v2 runner), #148 (v2 report), #158 (notebook 09), #187 (test gate), #192 (risk-v2; the run commit), #194 (evidence and results) |
 
 Sections 1–8 are the v1 run (accepted, unchanged). Section 9 is the v2 model set's own run (D48 (7)).
 

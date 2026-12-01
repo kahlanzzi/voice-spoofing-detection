@@ -9878,6 +9878,34 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 254 — Track V V4: v2 Stage 11 closed (D32) (2026-12-01)
+
+**What:** §9 of `docs/stages/stage11-for-test.md` (the v2 run) was drafted in Entry 253 and merged as
+PR #198 (merged by Khalil). Khalil (required, Protocol §7 reviewer), Iheb and Malak completed their
+D32 teach-back face to face on 2026-12-01, answering the 10 §9.7 questions without the author; Donia
+attended as author, correcting only (reported by Donia). All questions were answered correctly and no
+corrections to §9 came up, so §9 was not revised. The written confirmation is the approval of this
+closeout PR (D26). In this closeout commit on `docs/stageV4-stage11-v2-closeout`, the §9 status is set
+to accepted, and the stage-briefs index, the `AGENTS.md` roadmap (Track V done), Execution Plan v3.0
+(V4 done; the NOW row for V4–V5 set to done, with the API order D63 → F5 swap per D69 (6)), the Open
+items, Current status and the CHANGELOG are updated. Entry number provisional: numbers are taken at
+merge (Execution Plan v3.0 §5.1).
+
+**Status:** Track V is done: V1–V3 (Entry 240), V4 risk-v2 (Entry 245), the v2 `stage11_test` claim,
+completed (Entry 248), its brief accepted (Entries 253, 254), and V5 F5 frozen, approved and handed
+over (Entries 249, 250). Carried open items outside Track V: D63, then the F5 swap (Iheb; Donia
+reviews); H8 at Stage 13 and H9 at Stage 14.
+
+**Decisions:** none.
+
+**AI assistance:** **Claude** (claude.ai, Claude Opus 5.5) wrote this closeout commit from Donia's
+report of the teach-back (format, attendees, no corrections). AI does not approve, push or merge.
+
+**Gate:** approval of the closeout PR by Khalil, Iheb and Malak is the written confirmation of the
+teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9898,7 +9926,7 @@ pointers and synchronized PDF are reviewed.
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
 - [x] F5 build and verify from a clean `main` holding Entry 248, by Fri 4 Dec 23:59 (D48 (4)); then D66. (Built and verified 1 Dec at `c022bc8`, Entry 249)
-- [ ] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required). (v2 section drafted, Entry 253; teach-back and closeout open)
+- [x] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required). (brief #198, Entry 253; teach-back 1 Dec, closed in Entry 254)
 
 **Track V V4 risk-v2 (Entry 245)**
 - [x] Review of `docs/audit_evidence/v2_risk/`; merged by Iheb in #192.
@@ -10437,11 +10465,12 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-02 (through Entry 253)
+## Current status — updated 2026-12-01 (through Entry 254)
 
-**Track V V4 v2 Stage 11 brief (Entry 253):** section 9 of `docs/stages/stage11-for-test.md` drafted
-(10 teach-back questions; snippet `True` on every line). Next: D32 teach-back (Khalil required; Iheb
-and Malak), then the closeout PR. API order per D69 (6): D63, then the F5 swap rebased on it.
+**Track V done (Entry 254):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
+Entry 253) accepted after the D32 teach-back (Khalil, Iheb and Malak, face to face, 1 Dec; no
+corrections). V1–V5 are complete. Open for the v2 model outside Track V: D63, then Iheb's F5 swap
+rebased on it (D69 (6)); Stage 13 (H8) and Stage 14 (H9).
 
 **Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
 Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13

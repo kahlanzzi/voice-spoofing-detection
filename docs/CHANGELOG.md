@@ -12,6 +12,8 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 status records the merged D48 guard and passing full Linux CI suite (Entry 254).
 
 ### Added
+- v2 Stage 11 closed (D32, Entry 254): §9 of `docs/stages/stage11-for-test.md` accepted after the teach-back (Khalil, Iheb and Malak, face to face, 2026-12-01; no corrections); `AGENTS.md` roadmap: Track V done; Execution Plan v3.0 V4 done.
+- v2 Stage 11 brief, §9 of `docs/stages/stage11-for-test.md` (D32, Entry 253, PR #198): the v2 model set's one FoR test run (D48 (5)–(7), D57 option A, D45, D49), evidence with sources, limitations, 10 teach-back questions and a verification snippet; docs only.
 - Stage 13 F5 hand-off verification: Khalil's Drive copy passed both the F5 verifier and `external_run.verify_f5_artifacts` at clean main `b52f292`; D58 and run authorization remain open (Entry 250).
 - F5 (ModelBundle v2, `bundle-v2`, manifest `64d7464e…8ba484`): built with `python -m src.bundle.f5 build` from clean `main` `c022bc8`, Drive copy verified; `docs/audit_evidence/v2_bundle/` (manifest, F5 record, README), D66 (approved, PR #195) and `tests/bundle/test_f5_evidence.py` pinning the real values (Entry 249).
 - v2 Stage 11 official run on the FoR test split (run `2f296c29…`, model v2 set crnn seeds 0–2): registry byte copy (4 lines), `docs/audit_evidence/stage11_v2_run/` and `docs/results/stage11_v2_for_test.md` (byte copies of Drive, section 17 hashes); reported whatever the outcome, no hypothesis (Entry 248).
