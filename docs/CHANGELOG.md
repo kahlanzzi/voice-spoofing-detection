@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Changed
+- Stage 13 status records the merged D48 guard and passing full Linux CI suite (Entry 254).
+
 ### Added
 - Stage 13 F5 hand-off verification: Khalil's Drive copy passed both the F5 verifier and `external_run.verify_f5_artifacts` at clean main `b52f292`; D58 and run authorization remain open (Entry 250).
 - F5 (ModelBundle v2, `bundle-v2`, manifest `64d7464e…8ba484`): built with `python -m src.bundle.f5 build` from clean `main` `c022bc8`, Drive copy verified; `docs/audit_evidence/v2_bundle/` (manifest, F5 record, README), D66 (approved, PR #195) and `tests/bundle/test_f5_evidence.py` pinning the real values (Entry 249).
