@@ -243,7 +243,7 @@ not change.
   `log_min_error_statement=panic`, `log_error_verbosity=terse`, no parameters, no connection lines and
   no client address. A refused write logs one `ERROR` line naming the constraint, never the row: no
   note text, password hash or session hash. The API itself logs only the error's class name.
-- **Backups:** none yet; the production backup routine is an open item (P3, D54).
+- **Backups:** none yet; the production backup routine is an open item (P3, D54). The proposed rule: `pg_dump`, encrypted, to the team shared Drive at the end of each window and before each deploy (ADR 0020 point 6, D71, proposed).
 
 ### Import the SQLite store (once)
 
@@ -292,7 +292,7 @@ an API image without it refuses to start on a database that has it (`SchemaError
 schema versions [2] that this API does not know"). To go back to such an image:
 
 1. **Stop the API:** `docker compose stop api` (with the same `-f` files and project as the running stack).
-2. **Preferred: restore the `pg_dump` taken before the deploy** (D71 (6): a backup before each deploy). It
+2. **Preferred: restore the `pg_dump` taken before the deploy** (D71 (6), ADR 0020 point 6, proposed: a backup before each deploy). It
    is the only way to keep the data exactly as it was.
 3. **Otherwise run the SQL below.** It deletes every D63 value stored since the deploy (calibrated
    probability, policy values, windows); rows, their eleven schema-1 values, notes, accounts and sessions
@@ -311,7 +311,9 @@ schema versions [2] that this API does not know"). To go back to such an image:
    ```
 
    Save it as `rollback_0002.sql` and run it in the `db` container, over its local socket as in the rest of
-   this section: `docker compose exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0002.sql`.
+   this section. On the production host:
+   `docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0002.sql`;
+   the dev stack uses plain `docker compose` (`docker compose exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0002.sql`).
    `tests/api/test_api_rollback_0002.py` runs this exact block (read from this page) on the test database.
 4. **Start the previous image tag** (`VSD_IMAGE_TAG`, `docker-compose.prod.yml`).
 

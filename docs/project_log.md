@@ -9772,12 +9772,16 @@ pointers and synchronized PDF are reviewed.
     a test binds the call to the real signature.
   - Commit 3's first full run was red on a test pinning the bundle factory's keywords
     (`test_the_config_selects_the_analyzer`); fixed before the commit.
-- **Behaviour change:** with the real bundle, the verdict is the mean over every kept 2 s window, not the
-  centre 2 s; a recording with no kept window, including any recording shorter than 2 s (intake has no
+- **Behaviour change:** with the real bundle, the verdict is the mean over every kept 2 s window. Before,
+  the whole recording went through `preprocess_waveform` once: resampled, silent edges trimmed, then cut to
+  its centre 2 s or centre-padded to 2 s (`src/preprocessing/waveform.py:129-136`, `_fix_length` at
+  `:109-118`). A recording with no kept window, including any recording shorter than 2 s (intake has no
   minimum, `api/intake.py:172`), now gets `422 no_speech` and nothing is stored. The mock analyzer is
   unchanged; its results carry every D63 field as `null`.
-- **Web:** `web/src/api/*.ts` has no strict response-key check (the parsers keep the 8 §11 fields and ignore
-  the rest), so the added response fields do not break the app; the CI e2e job is the full check.
+- **Web:** no strict response-key check in `web/src/api/*.ts`. The POST and History parsers read the 8 §11
+  fields one by one and build a new object, so other keys are ignored: `parseAnalysis`
+  (`web/src/upload/analysis.ts:123-139`, POST at `:163`) and `parseStored` (`web/src/history/history.ts:50-55`).
+  The web app does not fetch `GET /analyses/{request_id}` or `/stats` yet. The CI e2e job is the full check.
 - **Latency [verified, dev machine only]:** F5 `crnn` (`bundle-v2`), torch 1 thread: 0.51 s for 30 windows
   (preprocess + forward; median 15.5 ms per window). Synthetic test bundle: one 60 s 44.1 kHz stereo upload
   through `analyze()`, decoding included: 2,175 ms median of 3. P4 measures the production host.
@@ -9790,6 +9794,8 @@ pointers and synchronized PDF are reviewed.
     2187 passed, 50 skipped (49 torch-only, 1 wandb).
   - `tests/governance`: 202 passed. `web`: `npm run test` 44 files, 1394 tests passed; `npm run typecheck` exit 0.
   - Torch tests (commit 3, `vsd-p1` with `REQUIRE_TORCH_TESTS=1`): 56 passed, 0 skipped.
+  - Torch tests at HEAD: 56 passed (`vsd-p1`, `REQUIRE_TORCH_TESTS=1 REQUIRE_POSTGRES_TESTS=1`; the
+    real-bundle D63 tests, `test_api_bundle_analyzer.py`, `test_robustness.py`, `test_stage14_run.py`).
 - **AI assistance:** Claude Code (Claude Opus 5.5) wrote the code, tests and these docs, step by step
   on Iheb's briefs; Iheb reviewed each part with Claude (chat). AI does not push, approve or merge.
 - **Gate:** PR open, awaiting review (Donia, Malak, Khalil; D26: the consumers review). A reviewer merges.
@@ -10489,7 +10495,8 @@ No DEEP-VOICE audio was opened or scored, and no external-run claim was created 
 **Application status.** The default React Docker stack still displays mock analyzer results; the mock
 verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) serves the frozen F4
 bundle in the process pool, on a Compose project and store of its own (`docs/setup.md` "Real model stack
-(vsd-real)"); until the D63 PR merges (Entry 250), its verdict uses the centre 2 s of the upload only.
+(vsd-real)"); until the D63 PR merges (Entry 250), its verdict uses only the centre 2 s of the upload after
+its silent edges are trimmed.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
 merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 239), and the 390 px
