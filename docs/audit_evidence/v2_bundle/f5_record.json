@@ -1,0 +1,496 @@
+{
+  "architecture": "crnn",
+  "bundle_seed": 1,
+  "bundle_version": "bundle-v2",
+  "checks": [
+    {
+      "actual": "crnn",
+      "expected": "crnn",
+      "name": "selected",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json selected vs docs/audit_evidence/v2_search/selection_report.json selected"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "bundle_seed",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json bundle_seed vs docs/audit_evidence/v2_search/selection_report.json bundle_seed"
+    },
+    {
+      "actual": "crnn",
+      "expected": "crnn",
+      "name": "risk architecture",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json selected vs docs/audit_evidence/v2_risk/run_report.json architecture"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "risk bundle_seed",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json bundle_seed vs docs/audit_evidence/v2_risk/run_report.json bundle_seed"
+    },
+    {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "name": "risk checkpoint_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json checkpoint_sha256['crnn_seed1'] vs docs/audit_evidence/v2_risk/run_report.json checkpoint_sha256"
+    },
+    {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "name": "risk profile_fingerprint",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json profile_fingerprint vs docs/audit_evidence/v2_risk/run_report.json profile_fingerprint"
+    },
+    {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "name": "risk profile_config_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json profile_config_sha256 vs docs/audit_evidence/v2_risk/run_report.json profile_config_sha256"
+    },
+    {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "name": "risk f2_manifest_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json f2_manifest_sha256 vs docs/audit_evidence/v2_risk/run_report.json f2_manifest_sha256"
+    },
+    {
+      "actual": {
+        "run_report.json": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+        "selection_report.json": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+      },
+      "expected": {
+        "run_report.json": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+        "selection_report.json": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+      },
+      "name": "risk v2_search_evidence",
+      "ok": true,
+      "source": "SHA-256 of docs/audit_evidence/v2_search/run_report.json and docs/audit_evidence/v2_search/selection_report.json vs docs/audit_evidence/v2_risk/run_report.json v2_search_evidence"
+    },
+    {
+      "actual": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "expected": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "name": "policy sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_risk/run_report.json risk_policy_sha256 vs SHA-256 of docs/audit_evidence/v2_risk/risk_policy.json"
+    },
+    {
+      "actual": "risk-v2",
+      "expected": "risk-v2",
+      "name": "policy version",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_risk/run_report.json version vs docs/audit_evidence/v2_risk/risk_policy.json version"
+    },
+    {
+      "actual": "for",
+      "expected": "for",
+      "name": "stage11_v2 dataset",
+      "ok": true,
+      "source": "the v2 Stage 11 claim vs docs/audit_evidence/stage11_v2_run/run_report.json dataset"
+    },
+    {
+      "actual": "test",
+      "expected": "test",
+      "name": "stage11_v2 split",
+      "ok": true,
+      "source": "the v2 Stage 11 claim vs docs/audit_evidence/stage11_v2_run/run_report.json split"
+    },
+    {
+      "actual": "stage11_test",
+      "expected": "stage11_test",
+      "name": "stage11_v2 evaluation_purpose",
+      "ok": true,
+      "source": "the v2 Stage 11 claim vs docs/audit_evidence/stage11_v2_run/run_report.json evaluation_purpose"
+    },
+    {
+      "actual": "crnn",
+      "expected": "crnn",
+      "name": "stage11_v2 architecture",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json selected vs docs/audit_evidence/stage11_v2_run/run_report.json architecture"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "stage11_v2 bundle_seed",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json bundle_seed vs docs/audit_evidence/stage11_v2_run/run_report.json bundle_seed"
+    },
+    {
+      "actual": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "expected": [
+        "crnn-v2-seed0",
+        "crnn-v2-seed1",
+        "crnn-v2-seed2"
+      ],
+      "name": "stage11_v2 model_set",
+      "ok": true,
+      "source": "model IDs of docs/audit_evidence/v2_search/run_report.json selected vs docs/audit_evidence/stage11_v2_run/run_report.json model_set"
+    },
+    {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "name": "stage11_v2 bundle artifact_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json checkpoint_sha256['crnn_seed1'] vs docs/audit_evidence/stage11_v2_run/run_report.json model_set['crnn-v2-seed1'].artifact_sha256"
+    },
+    {
+      "actual": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "expected": "b362e59db4c210d9e43c4f12951dd585928298ccc7200b92bbb6b2f65f2d7d2d",
+      "name": "stage11_v2 crnn-v2-seed0 artifact_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json checkpoint_sha256['crnn_seed0'] vs docs/audit_evidence/stage11_v2_run/run_report.json model_set['crnn-v2-seed0'].artifact_sha256"
+    },
+    {
+      "actual": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "expected": "7aad9154339ec45089851ce399b859440ac07c5ea9a8e29d09ed2ac8e74b1533",
+      "name": "stage11_v2 crnn-v2-seed2 artifact_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json checkpoint_sha256['crnn_seed2'] vs docs/audit_evidence/stage11_v2_run/run_report.json model_set['crnn-v2-seed2'].artifact_sha256"
+    },
+    {
+      "actual": [
+        [
+          "started",
+          "2f296c2913e547238046ab3b46482c93"
+        ],
+        [
+          "completed",
+          "2f296c2913e547238046ab3b46482c93"
+        ]
+      ],
+      "expected": [
+        [
+          "started",
+          "2f296c2913e547238046ab3b46482c93"
+        ],
+        [
+          "completed",
+          "2f296c2913e547238046ab3b46482c93"
+        ]
+      ],
+      "name": "registry v2 stage11_test records",
+      "ok": true,
+      "source": "docs/audit_evidence/stage11_v2_run/run_report.json run_id vs docs/audit_evidence/run_registry.jsonl records ['for', 'test', 'stage11_test', ['crnn-v2-seed0', 'crnn-v2-seed1', 'crnn-v2-seed2']] (D48 (7): a completed v2 Stage 11 run before F5)"
+    },
+    {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "name": "profile sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json profile_config_sha256 vs SHA-256 of configs/preprocessing.yaml"
+    },
+    {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "name": "profile fingerprint",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json profile_fingerprint vs fingerprint of configs/preprocessing.yaml"
+    },
+    {
+      "actual": "1.0",
+      "expected": "1.0",
+      "name": "profile protocol_version",
+      "ok": true,
+      "source": "PROTOCOL_VERSION vs configs/preprocessing.yaml protocol_version"
+    },
+    {
+      "actual": "c9fc2e230c0883028459d0b2b8de4f6ee537676cd5a4e259e9d0f545c60943cc",
+      "expected": "c9fc2e230c0883028459d0b2b8de4f6ee537676cd5a4e259e9d0f545c60943cc",
+      "name": "f2_ledger_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/stage6_preprocessing/profile_report.json f2.ledger_sha256 vs configs/preprocessing.yaml f2_ledger_sha256"
+    },
+    {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "name": "f2_manifest_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/stage6_preprocessing/profile_report.json f2.manifest_sha256 vs docs/audit_evidence/v2_search/run_report.json f2_manifest_sha256"
+    },
+    {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "name": "checkpoint_sha256 of the checkpoint folder",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json checkpoint_sha256 vs downloaded copy of runs/crnn_seed1/checkpoint"
+    },
+    {
+      "actual": "crnn",
+      "expected": "crnn",
+      "name": "checkpoint.json architecture",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json selected vs runs/crnn_seed1/checkpoint/checkpoint.json architecture"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "checkpoint.json seed",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json bundle_seed vs runs/crnn_seed1/checkpoint/checkpoint.json seed"
+    },
+    {
+      "actual": "model-v2",
+      "expected": "model-v2",
+      "name": "checkpoint.json version",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs runs/crnn_seed1/checkpoint/checkpoint.json"
+    },
+    {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "name": "checkpoint.json profile_fingerprint",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs runs/crnn_seed1/checkpoint/checkpoint.json"
+    },
+    {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "name": "checkpoint.json f2_manifest_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs runs/crnn_seed1/checkpoint/checkpoint.json"
+    },
+    {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "name": "checkpoint.json selection_set_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs runs/crnn_seed1/checkpoint/checkpoint.json"
+    },
+    {
+      "actual": "crnn",
+      "expected": "crnn",
+      "name": "loaded architecture",
+      "ok": true,
+      "source": "evidence vs load_bundle_model"
+    },
+    {
+      "actual": "crnn",
+      "expected": "crnn",
+      "name": "loaded checkpoint architecture",
+      "ok": true,
+      "source": "evidence vs load_bundle_model"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "loaded checkpoint seed",
+      "ok": true,
+      "source": "evidence vs load_bundle_model"
+    },
+    {
+      "actual": "model-v2",
+      "expected": "model-v2",
+      "name": "loaded checkpoint version",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs loaded checkpoint.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "loaded model eval mode",
+      "ok": true,
+      "source": "evidence vs load_bundle_model"
+    },
+    {
+      "actual": [
+        "cpu"
+      ],
+      "expected": [
+        "cpu"
+      ],
+      "name": "loaded model device",
+      "ok": true,
+      "source": "evidence vs load_bundle_model"
+    },
+    {
+      "actual": "bundle-v2",
+      "expected": "bundle-v2",
+      "name": "manifest bundle_version",
+      "ok": true,
+      "source": "BUNDLE_VERSION vs bundle_manifest.json"
+    },
+    {
+      "actual": "1.0",
+      "expected": "1.0",
+      "name": "manifest protocol_version",
+      "ok": true,
+      "source": "evidence vs bundle_manifest.json"
+    },
+    {
+      "actual": "c9fc2e230c0883028459d0b2b8de4f6ee537676cd5a4e259e9d0f545c60943cc",
+      "expected": "c9fc2e230c0883028459d0b2b8de4f6ee537676cd5a4e259e9d0f545c60943cc",
+      "name": "manifest f2_ledger_sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/stage6_preprocessing/profile_report.json vs bundle_manifest.json"
+    },
+    {
+      "actual": "c022bc8377b429245226b179c0ec420184b71da8",
+      "expected": "c022bc8377b429245226b179c0ec420184b71da8",
+      "name": "manifest code_commit",
+      "ok": true,
+      "source": "git HEAD vs bundle_manifest.json"
+    },
+    {
+      "actual": "2026-12-01T17:46:39Z",
+      "expected": "2026-12-01T17:46:39Z",
+      "name": "manifest created_at",
+      "ok": true,
+      "source": "build argument vs bundle_manifest.json"
+    },
+    {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "name": "manifest checkpoint sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs bundle_manifest.json"
+    },
+    {
+      "actual": "b5cbc52156c2df2e814b792e2c715c48eb50fc0fb130624f988e14ac68a9480e",
+      "expected": "b5cbc52156c2df2e814b792e2c715c48eb50fc0fb130624f988e14ac68a9480e",
+      "name": "manifest checkpoint file checkpoint.json sha256",
+      "ok": true,
+      "source": "checkpoint folder vs bundle_manifest.json"
+    },
+    {
+      "actual": "1d0462b824369156c7ea8db183a1081e2829335584cab3dc6e5de94acaa40438",
+      "expected": "1d0462b824369156c7ea8db183a1081e2829335584cab3dc6e5de94acaa40438",
+      "name": "manifest checkpoint file weights.safetensors sha256",
+      "ok": true,
+      "source": "checkpoint folder vs bundle_manifest.json"
+    },
+    {
+      "actual": "model-v2",
+      "expected": "model-v2",
+      "name": "manifest checkpoint version",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs bundle_manifest.json"
+    },
+    {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "name": "manifest profile sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs bundle_manifest.json"
+    },
+    {
+      "actual": "preprocessing-v1",
+      "expected": "preprocessing-v1",
+      "name": "manifest profile version",
+      "ok": true,
+      "source": "configs/preprocessing.yaml vs bundle_manifest.json"
+    },
+    {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "name": "bundled profile fingerprint",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_search/run_report.json vs bundled profile"
+    },
+    {
+      "actual": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "expected": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "name": "manifest policy sha256",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_risk/run_report.json vs bundle_manifest.json"
+    },
+    {
+      "actual": "risk-v2",
+      "expected": "risk-v2",
+      "name": "manifest policy version",
+      "ok": true,
+      "source": "docs/audit_evidence/v2_risk/risk_policy.json vs bundle_manifest.json"
+    },
+    {
+      "actual": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
+      "expected": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
+      "name": "manifest_sha256",
+      "ok": true,
+      "source": "SHA-256 of bundle_manifest.json vs load_bundle"
+    }
+  ],
+  "code_commit": "c022bc8377b429245226b179c0ec420184b71da8",
+  "components": {
+    "checkpoint": {
+      "dir": "checkpoint",
+      "files": {
+        "checkpoint.json": {
+          "sha256": "b5cbc52156c2df2e814b792e2c715c48eb50fc0fb130624f988e14ac68a9480e",
+          "size": 1458
+        },
+        "weights.safetensors": {
+          "sha256": "1d0462b824369156c7ea8db183a1081e2829335584cab3dc6e5de94acaa40438",
+          "size": 1282412
+        }
+      },
+      "sha256": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "source": "runs/crnn_seed1/checkpoint",
+      "version": "model-v2"
+    },
+    "policy": {
+      "file": "policy.json",
+      "sha256": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "source": "docs/audit_evidence/v2_risk/risk_policy.json",
+      "version": "risk-v2"
+    },
+    "profile": {
+      "file": "preprocessing.yaml",
+      "fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "source": "configs/preprocessing.yaml",
+      "version": "preprocessing-v1"
+    }
+  },
+  "created_at": "2026-12-01T17:46:39Z",
+  "environment": {
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cpu"
+  },
+  "evidence_sha256": {
+    "configs/preprocessing.yaml": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+    "docs/audit_evidence/run_registry.jsonl": "7fde1fae8436aa65afac3b841c3840070c83cddaac93d8ce3c6364c6e8d7f27b",
+    "docs/audit_evidence/stage11_v2_run/run_report.json": "65b7a039fdbb7e611fb8ae3d2a750e3d39619ce80b38131636f431a98aff032b",
+    "docs/audit_evidence/stage6_preprocessing/profile_report.json": "49c21d0051a5fa50d1173df97cad9e3882b46d3c94f715273a287c8165ed8dfd",
+    "docs/audit_evidence/v2_risk/risk_policy.json": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+    "docs/audit_evidence/v2_risk/run_report.json": "92ed02254baa61d8e1d704480cd5e275d752c5fc79f6300ff09aba483869eb4c",
+    "docs/audit_evidence/v2_search/run_report.json": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+    "docs/audit_evidence/v2_search/selection_report.json": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+  },
+  "f2_ledger_sha256": "c9fc2e230c0883028459d0b2b8de4f6ee537676cd5a4e259e9d0f545c60943cc",
+  "manifest_sha256": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
+  "protocol_version": "1.0",
+  "provenance": {
+    "f2_manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+    "selection_set_sha256": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e"
+  },
+  "schema_version": 1,
+  "selection": {
+    "best_selection_m": {
+      "0": 0.01919945725915874,
+      "1": 0.019995477159656255,
+      "2": 0.02132066938037086
+    },
+    "winner": "crnn"
+  },
+  "stage11_v2": {
+    "model_set": [
+      "crnn-v2-seed0",
+      "crnn-v2-seed1",
+      "crnn-v2-seed2"
+    ],
+    "run_id": "2f296c2913e547238046ab3b46482c93",
+    "source": "docs/audit_evidence/stage11_v2_run/run_report.json"
+  }
+}
