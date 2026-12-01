@@ -5,19 +5,27 @@ verifies the whole bundle with load_bundle_model, checks its manifest SHA-256 ag
 one warm-up, so a file, library or cache-folder problem stops the start instead of failing the first upload
 (librosa loads numba, which needs a writable cache folder, only at its first use).
 
-Scoring is that of src.tuning.risk_run.score_clips at batch 1, which the image does not hold (research code):
-decode with soundfile (float32), preprocess_waveform and log-Mel with LoadedBundle.profile (never profile_path),
-apply_bin_stats, one forward in eval mode under no_grad; the logit then goes to the bundled policy, whose
-decide() applies the calibration and three_way_decisions. tests/api/test_api_bundle_analyzer.py compares both.
+An upload is scored per window (D63, ADR 0016): decode with soundfile (float32); cut every complete,
+non-overlapping 2 s window (src.preprocessing.windows, the bundle profile's duration; short tail dropped);
+preprocess each window once with LoadedBundle.profile (never profile_path); keep it if D17 holds
+(speech fraction >= 0.50); score each kept window as src.tuning.risk_run.score_clips does at batch 1 (log-Mel,
+apply_bin_stats, one forward in eval mode under no_grad); calibrate each kept logit once with the bundled policy's
+calibration; then src.risk.aggregate labels every window and takes the file decision with three_way_decisions on
+the unrounded mean p. RiskPolicy.decide() is never called on that path: it would calibrate p again. No kept window
+raises NoSpeech (422 no_speech). tests/api/test_api_bundle_analyzer.py checks the logit against score_clips.
+
+The start check refuses a max_duration_s whose recordings could have more windows than D63 stores (30).
 
 The API process imports this module to name the factory, so nothing heavy is imported at the top: torch, librosa
 and src load inside the worker only.
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
-from api.analyzer import AnalysisOutcome, AnalyzerInfo
+from api.analyzer import AnalysisOutcome, AnalyzerInfo, NoSpeech
+from api.windows_schema import MAX_WINDOWS
 
 ARCHITECTURE = "cnn"  # model v1 (F4); the F5 architectures get their scoring in the F5 change
 WARMUP_RATE = 44100   # not the profile's rate, so the warm-up also runs the resampler
@@ -25,7 +33,7 @@ WARMUP_SECONDS = 2
 
 
 class BundleAnalyzer:
-    def __init__(self, bundle_dir: str, expected_manifest_sha256: str):
+    def __init__(self, bundle_dir: str, expected_manifest_sha256: str, *, max_duration_s: int):
         import torch
 
         torch.set_num_threads(1)  # D53 (1)
@@ -40,6 +48,10 @@ class BundleAnalyzer:
         self._model = loaded.model
         self._mean, self._std = loaded.mean, loaded.std
         self._profile = loaded.bundle.profile
+        window_s = float(self._profile.waveform["duration_seconds"])
+        if math.floor(max_duration_s / window_s) > MAX_WINDOWS:
+            raise ValueError(f"max_duration_s {max_duration_s} allows {math.floor(max_duration_s / window_s)} windows "
+                             f"of {window_s:g} s; D63 stores at most {MAX_WINDOWS}")
         self._policy = loaded.bundle.policy
         components = loaded.bundle.manifest.components
         self._versions = {"model_version": components["checkpoint"].version,
@@ -61,29 +73,64 @@ class BundleAnalyzer:
         except Exception as exc:
             raise RuntimeError(f"bundle warm-up failed: {type(exc).__name__}: {exc}") from exc
 
-    def logit(self, waveform, sample_rate: int) -> float:
-        """The raw score of one decoded recording: score_clips at batch 1."""
+    def _prepare(self, waveform, sample_rate: int):
+        """The frozen profile's waveform stage (WaveformResult: the 2 s model input and its speech fraction)."""
+        from src.preprocessing.waveform import preprocess_waveform
+
+        return preprocess_waveform(waveform, sample_rate, self._profile)
+
+    def _score_prepared(self, prepared_waveform) -> float:
+        """The raw score of one prepared 2 s waveform: score_clips at batch 1."""
         import torch
         from src.preprocessing.features import log_mel_spectrogram
-        from src.preprocessing.waveform import preprocess_waveform
         from src.training.normalization import apply_bin_stats
 
-        prepared = preprocess_waveform(waveform, sample_rate, self._profile)
-        features = log_mel_spectrogram(prepared.waveform, self._profile)[None]  # (1, 1, 64, 197)
+        features = log_mel_spectrogram(prepared_waveform, self._profile)[None]  # (1, 1, 64, 197)
         x = torch.from_numpy(apply_bin_stats(features, self._mean, self._std))
         self._model.eval()
         with torch.no_grad():
             score = self._model(x).cpu()
         return float(score.numpy().astype("float64")[0])
 
+    def logit(self, waveform, sample_rate: int) -> float:
+        """The raw score of one decoded clip, preprocessed whole: score_clips at batch 1."""
+        return self._score_prepared(self._prepare(waveform, sample_rate).waveform)
+
     def analyze(self, path: Path) -> AnalysisOutcome:
+        import numpy as np
         import soundfile as sf
+        from src.preprocessing.windows import complete_windows, is_kept
+        from src.risk.aggregate import file_decision, label_windows
 
         # As src.preprocessing.validation.read_verified_audio decodes the training and evaluation clips.
         waveform, sample_rate = sf.read(path, dtype="float32", always_2d=False)
-        (decision,) = self._policy.decide([self.logit(waveform, int(sample_rate))])
-        return AnalysisOutcome(prediction=decision.prediction, confidence=decision.confidence,
-                               risk_level=decision.risk_level, **self._versions)
+        sample_rate = int(sample_rate)
+        windows = complete_windows(waveform, sample_rate, self._profile)
+        logits: list[float | None] = []  # None: dropped by D17
+        for window in windows:
+            prepared = self._prepare(window.samples, sample_rate)
+            kept = is_kept(prepared.speech_fraction, self._profile)
+            logits.append(self._score_prepared(prepared.waveform) if kept else None)
+        kept_logits = [logit for logit in logits if logit is not None]
+        if not kept_logits:
+            raise NoSpeech()
+        calibrated = np.asarray(self._policy.calibration.transform(np.asarray(kept_logits, dtype=np.float64)),
+                                dtype=np.float64).reshape(-1)  # one calibration per kept window
+        if calibrated.size != len(kept_logits) or not np.all(np.isfinite(calibrated)):
+            raise ValueError("calibration must return one finite probability per kept window")
+        values = iter(calibrated.tolist())
+        p = [None if logit is None else next(values) for logit in logits]
+        labels = label_windows(p, self._policy)
+        decision = file_decision([value for value in p if value is not None], self._policy)
+        policy = self._policy
+        return AnalysisOutcome(
+            prediction=decision.prediction, confidence=decision.confidence, risk_level=decision.risk_level,
+            **self._versions, spoof_probability=decision.spoof_probability, threshold=float(policy.threshold),
+            half_width=float(policy.half_width), target_deferral=float(policy.target_deferral),
+            deferral_on_fit=float(policy.deferral_on_fit), n_spoof_fit=int(policy.n_spoof_fit),
+            n_bonafide_fit=int(policy.n_bonafide_fit), bundle_manifest_sha256=self._manifest_sha256,
+            windows=[{"index": w.index, "start_s": w.start_s, "end_s": w.end_s, "p": value, "label": label}
+                     for w, value, label in zip(windows, p, labels)])
 
     def info(self) -> AnalyzerInfo:
         return AnalyzerInfo(ready=True, deferral_on_fit=self._policy.deferral_on_fit,

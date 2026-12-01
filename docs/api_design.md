@@ -760,7 +760,7 @@ Every error uses one shape:
 | `recording_too_long` | 422 | Duration passes `max_duration_s` | S3 check, repeated by the API |
 | `empty_file` | 422 | 0 bytes, or decodes to 0 frames | S3 check, repeated by the API |
 | `corrupt_audio` | 422 | `soundfile` cannot decode it | S5 Corrupt audio (input) |
-| **D63 target:** `no_speech` | 422 | No complete window survives D17 | New S5 no-speech error kind (11th) |
+| `no_speech` | 422 | No complete window survives D17 (D63); nothing is stored | New S5 no-speech error kind (11th; UI work open, until then Unexpected service error) |
 | `analysis_unavailable` | 503 | Analyzer not loaded or refusing work; or all K analysis workers busy, then with `Retry-After` (section 4.3); also a §4.9 close reason | S5 Analysis service unavailable |
 | `analysis_timeout` | 504 | Analyzer did not finish in `analysis_timeout_s`; also a §4.9 close reason | S5 Request timeout |
 | `session_expired` | 401 | No cookie, unknown, idle or expired session (section 4.8); also a §4.9 close reason | S5 / S1 Expired session |

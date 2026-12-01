@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from api.analyzer import AnalysisOutcome, AnalyzerInfo, AnalyzerUnavailable, MockAnalyzer
+from api.analyzer import AnalysisOutcome, AnalyzerInfo, AnalyzerUnavailable, MockAnalyzer, NoSpeech
 
 WAIT_LIMIT_S = 60
 
@@ -45,7 +45,7 @@ class ScriptedAnalyzer(MockAnalyzer):
     """MockAnalyzer outcomes, unless the job file or the control folder's mode says otherwise.
 
     Commands: hang (sleep past any timeout), wait (until control/release exists), exit (os._exit: the
-    worker dies mid-job), error (RuntimeError), unavailable (AnalyzerUnavailable), modules (write which
+    worker dies mid-job), error (RuntimeError), unavailable (AnalyzerUnavailable), no_speech (NoSpeech, D63), modules (write which
     database modules this process has imported to control/modules_<pid>.json).
     fail_from_build: builds with this ordinal or later raise (start-up hook failure).
     start_delay_s: sleep this long while building (start timeout).
@@ -85,6 +85,8 @@ class ScriptedAnalyzer(MockAnalyzer):
             raise RuntimeError("analyzer error for the test")
         elif command == "unavailable":
             raise AnalyzerUnavailable()
+        elif command == "no_speech":
+            raise NoSpeech()
         elif command == "modules":
             loaded = {name: name in sys.modules for name in ("api.db", "api.repository", "psycopg", "psycopg_pool")}
             (self.control / f"modules_{os.getpid()}.json").write_text(json.dumps(loaded))

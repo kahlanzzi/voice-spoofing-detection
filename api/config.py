@@ -6,12 +6,22 @@ VSD_API_CONFIG, when set, points to another file (tests, deployments).
 """
 from __future__ import annotations
 
+import math
 import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
+
+from api.windows_schema import MAX_WINDOWS
+
+# D63: an upload is scored in complete 2 s windows (D5; the frozen profile's duration_seconds, which the API image
+# does not ship as configs/preprocessing.yaml: tests/api/test_api_config.py pins the two together) and at most
+# MAX_STORED_WINDOWS are stored, so floor(max_duration_s / D5_WINDOW_SECONDS) must not exceed it. The bundle
+# analyzer repeats the check against its own profile at start.
+D5_WINDOW_SECONDS = 2.0
+MAX_STORED_WINDOWS = MAX_WINDOWS
 
 ENV_VAR = "VSD_API_CONFIG"
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -131,6 +141,11 @@ def load_api_config(path=None) -> ApiConfig:
     formats = cfg["formats"]
     if not formats or not all(isinstance(f, str) and f and f == f.lower() for f in formats):
         raise ValueError(f"{path}: formats must be a non-empty list of lower-case extensions, got {formats!r}")
+    windows = math.floor(cfg["max_duration_s"] / D5_WINDOW_SECONDS)
+    if windows > MAX_STORED_WINDOWS:
+        raise ValueError(f"{path}: max_duration_s {cfg['max_duration_s']} allows {windows} windows of "
+                         f"{D5_WINDOW_SECONDS:g} s; D63 stores at most {MAX_STORED_WINDOWS} "
+                         f"(floor(max_duration_s / {D5_WINDOW_SECONDS:g}) <= {MAX_STORED_WINDOWS})")
     if cfg["analysis_retry_after_s"] > cfg["analysis_timeout_s"]:
         # The analysis deadline is the longest an analysis holds a worker (D53 (2)).
         raise ValueError(f"{path}: analysis_retry_after_s must not exceed analysis_timeout_s")

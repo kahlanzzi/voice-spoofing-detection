@@ -17,12 +17,27 @@ CHUNK_BYTES = 64 * 1024
 
 @dataclass(frozen=True)
 class AnalysisOutcome:
+    """The verdict part of the §11 response, plus D63's values (ADR 0016) for a real result.
+
+    The D63 fields are all set by the bundle analyzer and all None for the MockAnalyzer (its results have no
+    calibrated probability, ADR 0016). spoof_probability is the unrounded mean of the kept windows' calibrated p;
+    the policy values and the hash come from the verified bundle; windows is the ordered window array of
+    api/windows_schema.py (schema version 1)."""
     prediction: str
     confidence: float
     risk_level: str
     model_version: str
     profile_version: str
     policy_version: str
+    spoof_probability: float | None = None
+    threshold: float | None = None
+    half_width: float | None = None
+    target_deferral: float | None = None
+    deferral_on_fit: float | None = None
+    n_spoof_fit: int | None = None
+    n_bonafide_fit: int | None = None
+    bundle_manifest_sha256: str | None = None
+    windows: list[dict] | None = None
 
 
 @dataclass(frozen=True)
@@ -38,6 +53,10 @@ class AnalyzerInfo:
 
 class AnalyzerUnavailable(Exception):
     """The analyzer is not loaded or refuses work: 503 analysis_unavailable."""
+
+
+class NoSpeech(Exception):
+    """No complete window of the recording survives the D17 speech filter: 422 no_speech, nothing stored (D63)."""
 
 
 class Analyzer(Protocol):

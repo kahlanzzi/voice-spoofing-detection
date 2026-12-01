@@ -179,3 +179,26 @@ def test_the_pin_is_f4():
 def test_invalid_analyzer_settings_are_refused(tmp_path, changes):
     with pytest.raises(ValueError):
         load_api_config(write_config(tmp_path, **changes))
+
+
+# --- D63 window cap (ADR 0016) ----------------------------------------------------------------------
+
+def test_window_seconds_is_pinned_to_the_preprocessing_profile():
+    # The API image does not ship configs/preprocessing.yaml, so the constant stands in for it (G2).
+    from api.config import D5_WINDOW_SECONDS, MAX_STORED_WINDOWS
+    from api.windows_schema import MAX_WINDOWS
+    from src.preprocessing import load_profile
+
+    assert D5_WINDOW_SECONDS == load_profile(REPO_ROOT / "configs" / "preprocessing.yaml").waveform["duration_seconds"]
+    assert MAX_STORED_WINDOWS == MAX_WINDOWS == 30
+
+
+@pytest.mark.parametrize("seconds", [60, 61])
+def test_durations_up_to_30_windows_are_accepted(tmp_path, seconds):
+    assert load_api_config(write_config(tmp_path, max_duration_s=seconds)).max_duration_s == seconds
+
+
+@pytest.mark.parametrize("seconds", [62, 600])
+def test_a_duration_allowing_more_than_30_windows_is_refused_citing_d63(tmp_path, seconds):
+    with pytest.raises(ValueError, match=r"max_duration_s .* D63 stores at most 30"):
+        load_api_config(write_config(tmp_path, max_duration_s=seconds))

@@ -75,7 +75,7 @@ def test_the_config_selects_the_analyzer(config):
     mock = create_app(config).state.pool.factory
     assert (mock.func, mock.args, mock.keywords) == (MockAnalyzer, (config.mock_deferral_on_fit,), {})
     bundle = create_app(dataclasses.replace(config, analyzer="bundle")).state.pool.factory
-    assert (bundle.func, bundle.keywords) == (BundleAnalyzer, {})
+    assert (bundle.func, bundle.keywords) == (BundleAnalyzer, {"max_duration_s": config.max_duration_s})  # D63
     assert bundle.args == (config.bundle_dir, config.bundle_manifest_sha256)
 
 

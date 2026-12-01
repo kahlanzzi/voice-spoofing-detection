@@ -55,9 +55,9 @@ def build_synthetic_bundle(folder: Path, a: float = 1.0, b: float = 0.0) -> Path
 class RecordingAnalyzer(BundleAnalyzer):
     """Writes one file per bundle load and one per job (with the worker's torch thread count)."""
 
-    def __init__(self, bundle_dir: str, expected_manifest_sha256: str, control: str):
+    def __init__(self, bundle_dir: str, expected_manifest_sha256: str, control: str, max_duration_s: int = 60):
         self.control = Path(control)
-        super().__init__(bundle_dir, expected_manifest_sha256)
+        super().__init__(bundle_dir, expected_manifest_sha256, max_duration_s=max_duration_s)
 
     def _load(self, bundle_dir):
         (self.control / f"load_{os.getpid()}_{len(list(self.control.glob('load_*')))}").touch()
@@ -74,9 +74,9 @@ class RecordingAnalyzer(BundleAnalyzer):
 class FailingWarmup(BundleAnalyzer):
     """The model raises on the first input it sees, which is the warm-up's."""
 
-    def __init__(self, bundle_dir: str, expected_manifest_sha256: str, control: str):
+    def __init__(self, bundle_dir: str, expected_manifest_sha256: str, control: str, max_duration_s: int = 60):
         (Path(control) / f"build_{os.getpid()}").write_text(str(os.getpid()))
-        super().__init__(bundle_dir, expected_manifest_sha256)
+        super().__init__(bundle_dir, expected_manifest_sha256, max_duration_s=max_duration_s)
 
     def _load(self, bundle_dir):
         import dataclasses

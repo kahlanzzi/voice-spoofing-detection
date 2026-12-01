@@ -61,7 +61,8 @@ async def lifespan(app: FastAPI):
 def analyzer_factory_for(config: ApiConfig) -> AnalyzerFactory:
     """The factory for config.analyzer (the loader accepts mock and bundle only)."""
     if config.analyzer == "bundle":
-        return functools.partial(BundleAnalyzer, config.bundle_dir, config.bundle_manifest_sha256)
+        return functools.partial(BundleAnalyzer, config.bundle_dir, config.bundle_manifest_sha256,
+                                 max_duration_s=config.max_duration_s)
     if config.analyzer == "mock":
         return functools.partial(MockAnalyzer, config.mock_deferral_on_fit)
     raise ValueError(f"unknown analyzer {config.analyzer!r}")

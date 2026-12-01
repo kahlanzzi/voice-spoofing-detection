@@ -77,7 +77,7 @@ def write(folder: Path, name: str, data: bytes) -> Path:
 @posix_only
 def test_wrong_manifest_hash_refuses_to_start(config, bundle, pin):
     wrong = ("0" if pin[0] != "0" else "1") + pin[1:]
-    app = create_app(config, analyzer_factory=functools.partial(BundleAnalyzer, str(bundle), wrong))
+    app = create_app(config, analyzer_factory=functools.partial(BundleAnalyzer, str(bundle), wrong, max_duration_s=60))
     with pytest.raises(PoolStartError, match="is not the pinned"):
         with TestClient(app):
             pass
@@ -91,7 +91,7 @@ def test_a_changed_weight_refuses_to_start(config, bundle, pin):
     data[-1] ^= 1
     weights.write_bytes(bytes(data))
     with pytest.raises(PoolStartError, match="SHA-256 mismatch"):
-        with TestClient(create_app(config, analyzer_factory=functools.partial(BundleAnalyzer, str(bundle), pin))):
+        with TestClient(create_app(config, analyzer_factory=functools.partial(BundleAnalyzer, str(bundle), pin, max_duration_s=60))):
             pass
 
 
@@ -114,7 +114,7 @@ def test_v2_architecture_is_refused(bundle, pin, monkeypatch):
     monkeypatch.setattr(BundleAnalyzer, "_load",
                         lambda self, d: dataclasses.replace(load(self, d), architecture="crnn"))
     with pytest.raises(ValueError, match="architecture 'crnn' is not served"):
-        BundleAnalyzer(str(bundle), pin)
+        BundleAnalyzer(str(bundle), pin, max_duration_s=60)
 
 
 # --- scoring --------------------------------------------------------------------------------------
@@ -123,9 +123,9 @@ CLIPS = [("WAV", 44100, 2), ("WAV", 16000, 1), ("FLAC", 48000, 2), ("MP3", 44100
 
 
 def test_logits_and_decisions_equal_score_clips(bundle, pin, tmp_path):
-    """The API's logit is score_clips' at batch 1, bit for bit; at batch 256 within float32 rounding. The policy
-    outcome is recomputed here from the calibration and three_way_decisions."""
-    analyzer = BundleAnalyzer(str(bundle), pin)
+    """The API's logit is score_clips' at batch 1, bit for bit; at batch 256 within float32 rounding. Since D63
+    analyze() scores per window; tests/api/test_api_bundle_d63.py recomputes its outcome from these logits."""
+    analyzer = BundleAnalyzer(str(bundle), pin, max_duration_s=60)
     loaded = analyzer._load(str(bundle))
     policy = loaded.bundle.policy
     paths, features, logits = [], [], []
@@ -143,11 +143,7 @@ def test_logits_and_decisions_equal_score_clips(bundle, pin, tmp_path):
     np.testing.assert_allclose(many, one, rtol=0, atol=5e-5)
     p = policy.calibration.transform(one)
     decisions = three_way_decisions(p, policy.threshold, policy.half_width)
-    for path, pi, decision in zip(paths, p, decisions):
-        outcome = analyzer.analyze(path)
-        assert outcome.prediction == decision
-        assert outcome.confidence == round(max(pi, 1 - pi), 2)
-        assert outcome.risk_level == {"authentic": "LOW", "uncertain": "MEDIUM", "synthetic": "HIGH"}[decision]
+    assert len(decisions) == len(CLIPS) and np.all((p >= 0) & (p <= 1))
 
 
 def test_batch_256_gives_the_same_predictions_and_risk_levels(tmp_path):
@@ -173,7 +169,7 @@ def test_batch_256_gives_the_same_predictions_and_risk_levels(tmp_path):
 
 def test_profile_path_is_never_opened_after_load(bundle, pin, tmp_path):
     path = write(tmp_path, "clip.wav", recording())
-    analyzer = BundleAnalyzer(str(bundle), pin)
+    analyzer = BundleAnalyzer(str(bundle), pin, max_duration_s=60)
     before = analyzer.analyze(path)
     for file in [p for p in bundle.rglob("*") if p.is_file()]:
         file.write_bytes(b"not the verified bytes")
@@ -204,7 +200,7 @@ def test_real_analyzer_runs_in_a_spawned_worker(bundle, pin, tmp_path):
             await pool.close()
 
     outcomes = asyncio.run(main())
-    assert outcomes[0] == outcomes[1] == BundleAnalyzer(str(bundle), pin).analyze(path)
+    assert outcomes[0] == outcomes[1] == BundleAnalyzer(str(bundle), pin, max_duration_s=60).analyze(path)
     jobs = [json.loads(p.read_text()) for p in control.glob("job_*")]
     assert len(jobs) == 2 and len(list(control.glob("load_*"))) == 1  # one load for two jobs
     assert {j["threads"] for j in jobs} == {1}  # D53 (1)
@@ -217,7 +213,7 @@ import importlib, sys
 for name in {SCORING_MODULES!r}: importlib.import_module(name)
 from pathlib import Path
 from api.bundle_analyzer import BundleAnalyzer
-BundleAnalyzer({str(bundle)!r}, {pin!r}).analyze(Path({str(path)!r}))
+BundleAnalyzer({str(bundle)!r}, {pin!r}, max_duration_s=60).analyze(Path({str(path)!r}))
 bad = ("src.preprocessing.validation", "src.preprocessing.benchmark", "src.tuning", "src.evaluation", "src.audit",
        "src.training.train_cnn", "pandas")
 print([m for m in bad if m in sys.modules])
@@ -261,7 +257,7 @@ def test_a_missing_bundle_refuses_to_start(config, tmp_path):
 @posix_only
 def test_status_and_record_of_a_real_result(config, bundle, pin):
     config = dataclasses.replace(config, analysis_worker_start_timeout_s=120)
-    factory = functools.partial(BundleAnalyzer, str(bundle), pin)
+    factory = functools.partial(BundleAnalyzer, str(bundle), pin, max_duration_s=60)
     with signed_in_client(create_app(config, analyzer_factory=factory)) as client:
         status = client.get("/api/status").json()
         response = client.post("/api/analyses", files={"file": ("call.wav", recording(), "audio/wav")})
@@ -272,3 +268,9 @@ def test_status_and_record_of_a_real_result(config, bundle, pin):
     assert (status["mock"], status["bundle_manifest_sha256"], status["deferral_on_fit"]) == (False, pin, 0.0909)
     assert {k: response.json()[k] for k in versions} == versions
     assert stored.is_mock is False and stored.model_version == "cnn-test"
+    # D63: recording() is 3 s, so one complete window, kept; the tail is dropped.
+    body = response.json()
+    assert [(w["index"], w["start_s"], w["end_s"]) for w in body["windows"]] == [(0, 0.0, 2.0)]
+    assert body["spoof_probability"] == body["windows"][0]["p"] == stored.spoof_probability
+    assert body["policy_provenance"]["bundle_manifest_sha256"] == pin == stored.bundle_manifest_sha256
+    assert stored.windows_json == body["windows"]
