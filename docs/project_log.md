@@ -9732,6 +9732,37 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
+### Entry 250 — Track V V5: F5 hand-over verified by Iheb and Khalil (D66 condition 4) (2026-12-01)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** D66 condition 4, D48 (3), (5); docs only:
+  no code, test, config, evidence or decision change; no data access. **Branch:**
+  `docs/stageV5-f5-handover`. Entry number provisional: numbers are taken at merge (Execution Plan
+  v3.0 §5.1).
+- **F5 hand-over [reported by Khalil and Iheb to Donia, 2026-12-01; outputs quoted as sent]:** each ran
+  `python -m src.bundle.f5 verify --bundle <own copy>/bundle-v2 --record
+  docs/audit_evidence/v2_bundle/f5_record.json` on their own copy of Drive
+  `checkpoints/bundle/bundle-v2/`, from a clean `main` at `b52f292` (merge of #195), and both got
+  `architecture: crnn`, `manifest_sha256:
+  64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484` and `F5 verify OK`, equal to D66.
+  - Khalil Dridi (Stage 13, C→D): also checked the bundle through Stage 13's
+    `external_run.verify_f5_artifacts(...)`, which accepted it as `crnn` with the same manifest hash.
+  - Iheb Zemzemi (API, C→E): bundle downloaded from Drive the same evening and extracted outside the
+    repository; run in his torch environment; `git status` clean afterwards.
+  This closes the Entry 249 hand-over item; with it, all four D66 conditions hold.
+- **Next for the API [stated by Iheb]:** the swap F4 → F5 (D48 (5)) first, then D63 on top of it
+  (both change `api/bundle_analyzer.py`), starting after the production window of Wed 2 Dec
+  (09:00–13:00); Donia reviews. Tracked as its own open item, not as a V5 gate (as F4's API
+  replacement was, Entry 174).
+- **Status:** V5 is done (F5 frozen, D66, and handed over). Still open in Track V: the v2 Stage 11
+  closure (brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back, Khalil required;
+  Execution Plan v3.0 §9 V4).
+- **Decisions:** none.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) wrote this entry and the status edits as a
+  patch from Khalil's and Iheb's messages. Donia reviews. AI does not approve, push or merge.
+- **Gate:** WAITING FOR REVIEW; a reviewer merges.
+
+---
+
 ## Open items
 
 **Production host, repo side (Entry 243)**
@@ -9746,7 +9777,8 @@ pointers and synchronized PDF are reviewed.
 
 **Track V V5 F5 (Entry 249)**
 - [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
-- [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`).
+- [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`). (Both verified `64d7464e…`, 2026-12-01, Entry 250)
+- [ ] API swap F4 → F5 (D48 (5)), then D63 on top of it (both change `api/bundle_analyzer.py`); Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250).
 
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
@@ -10289,12 +10321,16 @@ pointers and synchronized PDF are reviewed.
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 249)
+## Current status — updated 2026-12-01 (through Entry 250)
+
+**Track V V5 F5 hand-over (Entry 250):** Iheb (API) and Khalil (Stage 13, also through
+`verify_f5_artifacts`) each verified their own copy: `64d7464e…8ba484`, `F5 verify OK`. V5 done. Next:
+Iheb's API swap F4 → F5 then D63; the v2 Stage 11 closure (brief, teach-back).
 
 **Track V V5 F5 (Entry 249):** F5 built and verified Tue 1 Dec at `c022bc8`: `bundle-v2`, manifest
 SHA-256 `64d7464e…8ba484` (`crnn`, bundle seed 1, `risk-v2`), on Drive `checkpoints/bundle/bundle-v2/`
-(Drive copy verified); evidence in `docs/audit_evidence/v2_bundle/`; D66 (F5 freeze) approved (PR #195). Next:
-merge, hand-over to Iheb (API swap, D48 (5)) and Khalil (Stage 13), v2 Stage 11 closure.
+(Drive copy verified); evidence in `docs/audit_evidence/v2_bundle/`; D66 (F5 freeze) approved and merged (PR #195);
+handed over (Entry 250).
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
