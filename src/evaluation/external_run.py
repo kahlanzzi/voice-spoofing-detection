@@ -1990,7 +1990,7 @@ def prepare_guarded_run(
     f5_verifier: Callable[[Path], Any] | None = None,
     f5_loader: Callable[[Path], Any] | None = None,
 ) -> PreparedRun:
-    """Verify the manifest and both F4 artifacts, then persist the one-shot claim.
+    """Verify the manifest, F4 artifacts, and selected F5 model set before claiming.
 
     This is the required gate before a caller may open manifest-listed audio or invoke a scorer.
     Any failed check aborts before the claim; once claimed, any later failure consumes the run.

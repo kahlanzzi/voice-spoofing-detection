@@ -41,9 +41,10 @@ the official claim.
 1. Complete code review and synthetic checks. Before claiming, independently verify the approved
    Drive target's persistence using harmless dummy data and a new runtime. Record the exact paths,
    hashes and approvals; do not create the official claim during this rehearsal.
-2. Verify the frozen metadata-manifest hash, F4 and baseline identities, the D48 model set and real
-   F5 record when applicable. Use the architecture-aware bundle loader and its verified in-memory
-   profile/policy. Recheck D58 against the actual run runtime.
+2. Verify the frozen metadata-manifest hash, F4 and baseline identities, and the selected D48 model
+   set. F5 froze before the cutoff, so this run requires the verified v2 bundle and F5 record;
+   v1 plus baseline is not a fallback. Use the architecture-aware bundle loader and its verified
+   in-memory profile/policy. Recheck D58 against the actual run runtime.
 3. `prepare_guarded_run` builds the scorers, creates the dataset-wide claim and verifies its
    persisted bytes **before any external audio read or model inference**. Calling it is an
    irreversible run step, not a harmless readiness check.
