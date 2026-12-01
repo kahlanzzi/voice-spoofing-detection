@@ -14,13 +14,17 @@ argon2id hash), session IDs in clear (only their SHA-256), the typed username of
 """
 from __future__ import annotations
 
+import functools
+import json
 import re
 from dataclasses import astuple, dataclass, fields
 from pathlib import Path
 
 import psycopg
+from psycopg.types.json import Jsonb
 
 from api.db import Database
+from api.windows_schema import WINDOWS_SCHEMA_VERSION, validate_windows
 
 PROBE_TIMEOUT_S = 1.0  # internal probe setting, not a §9 contract value
 
@@ -67,7 +71,12 @@ VERDICTS = ("synthetic", "uncertain", "authentic")
 
 @dataclass(frozen=True)
 class AnalysisRecord:
-    """One analysis_record row; field order = column order."""
+    """One analysis_record row; field order = column order.
+
+    The last ten fields are D63's (schema 0002, ADR 0016): all set for a real result, all None for a mock or
+    legacy one. spoof_probability is the unrounded file mean; the policy values and the manifest hash are copied
+    from the verified bundle. windows_json is the ordered window array (a list of dicts, schema version
+    windows_schema_version); reads for History and stats do not load it and leave it None (§4.4)."""
     request_id: str
     created_at: str  # UTC, ISO 8601 with Z
     prediction: str
@@ -79,9 +88,25 @@ class AnalysisRecord:
     notice: str
     processing_ms: int
     is_mock: bool
+    spoof_probability: float | None = None
+    threshold: float | None = None
+    half_width: float | None = None
+    target_deferral: float | None = None
+    deferral_on_fit: float | None = None
+    n_spoof_fit: int | None = None
+    n_bonafide_fit: int | None = None
+    bundle_manifest_sha256: str | None = None
+    windows_json: list[dict] | None = None
+    windows_schema_version: int | None = None
 
 
 COLUMNS = tuple(f.name for f in fields(AnalysisRecord))
+# The schema-1 columns: the old SQLite store has exactly these (api/migrate_sqlite.py).
+LEGACY_COLUMNS = COLUMNS[:11]
+# Every column but the window array: History and stats rows (§4.4: list items omit windows).
+SUMMARY_COLUMNS = tuple(c for c in COLUMNS if c != "windows_json")
+# Window numbers are written as Python's shortest repr, which reads back to the same binary64 value.
+_dumps = functools.partial(json.dumps, allow_nan=False)
 
 
 @dataclass(frozen=True)
@@ -127,15 +152,32 @@ AWAITING_VERDICTS = frozenset({"synthetic", "uncertain"})
 
 # Newest first; the same second keeps store order, last stored first (seq grows with each insert).
 _ORDER = "ORDER BY r.created_at DESC, r.seq DESC"
-_SELECT_STORED = (f"SELECT {', '.join('r.' + c for c in COLUMNS)}, n.text, n.updated_at, u.username "
-                  "FROM analysis_record AS r LEFT JOIN analysis_note AS n ON n.request_id = r.request_id "
-                  "LEFT JOIN account AS u ON u.account_id = n.updated_by_account_id")
 
 
-def _stored_from_row(row) -> tuple[AnalysisRecord, StoredNote | None]:
-    *rest, is_mock, text, updated_at, updated_by = row
+def _select_stored(columns: tuple[str, ...]) -> str:
+    return (f"SELECT {', '.join('r.' + c for c in columns)}, n.text, n.updated_at, u.username "
+            "FROM analysis_record AS r LEFT JOIN analysis_note AS n ON n.request_id = r.request_id "
+            "LEFT JOIN account AS u ON u.account_id = n.updated_by_account_id")
+
+
+_SELECT_STORED = _select_stored(COLUMNS)  # one result (§4.5): with its windows
+_SELECT_SUMMARY = _select_stored(SUMMARY_COLUMNS)  # History and stats: without windows
+
+
+def _record_from_values(columns: tuple[str, ...], values) -> AnalysisRecord:
+    data = dict(zip(columns, values, strict=True))
+    data["is_mock"] = bool(data["is_mock"])
+    return AnalysisRecord(**data)
+
+
+def _stored_from_row(row, columns: tuple[str, ...] = COLUMNS) -> tuple[AnalysisRecord, StoredNote | None]:
+    *values, text, updated_at, updated_by = row
     note = None if text is None else StoredNote(text, updated_at, updated_by)
-    return AnalysisRecord(*rest, is_mock=bool(is_mock)), note
+    return _record_from_values(columns, values), note
+
+
+def _summary_from_row(row) -> tuple[AnalysisRecord, StoredNote | None]:
+    return _stored_from_row(row, SUMMARY_COLUMNS)
 
 
 def _where(query: HistoryQuery, with_verdicts: bool) -> tuple[str, list]:
@@ -192,11 +234,18 @@ class AnalysisRepository:
             return [version for (version,) in conn.execute("SELECT version FROM schema_migration ORDER BY version")]
 
     def add(self, record: AnalysisRecord) -> None:
-        """Insert one record; raises IntegrityViolation on a duplicate ID or an invalid value."""
+        """Insert one record; raises IntegrityViolation on a duplicate ID or an invalid value. A window array is
+        validated first (schema version 1, api/windows_schema.py; ValueError, nothing written) and stored as JSONB."""
+        values = astuple(record)
+        if record.windows_json is not None:
+            if record.windows_schema_version != WINDOWS_SCHEMA_VERSION:
+                raise ValueError(f"windows_schema_version must be {WINDOWS_SCHEMA_VERSION}, "
+                                 f"got {record.windows_schema_version!r}")
+            validate_windows(record.windows_json)
+            values = tuple(Jsonb(v, dumps=_dumps) if c == "windows_json" else v for c, v in zip(COLUMNS, values))
         placeholders = ", ".join("%s" for _ in COLUMNS)
         with self.db.transaction() as conn:
-            conn.execute(f"INSERT INTO analysis_record ({', '.join(COLUMNS)}) VALUES ({placeholders})",
-                         astuple(record))
+            conn.execute(f"INSERT INTO analysis_record ({', '.join(COLUMNS)}) VALUES ({placeholders})", values)
 
     def require_one_kind(self, mock: bool) -> None:
         """Raise MixedStoreError if any record is of the other kind than this analyzer's (§4.7: the figures
@@ -215,8 +264,7 @@ class AnalysisRepository:
                                (request_id,)).fetchone()
         if row is None:
             return None
-        *rest, is_mock = row
-        return AnalysisRecord(*rest, is_mock=bool(is_mock))
+        return _record_from_values(COLUMNS, row)
 
     def get_stored(self, request_id: str) -> tuple[AnalysisRecord, StoredNote | None] | None:
         """One record with its note (None if it has none); None if the ID is unknown."""
@@ -226,7 +274,8 @@ class AnalysisRepository:
 
     def history(self, query: HistoryQuery, limit: int, offset: int) -> HistoryPage:
         """One page of records with their notes, newest first, plus total and per-verdict counts.
-        A page past the last one has no items; its query is skipped (no huge OFFSET is sent)."""
+        A page past the last one has no items; its query is skipped (no huge OFFSET is sent).
+        The window arrays are not read: every item's windows_json is None (§4.4)."""
         where_all, params_all = _where(query, with_verdicts=True)
         where_counts, params_counts = _where(query, with_verdicts=False)
         # One REPEATABLE READ transaction: every query sees the same snapshot.
@@ -237,9 +286,9 @@ class AnalysisRepository:
                                        "GROUP BY r.prediction", params_counts).fetchall())
             rows = []
             if offset < total:
-                rows = conn.execute(f"{_SELECT_STORED}{where_all} {_ORDER} LIMIT %s OFFSET %s",
+                rows = conn.execute(f"{_SELECT_SUMMARY}{where_all} {_ORDER} LIMIT %s OFFSET %s",
                                     [*params_all, limit, offset]).fetchall()
-        return HistoryPage([_stored_from_row(row) for row in rows], total, counts)
+        return HistoryPage([_summary_from_row(row) for row in rows], total, counts)
 
     def stats(self, day_from: str, day_to: str, today: str, recent_limit: int) -> StatsFigures:
         """The §4.7 figures for the inclusive UTC days day_from..day_to. The period filter is the one
@@ -269,12 +318,12 @@ class AnalysisRepository:
                     "LIMIT %s OFFSET %s", [*params, 2 - total % 2, (total - 1) // 2])]
                 median = (sum(middle) * 2 // len(middle) + 1) // 2
             awaiting_total = conn.execute(f"SELECT COUNT(*) {joined}{awaiting_where}", awaiting_params).fetchone()[0]
-            recent = conn.execute(f"{_SELECT_STORED}{awaiting_where} {_ORDER} LIMIT %s",
+            recent = conn.execute(f"{_SELECT_SUMMARY}{awaiting_where} {_ORDER} LIMIT %s",
                                   [*awaiting_params, recent_limit]).fetchall()
             today_total = conn.execute(f"SELECT COUNT(*) FROM analysis_record AS r{today_where}",
                                        today_params).fetchone()[0]
         return StatsFigures(total, counts, per_day, median, awaiting_total,
-                            [_stored_from_row(row) for row in recent], today_total)
+                            [_summary_from_row(row) for row in recent], today_total)
 
     def save_note(self, request_id: str, text: str, updated_at: str, account_id: int) -> StoredNote | None:
         """Store or replace the note of one record, with account_id as its author (a replace also replaces

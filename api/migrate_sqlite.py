@@ -28,14 +28,14 @@ from pathlib import Path
 from api.admin import Refused, open_database
 from api.config import load_api_config
 from api.db import STORE_ERRORS, Database, connect_readonly
-from api.repository import COLUMNS
+from api.repository import LEGACY_COLUMNS
 
 SOURCE_TIMEOUT_S = 5.0
 # table -> (columns in a fixed order, key that orders the rows for the hash). Parents before children.
 TABLES = {
     "account": (("account_id", "username", "password_hash", "disabled", "created_at", "password_changed_at"),
                 "account_id"),
-    "analysis_record": (COLUMNS, "request_id"),
+    "analysis_record": (LEGACY_COLUMNS, "request_id"),  # the old store predates D63: those columns stay null
     "analysis_note": (("request_id", "text", "updated_at", "updated_by_account_id"), "request_id"),
     "session": (("session_hash", "account_id", "created_at", "last_seen_at", "expires_at"), "session_hash"),
     "sign_in_failure": (("username_hmac", "failures", "last_failure_at", "locked_until"), "username_hmac"),
