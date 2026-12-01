@@ -1,0 +1,63 @@
+{
+  "architecture": "crnn",
+  "bundle_seed": 1,
+  "cache_sha256": {
+    "cache_a": {
+      "val-B/val-B.json": "1925d506e89af63e7e6a32ccd2ce3483560711f0826ae66af560fbe5ca164585",
+      "val-B/val-B.npz": "2cff949dae029515acde26392da84e6ef8587b8d6d8d536ea3d27ef879c568d7"
+    },
+    "cache_b": {
+      "val-B/val-B.json": "1925d506e89af63e7e6a32ccd2ce3483560711f0826ae66af560fbe5ca164585",
+      "val-B/val-B.npz": "2cff949dae029515acde26392da84e6ef8587b8d6d8d536ea3d27ef879c568d7"
+    }
+  },
+  "commit": "6b33f517a6c654b6d53a12f76b5033eacc9525f0",
+  "created_utc": "2026-12-01T11:28:43+00:00",
+  "environment": {
+    "gpu_name": "Tesla T4",
+    "numpy": "2.5.3",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130"
+  },
+  "f3": {
+    "config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+    "fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2"
+  },
+  "files": [
+    {
+      "path": "checkpoints/risk/risk-v2/risk_policy.json",
+      "sha256": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+      "size": 360
+    },
+    {
+      "path": "checkpoints/risk/risk-v2/val_b_scores.npz",
+      "sha256": "a0076c593d1647caf8c5f5e24f207df8a2312e4b776cade716483b32db2800f0",
+      "size": 390301
+    },
+    {
+      "path": "processed/metadata/v2_risk/run_report.json",
+      "sha256": "92ed02254baa61d8e1d704480cd5e275d752c5fc79f6300ff09aba483869eb4c",
+      "size": 2426
+    },
+    {
+      "path": "processed/metadata/v2_risk/diagnostics_report.json",
+      "sha256": "e59aec82936e36f5fe890411a96469ebc3f214ed83eeadae56b4282dfaa19b15",
+      "size": 1564
+    }
+  ],
+  "for_archive_sha256_observed": "9bddb83503ab442e9c7f54a1b7b9c02bc0ce32ed93f7863f28de5f59b6540b46",
+  "for_revision": "ff8c82c79e7bbefef811941bac9775c9328e9055",
+  "pytest_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2764
+  },
+  "require_versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+  },
+  "search_version": "model-v2",
+  "version": "risk-v2"
+}

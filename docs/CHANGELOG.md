@@ -10,6 +10,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ### Added
 - Production host, repo side (D70 (2), D71 (2), (3), (5)): GHCR publish job in CI (full-SHA tags, after `checks`, `web`, `e2e`), `release.yml` (tag `vX.Y.Z` → Environment `production`, retag only), `docker-compose.prod.yml` (GHCR images, no host port, Tailscale sidecar, named volumes only) and `deploy/tailscale/serve.json`; no SSH deploy yet (Entry 243).
+- Track V V4 risk-v2 evidence in `docs/audit_evidence/v2_risk/`: run, policy and diagnostics reports and the export manifest (byte copies of Drive, section 13 hashes); policy of `crnn` seed 1 fitted on val-B, Protocol §6 unchanged (validation only) (Entry 245).
 - Track V V3 search evidence in `docs/audit_evidence/v2_search/`: search, selection, run and rehearsal reports (byte copies of Drive, section 16 hashes); winner `crnn`, bundle seed 1 (validation only, D49) (Entry 240).
 - The `/api/live` WebSocket contract in `docs/api_design.md` §4.9, with companion rows in §3, §6, §7, §9 and review questions in §10; waiting for Khalil's review (Entry 236, PR #181).
 - HANDOFF-v3 specifies the D67 Enterprise shell, Phase 1 and Phase 2 screens, current versus

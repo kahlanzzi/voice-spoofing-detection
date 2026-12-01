@@ -1,0 +1,62 @@
+{
+  "architecture": "crnn",
+  "bundle_seed": 1,
+  "checkpoint_sha256": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+  "code_commit": "6b33f517a6c654b6d53a12f76b5033eacc9525f0",
+  "environment": {
+    "numpy": "2.5.3",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130"
+  },
+  "f2_manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+  "headline": {
+    "a": 0.9779200901959347,
+    "b": -0.7009220385439703,
+    "deferral_on_fit": 0.09932279909706546,
+    "half_width": 0.4288160673715899,
+    "n_bonafide": 660,
+    "n_spoof": 669,
+    "threshold": 0.5691620221947037
+  },
+  "profile_config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+  "profile_fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+  "provenance_checks": {
+    "f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8"
+    },
+    "profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2"
+    },
+    "selection_set_sha256": {
+      "actual": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e",
+      "expected": "7aaa69f916027f52bfa29a8cce935f48d3a9ac7d9481cf8a0fb04fdebfdc092e"
+    }
+  },
+  "risk_policy_sha256": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+  "schema_version": 1,
+  "scoring": {
+    "batch_size": 256,
+    "device": "cpu"
+  },
+  "selection_eers_recomputed": {
+    "clean": 0.0014925373134327957,
+    "narrowband_mulaw": 0.00909090909090909,
+    "opus_16": 0.0030303030303030303,
+    "recorded_noise_10db": 0.05454545454545454,
+    "reverberation": 0.031818181818181815
+  },
+  "selection_m_recomputed": 0.019995477159656255,
+  "v2_search_evidence": {
+    "run_report.json": "36bbb0dbdc5cdbf2de7ffb6bf133a6fea5fb37578221be9c58239cbe2f5d3ed5",
+    "selection_report.json": "129a23d2b7b92e54731cfda1a21267d26743c824d894e53a7c5152f68c8c0766"
+  },
+  "val_b_input": {
+    "form": "logmel",
+    "n_rows": 1329,
+    "npz_sha256": "2cff949dae029515acde26392da84e6ef8587b8d6d8d536ea3d27ef879c568d7"
+  },
+  "val_b_scores_sha256": "a0076c593d1647caf8c5f5e24f207df8a2312e4b776cade716483b32db2800f0",
+  "version": "risk-v2"
+}
