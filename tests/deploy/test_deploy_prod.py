@@ -111,6 +111,33 @@ def test_no_service_in_the_prod_file_uses_a_bind_mount():
             assert source in declared, (name, entry)
 
 
+def test_the_merged_prod_stack_has_one_bind_mount_the_db_init_folder():
+    """docker-compose.yml + docker-compose.prod.yml: the only bind mount is the read-only db init folder (header of
+    the prod file); Compose merges volumes by target, so the prod file's entries replace or add per target."""
+    base = yaml.load((REPO / "docker-compose.yml").read_text(encoding="utf-8"), Loader=ComposeLoader)  # noqa: S506
+    declared = set(base.get("volumes", {})) | set(PROD["volumes"])
+    binds = []
+    for name in set(base["services"]) | set(SERVICES):
+        merged: dict[str, str] = {}
+        for layer in (base["services"].get(name, {}), SERVICES.get(name, {})):
+            volumes = layer.get("volumes", [])
+            if isinstance(volumes, Reset):
+                merged, volumes = {}, volumes.value
+            for entry in volumes:
+                if isinstance(entry, dict):
+                    source, target = entry.get("source", ""), entry["target"]
+                    kind = entry.get("type", "volume")
+                    read_only = bool(entry.get("read_only"))
+                else:
+                    source, target, *mode = entry.split(":")
+                    kind = "volume" if source in declared else "bind"
+                    read_only = mode == ["ro"]
+                merged[target] = (kind, source, read_only)
+        binds += [(name, source, target, read_only)
+                  for target, (kind, source, read_only) in merged.items() if kind == "bind"]
+    assert binds == [("db", "./deploy/postgres-init", "/docker-entrypoint-initdb.d", True)]
+
+
 def test_named_volumes_have_a_fixed_name():
     assert set(PROD["volumes"]) == {"vsd-prod-config", "vsd-ts-state", "vsd-ts-config"}
     for key, volume in PROD["volumes"].items():

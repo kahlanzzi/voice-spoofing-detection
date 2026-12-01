@@ -7,6 +7,10 @@
 # Rule for this file: nothing the running stack reads is a bind mount. On the host the repo sits in the WSL2 home,
 # which is empty after a reboot until Ubuntu starts (Funnel test 30 Nov, ADR 0020 l.268); named volumes with a
 # fixed name live in Docker's own storage and come back with Docker. tests/deploy/test_deploy_prod.py checks it.
+# The one exception: the base file's db init folder, ./deploy/postgres-init, mounted read-only. The postgres
+# entrypoint reads it only when vsd-pg is empty (first setup, with the repo folder present), so a reboot does not
+# depend on it (ADR 0020 l.267: all four containers came back after sign-in with this mount). It is not replaced:
+# 10-app-role.sh creates the vsd_app role on first start, and moving it needs a seeded volume or a custom db image.
 # vsd-prod-config holds the production api.yaml (its allowed_origins is the sidecar's https origin, D71 (2)) and
 # vsd-ts-config holds deploy/tailscale/serve.json; both are filled once on the host before the first start.
 # The model bundle volume is not here: the F5 swap PR adds it.
