@@ -10087,11 +10087,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   swap/handoff, and all-four review remain open. No official run was started and no claim was made.
   PR #202's D63 API work merged; the F5 swap remains separate. Donia's independent D52 evidence
   review remains open.
-- **Checks this session:** the focused run in `python:3.13-slim` reported 31 passed, 1 skipped and
-  1 failed. The failure is environmental: `tests/governance/test_deepvoice_access.py` invokes
-  `git ls-files`, but the container image has no `git` executable (`FileNotFoundError: 'git'`).
-  Rerun after installing Git in the temporary container is still required. The Linux CI result above
-  is cited from PR #200, not rerun here. Static review did not access DEEP-VOICE.
+- **Checks [user-run in a disposable Linux container]:** the first focused attempt reported 31 passed,
+  1 skipped and 1 failed because the base image lacked the `git` executable required by
+  `tests/governance/test_deepvoice_access.py`. After installing Git in the temporary container, the
+  rerun reported **32 passed, 1 skipped in 4.18s**. The prior full Linux CI result is cited from PR
+  #200, not rerun here. Static review and tests did not access DEEP-VOICE audio.
 - **Files:** `configs/external_run.yaml`, `docs/stages/stage13-external-run.md`,
   `docs/project_log.md`, `docs/CHANGELOG.md`.
 - **AI assistance:** Codex Desktop reviewed the source path and reconciled current records; team
