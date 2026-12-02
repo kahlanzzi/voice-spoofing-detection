@@ -3,6 +3,9 @@ from pydantic import ValidationError
 
 from api.schemas import AnalysisResponse, Error, Note, NoteRequest, NoteResponse, StoredAnalysis
 
+# A mock or legacy result: every D63 summary field is present and null (ADR 0016).
+NULL_D63 = {"spoof_probability": None, "threshold": None, "uncertain_band": None, "policy_provenance": None}
+
 VALID = {
     "prediction": "uncertain",
     "confidence": 0.62,
@@ -46,10 +49,13 @@ def test_invalid_values_are_rejected(field, value):
 
 
 def test_stored_analysis_keeps_the_section_11_object_whole():
-    stored = StoredAnalysis(analysis=VALID, created_at="2026-10-30T09:14:05Z", note=None)
-    assert stored.model_dump() == {"analysis": VALID, "created_at": "2026-10-30T09:14:05Z", "note": None}
+    summary = {**VALID, **NULL_D63}
+    stored = StoredAnalysis(analysis=summary, created_at="2026-10-30T09:14:05Z", note=None)
+    assert stored.model_dump() == {"analysis": summary, "created_at": "2026-10-30T09:14:05Z", "note": None}
     with pytest.raises(ValidationError):
-        StoredAnalysis(analysis=VALID, created_at="2026-10-30T09:14:05Z", note=None, processing_ms=1)
+        StoredAnalysis(analysis=summary, created_at="2026-10-30T09:14:05Z", note=None, processing_ms=1)
+    with pytest.raises(ValidationError):  # the D63 fields are required, even when null
+        StoredAnalysis(analysis=VALID, created_at="2026-10-30T09:14:05Z", note=None)
 
 
 def test_error_shape_allows_null_request_id_and_nothing_else():
@@ -80,3 +86,14 @@ def test_note_has_text_updated_at_and_a_nullable_updated_by():
     assert Note(text="ok", updated_at="2026-10-30T09:20:11Z", updated_by=None).updated_by is None
     with pytest.raises(ValidationError):  # always present, null for notes saved before sign-in (§4.6)
         Note(text="ok", updated_at="2026-10-30T09:20:11Z")
+
+
+@pytest.mark.parametrize("half_width", [float("inf"), float("nan"), 1.5, -0.1])
+def test_policy_provenance_half_width_is_in_0_1(half_width):
+    from api.schemas import PolicyProvenance
+
+    fields = {"threshold": 0.633, "half_width": 0.364, "target_deferral": 0.1, "deferral_on_fit": 0.0993,
+              "n_spoof_fit": 100, "n_bonafide_fit": 120, "model_version": "m", "bundle_manifest_sha256": "a" * 64}
+    assert PolicyProvenance(**{**fields, "half_width": 1.0}).half_width == 1.0
+    with pytest.raises(ValidationError):
+        PolicyProvenance(**{**fields, "half_width": half_width})

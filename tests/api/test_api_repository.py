@@ -5,12 +5,15 @@ import pytest
 
 import api.repository
 from api.db import Database, IntegrityViolation, StoreError
-from api.repository import (COLUMNS, TABLES, AccountRepository, AnalysisRecord, AnalysisRepository, DuplicateAccount,
+from api.repository import (COLUMNS, LEGACY_COLUMNS, TABLES, AccountRepository, AnalysisRecord, AnalysisRepository, DuplicateAccount,
                             HistoryQuery, SchemaError, StoredNote, schema_files)
 from tests.api._pg import columns, foreign_keys, query, tables
 
 SECTION_7 = ["request_id", "created_at", "prediction", "confidence", "risk_level", "model_version",
              "profile_version", "policy_version", "notice", "processing_ms", "is_mock"]
+# Schema 0002 (D63, ADR 0016): nullable, after seq in the table, after the schema-1 fields in COLUMNS.
+D63_COLUMNS = ["spoof_probability", "threshold", "half_width", "target_deferral", "deferral_on_fit", "n_spoof_fit",
+               "n_bonafide_fit", "bundle_manifest_sha256", "windows_json", "windows_schema_version"]
 
 RECORD = AnalysisRecord(
     request_id="req_" + "a" * 32, created_at="2026-10-30T09:14:05Z", prediction="uncertain",
@@ -34,8 +37,9 @@ def author(repo):
 
 def test_table_has_exactly_the_section_7_columns_plus_the_internal_order(repo):
     # seq replaces SQLite's rowid as the same-second tie-break; it is never returned (COLUMNS).
-    assert columns(repo.db, "analysis_record") == SECTION_7 + ["seq"]
-    assert list(COLUMNS) == SECTION_7
+    assert columns(repo.db, "analysis_record") == SECTION_7 + ["seq"] + D63_COLUMNS
+    assert list(COLUMNS) == SECTION_7 + D63_COLUMNS
+    assert list(LEGACY_COLUMNS) == SECTION_7
 
 
 def test_note_table_has_exactly_the_section_7_columns(repo):
@@ -68,7 +72,7 @@ def test_create_schema_is_idempotent_and_keeps_rows(repo):
     repo.create_schema()
     assert repo.count() == 1
     assert repo.get_stored(RECORD.request_id)[1] is not None
-    assert repo.schema_versions() == [1]
+    assert repo.schema_versions() == [1, 2]
 
 
 def test_note_for_an_unknown_record_is_rejected(repo):
@@ -133,7 +137,7 @@ def test_delete_note_reports_whether_a_note_was_removed(repo, author):
 # --- Schema files and the migration runner (D53 (4)) ------------------------------------------------
 
 def test_schema_files_are_numbered_from_one(tmp_path):
-    assert [version for version, _, _ in schema_files()] == [1]
+    assert [version for version, _, _ in schema_files()] == [1, 2]
     (tmp_path / "0001_a.sql").write_text("SELECT 1;")
     (tmp_path / "0003_c.sql").write_text("SELECT 1;")
     with pytest.raises(SchemaError, match="no gap"):
@@ -148,7 +152,8 @@ def test_create_schema_builds_every_table_on_an_empty_database(empty_db):
     assert tables(empty_db) == []
     AnalysisRepository(empty_db).create_schema()
     assert tables(empty_db) == sorted([*TABLES, "schema_migration"])
-    assert query(empty_db, "SELECT version, name FROM schema_migration") == [(1, "0001_initial.sql")]
+    assert query(empty_db, "SELECT version, name FROM schema_migration ORDER BY version") == [
+        (1, "0001_initial.sql"), (2, "0002_d63_policy_and_windows.sql")]
 
 
 def test_a_failed_schema_file_leaves_the_database_as_it_was(empty_db, tmp_path, monkeypatch):
@@ -162,8 +167,8 @@ def test_a_failed_schema_file_leaves_the_database_as_it_was(empty_db, tmp_path, 
 
 
 def test_create_schema_refuses_a_database_newer_than_the_code(repo):
-    query(repo.db, "INSERT INTO schema_migration (version, name) VALUES (2, '0002_future.sql')")
-    with pytest.raises(SchemaError, match=r"\[2\]"):
+    query(repo.db, "INSERT INTO schema_migration (version, name) VALUES (3, '0003_future.sql')")
+    with pytest.raises(SchemaError, match=r"\[3\]"):
         repo.create_schema()
 
 
@@ -183,7 +188,7 @@ def test_two_starts_at_once_apply_the_schema_once(empty_db):
     for thread in threads:
         thread.join()
     assert errors == []
-    assert AnalysisRepository(empty_db).schema_versions() == [1]
+    assert AnalysisRepository(empty_db).schema_versions() == [1, 2]
 
 
 def test_note_writes_for_an_unknown_record_return_none_and_store_nothing(repo, author):

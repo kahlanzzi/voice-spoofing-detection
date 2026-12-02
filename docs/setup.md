@@ -232,16 +232,18 @@ not change.
   ```
 
   For the superuser, use `ALTER ROLE postgres` and `VSD_DB_PASSWORD` with the same stdin form.
-- **Tables:** `api/schema/0001_initial.sql`, applied by the API at every start (and by every
-  `api.admin` command) and recorded in `schema_migration`; each file is applied once, in one
-  transaction. A schema change is a new numbered file, never an edit of a merged one.
+- **Tables:** `api/schema/0001_initial.sql` and `0002_d63_policy_and_windows.sql` (D63), applied by the
+  API at every start (and by every `api.admin` command) and recorded in `schema_migration`; each file is
+  applied once, in one transaction. A schema change is a new numbered file, never an edit of a merged one.
+  An API older than the database's newest file refuses to start; see
+  [Rolling back schema 0002](#rolling-back-schema-0002).
 - **Collation C:** the database is created with `--locale=C`, so text order is byte order; the stored
   UTC times rely on it. The tests check it.
 - **Privacy in the database log:** the `db` command sets `log_statement=none`,
   `log_min_error_statement=panic`, `log_error_verbosity=terse`, no parameters, no connection lines and
   no client address. A refused write logs one `ERROR` line naming the constraint, never the row: no
   note text, password hash or session hash. The API itself logs only the error's class name.
-- **Backups:** none yet; the production backup routine is an open item (P3, D54).
+- **Backups:** none yet; the production backup routine is an open item (P3, D54). The proposed rule: `pg_dump`, encrypted, to the team shared Drive at the end of each window and before each deploy (ADR 0020 point 6, D71, proposed).
 
 ### Import the SQLite store (once)
 
@@ -281,6 +283,41 @@ The `docker volume ls` command: run it from the repo folder; it lists only this 
 `docker compose config --volumes` lists the volume only as `vsd-pg`; Docker puts the Compose project
 name in front, which is the folder name by default (README, step 1). Instead of removing it, you can
 also point the stack at a new `vsd-pg` (another folder name, or `docker compose -p <name>`).
+
+### Rolling back schema 0002
+
+`api/schema/0002_d63_policy_and_windows.sql` (D63) is version 2 in `schema_migration`
+(`schema_files()` in `api/repository.py` numbers each file by its four-digit prefix). It is forward-only:
+an API image without it refuses to start on a database that has it (`SchemaError`, "the database has
+schema versions [2] that this API does not know"). To go back to such an image:
+
+1. **Stop the API:** `docker compose stop api` (with the same `-f` files and project as the running stack).
+2. **Preferred: restore the `pg_dump` taken before the deploy** (D71 (6), ADR 0020 point 6, proposed: a backup before each deploy). It
+   is the only way to keep the data exactly as it was.
+3. **Otherwise run the SQL below.** It deletes every D63 value stored since the deploy (calibrated
+   probability, policy values, windows); rows, their eleven schema-1 values, notes, accounts and sessions
+   stay. One transaction: an error leaves the database as it was.
+
+   ```sql
+   BEGIN;
+   ALTER TABLE analysis_record
+       DROP CONSTRAINT analysis_record_d63_all_or_none,
+       DROP COLUMN spoof_probability, DROP COLUMN threshold, DROP COLUMN half_width,
+       DROP COLUMN target_deferral, DROP COLUMN deferral_on_fit, DROP COLUMN n_spoof_fit,
+       DROP COLUMN n_bonafide_fit, DROP COLUMN bundle_manifest_sha256,
+       DROP COLUMN windows_json, DROP COLUMN windows_schema_version;
+   DELETE FROM schema_migration WHERE version = 2;
+   COMMIT;
+   ```
+
+   Save it as `rollback_0002.sql` and run it in the `db` container, over its local socket as in the rest of
+   this section. On the production host:
+   `docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0002.sql`;
+   the dev stack uses plain `docker compose` (`docker compose exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0002.sql`).
+   `tests/api/test_api_rollback_0002.py` runs this exact block (read from this page) on the test database.
+4. **Start the previous image tag** (`VSD_IMAGE_TAG`, `docker-compose.prod.yml`).
+
+Starting a D63 image again later re-applies 0002; the D63 values deleted in step 3 do not come back.
 
 ### Database troubleshooting
 

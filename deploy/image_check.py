@@ -65,6 +65,15 @@ def synthetic_bundle(folder: Path) -> Path:
     return folder / "bundle"
 
 
+def analyzer_for(bundle: Path, pin: str):
+    """The BundleAnalyzer as the API builds it (api/main.py): max_duration_s from the config the API in this
+    container reads (load_api_config: VSD_API_CONFIG, else /app/configs/api.yaml), never a literal."""
+    from api.bundle_analyzer import BundleAnalyzer
+    from api.config import load_api_config
+
+    return BundleAnalyzer(str(bundle), pin, max_duration_s=load_api_config().max_duration_s)
+
+
 def main():
     print("python", sys.version.split()[0], "uid", os.getuid(), "cwd", os.getcwd())
     for path in ("/app", "/app/src", os.path.dirname(os.__file__)):
@@ -81,11 +90,10 @@ def main():
 
     import numpy as np
     import soundfile as sf
-    from api.bundle_analyzer import BundleAnalyzer
     with tempfile.TemporaryDirectory() as tmp:
         bundle = synthetic_bundle(Path(tmp))
         pin = hashlib.sha256((bundle / "bundle_manifest.json").read_bytes()).hexdigest()
-        analyzer = BundleAnalyzer(str(bundle), pin)
+        analyzer = analyzer_for(bundle, pin)
         clip = Path(tmp) / "clip.wav"
         sf.write(clip, np.random.default_rng(2026).uniform(-0.2, 0.2, (3 * 44100, 2)), 44100, subtype="PCM_16")
         outcome = analyzer.analyze(clip)
@@ -95,4 +103,5 @@ def main():
     print("image check OK")
 
 
-main()
+if __name__ == "__main__":  # "python - < deploy/image_check.py" runs it; tests import it without running it
+    main()

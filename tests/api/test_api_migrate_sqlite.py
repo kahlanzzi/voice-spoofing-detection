@@ -11,7 +11,7 @@ import sqlite3
 import pytest
 
 from api import admin, migrate_sqlite
-from api.repository import AccountRepository, AnalysisRepository, HistoryQuery, StoredNote
+from api.repository import COLUMNS, LEGACY_COLUMNS, AccountRepository, AnalysisRepository, HistoryQuery, StoredNote
 from tests.api._pg import query
 
 _UTC = "GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z'"
@@ -116,6 +116,15 @@ def test_imports_every_table_and_verifies_it(tmp_path, target, capsys):
     assert [r.request_id for r, _ in page.items] == [f"req_{n:032x}" for n in (2, 1, 3)]
     # IDs are kept and the identity continues after the highest one.
     assert accounts.create_account("analyst03", HASH, T) == 10
+
+
+def test_imported_records_have_null_d63_values(tmp_path, target):
+    # The old store predates D63 (schema 0002): only the schema-1 columns are read, the rest stays null.
+    assert migrate_sqlite.TABLES["analysis_record"][0] == LEGACY_COLUMNS
+    source = build(tmp_path / "old.sqlite")
+    assert migrate_sqlite.main([str(source)]) == 0
+    record = AnalysisRepository(target).get(f"req_{1:032x}")
+    assert all(getattr(record, name) is None for name in COLUMNS[len(LEGACY_COLUMNS):])
 
 
 def test_a_file_from_before_the_note_author_imports_a_null_author(tmp_path, target):

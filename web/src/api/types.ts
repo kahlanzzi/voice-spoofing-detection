@@ -149,6 +149,7 @@ export const ERROR_CODES = [
   'recording_too_long',
   'empty_file',
   'corrupt_audio',
+  'no_speech',
   'analysis_unavailable',
   'analysis_timeout',
   'session_expired',

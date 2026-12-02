@@ -10,6 +10,7 @@ URL = "/api/analyses"
 SECTION_11 = {"prediction", "confidence", "risk_level", "model_version", "profile_version",
               "policy_version", "request_id", "notice"}
 ZERO_COUNTS = {"synthetic": 0, "uncertain": 0, "authentic": 0}
+NULL_D63 = {"spoof_probability": None, "threshold": None, "uncertain_band": None, "policy_provenance": None}
 
 
 def record(n: int, created_at: str, prediction: str = "authentic") -> AnalysisRecord:
@@ -48,8 +49,9 @@ def test_empty_history(client):
 def test_items_are_stored_analyses_with_the_whole_section_11_object(client, five):
     item = client.get(URL).json()["items"][0]
     assert set(item) == {"analysis", "created_at", "note"}
-    assert set(item["analysis"]) == SECTION_11
-    assert item == {"analysis": {k: v for k, v in dataclasses.asdict(five[4]).items() if k in SECTION_11},
+    assert set(item["analysis"]) == SECTION_11 | set(NULL_D63)  # summary: no windows (D63, §4.4)
+    assert item == {"analysis": {**{k: v for k, v in dataclasses.asdict(five[4]).items() if k in SECTION_11},
+                                 **NULL_D63},
                     "created_at": "2026-10-31T00:00:00Z", "note": None}
 
 

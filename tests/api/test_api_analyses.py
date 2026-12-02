@@ -24,6 +24,7 @@ URL = "/api/analyses"
 REQUEST_ID = re.compile(r"req_[0-9a-f]{32}")
 SECTION_11 = {"prediction", "confidence", "risk_level", "model_version", "profile_version",
               "policy_version", "request_id", "notice"}
+DETAIL_FIELDS = SECTION_11 | {"spoof_probability", "threshold", "uncertain_band", "policy_provenance", "windows"}
 VERDICT_FIELDS = {"prediction", "confidence", "risk_level"}
 SECRET_NAME = "caller-secret-name-7731"
 
@@ -74,11 +75,12 @@ def app_with(config):
 # --- success ---------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("fmt, name", [("WAV", "call.wav"), ("FLAC", "call.flac"), ("WAV", "CALL.WAV")])
-def test_success_returns_201_with_exactly_the_section_11_fields(client, config, fmt, name):
+def test_success_returns_201_with_the_section_11_fields_and_null_d63_fields(client, config, fmt, name):
     response = upload(client, audio_bytes(fmt=fmt), name)
     assert response.status_code == 201
     body = response.json()
-    assert set(body) == SECTION_11
+    assert set(body) == DETAIL_FIELDS
+    assert all(body[k] is None for k in DETAIL_FIELDS - SECTION_11)  # the mock has no calibrated p (D63)
     request_id = body["request_id"]
     assert REQUEST_ID.fullmatch(request_id)
     assert response.headers["x-request-id"] == request_id
@@ -92,7 +94,7 @@ def test_stored_row_matches_the_response(client):
     body = upload(client, audio_bytes()).json()
     stored = client.app.state.repository.get(body["request_id"])
     assert records(client) == 1
-    assert {k: getattr(stored, k) for k in SECTION_11} == body
+    assert {k: getattr(stored, k) for k in SECTION_11} == {k: body[k] for k in SECTION_11}
     assert stored.is_mock is True
     assert isinstance(stored.processing_ms, int) and stored.processing_ms >= 0
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stored.created_at)

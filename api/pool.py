@@ -33,7 +33,7 @@ from multiprocessing.connection import Connection
 from pathlib import Path
 from typing import AsyncIterator, Callable
 
-from api.analyzer import AnalysisOutcome, Analyzer, AnalyzerInfo, AnalyzerUnavailable
+from api.analyzer import AnalysisOutcome, Analyzer, AnalyzerInfo, AnalyzerUnavailable, NoSpeech
 
 log = logging.getLogger("api")
 
@@ -90,6 +90,8 @@ def _worker_main(conn: Connection, factory: AnalyzerFactory) -> None:
             reply = ("ok", analyzer.analyze(Path(path)))
         except AnalyzerUnavailable:
             reply = ("unavailable", None)
+        except NoSpeech:  # an answer about the recording, not a failure: no traceback, the worker stays usable
+            reply = ("no_speech", None)
         except Exception:
             reply = ("error", traceback.format_exc())
         conn.send(reply)
@@ -298,7 +300,7 @@ class AnalysisPool:
     async def run(self, job: Job, path: Path, timeout_s: float) -> AnalysisOutcome:
         """Run one analysis on the job's worker. On timeout, cancellation or a lost worker, the worker is
         killed and reaped here, before the exception leaves (so the caller's temp file is not held open
-        by it). Raise TimeoutError, AnalyzerUnavailable, AnalyzerFailed or WorkerLost."""
+        by it). Raise TimeoutError, AnalyzerUnavailable, NoSpeech, AnalyzerFailed or WorkerLost."""
         if job.state is not JobState.IDLE:
             raise RuntimeError("one job per slot")
         worker = job.worker
@@ -324,6 +326,8 @@ class AnalysisPool:
             return payload
         if kind == "unavailable":
             raise AnalyzerUnavailable()
+        if kind == "no_speech":
+            raise NoSpeech()
         if kind == "error":
             raise AnalyzerFailed(str(payload))
         raise AnalyzerFailed(f"unexpected worker reply {kind!r}")

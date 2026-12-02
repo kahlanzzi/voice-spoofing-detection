@@ -8,9 +8,10 @@
   ([experimental_protocol.md](experimental_protocol.md)); [architecture.md](architecture.md) §4–5;
   [ADR 0008](decisions/0008-web-frontend-react.md).
 
-The base API below describes the current contract. [D63](decisions/0016-calibrated-spoof-probability.md)
-defines the approved target for the response, storage and timeline extension in §5. The D63 sections
-describe behavior for the future implementation.
+[D63](decisions/0016-calibrated-spoof-probability.md) is implemented for uploads: a result carries the
+unrounded calibrated spoof probability, the policy values it was decided with and its ordered 2 s windows
+(sections 4.3–4.5, 5, 7), and a recording with no kept window is `422 no_speech`. The D63 fields of the
+live WebSocket (section 4.9, section 5 "D63 live event") are L1 targets.
 
 ## 1. Principles
 
@@ -132,24 +133,38 @@ Status codes: `200`; `401`; `500 internal_error`.
 Request: `multipart/form-data` with one part, `file`. The server reads only the extension from the
 part's file name, then discards the name. The part's content type is ignored.
 
-Current response `201`, header `Location: /api/analyses/{request_id}`, body = exactly the eight §11 fields below:
+Response `201`, header `Location: /api/analyses/{request_id}`, body = `AnalysisDetail` (section 5): the eight
+§11 fields plus `spoof_probability`, `threshold`, `uncertain_band`, `policy_provenance` and `windows`. It is
+built from the record the API has just stored (`api/routers/analyses.py`, `record_of` then `to_detail`), so
+`GET /analyses/{request_id}` returns the same values. A real result (values illustrative):
 
 ```json
 {
-  "prediction": "uncertain",
-  "confidence": 0.62,
-  "risk_level": "MEDIUM",
-  "model_version": "mock",
+  "prediction": "authentic",
+  "confidence": 0.81,
+  "risk_level": "LOW",
+  "model_version": "cnn-v1",
   "profile_version": "preprocessing-v1",
   "policy_version": "risk-v1",
   "request_id": "req_8fa98c02e4b14d0c9a1f3b7d6e5c2a10",
-  "notice": "Decision support only. This result estimates whether the recording is synthetic. It does not prove fraud and does not verify identity."
+  "notice": "Decision support only. This result estimates whether the recording is synthetic. It does not prove fraud and does not verify identity.",
+  "spoof_probability": 0.19403017526413812,
+  "threshold": 0.633,
+  "uncertain_band": [0.269, 0.997],
+  "policy_provenance": { "threshold": 0.633, "half_width": 0.364, "target_deferral": 0.1, "deferral_on_fit": 0.0993,
+                         "n_spoof_fit": 1000, "n_bonafide_fit": 1000, "model_version": "cnn-v1",
+                         "bundle_manifest_sha256": "…64 lower-case hex characters…" },
+  "windows": [
+    { "index": 0, "start_s": 0.0, "end_s": 2.0, "p": null, "label": "no_speech" },
+    { "index": 1, "start_s": 2.0, "end_s": 4.0, "p": 0.1514230918884277, "label": "authentic" },
+    { "index": 2, "start_s": 4.0, "end_s": 6.0, "p": 0.2366372586398485, "label": "authentic" }
+  ]
 }
 ```
 
-**D63 target:** a successful `201` returns
-`AnalysisDetail` in §5, including the full ordered window timeline and version-matched policy values.
-The eight-field body above remains current until D63 is implemented.
+A mock result (`analyzer: mock`) has the same keys with `spoof_probability`, `threshold`,
+`uncertain_band`, `policy_provenance` and `windows` all `null`: the MockAnalyzer has no calibrated
+probability (`api/analyzer.py`, `MockAnalyzer`).
 
 **Processing order.** The `Origin` and session checks (section 4.8) run first, before the body is
 read; their errors carry `request_id: null` in the body. The upload is given its request ID next, so
@@ -166,7 +181,7 @@ queue. The worker is released when the request ends, on success and on every err
 | 3 | File is not empty (more than 0 bytes) | `422 empty_file` |
 | 4 | Decodes with `soundfile`; a file that decodes to 0 frames counts as empty | `422 corrupt_audio`; `422 empty_file` for 0 frames |
 | 5 | Duration (frames ÷ sample rate) ≤ `max_duration_s` | `422 recording_too_long` |
-| 6 | `analyzer.analyze(path)` in the request's worker process, within `analysis_timeout_s` | `503 analysis_unavailable`, `504 analysis_timeout`, `500 internal_error` |
+| 6 | `analyzer.analyze(path)` in the request's worker process, within `analysis_timeout_s` | `422 no_speech` (no kept window, below), `503 analysis_unavailable`, `504 analysis_timeout`, `500 internal_error` |
 | 7 | Store the analysis record (section 7) | `500 internal_error` |
 
 - **Size protection (step 2):** Starlette reads the whole multipart body before the handler runs,
@@ -183,20 +198,23 @@ queue. The worker is released when the request ends, on success and on every err
   replacement worker (D53 (2)). The temp file is deleted after the worker is gone.
 - Stage 18: the prototype's timeout screen must not say a late result will appear in History;
   with this contract a server timeout stores nothing.
-- **Open decision 3:** how recordings longer than 2 s are handled (the model works on 2 s clips).
-  That rule lives inside the analyzer, not in this endpoint. With the real bundle (section 8):
-  until D63 is implemented, the verdict uses the centre 2 s of the upload only; silence gets a verdict; no 422 no_speech.
+**Windows (D63, ADR 0016; D5, D17).** The analyzer (section 8) cuts the decoded recording into every
+complete, non-overlapping 2 s window from its start (`src/preprocessing/windows.py`); a trailing fragment
+shorter than 2 s is dropped. Each window goes once through the bundle's frozen preprocessing profile and is
+kept if its speech fraction is at least 0.50 (D17, the profile's `external_min_speech_fraction`). Each kept
+window is scored and calibrated once; the file's `spoof_probability` is the unrounded mean of the kept
+windows' `p` (D34), and `prediction`, `confidence` and `risk_level` come from that same mean
+(`src/risk/aggregate.py`). A dropped window stays in `windows` with `p: null` and `label: "no_speech"`, and
+is not in the mean: `p` is `null` if and only if `label` is `no_speech`. One or two kept windows give a
+normal result; D52's three-kept-window warm-up applies to live analysis only.
 
-**D63 target:** a recording with zero kept windows under D17 returns the
-section 6 `Error` shape with code `no_speech` and the assigned request ID, then stores no row.
-Emit exactly one structured operational `service_log` event for the rejection with `request_id`
-and `error: no_speech`; include no audio,
-request body or original file name. The UI adds this as the 11th S5 error kind.
-For successful uploads, see §5: the file mean uses D17-kept windows only; dropped windows remain in
-the timeline with `p: null`, `label: no_speech`.
-
-**D63 minimum-window rule:** if one or two windows survive D17, return the normal result using
-D34's mean over those kept windows. D52's three-kept-window warm-up applies to live analysis only.
+**No kept window: `422 no_speech`.** A recording with no complete window that survives D17 answers
+`422 no_speech` (section 6) with the request ID, and nothing is stored. This includes every recording
+shorter than 2 s: intake has no minimum duration (`api/intake.py:172` checks only the maximum), so such a
+recording reaches the analyzer and has no complete window. The API writes exactly one line for it, at
+INFO on the `api` logger: `analysis rejected: request_id=req_… error=no_speech`; no audio, request body or
+file name. The worker that answered stays in the pool. The web app's own `no_speech` error kind (S5, 11th)
+is open UI work; until then the app shows it as an unexpected service error.
 
 Status codes: `201`; `400 invalid_request` (no `file` part); `413`; `415`; `422`; `401`/`403`
 (section 4.8); `503`; `504`; `500`.
@@ -217,7 +235,7 @@ Response `200`:
 
 ```json
 {
-  "items": [ { "analysis": { "...8 §11 fields...": "" }, "created_at": "2026-10-30T09:14:05Z", "note": null } ],
+  "items": [ { "analysis": { "...AnalysisSummary: 8 §11 fields + 4 D63 fields...": "" }, "created_at": "2026-10-30T09:14:05Z", "note": null } ],
   "total": 37,
   "page": 1,
   "page_size": 10,
@@ -225,7 +243,8 @@ Response `200`:
 }
 ```
 
-- `items`: stored results (section 5), newest first.
+- `items`: stored results (`StoredAnalysis`, section 5), newest first. Each `analysis` is an
+  `AnalysisSummary`: no `windows` (the History query does not read them).
 - `total`: number of results matching all filters.
 - `counts`: results per verdict matching `from`, `to` and `q`, **ignoring** the verdict filter, so
   each verdict chip shows how many results it would add (as in the prototype).
@@ -241,18 +260,17 @@ Response `200`:
   `to` → `400 invalid_request`.
 - Items include `confidence` because they carry the whole §11 object. The History table does not
   show it (HANDOFF §10).
-- **D63 target:** list items omit the `windows` array. It is returned by `POST /analyses` and
-  `GET /analyses/{request_id}`. The list keeps scalar verdict, probability, policy and provenance
-  fields so it can show the same analysis summary.
+- Items keep the scalar D63 fields (`spoof_probability`, `threshold`, `uncertain_band`,
+  `policy_provenance`; all `null` for mock and older results); the `windows` array comes only from
+  `POST /analyses` and `GET /analyses/{request_id}`.
 
 Status codes: `200`; `400`; `401`/`403`; `500`.
 
 ### 4.5 `GET /analyses/{request_id}`
 
-Response `200`: one stored result (section 5). Used by S8, and by S6 if the page is reloaded.
-
-- **D63 target:** this detail response includes the ordered `windows` array and
-  version-matched policy values. The History list does not include that array.
+Response `200`: one stored result as `StoredAnalysisDetail` (section 5): `analysis` is the `AnalysisDetail`,
+with the same values `POST /analyses` returned, beside `created_at` and `note`. Used by S8, and by S6 if the
+page is reloaded.
 - An ID that does not have the request-ID form (section 2) also answers `404 not_found`.
 
 Status codes: `200`; `404 not_found` (unknown ID: S8 "unknown request ID"); `401`/`403`; `500`.
@@ -303,7 +321,8 @@ Response `200`:
 }
 ```
 
-- `awaiting_note`: synthetic or uncertain results with no note; `recent` holds the 6 newest.
+- `awaiting_note`: synthetic or uncertain results with no note; `recent` holds the 6 newest, as
+  `StoredAnalysis` items (`AnalysisSummary`, no `windows`), as in History.
 - `days` lists every day of the period, with zeros for empty days.
 - `uncertain_share` = uncertain ÷ total; `null` when total is 0.
 - A figure the service cannot compute is `null`; the app shows "Not available" for that figure
@@ -682,43 +701,45 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
 
 ## 5. Shapes
 
+Every shape forbids unknown fields (`api/schemas.py`).
+
 | Shape | Fields | Notes |
 |---|---|---|
-| `AnalysisResponse` | `prediction`, `confidence`, `risk_level`, `model_version`, `profile_version`, `policy_version`, `request_id`, `notice` | Current approved §11 base shape, before D63. Mirrored by the web app's TypeScript type (ADR 0008 §3). |
-| `StoredAnalysis` | `analysis` (an `AnalysisResponse`), `created_at`, `note` (`{text, updated_at, updated_by}` or `null`) | Current approved base shape. |
+| `AnalysisResponse` | `prediction`, `confidence`, `risk_level`, `model_version`, `profile_version`, `policy_version`, `request_id`, `notice` | The approved §11 base shape, unchanged by D63 (exactly 8 fields). Mirrored by the web app's TypeScript type (ADR 0008 §3). The D63 shapes below extend it. |
+| `AnalysisSummary` | the 8 `AnalysisResponse` fields, `spoof_probability`, `threshold`, `uncertain_band`, `policy_provenance` | History and stats items (sections 4.4, 4.7). |
+| `AnalysisDetail` | the `AnalysisSummary` fields, `windows` | `POST /analyses` (section 4.3); `analysis` of `GET /analyses/{request_id}`. |
+| `StoredAnalysis` | `analysis` (an `AnalysisSummary`), `created_at`, `note` (`{text, updated_at, updated_by}` or `null`) | History and stats items. |
+| `StoredAnalysisDetail` | `analysis` (an `AnalysisDetail`), `created_at`, `note` | `GET /analyses/{request_id}`. |
+| `PolicyProvenance` | `threshold`, `half_width`, `target_deferral`, `deferral_on_fit`, `n_spoof_fit`, `n_bonafide_fit`, `model_version`, `bundle_manifest_sha256` | Below. |
+| `AnalysisWindow` | `index`, `start_s`, `end_s`, `p`, `label` | Below. |
 | `Error` | `error.code`, `error.message`, `error.request_id` | Section 6. |
 
-**D63 target shapes:**
+**D63 fields (ADR 0016).**
 
-- `AnalysisSummary` = the eight current §11 fields plus `spoof_probability: number | null`,
-  `threshold: number | null`, `uncertain_band: [number, number] | null`, and
-  `policy_provenance: PolicyProvenance | null`.
-- `AnalysisDetail` = `AnalysisSummary` plus `windows: AnalysisWindow[] | null`. `POST /analyses`
-  returns this shape; `GET /analyses/{request_id}` returns it beside `created_at` and `note`.
-- `AnalysisWindow` = `{index: integer, start_s: number, end_s: number, p: number | null,
-  label: synthetic | uncertain | authentic | no_speech}`. Windows are complete, non-overlapping
-  two-second intervals in chronological order; index is zero-based, start inclusive and end exclusive,
-  in seconds from input start. `p` is required, never omitted, and is unrounded binary64.
-  D17-dropped windows use `p: null` and
-  `label: no_speech`; `p` is null if and only if label is `no_speech`. Only kept-window values
-  contribute to the file mean, verdict and confidence. A trailing fragment shorter than two seconds
-  is omitted (D5); a maximum 60-second upload has at most 30 entries.
-- `PolicyProvenance` = `{threshold: number, half_width: number, target_deferral: number,
-  deferral_on_fit: number, n_spoof_fit: integer, n_bonafide_fit: integer, model_version: string,
-  bundle_manifest_sha256: string}`. These values come from the verified `RiskPolicy` and bundle
-  manifest; the top-level `policy_version` names that exact calibration/policy. `deferral_on_fit`
-  is the achieved numeric rate in `[0, 1]`. The hash is 64
-  lowercase hexadecimal characters. Values are never hand-entered.
-- `uncertain_band` is returned by the server as
-  `[threshold - half_width, threshold + half_width]`. The server alone applies
-  `three_way_decisions`: authentic when `p < lower`, uncertain when `lower <= p < upper`, and
-  synthetic when `p >= upper`. Upload `spoof_probability` is the unrounded mean of kept-window p;
-  apply the server rule to this same mean, and derive confidence from the same unrounded mean.
-  Never call `RiskPolicy.decide()` on an already calibrated p.
-- Mock and unrecoverable historical records return `null` for added scalar policy fields and
-  `windows`; clients do not infer values from confidence. `GET /analyses` uses
-  `AnalysisSummary` and omits windows; detail responses include windows.
-- **D63 live event (D52 WebSocket target):**
+- `spoof_probability`: number in `[0, 1]` or `null`; the unrounded mean of the kept windows' `p`. The verdict,
+  `confidence` and `risk_level` come from this same unrounded mean. `confidence` stays rounded to two
+  decimals; clients never derive `p` from it.
+- `threshold`: number in `[0, 1]` or `null`.
+- `uncertain_band`: `[threshold - half_width, threshold + half_width]` or `null`, computed by the server from
+  the stored threshold and half-width (`api/routers/analyses.py`, `_d63_fields`), the same bounds
+  `three_way_decisions` uses: authentic when `p < lower`, uncertain when `lower <= p < upper`, synthetic when
+  `p >= upper`. It is **not clamped** to `[0, 1]`: a band reaching past 0 or 1 is returned as computed.
+- `PolicyProvenance`: `threshold` in `[0, 1]`, `half_width` in `[0, 1]`, `target_deferral` in `[0, 1]`,
+  `deferral_on_fit` in `[0, 1]` (the rate achieved on the fit data), `n_spoof_fit` and `n_bonafide_fit`
+  integers above 0, `model_version`, `bundle_manifest_sha256` (64 lower-case hexadecimal characters).
+  Copied from the verified bundle's `RiskPolicy` and manifest of the response's `policy_version`, never
+  typed by hand.
+- `AnalysisWindow`: `index` integer from 0, `start_s` ≥ 0 (inclusive), `end_s` > 0 (exclusive), both in
+  seconds from the start of the recording; `p` number in `[0, 1]` or `null`, required (never omitted),
+  unrounded; `label` one of `synthetic`, `uncertain`, `authentic`, `no_speech`. `p` is `null` if and only
+  if `label` is `no_speech`. Windows are in order and do not overlap; a 60 s upload has at most 30.
+- **All or none:** `spoof_probability`, `threshold`, `uncertain_band` and `policy_provenance` are all set
+  (real result) or all `null` (mock or older result); `windows` is present if and only if
+  `spoof_probability` is. A response that breaks this is never sent: the API answers
+  `500 internal_error` and stores nothing.
+- **Mock and older results:** every D63 field is `null`: MockAnalyzer results, and rows stored before
+  schema 0002 (section 7). Clients do not infer values from `confidence`.
+- **D63 live event (D52 WebSocket, L1 target):**
   `LiveWindowUpdate = {type: "window_update", model_version: string, profile_version: string,
   policy_version: string, bundle_manifest_sha256: string, threshold: number, uncertain_band:
   [number, number], policy_provenance: PolicyProvenance, window: AnalysisWindow,
@@ -731,16 +752,8 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
   and confidence is computed from that same mean. Error events contain no probability, verdict or
   window. The client never derives a label or verdict. This changes only D63's data fields; ADR 0014
   still controls capture lifecycle and retention.
-- **Zero kept windows:** return structured `422 no_speech` and create no analysis row.
-  Add the 11th S5 error kind and emit exactly one
-  structured `service_log` event with `request_id` and `error: no_speech`, without audio or filename.
-- **Window storage:** store the array beside its analysis as JSON text in SQLite and JSONB in PostgreSQL.
-  Validate schema version 1 on write,
-  max 30 entries, label enum, and `p` in `[0, 1]` or null, null if and only if `no_speech`. Keep
-  numeric values binary64-round-trippable. A child table is only needed if cross-analysis window
-  queries become a requirement.
-- **One or two kept upload windows:** apply D34's mean rule and return the normal result. The D52
-  three-window warm-up applies to live analysis only.
+- Zero kept windows (`422 no_speech`) and the one- and two-window rule: section 4.3. Window storage:
+  section 7.
 
 `processing_ms` and the mock flag are stored but not returned per item; they feed `GET /stats`
 and `GET /status`.
@@ -760,7 +773,7 @@ Every error uses one shape:
 | `recording_too_long` | 422 | Duration passes `max_duration_s` | S3 check, repeated by the API |
 | `empty_file` | 422 | 0 bytes, or decodes to 0 frames | S3 check, repeated by the API |
 | `corrupt_audio` | 422 | `soundfile` cannot decode it | S5 Corrupt audio (input) |
-| **D63 target:** `no_speech` | 422 | No complete window survives D17 | New S5 no-speech error kind (11th) |
+| `no_speech` | 422 | No complete window survives D17 (D63), including recordings shorter than 2 s; nothing is stored | New S5 no-speech error kind (11th; UI work open, until then Unexpected service error) |
 | `analysis_unavailable` | 503 | Analyzer not loaded or refusing work; or all K analysis workers busy, then with `Retry-After` (section 4.3); also a §4.9 close reason | S5 Analysis service unavailable |
 | `analysis_timeout` | 504 | Analyzer did not finish in `analysis_timeout_s`; also a §4.9 close reason | S5 Request timeout |
 | `session_expired` | 401 | No cookie, unknown, idle or expired session (section 4.8); also a §4.9 close reason | S5 / S1 Expired session |
@@ -800,29 +813,39 @@ Rules:
 ## 7. Storage
 
 Six tables (the sixth, `live_session`, an L1 target), in PostgreSQL (D53 (4);
-`api/schema/0001_initial.sql`; setup: `docs/setup.md` "Database"):
+`api/schema/0001_initial.sql` and `0002_d63_policy_and_windows.sql`; setup: `docs/setup.md` "Database"):
 
-**D63 storage migration target:** add nullable `spoof_probability REAL`, `threshold REAL`, `half_width REAL`,
-`target_deferral REAL`, `deferral_on_fit REAL`, `n_spoof_fit INTEGER`,
-`n_bonafide_fit INTEGER`, `bundle_manifest_sha256 TEXT`, `windows_json TEXT`, and
-`windows_schema_version INTEGER` columns on SQLite `analysis_record`. The PostgreSQL mapping uses
-`DOUBLE PRECISION` for scalar probability and deferral-rate values, `JSONB` for
-`windows_json`, and `SMALLINT` for the schema version. `uncertain_band` is computed by the server
-from stored threshold and half-width. Store the window array with the parent result; do not add a
-child table unless querying windows across analyses becomes a requirement.
+**Schema 0002 (D63, ADR 0016).** `api/schema/0002_d63_policy_and_windows.sql` adds ten nullable columns
+to `analysis_record`: `spoof_probability`, `threshold`, `half_width`, `target_deferral`, `deferral_on_fit`
+(`DOUBLE PRECISION`), `n_spoof_fit`, `n_bonafide_fit` (`INTEGER`), `bundle_manifest_sha256` (`TEXT`),
+`windows_json` (`JSONB`) and `windows_schema_version` (`SMALLINT`). Its CHECKs: the four probabilities and
+rates and `half_width` `BETWEEN 0 AND 1` (which also rejects NaN and ±Infinity), counts above 0, the hash
+64 lower-case hex characters, `windows_json` a JSON array of 1 to 30 entries (a `CASE`, so a non-array fails
+the CHECK instead of making `jsonb_array_length` raise), `windows_schema_version = 1`, and `analysis_record_d63_all_or_none`: the ten
+values are all set (a real result) or all `null` (a mock result, or a row stored before 0002). Adding the
+columns rewrites no row; older rows read back with every D63 value `null`. `uncertain_band` is not stored.
 
-Validate new arrays on write against version 1: maximum 30 entries, each entry has required `index`,
-`start_s`, `end_s`, `p` (never omitted), and `label`; the label is one of `synthetic`, `uncertain`,
-`authentic`,
-`no_speech`; `p` is null if and only if the label is `no_speech`, otherwise it is numeric in
-`[0, 1]`. Serialize/parse numbers so the stored value round-trips as IEEE-754 binary64 without
-quantization. Historical/mock values unavailable at source remain null. Do not store audio or the
-original file name.
+- **Applied** like every schema file: at API start and by `api.admin` (`AnalysisRepository.create_schema`),
+  in one transaction under the schema advisory lock, together with its `schema_migration` row (version 2).
+- **Forward-only:** never edited after merge (a change is a new numbered file). An API without 0002
+  refuses to start on a database that has it (`SchemaError`, "schema versions [2] that this API does not
+  know"); to go back, see `docs/setup.md` "Rolling back schema 0002".
+- **Window array:** validated before it is written (`api/windows_schema.py`, schema version 1: 1 to 30
+  entries; exactly `index`, `start_s`, `end_s`, `p`, `label`; `index` 0, 1, 2, …; windows in order without
+  overlap; the four labels; `p` a finite number in `[0, 1]`, `null` if and only if `label` is `no_speech`).
+  Numbers are written as Python's shortest representation (`json.dumps`, NaN refused) and read back to the
+  same binary64 value. It stays with its parent row; no child table unless windows must be queried
+  across analyses.
+- **The 30-window cap** follows from `max_duration_s` 60 (`configs/api.yaml:6`): `floor(60 / 2) = 30`. A
+  `max_duration_s` above 61 needs a new migration first; until then both start checks refuse it: the config
+  loader (`api/config.py`, `D5_WINDOW_SECONDS`, `MAX_STORED_WINDOWS`) and the bundle analyzer against its
+  own profile (`api/bundle_analyzer.py`).
+- History and stats do not read `windows_json`; the detail (`GET /analyses/{request_id}`) does.
 
 
 | Table | Columns |
 |---|---|
-| `analysis_record` | `request_id` (key), `created_at` (UTC), `prediction`, `confidence`, `risk_level`, `model_version`, `profile_version`, `policy_version`, `notice`, `processing_ms`, `is_mock` |
+| `analysis_record` | `request_id` (key), `created_at` (UTC), `prediction`, `confidence`, `risk_level`, `model_version`, `profile_version`, `policy_version`, `notice`, `processing_ms`, `is_mock`; schema 0002 (D63, nullable): `spoof_probability`, `threshold`, `half_width`, `target_deferral`, `deferral_on_fit`, `n_spoof_fit`, `n_bonafide_fit`, `bundle_manifest_sha256`, `windows_json`, `windows_schema_version` |
 | `analysis_note` | `request_id` (key, refers to `analysis_record`), `text`, `updated_at` (UTC), `updated_by_account_id` (refers to `account`; `null` for notes saved before sign-in existed) |
 | `account` | `account_id` (key), `username` (unique, lower case), `password_hash` (argon2id PHC string), `disabled`, `created_at`, `password_changed_at` |
 | `session` | `session_hash` (key, SHA-256 hex of the session ID), `account_id` (refers to `account`), `created_at`, `last_seen_at`, `expires_at` (UTC) |
@@ -836,10 +859,12 @@ original file name.
 - Storage only, not part of the contract: `analysis_record` also has an internal `seq` (store order,
   the tie-break of records stored in the same second; never returned), and `schema_migration` records
   the applied schema files. The SQLite store used before PostgreSQL is imported once with
-  `python -m api.migrate_sqlite` (counts and hashes checked; `docs/setup.md`).
-- **D63 target:** for zero-kept-window rejection, emit exactly one structured
-  `service_log` event with `request_id` and `error: no_speech`; do not include audio, request body,
-  original file name or IP. The existing FR-20 service-log rules otherwise remain unchanged.
+  `python -m api.migrate_sqlite` (counts and hashes checked; `docs/setup.md`); it predates D63, so it
+  reads the eleven schema-1 columns only and imported rows have every D63 value `null`
+  (`LEGACY_COLUMNS`, `api/repository.py`).
+- **`422 no_speech`** stores nothing and writes one INFO line on the `api` logger,
+  `analysis rejected: request_id=req_… error=no_speech`: no audio, request body, file name or client
+  address (section 4.3). The existing FR-20 service-log rules otherwise remain unchanged.
 - **L1 target:** `live_session` holds one metadata record per live session (FR-25, section 4.9). No
   audio, no window values (UC-12), no client address. No read endpoint this semester.
 
@@ -849,7 +874,11 @@ One interface is the only place the API calls model code:
 
 ```text
 analyze(path) -> AnalysisOutcome   # prediction, confidence, risk_level,
-                                   # model_version, profile_version, policy_version
+                                   # model_version, profile_version, policy_version,
+                                   # D63: spoof_probability, threshold, half_width, target_deferral,
+                                   # deferral_on_fit, n_spoof_fit, n_bonafide_fit,
+                                   # bundle_manifest_sha256, windows (all None for the mock)
+                                   # or raises NoSpeech (no kept window: 422 no_speech)
 info() -> AnalyzerInfo             # ready, versions, deferral_on_fit,
                                    # bundle_manifest_sha256, mock
 ```
@@ -859,11 +888,15 @@ info() -> AnalyzerInfo             # ready, versions, deferral_on_fit,
   its `deferral_on_fit` from config, labelled mock.
 - **`analyzer: bundle`**: the frozen ModelBundle F4 (D60), `api/bundle_analyzer.py`. Each worker verifies
   the whole bundle with `src/bundle/`, refuses any manifest SHA-256 but the pinned one, uses one torch
-  thread (D53 (1)) and runs a warm-up; a failure refuses the start. Scoring is that of
-  `src.tuning.risk_run.score_clips` at batch 1, then the bundled policy, which also supplies
-  `deferral_on_fit`. Only architecture `cnn` is served; F5 gets its scoring in its own PR.
-  Limit: until D63 is implemented, the verdict uses the centre 2 s of the upload only; silence gets a verdict; no 422 no_speech.
-- The API adds `request_id` and `notice` to the outcome to make the §11 response.
+  thread (D53 (1)) and runs a warm-up; a failure refuses the start. It also refuses to start when
+  `max_duration_s` (passed from the config by `api/main.py`) allows more than 30 windows of its profile's
+  duration (D63, section 7). Scoring is per 2 s window (D63, section 4.3): each window is preprocessed once,
+  each kept window scored as `src.tuning.risk_run.score_clips` does at batch 1 and calibrated once with the
+  bundled policy's calibration, then `src/risk/aggregate.py` labels the windows and takes the file decision
+  with `three_way_decisions` on the unrounded mean; `RiskPolicy.decide()` is not called on calibrated `p`.
+  The policy also supplies `deferral_on_fit`. Only architecture `cnn` is served; F5 gets its scoring in its
+  own PR.
+- The API adds `request_id` and `notice` to the outcome and returns it as `AnalysisDetail` (section 5).
 - The analyzer runs in a pool of K worker processes (`api/pool.py`, D53 (2)), started with the spawn
   method when the API starts. Each worker builds its analyzer once, at start, and reuses it for every
   job; workers never touch the database (the API stores the record). If any worker cannot build its
@@ -871,8 +904,8 @@ info() -> AnalyzerInfo             # ready, versions, deferral_on_fit,
   cannot build its analyzer, the pool stops taking work (`503`, `GET /status` analysis unavailable)
   until the API is restarted. A full pool is not "unavailable" in `GET /status`. Risk: the pool needs a
   selector event loop (Linux or macOS), so on Windows the API refuses to start; run it in Docker or WSL2.
-- Analyzer not ready → `503 analysis_unavailable`; over `analysis_timeout_s` → `504`; any other
-  exception → `500 internal_error`.
+- Analyzer not ready → `503 analysis_unavailable`; `NoSpeech` → `422 no_speech` (the worker stays in the
+  pool, no traceback is logged); over `analysis_timeout_s` → `504`; any other exception → `500 internal_error`.
 
 ## 9. Configuration
 
@@ -882,7 +915,7 @@ All values come from config (`configs/api.yaml`, written in Stage 17), never fro
 |---|---|---|---|
 | `formats` | Accepted extensions | `wav`, `flac`, `mp3` | Mock; **open decision 2** |
 | `max_size_bytes` | Upload size cap | 20,971,520 (20 MB) | Mock; **open decision 2** |
-| `max_duration_s` | Recording duration cap | 60 | Mock; **open decision 2** |
+| `max_duration_s` | Recording duration cap | 60 | Mock; **open decision 2**. Above 61 the API refuses to start (D63: at most 30 stored windows, section 7) |
 | `audio_deletion` | Deletion statement shown on S2 | "Deleted when processing finishes" | Depends on **open decision 4** |
 | `analysis_timeout_s` | How long the API waits for the analyzer | 30 | Proposal |
 | `analysis_workers` | K: analysis worker processes per API process | 2 | Mock, not measured; replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3)) |
@@ -935,7 +968,8 @@ From HANDOFF §11, as they touch the API:
 1. Authentication and access control: **decided** (D47,
    [ADR 0011](decisions/0011-analyst-sign-in-sessions.md), 2026-11-01); see section 4.8.
 2. Real upload limits (section 9).
-3. Recordings longer than 2 s (inside the analyzer).
+3. Recordings longer than 2 s: **decided** (D63, [ADR 0016](decisions/0016-calibrated-spoof-probability.md)):
+   every complete 2 s window, D17 filter, mean of the kept windows; see section 4.3.
 4. Fallback if temp-file deletion fails.
 5. Latency target.
 6. Time zone for statistics.

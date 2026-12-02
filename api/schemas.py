@@ -2,13 +2,16 @@
 forbids extra fields.
 
 AnalysisResponse is exactly the 8 Protocol §11 fields; the web app mirrors it (ADR 0008 §3), so a
-field is added or removed only through a contract change.
+field is added or removed only through a contract change. D63 (ADR 0016) extends it without changing it:
+AnalysisSummary adds the calibrated spoof probability and the policy values (History items), AnalysisDetail
+adds the ordered windows (POST /analyses and GET /analyses/{request_id}). For a mock or legacy result every
+D63 field is null; for a real one every field is set.
 """
 from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
 REQUEST_ID_PATTERN = r"^req_[0-9a-f]{32}$"
 
@@ -30,6 +33,58 @@ class AnalysisResponse(_Strict):
     notice: str
 
 
+class PolicyProvenance(_Strict):
+    """Copied from the verified RiskPolicy and bundle manifest of the response's policy_version (ADR 0016)."""
+    threshold: float = Field(ge=0.0, le=1.0)
+    half_width: float = Field(ge=0.0, le=1.0)
+    target_deferral: float = Field(ge=0.0, le=1.0)
+    deferral_on_fit: float = Field(ge=0.0, le=1.0)
+    n_spoof_fit: int = Field(gt=0)
+    n_bonafide_fit: int = Field(gt=0)
+    model_version: str
+    bundle_manifest_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class AnalysisWindow(_Strict):
+    """One complete 2 s window: p is the unrounded calibrated probability, null if and only if D17 dropped it."""
+    index: int = Field(ge=0)
+    start_s: float = Field(ge=0.0)
+    end_s: float = Field(gt=0.0)
+    p: float | None = Field(ge=0.0, le=1.0)
+    label: Literal["synthetic", "uncertain", "authentic", "no_speech"]
+
+    @model_validator(mode="after")
+    def _p_null_iff_no_speech(self):
+        if (self.p is None) != (self.label == "no_speech"):
+            raise ValueError("p must be null if and only if label is no_speech")
+        return self
+
+
+class AnalysisSummary(AnalysisResponse):
+    spoof_probability: float | None = Field(ge=0.0, le=1.0)
+    threshold: float | None = Field(ge=0.0, le=1.0)
+    uncertain_band: tuple[float, float] | None
+    policy_provenance: PolicyProvenance | None
+
+    @model_validator(mode="after")
+    def _all_or_none(self):
+        present = [v is not None for v in (self.spoof_probability, self.threshold, self.uncertain_band,
+                                           self.policy_provenance)]
+        if any(present) and not all(present):
+            raise ValueError("the D63 fields are all set (real result) or all null (mock or legacy result)")
+        return self
+
+
+class AnalysisDetail(AnalysisSummary):
+    windows: list[AnalysisWindow] | None
+
+    @model_validator(mode="after")
+    def _windows_with_probability(self):
+        if (self.windows is None) != (self.spoof_probability is None):
+            raise ValueError("windows are present if and only if spoof_probability is")
+        return self
+
+
 class Note(_Strict):
     text: str
     updated_at: str  # UTC, ISO 8601 with Z
@@ -45,7 +100,15 @@ class NoteResponse(_Strict):
 
 
 class StoredAnalysis(_Strict):
-    analysis: AnalysisResponse
+    """A History or stats item: the summary, without windows (§4.4)."""
+    analysis: AnalysisSummary
+    created_at: str  # UTC, ISO 8601 with Z
+    note: Note | None
+
+
+class StoredAnalysisDetail(_Strict):
+    """GET /analyses/{request_id}: the detail, with windows (§4.5)."""
+    analysis: AnalysisDetail
     created_at: str  # UTC, ISO 8601 with Z
     note: Note | None
 
