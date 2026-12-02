@@ -10066,6 +10066,40 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 259 — Stage 13 runner review and gate-status reconciliation (2026-12-02)
+
+- **Owner:** Khalil Dridi. **Scope [doc/review]:** Stage 13 preparation only; no external-data
+  access, model scoring, or run claim.
+- **Merged status [verified from repository records]:** PR #197 enforces the frozen
+  `bundle-v1 + bundle-v2 + baseline-v1` model set. PR #200 records the dependency-inclusive Linux
+  CI result from PR #198: 2,788 passed, 1 skipped, 6 warnings. The old Stage 13 brief statement
+  that the guard awaited merge and the log-Mel checks awaited Linux testing was stale.
+- **Static source review [Codex-assisted, limited scope]:** inspected `prepare_guarded_run`, the
+  D58 report verifier, durable claim creation, and the scoring entry point. F4/F5 and D58 checks
+  precede claim creation; the claim is exclusive-created, flushed, fsynced and byte-read-back before
+  scoring; manifest audio paths are constrained under the data root, and audio bytes are hashed
+  before decoding. No blocking ordering issue was found in those inspected paths. This is not a
+  teammate approval or the all-four run authorization.
+- **Template clarification:** `configs/external_run.yaml` now shows explicit required F5 path
+  placeholders instead of nulls. The loader rejects placeholders, so this remains a non-executable
+  template and preserves fail-closed behavior.
+- **Current gates:** actual-session D58 T4 recheck, reviewed invocation/configuration, Iheb's F5 API
+  swap/handoff, and all-four review remain open. No official run was started and no claim was made.
+  PR #202's D63 API work merged; the F5 swap remains separate. Donia's independent D52 evidence
+  review remains open.
+- **Checks this session:** the focused run in `python:3.13-slim` reported 31 passed, 1 skipped and
+  1 failed. The failure is environmental: `tests/governance/test_deepvoice_access.py` invokes
+  `git ls-files`, but the container image has no `git` executable (`FileNotFoundError: 'git'`).
+  Rerun after installing Git in the temporary container is still required. The Linux CI result above
+  is cited from PR #200, not rerun here. Static review did not access DEEP-VOICE.
+- **Files:** `configs/external_run.yaml`, `docs/stages/stage13-external-run.md`,
+  `docs/project_log.md`, `docs/CHANGELOG.md`.
+- **AI assistance:** Codex Desktop reviewed the source path and reconciled current records; team
+  review is required before acceptance.
+- **Gate:** preparation/documentation only. Stage 13 remains unauthorized. **WAITING FOR HUMAN REVIEW.**
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10082,8 +10116,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **Track V V5 F5 (Entry 249)**
 - [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
-- [ ] Hand-over (D66 condition 4): Iheb (API swap F4 → F5, D48 (5)) and Khalil (Stage 13, `external_run.verify_f5_artifacts`) each run `verify` on their copy and report the `manifest_sha256` (`64d7464e…`). (Both verified `64d7464e…`, 2026-12-01, Entry 250)
-- [ ] D63, then the API swap F4 → F5 (D48 (5)) rebased on it (both change `api/bundle_analyzer.py`), in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253).
+- [x] Hand-over (D66 condition 4): Iheb and Khalil verified their own F5 copies and reported the expected manifest SHA-256 (`64d7464e…`) on 2026-12-01 (Entry 250). Iheb's API swap is tracked separately.
+- [x] D63 API implementation merged in PR #202 (Entry 256).
+- [ ] API swap F4 → F5 (D48 (5)) rebased on the merged D63 implementation, in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253).
 
 **Track P P4 tools (Entry 255)**
 - [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
@@ -10124,7 +10159,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **Stage 13 draft brief (Entry 225; corrected Entry 238)**
 - [ ] Review `docs/stages/stage13-external-run.md` and check the final branch before push.
-- [x] Merge the D48 model-set guard (`44ddf80`, PR #197) and pass the dependency-inclusive Linux CI suite (PR #198; Stage 13 status Entry 254, PR #200).
+- [x] Merge the D48 model-set guard (PR #197) and pass the dependency-inclusive Linux CI suite (2,788 passed, 1 skipped, 6 warnings; CI result recorded in Stage 13 status PR #200, clarified in Entry 257).
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
@@ -10637,7 +10672,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 258)
+## Current status — updated 2026-12-03 (through Entry 259)
 
 **Docs debt (Entry 258):** Python runtime versions (D58 (1)), the renamed F5 test and a D70 note on
 D69 corrected in current docs; history unchanged.
@@ -10657,21 +10692,22 @@ kind and the L1 envelope stay open.
 
 **Track V done (Entry 254, closeout PR #199):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
 Entry 253) accepted after the D32 teach-back (Khalil, Iheb and Malak, face to face, 1 Dec; no
-corrections). V1–V5 are complete. Open for the v2 model outside Track V: D63, then Iheb's F5 swap
-rebased on it (D69 (6)); Stage 13 (H8) and Stage 14 (H9).
+corrections). V1–V5 are complete. D63 is implemented in PR #202; Iheb's F5 API swap rebased on it remains
+open (D69 (6)), along with Stage 13 (H8) and Stage 14 (H9).
 
 **Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
 Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13
 `verify_f5_artifacts` both returned architecture `crnn` and manifest SHA-256
-`64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`. Khalil still needs to send
-Donia the output; the local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's API
-hand-off and v2 Stage 11 closure remain.
+`64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`; the output was reported to Donia
+(Entry 250). This local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's F5 API swap
+rebased on D63 remains separate from the Stage 13 runner.
 
 **Stage 13 D48 gate (Entries 251–252; status recorded in Entry 254, PR #200):** the selected set is
 `bundle-v1 + bundle-v2 + baseline-v1`. The runner refuses v1-only configuration, and the run
-template and brief require the verified F5 bundle and record. The guard merged in #197; the full
-dependency-inclusive Linux CI suite passed on PR #198. Remaining gates are D58's actual-session T4
-check, reviewed invocation/configuration, Iheb's API hand-off and all-four review.
+template and brief require the verified F5 bundle and record. The guard merged in #197. PR #200
+records the full dependency-inclusive Linux CI result from PR #198: 2,788 passed, 1 skipped,
+6 warnings. Remaining gates are D58's actual-session T4 check, reviewed invocation/configuration,
+Iheb's F5 API hand-off and all-four review.
 
 **Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
 `534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
@@ -10786,8 +10822,8 @@ No DEEP-VOICE audio was opened or scored, and no external-run claim was created 
 **Application status.** The default React Docker stack still displays mock analyzer results; the mock
 verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) serves the frozen F4
 bundle in the process pool, on a Compose project and store of its own (`docs/setup.md` "Real model stack
-(vsd-real)"); until the D63 PR merges (Entry 256), its verdict uses only the centre 2 s of the upload after
-its silent edges are trimmed.
+(vsd-real)"). D63's windowed upload behavior and schema 0002 merged in PR #202; the D63 web screen and
+Iheb's F5 API swap remain separate work.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
 merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 239), and the 390 px
@@ -10796,7 +10832,7 @@ Entry 220) adds email sign-in, server-side roles and member management; until it
 and running on the production host (D70; cut line Fri 18 Dec), D47 username sign-in stays in force. D69 (approved 26 Nov, PR #170, Entry 222)
 sets the delivery scope: no extension, D68 designed but not shipped, usability test on the production host (D70) or the local
 `vsd-real` stack, feature freeze Fri 18 Dec, no P4 dry run. The shipped UI is unchanged until the D55 build PRs.
-The Execution Plan v3.0 status was updated on 25 Nov (Entry 221; #169) and on 26 Nov for D69 and D70 (Entry 224, waiting for review).
+The Execution Plan v3.0 status was updated on 25 Nov (Entry 221; PR #169, merged) and on 26 Nov for D69 and D70 (Entry 224).
 D70 (approved 26 Nov, PR #171, Entry 223) removes staging: two environments, dev and production; P4 runs on the
 production host before production acceptance.
 P2a (Entry 207; merged, PR #155) moved the store to
@@ -10843,21 +10879,16 @@ ZIP64 only for `training_resources.npz`; all other deterministic NPZ writers ret
 format. Focused tests passed, PR #159 merged, and the real cache subsequently built and verified on
 T4; Entry 215 records the result and closes the blocker.
 
-**Khalil’s next project work.** The synchronized SRS v4.1 pair prepared in Entry 200 received all-four
-approval in PR #151 and is adopted as the current SRS in Entry 206; v4.0 remains unchanged as history.
-Continue Stage 13 preparation only within the gates above.
-D63 has all four decision approvals (Entry 195). One or two kept upload windows use D34’s mean, and
-zero kept upload windows return `422 no_speech` without a stored analysis. Its API implementation and
-single migration are in review (Entry 256).
-The D52 warm-up evidence is awaiting review (Entry 231); Stages 15–16 follow later in the plan.
+**Khalil’s next project work.** Continue Stage 13 only within the gates above. The runner and F5 hand-off
+checks are prepared; the local static review recorded in Entry 259 does not replace team review. The D52
+warm-up evidence still awaits Donia's independent review (Entry 231). Stages 15–16 follow Stage 13 in the
+plan. The D63 API implementation is merged in PR #202; the F5 swap is Iheb's remaining hand-off.
 
 **What is next:**
-1. Stage 13: send Donia the F5 verification output; push and open a PR for the D48 guard; get a
-   peer review; run the two blocked scorer tests in Linux; complete the actual-session D58 check,
-   reviewed invocation/configuration, Iheb hand-off and all-four review.
-2. Track V hand-off: Iheb verifies his F5 Drive copy and completes the API swap; close the v2
-   Stage 11 brief/teach-back.
-3. Coordinate D63 implementation with Iheb. D68 stays designed, not shipped (D69); HANDOFF-v3
-   and the Execution Plan status update are already merged (#182 and #169).
-   Update: the D63 API PR #202 (`feat/stage17-d63-api`) is open, awaiting review (Entry 256).
+1. Stage 13: get the brief and reviewed invocation/configuration through human review, complete D58
+   in the actual run-session T4, coordinate Iheb's F5 API hand-off, and obtain all-four approval.
+   The planned 5–6 Dec run stays blocked until every gate passes.
+2. Track V hand-off: Iheb's F5 swap is rebased on merged D63 PR #202; v2 Stage 11 and F5 freeze are closed.
+3. D52 warm-up evidence (Entry 231) still needs Donia's independent review; do not treat it as approval
+   of the external Stage 13 run.
 4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.

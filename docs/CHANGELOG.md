@@ -11,6 +11,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ### Changed
 - Current docs give the pinned Colab runtime (2026.10, Python 3.13.16 on the T4, D58 (1)) instead of 3.13.15, name the renamed F5 test, and note D70 (6) on D69's "staging" (Entry 258).
 - Stage 13 status records the merged D48 guard and passing full Linux CI suite (PR #200; Stage 13 Entry 254, clarified in Entry 257).
+- Stage 13 brief and config template now reflect the merged D48 guard and required F5 inputs; actual-run gates remain open (Entry 259).
 
 ### Added
 - P4 load test part 1 tools (Entry 255; D53 (3), D69 (5), Iheb's brief of 30 Nov): `tools/loadtest/` client (`python -m tools.loadtest preflight|u1|u2|u3|u7|summarize|audio`) and host script (`tools/loadtest/host.py config|sample|u5|u7|export-purge`, standard library only), seeded synthetic audio kept whole by D17's filter, api/nginx/edge labels for every refusal, `tests/loadtest/` (38 tests, no network), README; no run, no decision.
