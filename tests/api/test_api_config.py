@@ -22,8 +22,8 @@ SECTION_9 = {
     "notice_text": "Decision support only. This result estimates whether the recording is synthetic. "
                    "It does not prove fraud and does not verify identity.",
     "analyzer": "mock",
-    "bundle_dir": "/app/bundle/bundle-v1",
-    "bundle_manifest_sha256": "edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc",
+    "bundle_dir": "/app/bundle/bundle-v2",
+    "bundle_manifest_sha256": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
     "mock_deferral_on_fit": 0.0993,
     "temp_dir": None,
     "database_host": "db",
@@ -156,7 +156,7 @@ def test_start_timeout_must_be_positive(tmp_path, start_timeout):
 
 # --- analyzer selection and the bundle pin ---------------------------------------------------------
 
-F4_RECORD = REPO_ROOT / "docs" / "audit_evidence" / "stage12_bundle" / "f4_record.json"
+F5_RECORD = REPO_ROOT / "docs" / "audit_evidence" / "v2_bundle" / "f5_record.json"
 
 
 def test_bundle_config_differs_only_in_analyzer():
@@ -165,14 +165,16 @@ def test_bundle_config_differs_only_in_analyzer():
     assert dataclasses.replace(bundle, analyzer="mock") == default
 
 
-def test_the_pin_is_f4():
-    recorded = json.loads(F4_RECORD.read_text(encoding="utf-8"))["manifest_sha256"]
-    assert load_api_config(DEFAULT_PATH).bundle_manifest_sha256 == recorded
+def test_the_pin_is_f5():
+    record = json.loads(F5_RECORD.read_text(encoding="utf-8"))
+    config = load_api_config(DEFAULT_PATH)
+    assert config.bundle_manifest_sha256 == record["manifest_sha256"]
+    assert config.bundle_dir == f"/app/bundle/{record['bundle_version']}"
 
 
 @pytest.mark.parametrize("changes", [
     {"analyzer": "Bundle"}, {"analyzer": ""}, {"analyzer": None}, {"analyzer": ...},
-    {"bundle_dir": "bundle/bundle-v1"}, {"bundle_dir": ""}, {"bundle_dir": None}, {"bundle_dir": ...},
+    {"bundle_dir": "bundle/bundle-v2"}, {"bundle_dir": ""}, {"bundle_dir": None}, {"bundle_dir": ...},
     {"bundle_manifest_sha256": "edf4a205"}, {"bundle_manifest_sha256": "E" * 64},
     {"bundle_manifest_sha256": "a" * 64 + "\n"}, {"bundle_manifest_sha256": None}, {"bundle_manifest_sha256": ...},
 ])

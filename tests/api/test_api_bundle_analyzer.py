@@ -289,7 +289,7 @@ def test_the_pinned_bundle_of_the_config_is_the_one_served(config, bundle, pin):
     with signed_in_client(create_app(served)) as client:
         status = client.get("/api/status").json()
         assert (status["mock"], status["bundle_manifest_sha256"]) == (False, pin)
-    with pytest.raises(PoolStartError, match="is not the pinned"):  # the F4 pin, another bundle
+    with pytest.raises(PoolStartError, match="is not the pinned"):  # the repo's pin, another bundle
         with TestClient(create_app(dataclasses.replace(served, bundle_manifest_sha256=config.bundle_manifest_sha256))):
             pass
 
