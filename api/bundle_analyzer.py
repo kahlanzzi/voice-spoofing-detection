@@ -8,11 +8,12 @@ one warm-up, so a file, library or cache-folder problem stops the start instead 
 An upload is scored per window (D63, ADR 0016): decode with soundfile (float32); cut every complete,
 non-overlapping 2 s window (src.preprocessing.windows, the bundle profile's duration; short tail dropped);
 preprocess each window once with LoadedBundle.profile (never profile_path); keep it if D17 holds
-(speech fraction >= 0.50); score each kept window as src.tuning.risk_run.score_clips does at batch 1 (log-Mel,
-apply_bin_stats, one forward in eval mode under no_grad); calibrate each kept logit once with the bundled policy's
+(speech fraction >= 0.50); score each kept window as the research path does at batch 1 (log-Mel, apply_bin_stats,
+one forward in eval mode under no_grad): src.tuning.risk_run.score_clips for cnn (F4) and
+src.tuning.v2_risk_run.score_clips for crnn (F5); calibrate each kept logit once with the bundled policy's
 calibration; then src.risk.aggregate labels every window and takes the file decision with three_way_decisions on
 the unrounded mean p. RiskPolicy.decide() is never called on that path: it would calibrate p again. No kept window
-raises NoSpeech (422 no_speech). tests/api/test_api_bundle_analyzer.py checks the logit against score_clips.
+raises NoSpeech (422 no_speech). tests/api/test_api_bundle_analyzer.py checks the logit against both references.
 
 The start check refuses a max_duration_s whose recordings could have more windows than D63 stores (30).
 
@@ -27,7 +28,9 @@ from pathlib import Path
 from api.analyzer import AnalysisOutcome, AnalyzerInfo, NoSpeech
 from api.windows_schema import MAX_WINDOWS
 
-ARCHITECTURE = "cnn"  # model v1 (F4); the F5 architectures get their scoring in the F5 change
+# F4 (cnn, D60) and F5 (crnn, D66) share preprocessing-v1 and the log-Mel input, so one scoring path serves both;
+# the pinned manifest SHA-256 decides which bundle is served.
+SERVED_ARCHITECTURES = ("cnn", "crnn")
 WARMUP_RATE = 44100   # not the profile's rate, so the warm-up also runs the resampler
 WARMUP_SECONDS = 2
 
@@ -42,9 +45,9 @@ class BundleAnalyzer:
         if actual != expected_manifest_sha256:
             raise ValueError(f"bundle {bundle_dir}: manifest SHA-256 {actual} is not the pinned "
                              f"{expected_manifest_sha256}")
-        if loaded.architecture != ARCHITECTURE:
+        if loaded.architecture not in SERVED_ARCHITECTURES:
             raise ValueError(f"bundle {bundle_dir}: architecture {loaded.architecture!r} is not served "
-                             f"(only {ARCHITECTURE!r})")
+                             f"(only {SERVED_ARCHITECTURES!r})")
         self._model = loaded.model
         self._mean, self._std = loaded.mean, loaded.std
         self._profile = loaded.bundle.profile

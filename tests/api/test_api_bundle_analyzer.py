@@ -26,8 +26,15 @@ from api.main import create_app  # noqa: E402
 from api.pool import NEEDS_SELECTOR_LOOP, AnalysisPool, PoolStartError  # noqa: E402
 from src.preprocessing.features import extract_features  # noqa: E402
 from src.risk.decisions import three_way_decisions  # noqa: E402
+from src.tuning import v2_risk_run  # noqa: E402
 from src.tuning.risk_run import score_clips  # noqa: E402
-from tests.api._bundle import ROOT, FailingWarmup, RecordingAnalyzer, build_synthetic_bundle  # noqa: E402
+from tests.api._bundle import (  # noqa: E402
+    ROOT,
+    FailingWarmup,
+    RecordingAnalyzer,
+    build_synthetic_bundle,
+    build_synthetic_v2_bundle,
+)
 from tests.api.conftest import signed_in_client  # noqa: E402
 
 posix_only = pytest.mark.skipif(sys.platform == "win32", reason=NEEDS_SELECTOR_LOOP)
@@ -55,6 +62,11 @@ def bundle(tmp_path) -> Path:
 @pytest.fixture
 def pin(bundle) -> str:
     return manifest_sha256(bundle)
+
+
+@pytest.fixture(scope="module")
+def crnn_bundle(tmp_path_factory) -> Path:
+    return build_synthetic_v2_bundle(tmp_path_factory.mktemp("crnn") / "made", "crnn")
 
 
 def recording(seconds=3.0, rate=44100, channels=2, fmt="WAV", seed=0, level=0.2) -> bytes:
@@ -109,12 +121,20 @@ def test_failing_warmup_refuses_to_start_with_a_clear_message(config, bundle, pi
         assert not [pid for pid in pids if Path(f"/proc/{pid}").exists()]
 
 
-def test_v2_architecture_is_refused(bundle, pin, monkeypatch):
+@pytest.mark.parametrize("arch", ["cnn-aug", "aasist"])
+def test_unserved_v2_architectures_are_refused(bundle, pin, monkeypatch, arch):
     load = BundleAnalyzer._load
     monkeypatch.setattr(BundleAnalyzer, "_load",
-                        lambda self, d: dataclasses.replace(load(self, d), architecture="crnn"))
-    with pytest.raises(ValueError, match="architecture 'crnn' is not served"):
+                        lambda self, d: dataclasses.replace(load(self, d), architecture=arch))
+    with pytest.raises(ValueError, match=f"architecture '{arch}' is not served"):
         BundleAnalyzer(str(bundle), pin, max_duration_s=60)
+
+
+def test_crnn_bundle_is_served(crnn_bundle):
+    pin = manifest_sha256(crnn_bundle)
+    info = BundleAnalyzer(str(crnn_bundle), pin, max_duration_s=60).info()
+    assert info.bundle_manifest_sha256 == pin and info.mock is False
+    assert info.model_version == "crnn-test"
 
 
 # --- scoring --------------------------------------------------------------------------------------
@@ -144,6 +164,27 @@ def test_logits_and_decisions_equal_score_clips(bundle, pin, tmp_path):
     p = policy.calibration.transform(one)
     decisions = three_way_decisions(p, policy.threshold, policy.half_width)
     assert len(decisions) == len(CLIPS) and np.all((p >= 0) & (p <= 1))
+
+
+def test_crnn_logits_equal_v2_score_clips(crnn_bundle, tmp_path):
+    """F5's path: the API's crnn logit is v2_risk_run.score_clips' (model_inputs "logmel") at batch 1, bit for bit;
+    at batch 256 within float32 rounding."""
+    analyzer = BundleAnalyzer(str(crnn_bundle), manifest_sha256(crnn_bundle), max_duration_s=60)
+    loaded = analyzer._load(str(crnn_bundle))
+    assert loaded.architecture == "crnn"
+    features, logits = [], []
+    for i, (fmt, rate, channels) in enumerate(CLIPS):
+        path = write(tmp_path, f"clip{i}.{fmt.lower()}", recording(1.0 + i, rate, channels, fmt, seed=i, level=0.05 * (i + 1)))
+        waveform, read_rate = sf.read(path, dtype="float32", always_2d=False)
+        features.append(extract_features(waveform, read_rate, loaded.bundle.profile)[1])
+        logits.append(analyzer.logit(waveform, read_rate))
+    features = np.stack(features)
+    assert len(set(logits)) == len(logits)  # the clips differ, so a constant score would not pass
+    x = v2_risk_run.model_inputs("logmel", features, loaded.mean, loaded.std)
+    one = v2_risk_run.score_clips(loaded.model, x, 1)
+    many = v2_risk_run.score_clips(loaded.model, x, 256)
+    np.testing.assert_array_equal(np.array(logits), one)
+    np.testing.assert_allclose(many, one, rtol=0, atol=5e-5)
 
 
 def test_batch_256_gives_the_same_predictions_and_risk_levels(tmp_path):
