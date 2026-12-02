@@ -9,11 +9,11 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Changed
-- Stage 13 status records the merged D48 guard and passing full Linux CI suite (Entry 254).
+- Stage 13 status records the merged D48 guard and passing full Linux CI suite (PR #200; Stage 13 Entry 254, clarified in Entry 257).
 
 ### Added
 - P4 load test part 1 tools (Entry 255; D53 (3), D69 (5), Iheb's brief of 30 Nov): `tools/loadtest/` client (`python -m tools.loadtest preflight|u1|u2|u3|u7|summarize|audio`) and host script (`tools/loadtest/host.py config|sample|u5|u7|export-purge`, standard library only), seeded synthetic audio kept whole by D17's filter, api/nginx/edge labels for every refusal, `tests/loadtest/` (38 tests, no network), README; no run, no decision.
-- v2 Stage 11 closed (D32, Entry 254): §9 of `docs/stages/stage11-for-test.md` accepted after the teach-back (Khalil, Iheb and Malak, face to face, 2026-12-01; no corrections); `AGENTS.md` roadmap: Track V done; Execution Plan v3.0 V4 done.
+- v2 Stage 11 closed (D32, PR #199; Stage 11 Entry 254, clarified in Entry 257): §9 of `docs/stages/stage11-for-test.md` accepted after the teach-back (Khalil, Iheb and Malak, face to face, 2026-12-01; no corrections); `AGENTS.md` roadmap: Track V done; Execution Plan v3.0 V4 done.
 - v2 Stage 11 brief, §9 of `docs/stages/stage11-for-test.md` (D32, Entry 253, PR #198): the v2 model set's one FoR test run (D48 (5)–(7), D57 option A, D45, D49), evidence with sources, limitations, 10 teach-back questions and a verification snippet; docs only.
 - Stage 13 F5 hand-off verification: Khalil's Drive copy passed both the F5 verifier and `external_run.verify_f5_artifacts` at clean main `b52f292`; D58 and run authorization remain open (Entry 250).
 - D63 in the API: the real analyzer scores every complete 2 s window (D17 filter, calibrated once per kept window, file verdict on the unrounded mean); responses and storage carry `spoof_probability`, the policy values and provenance, and the ordered windows (`AnalysisDetail`; History `AnalysisSummary`); no kept window, including any recording shorter than 2 s, is `422 no_speech` with nothing stored; schema 0002 (forward-only, rollback in `docs/setup.md`) (Entry 256).
