@@ -222,8 +222,16 @@ def test_profile_path_is_never_opened_after_load(bundle, pin, tmp_path):
 
 # --- in a worker ----------------------------------------------------------------------------------
 
+@pytest.fixture(params=["cnn", "crnn"])
+def any_bundle(request) -> tuple[Path, str]:
+    """(bundle, pin) for the F4-layout cnn and the F5-layout crnn synthetic bundles."""
+    bundle = request.getfixturevalue("bundle" if request.param == "cnn" else "crnn_bundle")
+    return bundle, manifest_sha256(bundle)
+
+
 @posix_only
-def test_real_analyzer_runs_in_a_spawned_worker(bundle, pin, tmp_path):
+def test_real_analyzer_runs_in_a_spawned_worker(any_bundle, tmp_path):
+    bundle, pin = any_bundle
     control = tmp_path / "control"
     control.mkdir()
     path = write(tmp_path, "clip.wav", recording())
@@ -247,7 +255,8 @@ def test_real_analyzer_runs_in_a_spawned_worker(bundle, pin, tmp_path):
     assert {j["threads"] for j in jobs} == {1}  # D53 (1)
 
 
-def test_scoring_path_never_imports_validation_or_benchmark(bundle, pin, tmp_path):
+def test_scoring_path_never_imports_validation_or_benchmark(any_bundle, tmp_path):
+    bundle, pin = any_bundle
     path = write(tmp_path, "clip.wav", recording())
     code = f"""
 import importlib, sys
