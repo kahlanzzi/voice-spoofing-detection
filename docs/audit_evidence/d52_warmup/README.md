@@ -1,6 +1,9 @@
 # D52 descriptive val-B warm-up — 26 November 2026
 
 **Owner:** Khalil Dridi. **Acceptance: pending human review.**
+**Reviewed by Donia (Entry 260, 2–3 Dec 2026): accepted as descriptive val-B evidence, with the
+limitations in Entry 260.** Not D58 evidence, not Stage 13 approval, not a policy change.
+Re-check: `python -I donia_review_check.py <folder with the two JSON files>` (standard library only).
 This note records observed output, not independent reproduction or Stage 13 approval.
 It serves D52 (9) and Execution Plan v3.0 §10 (Part D).
 
