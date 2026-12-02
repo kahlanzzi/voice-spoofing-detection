@@ -6,8 +6,8 @@ Everything a new teammate (or a reviewer) needs to run the project from scratch.
 
 - Git. **Windows:** use **Git Bash** (installed with Git for Windows) to run the `scripts/*.sh`
   files; PowerShell and cmd cannot run them.
-- Python **3.13** (official, D15; Colab runtime 3.13.15; CI). Python 3.14 is allowed locally for
-  editing and quick tests.
+- Python **3.13** (official, D15; Colab runtime 2026.10: 3.13.16 on the T4, D58 (1); CI). Python
+  3.14 is allowed locally for editing and quick tests.
 - A Google account with access to the team's shared Drive folder `voice-spoofing-detection/`.
 - Optional: VS Code (recommended extensions in `.vscode/extensions.json`).
 

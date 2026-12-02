@@ -336,10 +336,10 @@ built synthetic F5 for `crnn` and `aasist`.
 
 **Done (Entry 249).** The real build (locally, as F4; from `c022bc8`, the merge of #194) and D66
 (approved in PR #195) with the real hashes; `tests/bundle/test_f5_evidence.py` pins them. Hand-over done
-(Entry 250: Iheb and Khalil each verified `64d7464e…`). Until the v2 evidence is
-committed, `expected_from_evidence` on the real repository refuses
-(`test_real_repository_refuses_f5_before_the_v2_evidence`); the freeze PR replaces that test with
-one pinning the real values.
+(Entry 250: Iheb and Khalil each verified `64d7464e…`). Without the v2 evidence,
+`expected_from_evidence` refuses (`test_repository_without_the_v2_evidence_refuses_f5`, on an empty
+fake repository, so it always runs; Entry 241); `test_expected_from_real_evidence` and
+`test_committed_f5_files_match_the_freeze_and_the_evidence` pin the real values.
 
 ## Tests
 `tests/bundle/test_bundle.py` (no torch; dummy `checkpoint.json` with `version` and
@@ -428,7 +428,12 @@ on seeded untrained `crnn` and `aasist` checkpoints), then `stage11_v2_run` clai
 `src.evaluation` / `src.tuning` import anywhere in `f5.py`), `test_f5_module_level_is_torch_free`,
 `test_registry_parser_agrees_with_run_registry_on_the_real_file` (`f5._registry_records` on the
 committed `run_registry.jsonl` gives the same records, as dicts, as `RunRegistry(path).records()`),
-`test_real_repository_refuses_f5_before_the_v2_evidence` (skipped once the v2 evidence exists).
+`test_repository_without_the_v2_evidence_refuses_f5` (empty fake repository under `tmp_path`: refused
+with "v2_search/run_report.json is missing"; never skipped, D46 (2), Entry 241),
+`test_expected_from_real_evidence` (the D66 values from the committed evidence: `crnn`, seed 1,
+checkpoint, policy, profile, F2 ledger, provenance, v2 Stage 11 run),
+`test_committed_f5_files_match_the_freeze_and_the_evidence` (the committed `bundle_manifest.json`
+`64d7464e…` and `f5_record.json` byte for byte, LF only, and the record's values equal the evidence's).
 
 `tests/preprocessing/test_profile.py` adds `test_profile_fingerprint_is_pinned_and_parse_profile_agrees`
 (fingerprint `5b4f5849…` from the file and from its text) and

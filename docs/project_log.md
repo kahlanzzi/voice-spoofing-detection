@@ -10034,6 +10034,36 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   on Iheb's briefs; Iheb reviewed each part with Claude (chat). AI does not push, approve or merge.
 - **Gate:** PR open, awaiting review (Donia, Malak, Khalil; D26: the consumers review). A reviewer merges.
 
+### Entry 258 — Docs debt: Python runtime versions, renamed F5 test, D69 staging note (2026-12-03)
+
+- **Owner:** Donia Mabrouk. **Scope [doc]:** documentation only; no code, config, test, evidence or
+  decision content changed.
+- **What:**
+  - Python runtime: `AGENTS.md` (Code rules) and `docs/setup.md` (Prerequisites) said the Colab runtime
+    is 3.13.15. D58 (1) pins the T4 runtime to version 2026.10, Python 3.13.16 (asserted by notebooks
+    06 and 08–11); the 2026.10 CPU runtime has 3.13.18 (Entry 159). Both now say so; `AGENTS.md`
+    also names the API image's 3.13.15 (`deploy/api.Dockerfile` l. 6, unchanged; `docs/setup.md`
+    "Running with Docker Compose" already correct). The D15 row in `docs/decisions/README.md` gets an
+    amendment note in the register's existing style (the 3.13.15 text stays, as the value at approval).
+  - `docs/model_bundle.md` (F5 "Done" paragraph and Tests): the old test name
+    `test_real_repository_refuses_f5_before_the_v2_evidence` replaced by
+    `test_repository_without_the_v2_evidence_refuses_f5` (renamed in Entry 241); the two tests that
+    pin the real F5 values (`test_expected_from_real_evidence`,
+    `test_committed_f5_files_match_the_freeze_and_the_evidence`) now listed; the "freeze PR replaces
+    that test" sentence, done since #195, removed.
+  - D69 row: amendment note that "on staging" in (3) and (6) reads "on the production host", as D70 (6)
+    already rules; D69's text itself unchanged.
+- **Not changed, on purpose:** `docs/stages/stage00-setup.md` (l. 60, 106) and ADR 0002 (l. 18) also
+  say 3.13.15; they are the Stage 0 brief and the ADR as approved (history). Old log entries unchanged
+  (AGENTS.md). Donia's review of the D52 warm-up's 3.13.18 runtime (Entry 231) stays open: this entry
+  corrects the documented value, it does not accept that run.
+- **Checks:** see the PR (`pytest -q` result; `git grep` shows no remaining current-text reference to
+  the old test name or to a 3.13.15 Colab runtime outside history).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) checked each item against `main` at `e7bb129`
+  and wrote the patch; Donia reviewed it line by line. Team review still required.
+- **Gate:** documentation only. **WAITING FOR HUMAN REVIEW.** A reviewer merges (CONTRIBUTING l. 11);
+  entry number provisional (EP l. 141).
+
 ---
 
 ## Open items
@@ -10607,19 +10637,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-02 (through Entry 257)
+## Current status — updated 2026-12-03 (through Entry 258)
+
+**Docs debt (Entry 258):** Python runtime versions (D58 (1)), the renamed F5 test and a D70 note on
+D69 corrected in current docs; history unchanged.
 
 **Entry references:** both PR #199 and PR #200 retain a provisional Entry 254 from their respective merges. PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48 guard/Linux CI status. Entry 257 records this clarification; cite the PR and title with the entry number.
 
-**P4 tools (Entry 255):** `tools/loadtest/` part 1 (preflight, U1–U7, host sampler, `export-purge`) written,
-38 tests; waiting for Iheb's review and his answers in the brief. Part 1 runs Mon 7 – Tue 8 Dec on the
+**P4 tools (Entry 255):** `tools/loadtest/` part 1 (preflight, U1–U7, host sampler, `export-purge`) merged
+in #201 (reviewed and merged by Iheb, 1 Dec), 38 tests. Part 1 runs Mon 7 – Tue 8 Dec on the
 deployed bundle (F5 after the swap; else F4, P4 card).
 
-**D63 in the API (Entry 256):** PR #202 from `feat/stage17-d63-api` open, awaiting review. With the real bundle
+**D63 in the API (Entry 256):** merged in #202 (reviewed and merged by Donia, 2 Dec). With the real bundle
 the API scores every complete 2 s window (D17, calibrated once per kept window, verdict on the unrounded
 mean), returns and stores `spoof_probability`, the policy values and windows, and answers `422 no_speech`
 when no window is kept, including recordings shorter than 2 s. Schema 0002 is forward-only (rollback in
-`docs/setup.md`). Next: review and merge, then the F5 swap rebased on it (D69 (6)); the web `no_speech`
+`docs/setup.md`). Next: the F5 swap rebased on it (D69 (6)); the web `no_speech`
 kind and the L1 envelope stay open.
 
 **Track V done (Entry 254, closeout PR #199):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
