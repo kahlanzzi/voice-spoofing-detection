@@ -9954,6 +9954,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 257 — Clarify duplicate Entry 254 citations (2026-12-02)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** append-only project history and current status references.
+- **Correction:** PR #199 merged the Track V v2 Stage 11 closeout; PR #200 merged the Stage 13 D48 guard and Linux CI status. Both original entries retain the provisional heading "Entry 254". No historical entry was edited or renumbered. Cite them by title and PR as well as entry number: Stage 11 closeout (PR #199) and Stage 13 status (PR #200).
+- **Files:** `docs/project_log.md`, `docs/CHANGELOG.md`, `AGENTS.md`, and `docs/reference/Execution_Plan_v3.0.md`. Current references are disambiguated; the two historical entry bodies remain unchanged.
+- **AI assistance:** Codex Desktop compared the merged records on `main` at `fcad736` and made this documentation correction; team review is still required.
+- **Gate:** documentation correction only; no code or experimental evidence changed. **WAITING FOR HUMAN REVIEW.**
+
 ### Entry 256 — D63 in the API: windowed analysis, calibrated probability, 422 no_speech, schema 0002 (2026-12-01)
 
 - **Owner:** Iheb Zemzemi (Part E). **Scope [doc]:** D63 ([ADR 0016](decisions/0016-calibrated-spoof-probability.md)),
@@ -10030,6 +10038,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
+
 **Production host, repo side (Entry 243)**
 - [x] Create GitHub Environment `production` with a required reviewer, self-review disabled, no admin bypass and the tag rule `v*.*.*` **before the first `v*` tag** (D70 (2)); GitHub creates a missing environment without protection when a job names it [doc, GitHub Docs 'Managing environments for deployment', checked 30 Nov]. Done [verified with gh api, 30 Nov 23:51: no admin bypass, 3 reviewers, self-review prevented, tag rule v*.*.*] (Entry 244).
 - [x] GHCR: packages published by a workflow with `GITHUB_TOKEN` are linked to the repository [doc]; source label added; after the first publish run: check visibility; the repository is public, so the host pulls public packages with no token (decision: Iheb). Done: both packages public, anonymous manifest request 200 for `ad8f2a2` (Entry 244).
@@ -10053,7 +10063,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
 - [x] F5 build and verify from a clean `main` holding Entry 248, by Fri 4 Dec 23:59 (D48 (4)); then D66. (Built and verified 1 Dec at `c022bc8`, Entry 249)
-- [x] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required). (brief #198, Entry 253; teach-back 1 Dec, closed in Entry 254)
+- [x] v2 Stage 11 closure: brief, v2 section in `docs/stages/stage11-for-test.md`, teach-back (Khalil required). (brief #198, Entry 253; teach-back 1 Dec, closed in Entry 254; closeout PR #199)
 
 **Track V V4 risk-v2 (Entry 245)**
 - [x] Review of `docs/audit_evidence/v2_risk/`; merged by Iheb in #192.
@@ -10084,7 +10094,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **Stage 13 draft brief (Entry 225; corrected Entry 238)**
 - [ ] Review `docs/stages/stage13-external-run.md` and check the final branch before push.
-- [x] Merge the D48 model-set guard (`44ddf80`, PR #197) and pass the dependency-inclusive Linux CI suite (PR #198; Entry 254).
+- [x] Merge the D48 model-set guard (`44ddf80`, PR #197) and pass the dependency-inclusive Linux CI suite (PR #198; Stage 13 status Entry 254, PR #200).
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
@@ -10597,7 +10607,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-01 (through Entry 256)
+## Current status — updated 2026-12-02 (through Entry 257)
+
+**Entry references:** both PR #199 and PR #200 retain a provisional Entry 254 from their respective merges. PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48 guard/Linux CI status. Entry 257 records this clarification; cite the PR and title with the entry number.
 
 **P4 tools (Entry 255):** `tools/loadtest/` part 1 (preflight, U1–U7, host sampler, `export-purge`) written,
 38 tests; waiting for Iheb's review and his answers in the brief. Part 1 runs Mon 7 – Tue 8 Dec on the
@@ -10610,7 +10622,7 @@ when no window is kept, including recordings shorter than 2 s. Schema 0002 is fo
 `docs/setup.md`). Next: review and merge, then the F5 swap rebased on it (D69 (6)); the web `no_speech`
 kind and the L1 envelope stay open.
 
-**Track V done (Entry 254):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
+**Track V done (Entry 254, closeout PR #199):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
 Entry 253) accepted after the D32 teach-back (Khalil, Iheb and Malak, face to face, 1 Dec; no
 corrections). V1–V5 are complete. Open for the v2 model outside Track V: D63, then Iheb's F5 swap
 rebased on it (D69 (6)); Stage 13 (H8) and Stage 14 (H9).
@@ -10622,7 +10634,7 @@ Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 veri
 Donia the output; the local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's API
 hand-off and v2 Stage 11 closure remain.
 
-**Stage 13 D48 gate (Entries 251–252; verified in Entry 254):** the selected set is
+**Stage 13 D48 gate (Entries 251–252; status recorded in Entry 254, PR #200):** the selected set is
 `bundle-v1 + bundle-v2 + baseline-v1`. The runner refuses v1-only configuration, and the run
 template and brief require the verified F5 bundle and record. The guard merged in #197; the full
 dependency-inclusive Linux CI suite passed on PR #198. Remaining gates are D58's actual-session T4
@@ -10673,7 +10685,7 @@ val-B results. Donia's independent evidence review and assessment of Python
 3.13.18 versus the documented 3.13.15 remain pending; D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
-**Stage 13 preparation brief (Entries 225, 238, 250–251, 254):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Entry 254), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's API hand-off completed, and all-four review obtained. No official run or claim was performed.
+**Stage 13 preparation brief (Entries 225, 238, 250–251; Stage 13 status Entry 254, PR #200):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Stage 13 status Entry 254, PR #200), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's API hand-off completed, and all-four review obtained. No official run or claim was performed.
 
 **Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
 verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
