@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Changed
+- Current docs give the pinned Colab runtime (2026.10, Python 3.13.16 on the T4, D58 (1)) instead of 3.13.15, name the renamed F5 test, and note D70 (6) on D69's "staging" (Entry 258).
 - Stage 13 status records the merged D48 guard and passing full Linux CI suite (PR #200; Stage 13 Entry 254, clarified in Entry 257).
 
 ### Added

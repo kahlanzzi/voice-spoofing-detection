@@ -80,7 +80,9 @@ documents, propose a fix, and wait for approval.
   request.
 
 ## Code rules
-- Python 3.13 is the official version (D15): results come from Colab, whose runtime is 3.13.15.
+- Python 3.13 is the official version (D15): results come from Colab, whose T4 runtime is pinned to
+  version 2026.10, Python 3.13.16 (D58 (1)); the 2026.10 CPU runtime has 3.13.18 (Entry 159). The API
+  image is Python 3.13.15 (`deploy/api.Dockerfile`).
   Local development on Python 3.14 is allowed for editing and quick tests. `requirements.txt` must
   install cleanly on both 3.13 and 3.14 and pins exact versions; CI (`.github/workflows/ci.yml`)
   runs `pytest -q` on 3.13. Data roots and all paths come from
