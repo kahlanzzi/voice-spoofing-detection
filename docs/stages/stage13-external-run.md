@@ -7,7 +7,7 @@
 | **Reviewers** | All four team members |
 | **Status** | Draft preparation brief; stage open, official execution not authorized |
 | **Date** | 2026-12-02 |
-| **Related PRs** | #133, #138, #147, #149, #197, #200 |
+| **Related PRs** | #133, #138, #147, #149, #197, #200, #205, #206, #207 |
 
 ## 1. In one paragraph
 
@@ -110,8 +110,9 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
 - [doc] Remaining before the one-time run: recheck D58 in the actual run session, use the reviewed
-  invocation/configuration, and obtain all-four review. Iheb's F5 hand-off/API integration remains
-  separate. D52's val-B warm-up evidence was independently reviewed and accepted as descriptive
+  invocation/configuration, and obtain all-four review. Iheb's F5 API swap merged in #207. Stage 13
+  loads the frozen artifacts through its own runner. D52's val-B warm-up evidence was independently
+  reviewed and accepted as descriptive
   val-B evidence by Donia (Entry 260); the 3.13.18 runtime is the 2026.10 CPU runtime (Entry 159).
   After execution, add score/report/claim hashes, results PR and D32
   teach-back evidence before accepting this brief.
@@ -133,8 +134,8 @@ It reports the mean of every kept window and the shared frozen-policy label at 3
 kept windows. Unreached checkpoints are explicit; they are not model deferrals.
 
 This helper does not construct calls, read audio, verify a bundle, or produce accuracy evidence.
-The D52 analysis still requires same-label val-B sequences, seed 2026, verified model/policy
-identities, and recorded clip membership. D52 does not specify a call count or replacement policy.
+The D52 analysis uses same-label val-B sequences, seed 2026, verified model/policy identities and
+recorded clip membership. D52 does not specify a call count or replacement policy.
 For review, the implementation convention selected on 26 November is:
 
 - Start from the pinned val-B manifest, not a test split. Sort unique clip IDs within each label
@@ -149,7 +150,7 @@ For review, the implementation convention selected on 26 November is:
 
 The convention was submitted explicitly for review in PR #173, approved by Donia
 and Malak, and merged; #174 and #175 received their approvals too. This is
-implementation acceptance, not an amendment to D52 or completed analysis evidence. It avoids an arbitrary call-count target
+implementation acceptance for the sampling convention. It avoids an arbitrary call-count target
 and repeated clips while preserving D52's fixed seed, same-label sequences and duration.
 Report reached/unreached counts and coverage/deferral alongside checkpoint accuracy; document
 the denominator and treatment of uncertain predictions. Do not tune the three-window rule.
@@ -178,7 +179,7 @@ an existing file and prints its SHA-256. Preserve that file and digest before
 looking at scores. The SHA argument is caller-supplied provenance, not automatic
 proof of a clean or approved checkout. Python's version is recorded in the file.
 The scoring integration below performs bundle verification, D17 filtering, inference
-and descriptive reporting; actual execution and evidence acceptance remain unfinished. Do not use this plan for test-split access.
+and descriptive reporting. The completed val-B run and its review are recorded below.
 
 ### D52 report preparation
 
@@ -297,7 +298,6 @@ git diff --check
 
 [doc] Record actual pass/skip/failure output, Python/dependency versions and tested commit in the
 PR. Follow [setup](../setup.md) for Torch and PostgreSQL requirements; skipped groups are not passes.
-There is deliberately no official scoring command in this draft: the reviewed invocation and
-approved paths must accompany the real run gate. See the [runner](../../src/evaluation/external_run.py)
-and [config template](../../configs/external_run.yaml). Subsequent verification uses stored outputs;
-the official external evaluation is not rerunnable.
+Use the [operator review checklist](stage13-operator-review.md) to prepare the exact invocation,
+config, paths and run-session evidence for the four reviewers. Subsequent verification uses stored
+outputs. A failure after the claim goes to the team for review.
