@@ -50,6 +50,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
   explicit leftovers, provenance and SHA-256 output; existing files are not overwritten.
 
 ### Fixed
+- Stage 14's read-only preflight now forwards the Stage 11 run report path to its clean-score verifier; a regression test covers the CLI argument path (Entry 262).
 - Stage 13's current D48 model-set gate now requires verified F5 even after the cutoff, because F5 froze on time; regression coverage checks both sides of the cutoff (Entry 251).
 - `docker-compose.prod.yml` documents the base file's read-only db init folder as the one bind mount of the prod stack (read only on first setup), and a test pins it as the only one (Entry 244).
 - Notebooks 09 and 10 section 7 set up PostgreSQL 18 and the pinned AASIST reference in Colab so the full suite runs with 0 skips (D46 (2) unchanged), and the f5 evidence test no longer skips (Entry 241).

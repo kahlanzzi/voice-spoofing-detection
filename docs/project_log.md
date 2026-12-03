@@ -10188,6 +10188,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 262 — Stage 14 check-mode preflight argument fix (2026-12-03)
+
+- **Owner:** Malak Ben Salem. The 2 Dec T4 check-mode session reached section 6 after the exact commit, runtime/tests, val-A-only extraction and frozen-artifact copy passed. The baseline `check` command then failed before timing with `TypeError: preflight() got an unexpected keyword argument 'stage11_run_report'`. No FoR test audio or registry claim was accessed.
+- **Fix:** pass the already-required Stage 11 run report path from `preflight()` to `_base_preflight()`, where the clean-score provenance check uses it. A synthetic regression test verifies the forwarding. No gate, approval or official-run behavior was relaxed.
+- **Checks:** Malak ran `tests/evaluation/test_stage14_run.py` twice: `8 passed in 25.24s` and `8 passed in 2.30s`. Codex ran Stage 14 runner, robustness and DEEP-VOICE governance tests: `36 passed in 8.23s`; Python syntax compilation and `git diff --check` passed. The full Windows suite stopped during collection because Application Control blocked psycopg's binary DLL; no full-suite result is claimed. Linux CI is required before merge.
+- **Next:** review this PR and its CI, then use a new exact commit in notebook 11 check mode to obtain the numeric val-A timing estimate. Official Stage 14 remains blocked until the all-four H6 approval record and the remaining gates are satisfied.
+- **AI assistance:** Codex identified the traceback, made the two-line forwarding fix, added the regression test and ran the stated checks. Malak reviews the change; a teammate approves and merges.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10761,7 +10771,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 261)
+## Current status — updated 2026-12-03 (through Entry 262)
 
 **F5 swap (Entry 261):** in review (Donia); production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
@@ -10947,7 +10957,7 @@ build passed under notebook 08; Entry 215 commits only their small JSON evidence
 No corpus audio, generated NPZ, dataset or cache is committed. V1c is closed; the Entry 215 evidence
 PR was reviewed and merged as PR #163.
 
-**Stage 14 v1 follow-up (Entry 216):** post-merge corrections are in preparation. H6 uses the
+**Stage 14 v1 follow-up (Entries 216, 262):** the check-mode preflight argument fix is awaiting CI and review. H6 uses the
 forced-binary REAL false-synthetic rate at the frozen F4 threshold, with three-way rates descriptive;
 official claims require one exact-commit, all-four approval record. Check mode extracts val-A only
 and measures one condition for the attended-session estimate; official test extraction remains
