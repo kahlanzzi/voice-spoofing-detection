@@ -145,29 +145,32 @@ docker compose down                   # keeps the store; to empty it, see "Empty
 
 ## Real model stack (vsd-real)
 
-`docker compose up` serves the **mock** analyzer. The frozen F4 bundle (D60) runs in a Compose project of
+`docker compose up` serves the **mock** analyzer. The frozen F5 bundle (`crnn`, D66) runs in a Compose project of
 its own, `vsd-real`, with its own volumes (`vsd-real_vsd-pg`, `vsd-real_vsd-var`), because a store holds
 mock results or real ones, never both: at every start the API refuses a store that holds the other kind
 (`MixedStoreError`). To go back to the mock, go back to the normal stack; never empty a store for it.
 
-1. **Get F4 and verify it.** Download the team's shared Drive folder `bundle/bundle-v1` (owner Donia; teammates
-   find it under Shared with me; ask her for access) to a folder **outside the repo**: five files, `bundle_manifest.json`, `policy.json` and
-   `preprocessing.yaml` at the top, `checkpoint.json` and `weights.safetensors` under `checkpoint/`. Never
-   commit them (AGENTS.md rule 7). In a venv with the [CNN dependencies](#cnn-dependencies-stage-8):
+1. **Get F5 and verify it.** Download `checkpoints/bundle/bundle-v2/` from the team's Drive
+   (`MyDrive/voice-spoofing-detection/checkpoints/bundle/bundle-v2/`,
+   [audit_evidence/v2_bundle](audit_evidence/v2_bundle/README.md)) to a folder **outside the repo**: five files,
+   `bundle_manifest.json`, `policy.json` and `preprocessing.yaml` at the top, `checkpoint.json` and
+   `weights.safetensors` under `checkpoint/`. Never commit them (AGENTS.md rule 7). In a venv with the
+   [CNN dependencies](#cnn-dependencies-stage-8):
 
    ```bash
-   export VSD_BUNDLE_DIR="$HOME/vsd-bundles/bundle-v1"     # an absolute path
-   python -m src.bundle.f4 verify --bundle "$VSD_BUNDLE_DIR" --record docs/audit_evidence/stage12_bundle/f4_record.json
+   export VSD_BUNDLE_DIR="$HOME/vsd-bundles/bundle-v2"     # an absolute path
+   python -m src.bundle.f5 verify --bundle "$VSD_BUNDLE_DIR" --record docs/audit_evidence/v2_bundle/f5_record.json
    ```
 
-   It must print `manifest_sha256: edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc` (the pin
-   in `configs/api.yaml`) and `F4 verify OK`. Every worker checks the bundle and the pin again at start.
+   It must print `architecture: crnn`,
+   `manifest_sha256: 64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484` (the pin in
+   `configs/api.yaml`) and `F5 verify OK`. Every worker checks the bundle and the pin again at start.
 2. **One stack at a time.** Both use http://localhost:8001, so stop the normal one (volumes kept), then start
    `vsd-real` with both Compose files. `.env` is the same; its database passwords enter `vsd-real_vsd-pg` at
    that volume's first start.
 
    ```bash
-   export VSD_BUNDLE_DIR="$HOME/vsd-bundles/bundle-v1"
+   export VSD_BUNDLE_DIR="$HOME/vsd-bundles/bundle-v2"
    docker compose stop web api db
    dcr() { docker compose -p vsd-real -f docker-compose.yml -f docker-compose.bundle.yml "$@"; }
    dcr up -d --build --wait --wait-timeout 240
@@ -188,9 +191,12 @@ mock results or real ones, never both: at every start the API refuses a store th
    docker compose up -d --wait
    ```
 
-The bundle is bind-mounted read-only at `/app/bundle/bundle-v1`; a missing folder is an error, never created.
+The bundle is bind-mounted read-only at `/app/bundle/bundle-v2`; a missing folder is an error, never created.
 `docker-compose.bundle.yml` selects `configs/api.bundle.yaml`, which differs from `configs/api.yaml` only in
-`analyzer: bundle`. numba needs a writable cache folder (`/var/cache/numba`, a tmpfs): without it the warm-up
+`analyzer: bundle`. Going back to F4 is a config change only: set `bundle_dir` to `/app/bundle/bundle-v1` and
+`bundle_manifest_sha256` to F4's `edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc`, and mount a
+copy verified with `python -m src.bundle.f4 verify` there; no code change, because the API serves both `cnn` (F4)
+and `crnn` (F5) and the pinned manifest SHA-256 decides which. numba needs a writable cache folder (`/var/cache/numba`, a tmpfs): without it the warm-up
 fails and the API does not start. `docker compose config` prints secrets: do not paste its output.
 
 **Image check** (also a CI step): the image holds the scoring modules and no research code, and one analysis
@@ -199,6 +205,55 @@ of a synthetic bundle works. Against the running normal stack:
 ```bash
 docker compose exec -T -e VSD_CHECK_PROFILE="$(cat configs/preprocessing.yaml)" api python - < deploy/image_check.py
 ```
+
+### Production bundle (`vsd-bundle`)
+
+The production stack (`docker-compose.prod.yml`, project `vsd`) reads no bind mount (D71;
+`tests/deploy/test_deploy_prod.py`). It mounts the named volume `vsd-bundle` read-only at
+`/app/bundle/bundle-v2`, the `bundle_dir` of `configs/api.yaml`. The volume is `external`: Compose never
+creates it (the stack does not start without it) and `down -v` never deletes it. Fill it once on the host,
+before the first start of the release that carries the F5 swap:
+
+1. **Check the copy first.** On the host, in the verified F5 folder (step 1 above):
+
+   ```bash
+   cd "$HOME/vsd-bundles/bundle-v2"
+   sha256sum bundle_manifest.json policy.json preprocessing.yaml checkpoint/checkpoint.json checkpoint/weights.safetensors
+   ```
+
+   `bundle_manifest.json` must equal the pin,
+   `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`. The other four must equal the values
+   in that manifest: `components.policy.sha256`, `components.profile.sha256`, and
+   `components.checkpoint.files` for `checkpoint.json` and `weights.safetensors`. Any difference: do not use
+   the copy.
+2. **Create the volume:** `docker volume create vsd-bundle`.
+3. **Fill it once, with the API image, as root** (`VSD_IMAGE_PREFIX` and `VSD_IMAGE_TAG` as in `.env`):
+
+   ```bash
+   docker run --rm --user 0 -v vsd-bundle:/dst -v "$HOME/vsd-bundles/bundle-v2:/src:ro" "$VSD_IMAGE_PREFIX/vsd-api:$VSD_IMAGE_TAG" sh -c 'cp -R /src/. /dst/ && chmod -R a+rX /dst && ls -lR /dst'
+   ```
+
+   The bind mount serves only this one copy; the running stack reads none (the rule above). `chmod -R a+rX`
+   lets the API's non-root user read the files. At start every worker checks each file against the manifest
+   and the manifest against the pin, so a wrong or partial copy stops the start (`PoolStartError`); it is
+   never served.
+4. **Production config.** The production `api.yaml` on `vsd-prod-config` is `configs/api.yaml` at the
+   release tag, with `allowed_origins` set to the sidecar's https origin (as before, D71 (2)) and
+   `analyzer: bundle`.
+5. **No mock results in the store.** The API refuses to start on a store that holds results of the other
+   kind (`MixedStoreError`, [Real model stack](#real-model-stack-vsd-real)). After the backup taken before
+   the deploy (D71 (6), proposed; Backups below), count the mock results, over the `db` container's local
+   socket as in [Rolling back schema 0002](#rolling-back-schema-0002):
+
+   ```bash
+   docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 -tAc "SELECT count(*) FROM analysis_record WHERE is_mock"
+   ```
+
+   If the count is above 0, empty the store as in
+   [Empty the database](#empty-the-database-keep-vsd-var), with the production project and files
+   (`docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml down`, then remove the
+   `_vsd-pg` volume `docker volume ls` lists for project `vsd`), start the stack, and create the accounts
+   again with `python -m api.admin create-account`. Never `down -v`: it also deletes `vsd-var`.
 
 ## Database (PostgreSQL, D53)
 

@@ -886,16 +886,19 @@ info() -> AnalyzerInfo             # ready, versions, deferral_on_fit,
 - **`analyzer: mock`** (default; dev and CI): `MockAnalyzer`, with `model_version: "mock"` and `mock: true`. It returns fixed,
   plausible outcomes that follow `risk-v1` behaviour (as the prototype's mock data does) and reads
   its `deferral_on_fit` from config, labelled mock.
-- **`analyzer: bundle`**: the frozen ModelBundle F4 (D60), `api/bundle_analyzer.py`. Each worker verifies
+- **`analyzer: bundle`**: a frozen ModelBundle, `api/bundle_analyzer.py`: F4 (`cnn`, D60) or F5 (`crnn`,
+  D66); the pinned manifest SHA-256 decides which. The configs pin F5 at `/app/bundle/bundle-v2`; production
+  mounts the `vsd-bundle` volume read-only there (`docs/setup.md`). Each worker verifies
   the whole bundle with `src/bundle/`, refuses any manifest SHA-256 but the pinned one, uses one torch
   thread (D53 (1)) and runs a warm-up; a failure refuses the start. It also refuses to start when
   `max_duration_s` (passed from the config by `api/main.py`) allows more than 30 windows of its profile's
   duration (D63, section 7). Scoring is per 2 s window (D63, section 4.3): each window is preprocessed once,
-  each kept window scored as `src.tuning.risk_run.score_clips` does at batch 1 and calibrated once with the
+  each kept window scored as the research path does at batch 1 (`src.tuning.risk_run.score_clips` for `cnn`,
+  `src.tuning.v2_risk_run.score_clips` for `crnn`) and calibrated once with the
   bundled policy's calibration, then `src/risk/aggregate.py` labels the windows and takes the file decision
   with `three_way_decisions` on the unrounded mean; `RiskPolicy.decide()` is not called on calibrated `p`.
-  The policy also supplies `deferral_on_fit`. Only architecture `cnn` is served; F5 gets its scoring in its
-  own PR.
+  The policy also supplies `deferral_on_fit`. Architectures `cnn` and `crnn` are served (same profile and
+  log-Mel input, one scoring path); `cnn-aug` and `aasist` are refused at start.
 - The API adds `request_id` and `notice` to the outcome and returns it as `AnalysisDetail` (section 5).
 - The analyzer runs in a pool of K worker processes (`api/pool.py`, D53 (2)), started with the spawn
   method when the API starts. Each worker builds its analyzer once, at start, and reuses it for every
@@ -932,8 +935,8 @@ All values come from config (`configs/api.yaml`, written in Stage 17), never fro
 | `stats_time_zone` | Time zone for counting days | `UTC` | **Open decision 6** |
 | `notice_text` | The §11 `notice` text | prototype wording | Proposal |
 | `analyzer` | `mock` or `bundle` (section 8); any other value is refused | `mock`; `bundle` in `configs/api.bundle.yaml`, the only difference | Deployment setting |
-| `bundle_dir` | Absolute folder of the ModelBundle in the container, mounted read-only | `/app/bundle/bundle-v1` | Deployment setting |
-| `bundle_manifest_sha256` | The only manifest SHA-256 a worker accepts | `edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc` | F4 (D60); changes only with a new bundle decision |
+| `bundle_dir` | Absolute folder of the ModelBundle in the container, mounted read-only | `/app/bundle/bundle-v2` | Deployment setting |
+| `bundle_manifest_sha256` | The only manifest SHA-256 a worker accepts | `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484` | F5 (D66); rollback: F4 (D60) `edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc` at `/app/bundle/bundle-v1`; changes only with a new bundle decision |
 | `mock_deferral_on_fit` | Monitoring marker for the MockAnalyzer only | 0.0993 | Mock; replaced by the bundle's value |
 | `temp_dir` | Folder for temp uploads | — | Deployment setting |
 | `database_host`, `database_port`, `database_name`, `database_user` | The PostgreSQL database and role holding the section 7 tables; the password is never in the file (`VSD_DB_APP_PASSWORD`) | `db`, 5432, `vsd`, `vsd_app` | Deployment setting |

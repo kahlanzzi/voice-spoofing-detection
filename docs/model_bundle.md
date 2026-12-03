@@ -341,6 +341,13 @@ built synthetic F5 for `crnn` and `aasist`.
 fake repository, so it always runs; Entry 241); `test_expected_from_real_evidence` and
 `test_committed_f5_files_match_the_freeze_and_the_evidence` pin the real values.
 
+**Served by the API (F5 swap, Entry 261).** F5 (`bundle-v2`, D66) is the bundle the API serves and pins:
+`configs/api.yaml` sets `bundle_dir: /app/bundle/bundle-v2` and `bundle_manifest_sha256` `64d7464e…8ba484`,
+and production mounts the `vsd-bundle` volume read-only there (`docs/setup.md`, "Production bundle"). The
+bundle analyzer serves `cnn` and `crnn` through one scoring path (same profile, same log-Mel input), so F4
+stays the rollback: its `bundle_dir` and pin `edf4a205…40efc` in the config and a verified F4 copy, no code
+change.
+
 ## Tests
 `tests/bundle/test_bundle.py` (no torch; dummy `checkpoint.json` with `version` and
 `profile_fingerprint`, dummy weight bytes, a tmp copy of `configs/preprocessing.yaml`, a tmp policy

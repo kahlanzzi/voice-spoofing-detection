@@ -22,7 +22,7 @@ ENV NUMBA_CACHE_DIR=/var/cache/numba
 
 WORKDIR /app
 COPY requirements-api.txt ./
-# The same command as .github/workflows/ci.yml (F4 was built with 2.11.0+cpu).
+# The same command as .github/workflows/ci.yml (F4 and F5 were built and verified with 2.11.0+cpu).
 RUN pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
 RUN pip install -r requirements-api.txt
 

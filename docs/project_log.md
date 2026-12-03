@@ -10140,6 +10140,52 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** review recorded; Entry 231 Open item closed. **WAITING FOR HUMAN REVIEW** of this PR.
   A reviewer merges (CONTRIBUTING l. 11); entry number provisional (EP l. 141).
 
+### Entry 261 — F5 swap: the API serves F5 (`crnn`), production bundle volume (2026-12-03)
+
+- **Owner:** Iheb Zemzemi (Part E). **Scope [doc]:** D66, D69 (6), D70 (2), D71. No dataset, FoR test,
+  DEEP-VOICE or W&B access. **Branch:** `feat/stage17-f5-swap` from `main` `ebfadbb`; `main` `17c6b2e` merged.
+  Entry number provisional: numbers are taken at merge (`docs/reference/Execution_Plan_v3.0.md:141`).
+- **Commits:**
+  - `c4f5c14` feat(api): serve the F5 `crnn` bundle next to F4 (`SERVED_ARCHITECTURES = ("cnn", "crnn")`);
+    `crnn` logits equal `src/tuning/v2_risk_run.score_clips`; the D63 windowed tests run on both.
+  - `59e1dec` test(api): the spawned-worker and no-research-imports tests run on `cnn` and `crnn`.
+  - `5c7e8af` feat(config): F5 pinned in `configs/api.yaml`, `configs/api.bundle.yaml` and
+    `docker-compose.bundle.yml` (`/app/bundle/bundle-v2`, `64d7464e…8ba484`); the pin test reads `f5_record.json`.
+  - `d5ffe80` feat(deploy): `vsd-bundle` in `docker-compose.prod.yml` (fixed name, external, read-only at
+    `bundle_dir`).
+  - `6fde45b` ci(deploy): `deploy/image_check.py` builds and scores a synthetic `crnn` bundle.
+  - `1162c21` merge of `main` `17c6b2e`; then this docs commit.
+- **Decisions (Iheb, 2–3 Dec):**
+  1. The API serves `cnn` and `crnn`; the pinned manifest SHA-256 decides which. F4 and F5 share the profile
+     (fingerprint `5b4f5849…68f2`), torch `2.11.0+cpu` and the log-Mel input, so `_prepare` and
+     `_score_prepared` are unchanged. Going back to F4 is a config change (`bundle_dir`, pin
+     `edf4a205…40efc`, a verified F4 copy), no code change.
+  2. CI's in-image check builds and scores a synthetic `crnn` bundle, the architecture production serves.
+  3. `vsd-bundle`: fixed name, `external`, read-only; filled once on the host from a verified F5 copy
+     (`docs/setup.md`, "Production bundle"); never created empty by Compose, never removed by `down -v`.
+  4. `configs/api.yaml` stays `analyzer: mock` (dev, CI); the production `api.yaml` on `vsd-prod-config`
+     selects `bundle` on the host.
+  5. The store must hold no mock results at the switch (`MixedStoreError`): count them at deploy; if any,
+     empty the store after the backup (no hand SQL, no new command).
+  6. Release `v0.2.0` carries D63, F5 and schema 0002.
+- **Checks (Linux; PostgreSQL 18.7 throwaway test database):**
+  - At `6fde45b`, project `.venv` (Python 3.14.6), full suite with `tests/evaluation/test_robustness.py` and
+    `test_stage14_run.py` ignored: 2226 passed, 49 skipped (48 torch-only, 1 wandb).
+  - Torch set (`~/.venvs/vsd-p1`, `REQUIRE_TORCH_TESTS=1 REQUIRE_POSTGRES_TESTS=1`): `test_api_bundle_analyzer`,
+    `test_api_bundle_d63`, `test_model_loader_v2`, `test_f5`, `test_api_one_kind`, `test_api_main`: 135 passed.
+  - `tests/deploy`: 96 passed.
+  - One F5 worker (real `bundle-v2`, one 60 s upload, 30 windows, `vsd-p1`, outside Docker): peak RSS
+    427,012 KiB [verified, dev machine only].
+  - Volume fill (docs/setup.md, Production bundle, step 3) dry-run on the dev machine with a test volume and the locally built API image: 5 files copied with their sizes, all world-readable, manifest read as uid 10001 = the pin; test volume removed [verified, 3 Dec].
+  - Two earlier torch runs failed with "a worker did not start within 20 s" at load average 8 to 14 and
+    passed at load under 2; no timeout was changed.
+- **P4 part 1** runs on F5 only, agreed with Donia on 3 Dec.
+- **Not yet verified:** CI's production-override parse with the external volume; the in-image check (CI e2e);
+  memory and start time on the host.
+- **AI assistance:** Claude Code (Claude Opus 5.5) ran the read-only inventories and made the commits from
+  Iheb's prompts; planning in Claude chat; Iheb pushes and opens the PR. AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Donia, D69 (6)). A reviewer merges.
+
 ---
 
 ## Open items
@@ -10160,7 +10206,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
 - [x] Hand-over (D66 condition 4): Iheb and Khalil verified their own F5 copies and reported the expected manifest SHA-256 (`64d7464e…`) on 2026-12-01 (Entry 250). Iheb's API swap is tracked separately.
 - [x] D63 API implementation merged in PR #202 (Entry 256).
-- [ ] API swap F4 → F5 (D48 (5)) rebased on the merged D63 implementation, in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253).
+- [ ] API swap F4 → F5 (D48 (5)) rebased on the merged D63 implementation, in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253). (Built in the F5 swap PR, Entry 261; in review, Donia)
+- [ ] F5 swap deploy (Entry 261): release v0.2.0 (D63, F5, schema 0002); in a Khalil window (target Sun 6 Dec): backup, fill vsd-bundle, production api.yaml analyzer: bundle, mock-row count (docs/setup.md, Production bundle). Owner Iheb.
 
 **Track P P4 tools (Entry 255)**
 - [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
@@ -10714,7 +10761,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 260)
+## Current status — updated 2026-12-03 (through Entry 261)
+
+**F5 swap (Entry 261):** in review (Donia); production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
 **D52 review (Entry 260):** Donia's independent review accepted the val-B warm-up as descriptive
 evidence with five limitations; not D58 or Stage 13 approval.
@@ -10865,10 +10914,11 @@ its results and acceptance evidence follow the run.
 No DEEP-VOICE audio was opened or scored, and no external-run claim was created during preparation.
 
 **Application status.** The default React Docker stack still displays mock analyzer results; the mock
-verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) serves the frozen F4
+verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) served the frozen F4
 bundle in the process pool, on a Compose project and store of its own (`docs/setup.md` "Real model stack
-(vsd-real)"). D63's windowed upload behavior and schema 0002 merged in PR #202; the D63 web screen and
-Iheb's F5 API swap remain separate work.
+(vsd-real)"). Since Entry 261 the bundle analyzer serves `cnn` and `crnn` and the configs pin F5
+(`bundle-v2`); production stays `v0.1.0` (mock) until `v0.2.0` is deployed. D63's windowed upload behavior
+and schema 0002 merged in PR #202; the D63 web screen remains separate work.
 D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
 D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
 merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 239), and the 390 px

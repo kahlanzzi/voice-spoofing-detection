@@ -13,7 +13,8 @@
 # 10-app-role.sh creates the vsd_app role on first start, and moving it needs a seeded volume or a custom db image.
 # vsd-prod-config holds the production api.yaml (its allowed_origins is the sidecar's https origin, D71 (2)) and
 # vsd-ts-config holds deploy/tailscale/serve.json; both are filled once on the host before the first start.
-# The model bundle volume is not here: the F5 swap PR adds it.
+# vsd-bundle holds the verified F5 bundle, mounted read-only at configs/api.yaml's bundle_dir; it is external (filled
+# on the host, never created by Compose). The production api.yaml on vsd-prod-config selects analyzer: bundle.
 
 services:
   api:
@@ -23,6 +24,7 @@ services:
       VSD_API_CONFIG: /etc/vsd/api.yaml   # api/config.py; the base keys (secrets) are kept
     volumes:
       - vsd-prod-config:/etc/vsd:ro
+      - vsd-bundle:/app/bundle/bundle-v2:ro
 
   web:
     build: !reset null
@@ -55,3 +57,8 @@ volumes:
     name: vsd-ts-state      # the sidecar's node key and state (host disk, ADR 0020 point 6)
   vsd-ts-config:
     name: vsd-ts-config     # serve.json
+  # verified F5 copy (python -m src.bundle.f5 verify), filled once on the host before the first start of the swap
+  # release (docs/setup.md); external: Compose never creates it empty and down -v never deletes it
+  vsd-bundle:
+    name: vsd-bundle
+    external: true

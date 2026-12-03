@@ -15,8 +15,8 @@ notice_text: >-
   Decision support only. This result estimates whether the recording is synthetic.
   It does not prove fraud and does not verify identity.
 analyzer: bundle
-bundle_dir: /app/bundle/bundle-v1
-bundle_manifest_sha256: edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc
+bundle_dir: /app/bundle/bundle-v2
+bundle_manifest_sha256: 64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484
 mock_deferral_on_fit: 0.0993
 temp_dir: null
 database_host: db

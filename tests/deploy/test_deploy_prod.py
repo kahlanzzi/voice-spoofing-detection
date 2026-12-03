@@ -94,7 +94,7 @@ def test_api_reads_its_config_from_the_prod_config_volume():
     api = SERVICES["api"]
     config_path = api["environment"][ENV_VAR]
     assert config_path == "/etc/vsd/api.yaml"
-    assert api["volumes"] == ["vsd-prod-config:/etc/vsd:ro"]
+    assert api["volumes"] == ["vsd-prod-config:/etc/vsd:ro", "vsd-bundle:/app/bundle/bundle-v2:ro"]
     assert set(api["environment"]) == {ENV_VAR}  # secrets stay in the base file, from .env
 
 
@@ -139,14 +139,21 @@ def test_the_merged_prod_stack_has_one_bind_mount_the_db_init_folder():
 
 
 def test_named_volumes_have_a_fixed_name():
-    assert set(PROD["volumes"]) == {"vsd-prod-config", "vsd-ts-state", "vsd-ts-config"}
+    assert set(PROD["volumes"]) == {"vsd-prod-config", "vsd-ts-state", "vsd-ts-config", "vsd-bundle"}
     for key, volume in PROD["volumes"].items():
-        assert volume == {"name": key}
+        if key == "vsd-bundle":
+            assert volume == {"name": "vsd-bundle", "external": True}
+        else:
+            assert volume == {"name": key}
 
 
-def test_no_bundle_volume_here():
+def test_the_bundle_volume_is_external_read_only_at_the_config_bundle_dir():
     api = SERVICES["api"]
-    assert not any("bundle" in str(v) for v in api["volumes"])  # the F5 swap PR owns the bundle
+    bundle_dir = yaml.safe_load((REPO / "configs" / "api.yaml").read_text(encoding="utf-8"))["bundle_dir"]
+    (mount,) = [v for v in api["volumes"] if v.split(":", 1)[0] == "vsd-bundle"]
+    source, target, mode = mount.split(":")
+    assert (source, target, mode) == ("vsd-bundle", bundle_dir, "ro")
+    assert PROD["volumes"]["vsd-bundle"]["external"] is True
     assert "bundle" not in str(api["environment"])
 
 

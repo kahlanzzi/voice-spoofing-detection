@@ -1,6 +1,7 @@
-"""D63 on the real analyzer (api/bundle_analyzer.py) with a synthetic bundle: windows, the D17 filter, calibration
-exactly once per kept window, decide() never called, the unrounded mean, 0/1/2 kept windows, the 30-window start
-check, and the API end to end (201 with windows, 422 no_speech). Nothing here reads F4, F5 or a dataset."""
+"""D63 on the real analyzer (api/bundle_analyzer.py) with synthetic cnn and crnn bundles: windows, the D17 filter,
+calibration exactly once per kept window, decide() never called, the unrounded mean, 0/1/2 kept windows, the
+30-window start check, and the API end to end (201 with windows, 422 no_speech). Nothing here reads F4, F5 or a
+dataset."""
 from __future__ import annotations
 
 import dataclasses
@@ -25,7 +26,7 @@ from src.preprocessing.windows import complete_windows  # noqa: E402
 from src.risk.calibration import PlattCalibration  # noqa: E402
 from src.risk.decisions import three_way_decisions  # noqa: E402
 from src.risk.policy import RISK_LEVELS, RiskPolicy  # noqa: E402
-from tests.api._bundle import build_synthetic_bundle  # noqa: E402
+from tests.api._bundle import build_synthetic_bundle, build_synthetic_v2_bundle  # noqa: E402
 from tests.api.conftest import signed_in_client  # noqa: E402
 
 posix_only = pytest.mark.skipif(sys.platform == "win32", reason=NEEDS_SELECTOR_LOOP)
@@ -38,9 +39,13 @@ def restore_torch_threads():
     torch.set_num_threads(before)
 
 
-@pytest.fixture(scope="module")
-def bundle(tmp_path_factory) -> Path:
-    return build_synthetic_bundle(tmp_path_factory.mktemp("d63") / "made")
+@pytest.fixture(scope="module", params=["cnn", "crnn"])
+def bundle(request, tmp_path_factory) -> Path:
+    """Every test below runs on a synthetic F4-layout (cnn) and F5-layout (crnn) bundle: one D63 path serves both."""
+    folder = tmp_path_factory.mktemp(f"d63-{request.param}") / "made"
+    if request.param == "cnn":
+        return build_synthetic_bundle(folder)
+    return build_synthetic_v2_bundle(folder, request.param)
 
 
 @pytest.fixture(scope="module")
