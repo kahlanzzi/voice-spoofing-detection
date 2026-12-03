@@ -317,6 +317,7 @@ def preflight(
     model_kind,
     registry_path,
     clean_scores,
+    stage11_run_report,
     profile_path,
     manifest_path,
     robustness_config,
@@ -335,6 +336,7 @@ def preflight(
     """All no-test-audio checks. Baseline includes the D58 MFCC reproduction gate."""
     values = _base_preflight(
         checks, model_kind=model_kind, registry_path=registry_path, clean_scores=clean_scores,
+        stage11_run_report=stage11_run_report,
         profile_path=profile_path, manifest_path=manifest_path,
         robustness_config=robustness_config, augmentation_config=augmentation_config,
         colab_runtime_version=colab_runtime_version,
