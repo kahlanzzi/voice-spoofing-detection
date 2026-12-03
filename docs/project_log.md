@@ -10196,6 +10196,41 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Next:** review this PR and its CI, then use a new exact commit in notebook 11 check mode to obtain the numeric val-A timing estimate. Official Stage 14 remains blocked until the all-four H6 approval record and the remaining gates are satisfied.
 - **AI assistance:** Codex identified the traceback, made the two-line forwarding fix, added the regression test and ran the stated checks. Malak reviews the change; a teammate approves and merges.
 
+### Entry 263 — Stage 14 v1: check-mode timing at `579a79e` and the all-four approval record (2026-12-03)
+
+- **Owner:** Donia Mabrouk (Stage 14 reviewer) for this record; Malak Ben Salem ran notebook 11.
+  **Scope [doc/gate]:** no FoR test audio, no registry claim, no code change.
+- **Check mode at `579a79eb737021b1c89ca2c7156c541ecdb786ea`** (merge of #208, Entry 262), as relayed by Malak on 3 Dec:
+  both read-only preflights passed and val-A timing passed; the run stopped at the official-baseline
+  guard `AssertionError: check mode: stop before the first claim`. The mode was not changed and no
+  official cell ran.
+- **Numeric estimate** (Entry 216 asks for it; recorded here because old entries are not edited,
+  AGENTS.md), `low_pass_3400hz`, 1,330 val-A clips per model, CPU, two passes:
+
+  | Model | Observed (1 condition) | Nine conditions |
+  |---|---:|---:|
+  | `baseline-v1` | 23.486 s | 211.376 s |
+  | F4 CNN bundle | 42.683 s | 384.148 s |
+  | **Two lifecycles** | | **595.524 s (≈ 9 min 56 s)**, setup and overhead excluded |
+
+  (9 × the rounded observed values gives 211.374 s and 384.147 s; the small difference is rounding.)
+- **Session:** proposed by Malak for **Mon 7 Dec, 09:00–12:00 Tunis**, after the Stage 13 run has
+  ended; the 3 h window covers the estimate with ample margin for setup. Malak starts only after
+  Donia confirms that no other registry writer is active (`docs/stage14_robustness.md` l. 87).
+  Stage 13 records written before then do not block the claim, which refuses only earlier Stage 14
+  records (`src/evaluation/stage14_run.py` l. 464–468). Once-only, no retry (D46 (8)).
+- **Approval record** (`docs/audit_evidence/stage14_v1_approval.json`): `schema_version` 1, `scope`
+  `stage14_v1_official`, `approved_commit` `579a79eb737021b1c89ca2c7156c541ecdb786ea`, `h6_definition`
+  `forced_binary_false_synthetic_rate_at_frozen_threshold` (`stage14_run.py` l. 102–104, 145–166).
+  Each of Donia, Iheb, Khalil and Malak re-confirms H6 for this exact commit in a comment on this PR;
+  the record is then added in a second commit with the four comment links. **No placeholder is ever
+  committed:** the validator accepts any non-empty string (l. 165–166), so a placeholder would open
+  the gate. The reviewer checks that each link opens that person's comment before merging.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) checked the format against the code and
+  drafted this entry; Donia reviewed it. Team review still required.
+- **Gate:** official Stage 14 stays blocked until this PR, with the record, is merged by a reviewer
+  (EP l. 399; not by Donia, the author). Entry number provisional (EP l. 141).
+
 ---
 
 ## Open items
@@ -10296,7 +10331,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] V1c: make `FFmpegCodecBackend` verify its pin once per backend instance without changing encode/decode output bytes (codec 0.42 s/item dominates augmentation; Entries 172–173, 185).
 - [ ] Stage 14 v1 follow-up (Entry 216): review the forced-binary H6 correction, exact approved-commit
   gate, official-only test extraction, val-A timing and documentation; record the check-mode numeric
-  estimate and explicit all-four H6 approval before any official test access.
+  estimate (recorded, Entry 263) and explicit all-four H6 approval before any official test access.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -10771,9 +10806,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 262)
+## Current status — updated 2026-12-03 (through Entry 263)
 
-**F5 swap (Entry 261):** in review (Donia); production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
+**Stage 14 v1 (Entry 263):** check mode passed at `579a79e`; two-lifecycle estimate 595.5 s. Official run
+proposed Mon 7 09:00–12:00 once the all-four approval record is merged.
+
+**F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
 **D52 review (Entry 260):** Donia's independent review accepted the val-B warm-up as descriptive
 evidence with five limitations; not D58 or Stage 13 approval.

@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Changed
+- Stage 14 v1 check-mode timing (595.5 s two-lifecycle estimate) and the all-four approval procedure recorded (Entry 263).
 - F5 swap (D66, D69 (6)): the API's bundle analyzer serves `crnn` (F5) next to `cnn` (F4), the configs and the `vsd-real` stack pin F5 (`bundle-v2`, `64d7464e…8ba484`; F4 is the config-only rollback), production mounts the external `vsd-bundle` volume read-only, and CI's image check scores a synthetic `crnn` bundle; `configs/api.yaml` stays `analyzer: mock` (Entry 261).
 - Current docs give the pinned Colab runtime (2026.10, Python 3.13.16 on the T4, D58 (1)) instead of 3.13.15, name the renamed F5 test, and note D70 (6) on D69's "staging" (Entry 258).
 - Stage 13 status records the merged D48 guard and passing full Linux CI suite (PR #200; Stage 13 Entry 254, clarified in Entry 257).
