@@ -120,6 +120,28 @@ def test_check_is_read_only_and_covers_the_complete_grid(tmp_path, lifecycle):
     assert list(tmp_path.iterdir()) == []
 
 
+def test_preflight_forwards_stage11_run_report(tmp_path, monkeypatch):
+    report = tmp_path / "stage11-run-report.json"
+    observed = {}
+
+    def capture(_checks, **kwargs):
+        observed.update(kwargs)
+        raise RuntimeError("stopped after argument forwarding")
+
+    monkeypatch.setattr(run, "_base_preflight", capture)
+    with pytest.raises(RuntimeError, match="stopped after argument forwarding"):
+        run.preflight(
+            {}, model_kind=run.MODEL_BASELINE, registry_path=tmp_path / "registry.jsonl",
+            clean_scores=tmp_path / "clip_scores", stage11_run_report=report,
+            profile_path=tmp_path / "profile.yaml", manifest_path=tmp_path / "manifest.csv",
+            robustness_config=tmp_path / "robustness.yaml",
+            augmentation_config=tmp_path / "augmentation.yaml",
+            colab_runtime_version="2026.10", stage7_evidence=tmp_path / "stage7",
+            stage8_evidence=tmp_path / "stage8", stage10_evidence=tmp_path / "stage10",
+        )
+    assert observed["stage11_run_report"] == report
+
+
 def test_check_timing_uses_val_a_only_and_writes_nothing(tmp_path, lifecycle, monkeypatch):
     validation_rows = pd.DataFrame({
         "path": ["REAL/val.wav"], "label": ["REAL"], "group": ["vg"],
