@@ -34,11 +34,11 @@ def not_loaded(when):
 
 
 def synthetic_bundle(folder: Path) -> Path:
+    """A synthetic crnn v2 bundle (the F5 architecture), built with the image's modules only."""
     import numpy as np
     import torch
     from src.bundle.bundle import build_bundle
-    from src.models.cnn import build_cnn
-    from src.models.cnn_checkpoint import checkpoint_sha256, save_checkpoint
+    from src.models.v2_checkpoint import build_model, save_v2_checkpoint, v2_checkpoint_sha256
     from src.preprocessing.profile import load_profile
     from src.risk.calibration import PlattCalibration
     from src.risk.policy import RiskPolicy
@@ -46,20 +46,23 @@ def synthetic_bundle(folder: Path) -> Path:
     profile = folder / "preprocessing.yaml"
     profile.write_text(os.environ["VSD_CHECK_PROFILE"] + "\n", encoding="utf-8")
     torch.manual_seed(2026)
-    meta = {"schema_version": 1, "version": "cnn-check", "n_blocks": 3, "channels": [16, 32, 64], "dropout": 0.3,
-            "input_shape": [1, 64, 197], "learning_rate": 0.001, "seed": 0, "best_epoch": 1, "val_a_eer": 0.5,
-            "code_commit": "0" * 40, "environment": {"python": "check"},
+    model = build_model("crnn").eval()
+    meta = {"schema_version": 1, "architecture": "crnn", "version": "crnn-check", "input": "logmel",
+            "input_shape": [1, 64, 197], "seed": 0, "best_epoch": 1, "selection_m": 0.5, "code_commit": "0" * 40,
+            "environment": {"python": "check", "torch": torch.__version__},
             "profile_fingerprint": load_profile(profile).fingerprint(), "f2_manifest_sha256": "0" * 64,
-            "train_cache_npz_sha256": "0" * 64, "val_a_cache_npz_sha256": "0" * 64, "determinism": {"seed": 0}}
-    ckpt = save_checkpoint(build_cnn(3).eval(), np.full(64, -6, "float32"), np.full(64, 2, "float32"), meta,
-                           folder / "ckpt")
+            "augmentation_config_sha256": "0" * 64, "selection_set_sha256": "0" * 64,
+            "train_stats_npz_sha256": "0" * 64, "determinism": {"seed": 0, "cudnn_deterministic": True},
+            "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad)}
+    ckpt = save_v2_checkpoint(model, meta, folder / "ckpt", mean=np.full(64, -6, "float32"),
+                              std=np.full(64, 2, "float32"))
     policy = folder / "risk_policy.json"
     policy.write_text(RiskPolicy(
         version="policy-check", calibration=PlattCalibration(a=1.0, b=0.0, n_spoof=10, n_bonafide=10), threshold=0.5,
         half_width=0.1, target_deferral=0.1, n_spoof_fit=10, n_bonafide_fit=10, deferral_on_fit=0.1).to_json(),
         encoding="utf-8")
-    build_bundle(folder / "bundle", checkpoint_dir=ckpt, expected_checkpoint_sha256=checkpoint_sha256(ckpt),
-                 profile=profile, policy=policy, bundle_version="bundle-check", model_version="cnn-check",
+    build_bundle(folder / "bundle", checkpoint_dir=ckpt, expected_checkpoint_sha256=v2_checkpoint_sha256(ckpt),
+                 profile=profile, policy=policy, bundle_version="bundle-check", model_version="crnn-check",
                  profile_version="preprocessing-v1", code_commit="0" * 40, protocol_version="1.0",
                  f2_ledger_sha256=LEDGER, created_at="2026-11-24T12:00:00Z")
     return folder / "bundle"
@@ -97,7 +100,7 @@ def main():
         clip = Path(tmp) / "clip.wav"
         sf.write(clip, np.random.default_rng(2026).uniform(-0.2, 0.2, (3 * 44100, 2)), 44100, subtype="PCM_16")
         outcome = analyzer.analyze(clip)
-    check(outcome.model_version == "cnn-check", f"one analysis: {outcome.prediction} {outcome.risk_level}")
+    check(outcome.model_version == "crnn-check", f"one analysis: {outcome.prediction} {outcome.risk_level}")
     check(torch.get_num_threads() == 1, "one torch thread")
     not_loaded("by the analysis")
     print("image check OK")
