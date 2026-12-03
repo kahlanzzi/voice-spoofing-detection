@@ -10233,6 +10233,28 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 264 — Stage 13 operator review preparation (2026-12-03)
+
+- **Owner:** Khalil Dridi. Prepared a review checklist for the exact invocation, frozen artifact
+  inputs, durable Drive target and approval evidence. The template now points to the committed F5
+  record and requires the passing D58 rehearsal report and digest from the actual T4 session.
+- **Merged evidence:** Donia accepted the D52 warm-up as descriptive val-B evidence (Entry 260,
+  PR #206). Iheb's F5 API swap merged in PR #207 (Entry 261). Stage 13 has a separate frozen-model
+  loader and review process. Production deployment remains tracked separately.
+- **Checks:** Stage 13 runner, governance and v2 loader tests with CPU Torch required:
+  `55 passed in 20.50s`. Static checks verified relative documentation links, tracked record
+  paths, the pinned manifest digest and template validation with synthetic paths.
+  Khalil ran the full Linux suite with PostgreSQL 18.7 at `65c41ea` before the documentation
+  rebase: `2979 passed, 1 skipped, 6 warnings in 923.16s (0:15:23)`, exit code 0. The optional
+  AASIST reference comparison skipped because `AASIST_REF_DIR` was unset.
+- **Next:** review the checklist, fill in the exact run configuration, complete D58 on the actual
+  Colab T4, and record all-four approval before claiming. No external audio was read, no model
+  was scored on the external set, and no dataset claim was created.
+- **AI assistance:** Codex drafted the checklist, reconciled the brief and ran the reported checks.
+  A teammate reviews the branch before merge.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10251,7 +10273,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] D66 approval (Iheb, Malak, Khalil) and its approval commit (PR #195, 2026-12-01; Malak in GitHub, Iheb and Khalil in person); reviewer merges.
 - [x] Hand-over (D66 condition 4): Iheb and Khalil verified their own F5 copies and reported the expected manifest SHA-256 (`64d7464e…`) on 2026-12-01 (Entry 250). Iheb's API swap is tracked separately.
 - [x] D63 API implementation merged in PR #202 (Entry 256).
-- [ ] API swap F4 → F5 (D48 (5)) rebased on the merged D63 implementation, in the D69 (6) order; Iheb, after the Wed 2 Dec production window; Donia reviews (Entry 250; order corrected in Entry 253). (Built in the F5 swap PR, Entry 261; in review, Donia)
+- [x] API swap F4 → F5 (D48 (5)), built on the merged D63 implementation in the D69 (6) order. Merged in PR #207 (Entry 261).
 - [ ] F5 swap deploy (Entry 261): release v0.2.0 (D63, F5, schema 0002); in a Khalil window (target Sun 6 Dec): backup, fill vsd-bundle, production api.yaml analyzer: bundle, mock-row count (docs/setup.md, Production bundle). Owner Iheb.
 
 **Track P P4 tools (Entry 255)**
@@ -10292,7 +10314,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] SRS v4.2 / SDD v2.x and deployment UML incorporate D70.
 
 **Stage 13 draft brief (Entry 225; corrected Entry 238)**
-- [ ] Review `docs/stages/stage13-external-run.md` and check the final branch before push.
+- [ ] Review the Stage 13 brief and `docs/stages/stage13-operator-review.md` (Entry 264).
 - [x] Merge the D48 model-set guard (PR #197) and pass the dependency-inclusive Linux CI suite (2,788 passed, 1 skipped, 6 warnings; CI result recorded in Stage 13 status PR #200, clarified in Entry 257).
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
@@ -10404,7 +10426,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review proposed D33–D35 and ADR 0007; record explicit approval or requested revisions (Entry 48). (approved by all four, PR #29, 2026-10-19)
 - [x] Add and run synthetic tests for one-pass scoring, incomplete-claim finalization, D58 report/runtime verification, and H8 output (Entry 179; focused suite 33 passed; broad suite 1555 passed, 2 skipped with API/Compose tests excluded).
 - [x] Run full dependency-complete CI for the merged Stage 13 preparation: PR #134 head passed `checks`, `e2e` and `web`; the PR records `2002 passed, 2 skipped` and 88 governance tests. Local Entry 179 still records its separate `argon2` collection limitation.
-- [ ] Integrate and review the actual architecture-aware F5 loader once F5 is built; verify its real frozen record and smoke-check its model scorer on synthetic waveforms. Loader available: `load_bundle_model` (Entry 186); synthetic hand-over passes; the real F5 record remains.
+- [x] Verify the actual F5 record and architecture-aware loader. Khalil's downloaded F5 copy passed both verifiers (Entry 250). The v2 scorer has synthetic coverage (PR #198 CI, recorded in PR #200).
 - [ ] Before the one-time run: confirm the applicable D48 model set, prepare and verify the passing D58 T4 report for the actual run session, finalize the reviewed invocation/configuration, and obtain all-four review. Approved-target Viewer sharing and fresh CPU probe read-back are complete (Entry 236 / PR #183); the guarded runner must verify the official claim before scoring. No preparation claim is to be created.
 - [x] Before Stage 13, approve and record the speaker-average undefined-value convention alongside
   the file-level view and governance allowlist decisions. No convention is approved by this update. (D33–D35 approved, PR #29, 2026-10-19)
@@ -10806,7 +10828,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 263)
+## Current status — updated 2026-12-03 (through Entry 264)
 
 **Stage 14 v1 (Entry 263):** check mode passed at `579a79e`; two-lifecycle estimate 595.5 s. Official run
 proposed Mon 7 09:00–12:00 once the all-four approval record is merged.
@@ -10829,13 +10851,13 @@ deployed bundle (F5 after the swap; else F4, P4 card).
 the API scores every complete 2 s window (D17, calibrated once per kept window, verdict on the unrounded
 mean), returns and stores `spoof_probability`, the policy values and windows, and answers `422 no_speech`
 when no window is kept, including recordings shorter than 2 s. Schema 0002 is forward-only (rollback in
-`docs/setup.md`). Next: the F5 swap rebased on it (D69 (6)); the web `no_speech`
+`docs/setup.md`). PR #207 merged the F5 swap on top of it (D69 (6)). The web `no_speech`
 kind and the L1 envelope stay open.
 
 **Track V done (Entry 254, closeout PR #199):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
 Entry 253) accepted after the D32 teach-back (Khalil, Iheb and Malak, face to face, 1 Dec; no
-corrections). V1–V5 are complete. D63 is implemented in PR #202; Iheb's F5 API swap rebased on it remains
-open (D69 (6)), along with Stage 13 (H8) and Stage 14 (H9).
+corrections). V1–V5 are complete. D63 merged in PR #202 and Iheb's subsequent F5 API swap merged
+in PR #207 (D69 (6)). Stage 13 (H8) and Stage 14 (H9) remain open.
 
 **Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
 Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13
@@ -10896,7 +10918,7 @@ val-B results. Donia's independent review accepted them as descriptive evidence
 (Entry 260; 3.13.18 is the 2026.10 CPU runtime); D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
-**Stage 13 preparation brief (Entries 225, 238, 250–251; Stage 13 status Entry 254, PR #200):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Stage 13 status Entry 254, PR #200), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's API hand-off completed, and all-four review obtained. No official run or claim was performed.
+**Stage 13 preparation brief (Entries 225, 238, 250–251; Stage 13 status Entry 254, PR #200):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Stage 13 status Entry 254, PR #200), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized. Use the operator review checklist (Entry 264) to recheck D58 on the actual T4 session and record the reviewed invocation/configuration and all-four approval. No official run or claim was performed.
 
 **Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
 verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
@@ -10951,14 +10973,10 @@ the required checks, e2e and web checks green. The optional Torch guard merged i
  a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
 exact paths and probe hash. The Stage 13 approved-target read-back (Entry 236, PR #183) records
 Viewer sharing and a separate CPU Colab read-back of the 259-byte approved probe with the pinned
-SHA-256. Iheb's `/api/live` contract is separately recorded as Entry 236 in PR #181. The D58 T4
-gate still needs a recheck in the
-official run session; the model-set, reviewed invocation/configuration and all-four review gates
-also remain before the one-time run.
-Before the single Stage 13 run, verify the applicable D48 model set (F5 verified by the cutoff,
-or v1 plus baseline after it) and recheck D58 in the run session. Complete any follow-up loader
-integration and all-four review before the run. A draft Stage 13 brief is prepared in Entry 225;
-its results and acceptance evidence follow the run.
+SHA-256. Iheb's `/api/live` contract is separately recorded as Entry 236 in PR #181. F5 froze on time,
+so the D48 model set is fixed to v1 + v2 + baseline. Before the claim, recheck D58 on the official
+T4 session, review the exact invocation/configuration and record all-four approval (Entry 264).
+The Stage 13 brief (Entry 225) receives results and acceptance evidence after the run.
 No DEEP-VOICE audio was opened or scored, and no external-run claim was created during preparation.
 
 **Application status.** The default React Docker stack still displays mock analyzer results; the mock
@@ -11022,16 +11040,13 @@ ZIP64 only for `training_resources.npz`; all other deterministic NPZ writers ret
 format. Focused tests passed, PR #159 merged, and the real cache subsequently built and verified on
 T4; Entry 215 records the result and closes the blocker.
 
-**Khalil’s next project work.** Continue Stage 13 only within the gates above. The runner and F5 hand-off
-checks are prepared; the local static review recorded in Entry 259 does not replace team review. The D52
-warm-up evidence was reviewed by Donia (Entry 260). Stages 15–16 follow Stage 13 in the
-plan. The D63 API implementation is merged in PR #202; the F5 swap is Iheb's remaining hand-off.
+**Khalil’s next project work.** Use the operator review checklist (Entry 264) to prepare the Stage 13 run
+record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
 
 **What is next:**
-1. Stage 13: get the brief and reviewed invocation/configuration through human review, complete D58
-   in the actual run-session T4, coordinate Iheb's F5 API hand-off, and obtain all-four approval.
-   The planned 5–6 Dec run stays blocked until every gate passes.
-2. Track V hand-off: Iheb's F5 swap is rebased on merged D63 PR #202; v2 Stage 11 and F5 freeze are closed.
+1. Stage 13: complete D58 on the actual run-session T4 and obtain all-four approval for the
+   reviewed commit, invocation and configuration. The planned 5–6 Dec run depends on these gates.
+2. Track V hand-off: Iheb's F5 swap merged in PR #207 after D63 PR #202. v2 Stage 11 and F5 freeze are closed.
 3. D52 warm-up evidence (Entry 231) is reviewed (Entry 260) as descriptive val-B evidence; it is not
    approval of the external Stage 13 run.
 4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.
