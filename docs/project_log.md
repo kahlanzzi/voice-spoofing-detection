@@ -10098,6 +10098,48 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   review is required before acceptance.
 - **Gate:** preparation/documentation only. Stage 13 remains unauthorized. **WAITING FOR HUMAN REVIEW.**
 
+### Entry 260 — D52 warm-up evidence: Donia's independent review (2026-12-03)
+
+- **Owner:** Donia Mabrouk (reviewer of Khalil's Entry 231 evidence). **Scope [review/doc]:** val-B
+  evidence only; no DEEP-VOICE access, no scoring, no model, policy or rule change.
+- **Access:** Viewer access to Khalil's Drive folder `20261126T223751Z` on Donia's own account; the 7
+  files downloaded outside the repository.
+- **Hashes [verified, Windows `certutil`]:** `d52-report.json` `810d7d6f…62c41e5` and
+  `d52-call-plan.json` `3fc1e898…a9d79a9` equal the values committed on 26 Nov (README); the 6 files
+  listed in `SHA256SUMS.txt` match it.
+- **Independent recomputation [verified]:** `docs/audit_evidence/d52_warmup/donia_review_check.py`
+  (SHA-256 `fa15c7aed0a0d8aa56601f8a00c89eadbe4f98ce7d740a2076e12101d63e0e97`; standard library only, imports no repository code) on the
+  two JSON files, all checks passed. Donia ran version `648b99c0…24581`; the committed file differs
+  only in how a verdict mismatch is reported (an `if` instead of a conditional expression):
+  - plan: val-B only, seed 2026, 15 slots, no replacement; 1,329 clip rows; 44 REAL and 44 FAKE calls
+    of 15 clips, 1,320 clips none reused, labels correct; membership **reproduced** from the clip list
+    with `random.Random(2026)` (9 FAKE leftovers); plan Python 3.13.18, commit `b9fb990`;
+  - report: bound to the plan's SHA-256; 88 calls one to one; threshold and half-width equal the
+    README; every stored verdict recomputed from its mean with the D12 band rule; reached 88/88 and
+    correct 75/74/65 at 3/5/10 kept windows; REAL `(44, 0, 0)` each time, FAKE `(0, 31, 13)`,
+    `(0, 30, 14)`, `(0, 21, 23)`; accuracy = correct / reached, uncertain counted as incorrect, as stated.
+- **Runtime:** 3.13.18 is the Colab 2026.10 CPU runtime (Entry 159; documented in Entry 258): a
+  documentation gap, not a run fault. A CPU run is not D58 T4 evidence (the README already says so).
+- **Verdict: accepted as descriptive val-B evidence (D52 (9)), with these limitations:**
+  1. The FAKE deferrals are not borderline scores: the band's upper edge is 0.9969 and uncertain FAKE
+     means are 0.96–0.997 at 3 windows (0.78–0.997 at 5, 0.89–0.997 at 10). The drop at 10 windows
+     is averaging pulling means under that edge. An observation only: `risk-v1` and D52's
+     three-window minimum stay frozen.
+  2. Forced-binary metrics are 1.0 because the classes are far apart on val-B (max REAL mean 0.14,
+     min FAKE mean 0.78), the split the policy was fitted on: no generalisation claim.
+  3. Each call joins clips from 14–15 different near-duplicate groups (`neardup_group_095`, D14;
+     FoR has no speaker IDs): not one continuous voice, so windows are closer to independent than in
+     a real call.
+  4. No slot was dropped as no-speech at any checkpoint: the D17 path was not exercised.
+  5. The other 4 files (`environment.txt`, `invocation.json`, `scoring.log`,
+     `verification-summary.json`) are covered only by `SHA256SUMS.txt`; Drive shows the report, plan
+     and sums file re-uploaded on 2 Dec 23:42–23:43 (report and plan bytes unchanged, above).
+- **Not covered:** D58, the Stage 13 run authorization (all-four), live, external or v2 performance.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) wrote the check script and drafted this entry;
+  Donia ran every command on her machine and reviewed the result. Team review still required.
+- **Gate:** review recorded; Entry 231 Open item closed. **WAITING FOR HUMAN REVIEW** of this PR.
+  A reviewer merges (CONTRIBUTING l. 11); entry number provisional (EP l. 141).
+
 ---
 
 ## Open items
@@ -10143,7 +10185,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
 - [x] Entry 230: export reviewed and merged in #177; first val-B execution and evidence preservation recorded in Entry 231.
-- [ ] Entry 231: Donia independently verifies D52 evidence/hashes and reviews the Python runtime discrepancy, denominators and limitations; confirm reviewer Drive access. Acceptance remains pending.
+- [x] Entry 231: Donia independently verified the D52 evidence, hashes, runtime, denominators and limitations on her own Drive access; accepted as descriptive val-B evidence with limitations (Entry 260).
 - [x] Entry 231: full Linux/PostgreSQL verification passed at the evidence commit; see Entry 232.
 
 - [x] Entry 227: report helpers reviewed and merged in #175; real scoring remains open.
@@ -10672,7 +10714,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 259)
+## Current status — updated 2026-12-03 (through Entry 260)
+
+**D52 review (Entry 260):** Donia's independent review accepted the val-B warm-up as descriptive
+evidence with five limitations; not D58 or Stage 13 approval.
 
 **Docs debt (Entry 258):** Python runtime versions (D58 (1)), the renamed F5 test and a D70 note on
 D69 corrected in current docs; history unchanged.
@@ -10744,14 +10789,14 @@ screens are separate work; Khalil's L1 contract review and D63 implementation re
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
-that result. Independent analysis review and the Colab runtime discrepancy remain open.
+that result. The independent analysis review and the runtime assessment are done (Entry 260).
 
 **D52 warm-up (Entry 231):** the helpers, scoring and export merged in #173–#177.
 The first real val-B run exited 0 and its report/checksums were saved on Drive.
 Across 88 constructed calls, 3/5/10-kept-window correct verdict counts were
 75/74/65, with 13/14/23 deferrals and no unreached calls. These are descriptive
-val-B results. Donia's independent evidence review and assessment of Python
-3.13.18 versus the documented 3.13.15 remain pending; D52's rule is unchanged.
+val-B results. Donia's independent review accepted them as descriptive evidence
+(Entry 260; 3.13.18 is the 2026.10 CPU runtime); D52's rule is unchanged.
 This is not completion or approval of the official Stage 13 run.
 
 **Stage 13 preparation brief (Entries 225, 238, 250–251; Stage 13 status Entry 254, PR #200):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Stage 13 status Entry 254, PR #200), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized: D58 must be rechecked on the actual T4 session, the invocation/configuration reviewed, Iheb's API hand-off completed, and all-four review obtained. No official run or claim was performed.
@@ -10881,7 +10926,7 @@ T4; Entry 215 records the result and closes the blocker.
 
 **Khalil’s next project work.** Continue Stage 13 only within the gates above. The runner and F5 hand-off
 checks are prepared; the local static review recorded in Entry 259 does not replace team review. The D52
-warm-up evidence still awaits Donia's independent review (Entry 231). Stages 15–16 follow Stage 13 in the
+warm-up evidence was reviewed by Donia (Entry 260). Stages 15–16 follow Stage 13 in the
 plan. The D63 API implementation is merged in PR #202; the F5 swap is Iheb's remaining hand-off.
 
 **What is next:**
@@ -10889,6 +10934,6 @@ plan. The D63 API implementation is merged in PR #202; the F5 swap is Iheb's rem
    in the actual run-session T4, coordinate Iheb's F5 API hand-off, and obtain all-four approval.
    The planned 5–6 Dec run stays blocked until every gate passes.
 2. Track V hand-off: Iheb's F5 swap is rebased on merged D63 PR #202; v2 Stage 11 and F5 freeze are closed.
-3. D52 warm-up evidence (Entry 231) still needs Donia's independent review; do not treat it as approval
-   of the external Stage 13 run.
+3. D52 warm-up evidence (Entry 231) is reviewed (Entry 260) as descriptive val-B evidence; it is not
+   approval of the external Stage 13 run.
 4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.

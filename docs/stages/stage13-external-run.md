@@ -111,9 +111,9 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   runtime gate or authorize the external run.
 - [doc] Remaining before the one-time run: recheck D58 in the actual run session, use the reviewed
   invocation/configuration, and obtain all-four review. Iheb's F5 hand-off/API integration remains
-  separate. D52's val-B warm-up evidence exists, but
-  Donia's independent evidence review and the Python 3.13.18 versus documented 3.13.15 runtime
-  assessment remain open. After execution, add score/report/claim hashes, results PR and D32
+  separate. D52's val-B warm-up evidence was independently reviewed and accepted as descriptive
+  val-B evidence by Donia (Entry 260); the 3.13.18 runtime is the 2026.10 CPU runtime (Entry 159).
+  After execution, add score/report/claim hashes, results PR and D32
   teach-back evidence before accepting this brief.
 - [verified from merged records] PR #197 merged the D48 model-set guard: `prepare_guarded_run`
   refuses a v1-only setup because F5 froze before the cutoff, and its regression test confirms
@@ -254,8 +254,9 @@ real export at merged PR #177, its exact code/input/output hashes, Drive locatio
 runtime and 3/5/10-kept-window metrics. All 88 constructed calls reached each
 checkpoint; correct verdict counts were 75, 74 and 65, with 13, 14 and 23 deferrals.
 This is descriptive val-B evidence, not an external result or a change to the
-three-window minimum. Donia's review must address the observed Python 3.13.18
-versus documented 3.13.15 discrepancy and independently verify the preserved report.
+three-window minimum. Donia's independent review (Entry 260) reproduced the hashes,
+membership, verdicts and denominators and accepted it as descriptive val-B evidence, with
+limitations; the 3.13.18 runtime is the 2026.10 CPU runtime (Entry 159), not a run fault.
 Stage 13 remains open and gated.
 
 ### External-run limitations
