@@ -17,6 +17,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief and config template now reflect the merged D48 guard and required F5 inputs; actual-run gates remain open (Entry 259).
 
 ### Added
+- Stage 13 read-only operator preflight checks the pinned checkout and config, frozen inputs, D58 evidence and proposed paths without creating a claim (Entry 268).
 - Stage 14 v1 official FoR robustness evidence, draft results and stage brief for team review (Entry 265); both model sets completed once, with small reports and the append-only registry update. Per-clip scores remain on Drive.
 - Donia's independent D52 evidence check script and review: accepted as descriptive val-B evidence with limitations (Entry 260).
 - P4 load test part 1 tools (Entry 255; D53 (3), D69 (5), Iheb's brief of 30 Nov): `tools/loadtest/` client (`python -m tools.loadtest preflight|u1|u2|u3|u7|summarize|audio`) and host script (`tools/loadtest/host.py config|sample|u5|u7|export-purge`, standard library only), seeded synthetic audio kept whole by D17's filter, api/nginx/edge labels for every refusal, `tests/loadtest/` (38 tests, no network), README; no run, no decision.

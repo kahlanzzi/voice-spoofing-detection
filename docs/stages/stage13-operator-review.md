@@ -42,21 +42,42 @@ prediction agreement in the generated report must pass. Preserve the original re
 SHA-256, and fill in both D58 fields in the reviewed config. If the session is replaced or its
 environment changes, repeat this validation-only rehearsal in the actual session before claiming.
 
-## 3. Record approval for the exact invocation
+## 3. Run the preflight and save the output for review
+
+From the root of the clean checkout, run this with the values planned for the actual run:
+
+```bash
+python -m src.evaluation.external_run preflight \
+  --config "$RUN_CONFIG" \
+  --expect-config-sha256 "$RUN_CONFIG_SHA256" \
+  --expect-commit "$REVIEWED_SHA" \
+  --audio-root "$EXTRACTED_AUDIO_ROOT" \
+  --run-id "$RUN_ID"
+```
+
+Set the values from the review copy: the absolute config and extracted root paths, the SHA-256 of
+the config bytes, the full checkout SHA and the proposed run ID. Use the config whose D58 fields
+refer to the passing report produced in this session. Preserve the printed JSON with the review
+record. It identifies the checked commit and config, frozen artifacts, D58 report and resolved
+run paths. Preflight checks manifest-listed source files using path metadata. It leaves the registry
+and output directory untouched and does not run inference. Reviewers still confirm the Drive folder
+IDs and probe evidence, the actual session D58 evidence and the exact official invocation.
+
+## 4. Record approval for the exact invocation
 
 | Record | To fill before the claim |
 | --- | --- |
 | Reviewed source | Full Git SHA and clean status. |
 | Reviewed configuration | Exact config path and SHA-256 after the D58 values are filled in. |
 | Reviewed invocation | Exact code/arguments, run ID and resolved audio, registry and output paths. |
-| D58 evidence | Report location, SHA-256 and actual T4 runtime details. |
+| D58 and preflight evidence | Report location, SHA-256, actual T4 runtime details and printed preflight JSON. |
 | Team review | Explicit approval reference for each of Khalil, Donia, Iheb and Malak. |
 
 The reviewed invocation should map to the existing runner in this order:
 
 1. From `src.evaluation.external_run`, call `load_external_config(config_path)` and confirm the
    resolved values against the review record.
-2. After the gates above are confirmed, call `prepare_guarded_run(config, run_id=run_id,
+2. After the gates above are confirmed by all four teammates, call `prepare_guarded_run(config, run_id=run_id,
    f5_verifier=load_bundle, f5_loader=load_bundle_model)`. The verifier is
    `src.bundle.bundle.load_bundle`, and the loader is `src.bundle.model_loader.load_bundle_model`.
    F4 and baseline use the runner's default loaders. This call creates and reads back the durable
@@ -66,7 +87,7 @@ The reviewed invocation should map to the existing runner in this order:
    preserve the error, registry and any written output for team review. A different run ID or directory
    does not give permission to restart.
 
-## 4. Preserve the run and report results
+## 5. Preserve the run and report results
 
 Record the finalized claim path, SHA-256 and line count immediately. Preserve the three score CSVs
 and their integrity sidecars, the runner report and report digest in the approved output location.
