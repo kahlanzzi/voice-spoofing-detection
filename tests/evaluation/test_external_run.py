@@ -1414,3 +1414,52 @@ def test_strict_report_json_converts_undefined_values_and_is_immutable(tmp_path)
     assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
     with pytest.raises(FileExistsError):
         external_run.write_external_report(path, report)
+
+
+@pytest.mark.parametrize("problem", ["none", "claim", "output", "root", "missing", "overlap"])
+def test_preflight_checks_path_metadata_without_claim_or_audio_reads(tmp_path, monkeypatch, problem):
+    dataset = external_run.DATASET
+    registry = tmp_path / "registry"
+    output = tmp_path / "output" / "run"
+    root = tmp_path / "audio"
+    registry.mkdir()
+    output.parent.mkdir()
+    if problem != "root":
+        root.mkdir()
+    item = external_run.ManifestFile("sample.wav", "REAL", "a", None, 2.0)
+    sample = root / item.file
+    if problem not in {"missing", "root"}:
+        sample.write_bytes(b"synthetic sentinel")
+    claim = external_run._claim_path(registry, dataset)
+    if problem == "claim":
+        claim.write_text("incomplete", encoding="utf-8")
+    if problem == "output":
+        output.mkdir()
+    if problem == "overlap":
+        output = root / "run"
+
+    def unexpected_io(*args, **kwargs):
+        pytest.fail("preflight must not open audio or create a claim")
+
+    before = sorted(tmp_path.rglob("*"))
+    monkeypatch.setattr(Path, "read_bytes", unexpected_io)
+    monkeypatch.setattr(external_run, "claim_dataset_once", unexpected_io)
+    args = ({"dataset": dataset, "registry_dir": registry, "output_dir": output}, root, (item,))
+    if problem == "none":
+        assert external_run.verify_preflight_paths(*args) == {
+            "audio_root": str(root),
+            "registry_dir": str(registry),
+            "output_dir": str(output),
+            "claim_path": str(claim),
+        }
+    else:
+        error, message = {
+            "claim": (RuntimeError, "claim already exists"),
+            "output": (ValueError, "unused path"),
+            "root": (ValueError, "audio root"),
+            "missing": (FileNotFoundError, "sample.wav"),
+            "overlap": (ValueError, "must be separate"),
+        }[problem]
+        with pytest.raises(error, match=message):
+            external_run.verify_preflight_paths(*args)
+    assert sorted(tmp_path.rglob("*")) == before

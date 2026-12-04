@@ -2203,6 +2203,47 @@ def _manifest_audio_path(root: Path, relative_name: str) -> Path:
     return resolved
 
 
+
+def verify_preflight_paths(
+    config: Mapping[str, Any],
+    audio_root: str | Path,
+    manifest_files: tuple[ManifestFile, ...],
+) -> dict[str, str]:
+    """Check path metadata; leave the registry and output tree untouched."""
+    root = Path(audio_root)
+    registry = Path(config["registry_dir"])
+    output = Path(config["output_dir"])
+    if not root.is_dir():
+        raise ValueError("audio root must be an existing directory")
+    if registry.is_symlink() or not registry.is_dir():
+        raise ValueError("registry must be an existing directory on approved storage")
+    if output.is_symlink() or output.exists():
+        raise ValueError("output destination must be an unused path")
+    if not output.parent.is_dir() or not os.access(output.parent, os.W_OK):
+        raise ValueError("output parent must be an existing writable directory")
+
+    root = root.resolve()
+    registry = registry.resolve()
+    output = output.parent.resolve() / output.name
+    if any((a.is_relative_to(b) or b.is_relative_to(a)) for a, b in (
+        (root, registry), (root, output), (registry, output)
+    )):
+        raise ValueError("audio root, registry, and output paths must be separate")
+    claim_path = _claim_path(registry, config["dataset"])
+    if os.path.lexists(claim_path):
+        raise RuntimeError("single-run claim already exists; preserve it for team review")
+
+    for item in manifest_files:
+        _manifest_audio_path(root, item.file)
+
+    return {
+        "audio_root": str(root),
+        "registry_dir": str(registry),
+        "output_dir": str(output),
+        "claim_path": str(claim_path),
+    }
+
+
 def _decode_audio_bytes(data: bytes, name: str) -> tuple[np.ndarray, int]:
     """Decode bytes only after their manifest hash is verified; preserve source channel layout."""
     import soundfile as sf
