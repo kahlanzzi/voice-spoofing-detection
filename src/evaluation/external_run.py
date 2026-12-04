@@ -1183,6 +1183,21 @@ class FrozenArtifacts:
 
 
 @dataclass(frozen=True)
+class VerifiedRunInputs:
+    """Frozen identities, manifest metadata and D58 evidence verified before the claim."""
+
+    artifacts: FrozenArtifacts
+    manifest_files: tuple[ManifestFile, ...]
+    manifest_sha256: str
+    d58_report_sha256: str
+    scorers: Mapping[str, Callable[[np.ndarray], Real]]
+
+    @property
+    def model_set(self) -> tuple[str, ...]:
+        return ("bundle-v1", "bundle-v2", "baseline-v1")
+
+
+@dataclass(frozen=True)
 class PreparedRun:
     """Verified artifacts plus the already-persisted claim required before scoring."""
 
@@ -1979,27 +1994,19 @@ def load_external_manifest(
     return tuple(files), actual
 
 
-def prepare_guarded_run(
+def verify_run_inputs(
     config: Mapping[str, Any],
     *,
-    run_id: str,
     bundle_verifier: Callable[[Path], Any] | None = None,
     bundle_loader: Callable[[Path], Any] | None = None,
     baseline_loader: Callable[[Path], Any] | None = None,
     baseline_hash: Callable[[Path], str] | None = None,
     f5_verifier: Callable[[Path], Any] | None = None,
     f5_loader: Callable[[Path], Any] | None = None,
-) -> PreparedRun:
-    """Verify the manifest, F4 artifacts, and selected F5 model set before claiming.
-
-    This is the required gate before a caller may open manifest-listed audio or invoke a scorer.
-    Any failed check aborts before the claim; once claimed, any later failure consumes the run.
-    """
-    if not isinstance(run_id, str) or not re.fullmatch(r"[0-9a-f]{32}", run_id):
-        raise ValueError("run_id must be 32 lowercase hexadecimal characters")
+) -> VerifiedRunInputs:
+    """Verify the frozen manifest, models and D58 evidence without claiming or scoring."""
     required = {
         "dataset",
-        "registry_dir",
         "bundle_dir",
         "baseline_dir",
         "f4_record",
@@ -2067,6 +2074,35 @@ def prepare_guarded_run(
         current_environment=current_environment,
     )
     scorers = build_frozen_scorers(artifacts)
+    return VerifiedRunInputs(artifacts, manifest_files, manifest_sha, d58_report_sha256, scorers)
+
+
+def prepare_guarded_run(
+    config: Mapping[str, Any],
+    *,
+    run_id: str,
+    bundle_verifier: Callable[[Path], Any] | None = None,
+    bundle_loader: Callable[[Path], Any] | None = None,
+    baseline_loader: Callable[[Path], Any] | None = None,
+    baseline_hash: Callable[[Path], str] | None = None,
+    f5_verifier: Callable[[Path], Any] | None = None,
+    f5_loader: Callable[[Path], Any] | None = None,
+) -> PreparedRun:
+    """Verify the selected models and persist the one-time claim before scoring."""
+    if not isinstance(run_id, str) or not re.fullmatch(r"[0-9a-f]{32}", run_id):
+        raise ValueError("run_id must be 32 lowercase hexadecimal characters")
+    if "registry_dir" not in config:
+        raise ValueError("prepared-run config is missing ['registry_dir']")
+    verified = verify_run_inputs(
+        config,
+        bundle_verifier=bundle_verifier,
+        bundle_loader=bundle_loader,
+        baseline_loader=baseline_loader,
+        baseline_hash=baseline_hash,
+        f5_verifier=f5_verifier,
+        f5_loader=f5_loader,
+    )
+    artifacts = verified.artifacts
     claim_path, claim_sha = claim_dataset_once(
         config["registry_dir"],
         dataset=DATASET,
@@ -2074,26 +2110,21 @@ def prepare_guarded_run(
         model_artifacts={
             "baseline-v1": artifacts.baseline_artifact_sha256,
             "bundle-v1": artifacts.bundle_manifest_sha256,
-            "deepvoice-manifest": manifest_sha,
-            "d58-rehearsal-report": d58_report_sha256,
-            **({"bundle-v2": v2_manifest_sha256} if v2_manifest_sha256 else {}),
+            "bundle-v2": artifacts.v2_manifest_sha256,
+            "deepvoice-manifest": verified.manifest_sha256,
+            "d58-rehearsal-report": verified.d58_report_sha256,
         },
-    )
-    model_set = (
-        ("bundle-v1", "bundle-v2", "baseline-v1")
-        if v2_model is not None
-        else ("bundle-v1", "baseline-v1")
     )
     return PreparedRun(
         artifacts,
-        manifest_files,
-        manifest_sha,
+        verified.manifest_files,
+        verified.manifest_sha256,
         claim_path,
         claim_sha,
-        d58_report_sha256,
-        scorers,
+        verified.d58_report_sha256,
+        verified.scorers,
         run_id,
-        model_set,
+        verified.model_set,
     )
 
 

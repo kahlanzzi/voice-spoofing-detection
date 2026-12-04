@@ -494,7 +494,8 @@ def test_prepare_guarded_run_refuses_v1_only_for_selected_d48_model_set(
     assert calls == ["manifest", "f4"]
 
 
-def test_prepare_guarded_run_includes_verified_f5_in_one_claim(monkeypatch, tmp_path):
+@pytest.mark.parametrize("claim_run", [False, True])
+def test_verified_f5_inputs_create_a_claim_only_on_prepare(monkeypatch, tmp_path, claim_run):
     calls = []
     f5_sha = "e" * 64
     manifest_files = (
@@ -542,7 +543,8 @@ def test_prepare_guarded_run_includes_verified_f5_in_one_claim(monkeypatch, tmp_
         "_tunis_now",
         lambda: datetime(2026, 11, 15, tzinfo=ZoneInfo("Africa/Tunis")),
     )
-    prepared = external_run.prepare_guarded_run(
+    invoke = external_run.prepare_guarded_run if claim_run else external_run.verify_run_inputs
+    prepared = invoke(
         {
             "dataset": "DEEP-VOICE",
             "registry_dir": tmp_path,
@@ -556,7 +558,7 @@ def test_prepare_guarded_run_includes_verified_f5_in_one_claim(monkeypatch, tmp_
             "d58_rehearsal_report": tmp_path / "d58.json",
             "d58_rehearsal_report_sha256": "e" * 64,
         },
-        run_id="2" * 32,
+        **({"run_id": "2" * 32} if claim_run else {}),
         f5_verifier=lambda path: calls.append("verify-f5") or bundle,
         f5_loader=lambda path: calls.append("load-f5") or v2_model,
     )
@@ -567,8 +569,8 @@ def test_prepare_guarded_run_includes_verified_f5_in_one_claim(monkeypatch, tmp_
         "load-f5",
         "d58",
         "scorers",
-        "claim",
-    ]
+    ] + (["claim"] if claim_run else [])
+    assert (tmp_path / "claim.json").exists() is claim_run
     assert prepared.artifacts.v2_model is v2_model
     assert prepared.artifacts.v2_manifest_sha256 == f5_sha
     assert prepared.model_set == ("bundle-v1", "bundle-v2", "baseline-v1")
