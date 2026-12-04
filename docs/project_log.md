@@ -10274,6 +10274,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 268 — Stage 13 read-only operator preflight (2026-12-04)
+
+- **Owner:** Khalil Dridi. The operator command verifies the clean Git commit, the digest of
+  the exact config bytes, the frozen model set and manifest, and the D58 report against the
+  current runtime. It checks manifest-listed paths by metadata, confirms the registry has no
+  claim, and requires an unused output destination. It prints the evidence for team review.
+- **Checks:** runner, governance and v2 loader: `67 passed in 14.27s`. Stage 11, F5 evidence
+  and governance: `115 passed in 14.75s`. Synthetic tests cover no claim, no audio reads,
+  invalid input state, a D58 mismatch and occupied paths. No real dataset claim or score.
+- **Next:** run the validation-only rehearsal and preflight on the actual Colab T4 session,
+  record the reviewed invocation and all four approvals, then execute the existing guarded
+  runner once. The preflight does not replace the Drive durability check or approval.
+- **AI assistance:** Codex implemented and tested the verification command and updated the
+  checklist. A teammate reviews before merge.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10848,7 +10865,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-04 (through Entry 266)
+## Current status — updated 2026-12-04 (through Entry 268)
 
 **Stage 14 v1 (Entries 263, 265–266):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result are in PR #211 for independent review. CI exposed an F5 test that treated the historical four-line registry hash as the current whole-file hash; the test now verifies the frozen prefix and awaits full CI. No repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
@@ -11054,12 +11071,12 @@ ZIP64 only for `training_resources.npz`; all other deterministic NPZ writers ret
 format. Focused tests passed, PR #159 merged, and the real cache subsequently built and verified on
 T4; Entry 215 records the result and closes the blocker.
 
-**Khalil’s next project work.** Use the operator review checklist (Entry 264) to prepare the Stage 13 run
-record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
+**Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
+(Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
 
 **What is next:**
-1. Stage 13: complete D58 on the actual run-session T4 and obtain all-four approval for the
-   reviewed commit, invocation and configuration. The planned 5–6 Dec run depends on these gates.
+1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then
+   obtain all-four approval for the reviewed commit, invocation and configuration. The planned 5–6 Dec run depends on these gates.
 2. Track V hand-off: Iheb's F5 swap merged in PR #207 after D63 PR #202. v2 Stage 11 and F5 freeze are closed.
 3. D52 warm-up evidence (Entry 231) is reviewed (Entry 260) as descriptive val-B evidence; it is not
    approval of the external Stage 13 run.
