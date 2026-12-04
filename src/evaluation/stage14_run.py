@@ -174,6 +174,8 @@ def read_stage11_clean_scores(
     registry_path: str | Path,
     manifest_path: str | Path,
     run_report_path: str | Path,
+    expected_model_set: tuple[str, ...] = MODEL_IDS,
+    expected_roles: tuple[str, ...] = (ROLE_BASELINE, ROLE_BUNDLE),
 ) -> ClipScores:
     """Bind reused clean scores to F2 and exactly one completed Stage 11 registry run (D41)."""
     actual_manifest = sha256_file(Path(manifest_path))
@@ -189,10 +191,13 @@ def read_stage11_clean_scores(
         raise RobustnessError(
             f"clean score manifest SHA-256 {meta['manifest_sha256']} differs from F2 "
             f"{F2_MANIFEST_SHA256}")
-    if meta["model_role"] not in {ROLE_BASELINE, ROLE_BUNDLE}:
+    if meta["model_role"] not in expected_roles:
+        if expected_roles == (ROLE_BASELINE, ROLE_BUNDLE):
+            raise RobustnessError(
+                "Stage 14 v1 accepts only baseline or frozen CNN bundle clean scores, got "
+                f"{meta['model_role']!r}")
         raise RobustnessError(
-            "Stage 14 v1 accepts only baseline or frozen CNN bundle clean scores, got "
-            f"{meta['model_role']!r}")
+            f"Stage 14 clean score role is not in the approved model set: {meta['model_role']!r}")
     matches = [
         record for record in RunRegistry(registry_path).records()
         if record.status == COMPLETED
@@ -200,7 +205,7 @@ def read_stage11_clean_scores(
         and record.dataset == DATASET
         and record.split == SPLIT
         and record.evaluation_purpose == "stage11_test"
-        and record.model_set == MODEL_IDS
+        and record.model_set == expected_model_set
         and model_id in record.model_set
     ]
     if len(matches) != 1:
@@ -219,8 +224,10 @@ def read_stage11_clean_scores(
             f"Stage 11 run report identity differs from the completed registry record: "
             f"{actual_identity!r} != {expected_identity!r}")
     model_set = report.get("model_set")
-    if not isinstance(model_set, dict) or tuple(sorted(model_set)) != MODEL_IDS:
-        raise RobustnessError("Stage 11 run report does not contain the exact v1 model set")
+    if not isinstance(model_set, dict) or tuple(sorted(model_set)) != expected_model_set:
+        if expected_model_set == MODEL_IDS:
+            raise RobustnessError("Stage 11 run report does not contain the exact v1 model set")
+        raise RobustnessError("Stage 11 run report does not contain the exact approved model set")
     files = report.get("clip_scores", {}).get("files", {})
     expected_file = files.get(model_id)
     if not isinstance(expected_file, dict):

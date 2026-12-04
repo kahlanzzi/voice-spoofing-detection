@@ -10274,6 +10274,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 267 — Stage 14 v2 read-only preflight preparation (2026-12-04)
+
+- **Owner:** Malak Ben Salem. Prepared a read-only checker that binds the frozen F5 bundle seed to the exact completed v2 Stage 11 clean-score run and the unchanged Stage 14 grid. The v1 clean-score reader gained optional exact model-set and role parameters; its default v1 contract is unchanged. No claim, scoring, FoR test audio, or registry write is exposed by the new checker.
+- **Checks:** Python syntax compilation and `git diff --check` passed. With the existing Torch environment, `tests/evaluation/test_stage14_v2_check.py`, `test_robustness.py` and `test_stage14_run.py` passed: 34 passed in 19.81s. The synthetic tests cover exact v2 model-set binding, refusal of a partial report, read-only operation and refusal of a prior v2 claim. Dependency-complete CI remains pending.
+- **Next:** review the preflight and CI, then separately prepare and approve the v2 claim/score and H9 report before any official test access. No registry writers may overlap the Stage 13 run.
+- **AI assistance:** Codex drafted the read-only checker, regression test and preparation note. Human review is required before acceptance.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10373,7 +10382,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 follow-up (Entry 216): review the forced-binary H6 correction, exact approved-commit
   gate, official-only test extraction, val-A timing and documentation; record the check-mode numeric
   estimate (recorded, Entry 263) and explicit all-four H6 approval before any official test access.
-- [ ] Stage 14 v1 official evidence (Entries 265–266): an independent reviewer checks the copied report and registry hashes, nine-condition metrics, H6 interpretation and the draft stage brief before accepting results. The F5 historical-prefix test correction needs green CI and review. No official rerun is authorized.
+- [ ] Stage 14 v1 official evidence (Entries 265–266): PR #211 merged with green required CI and the F5 historical-prefix correction. Record the independent review of the copied report and registry hashes, nine-condition metrics, H6 interpretation and stage brief before closing the stage. No official rerun is authorized.
+- [ ] Stage 14 v2 preparation (Entry 267): review the read-only preflight and CI; then prepare the v2 claim/score, H9 comparison and exact-commit approval as separate gates. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -10848,9 +10858,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-04 (through Entry 266)
+## Current status — updated 2026-12-04 (through Entry 267)
 
-**Stage 14 v1 (Entries 263, 265–266):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result are in PR #211 for independent review. CI exposed an F5 test that treated the historical four-line registry hash as the current whole-file hash; the test now verifies the frozen prefix and awaits full CI. No repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
+**Stage 14 v1 (Entries 263, 265–266):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. The F5 test now verifies the historical four-line registry prefix. The project log still needs the independent result assessment recorded before formal closeout. No repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
+
+**Stage 14 v2 (Entry 267):** read-only F5 and v2 Stage 11 clean-score preflight is prepared for review; it has no claim or score command. The full v2 procedure, H9 reporting and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
