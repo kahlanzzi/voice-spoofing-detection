@@ -10283,6 +10283,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** runner, governance and v2 loader: `67 passed in 14.27s`. Stage 11, F5 evidence
   and governance: `115 passed in 14.75s`. Synthetic tests cover no claim, no audio reads,
   invalid input state, a D58 mismatch and occupied paths. No real dataset claim or score.
+  Khalil verified `f80eb21` on Linux with PostgreSQL 18.7 and OpenTelemetry API/SDK 1.45.3.
+  The API smoke check passed 14 tests. The full suite reported `2991 passed, 1 skipped,
+  6 warnings in 921.05s (0:15:21)` and exit code 0. The optional AASIST reference skipped.
+  The unconstrained run failed in FastAPI telemetry. The verification harness constrained that
+  dependency outside the repository.
 - **Next:** run the validation-only rehearsal and preflight on the actual Colab T4 session,
   record the reviewed invocation and all four approvals, then execute the existing guarded
   runner once. The preflight does not replace the Drive durability check or approval.
