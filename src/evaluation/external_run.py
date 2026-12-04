@@ -8,6 +8,7 @@ D58 evidence, and team review. No dataset audio is opened by importing or testin
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import io
@@ -1352,8 +1353,17 @@ def score_window_models(
 def load_external_config(path: str | Path) -> dict[str, Any]:
     """Load a strict template; all paths are supplied by the reviewed invocation."""
     try:
-        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
+        data = Path(path).read_bytes()
+    except OSError as exc:
+        raise ValueError(f"cannot read external-run config {path}: {exc}") from exc
+    return _parse_external_config(data, path)
+
+
+def _parse_external_config(data: bytes, path: str | Path) -> dict[str, Any]:
+    """Validate the exact configuration bytes, including for a digest-pinned invocation."""
+    try:
+        raw = yaml.safe_load(data.decode("utf-8"))
+    except (UnicodeDecodeError, yaml.YAMLError) as exc:
         raise ValueError(f"cannot read external-run config {path}: {exc}") from exc
     expected = {
         "schema_version",
@@ -2703,3 +2713,62 @@ def finalize_claim(
         return hashlib.sha256(verified).hexdigest()
     finally:
         Path(temporary).unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Run the read-only Stage 13 operator preflight."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("preflight", help="Verify inputs without a claim or audio reads.")
+    check.add_argument("--config", required=True, type=Path)
+    check.add_argument("--expect-config-sha256", required=True)
+    check.add_argument("--expect-commit", required=True)
+    check.add_argument("--audio-root", required=True, type=Path)
+    check.add_argument("--run-id", required=True)
+    args = parser.parse_args(argv)
+
+    if not re.fullmatch(r"[0-9a-f]{40}", args.expect_commit):
+        check.error("--expect-commit must be a full lowercase Git SHA")
+    if not _SHA256.fullmatch(args.expect_config_sha256):
+        check.error("--expect-config-sha256 must be a lowercase SHA-256")
+    if not re.fullmatch(r"[0-9a-f]{32}", args.run_id):
+        check.error("--run-id must be 32 lowercase hexadecimal characters")
+    repo = Path(__file__).resolve().parents[2]
+    if Path.cwd().resolve() != repo:
+        check.error("run from the repository root so relative config paths are unambiguous")
+    from src.bundle.f4 import git_state
+
+    head, status = git_state(repo)
+    if head != args.expect_commit or status:
+        check.error("expected commit and clean checkout are required")
+
+    config_path = args.config.resolve(strict=True)
+    config_bytes = config_path.read_bytes()
+    config_digest = hashlib.sha256(config_bytes).hexdigest()
+    if config_digest != args.expect_config_sha256:
+        check.error("configuration SHA-256 does not match the expected digest")
+    config = _parse_external_config(config_bytes, config_path)
+
+    from src.bundle.bundle import load_bundle
+    from src.bundle.model_loader import load_bundle_model
+
+    verified = verify_run_inputs(config, f5_verifier=load_bundle, f5_loader=load_bundle_model)
+    paths = verify_preflight_paths(config, args.audio_root, verified.manifest_files)
+    print(strict_json_dumps({
+        "code_commit": head,
+        "config_path": str(config_path),
+        "config_sha256": config_digest,
+        "run_id": args.run_id,
+        "model_set": verified.model_set,
+        "bundle_v1_manifest_sha256": verified.artifacts.bundle_manifest_sha256,
+        "bundle_v2_manifest_sha256": verified.artifacts.v2_manifest_sha256,
+        "baseline_sha256": verified.artifacts.baseline_artifact_sha256,
+        "manifest_sha256": verified.manifest_sha256,
+        "manifest_files": len(verified.manifest_files),
+        "d58_rehearsal_report_sha256": verified.d58_report_sha256,
+        "paths": paths,
+    }))
+
+
+if __name__ == "__main__":
+    main()

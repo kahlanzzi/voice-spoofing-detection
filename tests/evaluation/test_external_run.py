@@ -1463,3 +1463,96 @@ def test_preflight_checks_path_metadata_without_claim_or_audio_reads(tmp_path, m
         with pytest.raises(error, match=message):
             external_run.verify_preflight_paths(*args)
     assert sorted(tmp_path.rglob("*")) == before
+
+
+@pytest.mark.parametrize("problem", ["none", "commit", "dirty", "config", "d58"])
+def test_cli_preflight_binds_the_reviewed_inputs(tmp_path, monkeypatch, capsys, problem):
+    from src.bundle import f4
+
+    if problem in {"none", "d58"}:
+        require_torch()
+    repo = Path(external_run.__file__).resolve().parents[2]
+    monkeypatch.chdir(repo)
+    commit = "a" * 40
+    head = "b" * 40 if problem == "commit" else commit
+    dirty = "?? stray" if problem == "dirty" else ""
+    monkeypatch.setattr(f4, "git_state", lambda root: (head, dirty))
+    registry = tmp_path / "registry"
+    registry.mkdir()
+    output = tmp_path / "output"
+    audio = tmp_path / "audio"
+    audio.mkdir()
+    (audio / "synthetic.wav").write_bytes(b"must not be opened")
+    item = external_run.ManifestFile("synthetic.wav", "REAL", "a", None, 2.0)
+    template = (repo / "configs" / "external_run.yaml").read_text(encoding="utf-8")
+    replacements = {
+        "<durable-drive-registry-directory>": str(registry),
+        "<durable-drive-score-output-directory>": str(output),
+        "<verified-bundle-v1-directory>": str(tmp_path / "v1"),
+        "<frozen-baseline-v1-directory>": str(tmp_path / "baseline"),
+        "<verified-bundle-v2-directory>": str(tmp_path / "v2"),
+        "<current-t4-session-rehearsal-report>": str(tmp_path / "d58.json"),
+        "<sha256-of-current-session-report-bytes>": "a" * 64,
+    }
+    for placeholder, value in replacements.items():
+        template = template.replace(placeholder, value)
+    config_path = tmp_path / "external.yaml"
+    config_path.write_text(template, encoding="utf-8")
+    expected_digest = hashlib.sha256(config_path.read_bytes()).hexdigest()
+    calls = []
+
+    def verified(config, *, f5_verifier, f5_loader):
+        calls.append("verify")
+        assert config["registry_dir"] == registry
+        assert f5_verifier.__name__ == "load_bundle"
+        assert f5_loader.__name__ == "load_bundle_model"
+        if problem == "d58":
+            raise ValueError("D58 runtime mismatch")
+        return external_run.VerifiedRunInputs(
+            _fake_artifacts(v2_sha="b" * 64), (item,), "c" * 64, "d" * 64, {}
+        )
+
+    def unexpected_io(*args, **kwargs):
+        pytest.fail("the preflight must not claim, decode, or score")
+
+    read_bytes = Path.read_bytes
+
+    config_reads = []
+
+    def guarded_read(path):
+        assert not path.is_relative_to(audio)
+        if path == config_path:
+            config_reads.append(path)
+        return read_bytes(path)
+
+    monkeypatch.setattr(Path, "read_bytes", guarded_read)
+    monkeypatch.setattr(external_run, "verify_run_inputs", verified)
+    for function in ("claim_dataset_once", "_decode_audio_bytes", "score_guarded_dataset"):
+        monkeypatch.setattr(external_run, function, unexpected_io)
+    args = [
+        "preflight", "--config", str(config_path),
+        "--expect-config-sha256", "f" * 64 if problem == "config" else expected_digest,
+        "--expect-commit", commit, "--audio-root", str(audio), "--run-id", "1" * 32,
+    ]
+    if problem == "none":
+        external_run.main(args)
+        report = json.loads(capsys.readouterr().out)
+        assert report["config_sha256"] == expected_digest
+        assert report["code_commit"] == commit
+        assert report["run_id"] == "1" * 32
+        assert report["model_set"] == ["bundle-v1", "bundle-v2", "baseline-v1"]
+        assert report["d58_rehearsal_report_sha256"] == "d" * 64
+        assert report["paths"]["registry_dir"] == str(registry)
+        assert calls == ["verify"]
+    elif problem == "d58":
+        with pytest.raises(ValueError, match="D58 runtime mismatch"):
+            external_run.main(args)
+        assert calls == ["verify"]
+    else:
+        with pytest.raises(SystemExit) as error:
+            external_run.main(args)
+        assert error.value.code == 2
+        assert calls == []
+    assert len(config_reads) == (0 if problem in {"commit", "dirty"} else 1)
+    assert list(registry.iterdir()) == []
+    assert not output.exists()
