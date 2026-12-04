@@ -50,8 +50,10 @@ Combined checkpoint hash (D42 rule) `682c445a1d93e1c9933e91204e515e9b1be4fbdeaba
   values equal the files at `c022bc8`; `f5.expected_from_evidence` on the repository gives the
   record's values (26 checks, all `ok`); no local path and no CRLF in either file; both are canonical
   JSON (sorted keys, 2-space indent, trailing newline).
-- Pinned: `tests/bundle/test_f5_evidence.py` asserts the expected values from the real evidence and
-  the hashes and fields of the two committed files, so any later change to the evidence fails CI.
+- Pinned: `tests/bundle/test_f5_evidence.py` asserts the hashes and fields of the two committed files
+  and the unchanged evidence inputs. The run registry is append-only: the test hashes its exact
+  prefix through the completed v2 Stage 11 record against F5's frozen registry hash, while allowing
+  later stage records to follow it. A change to that historical prefix still fails CI.
 
 ## How to use F5 (Iheb: API swap F4 → F5, D48 (5); Khalil: Stage 13)
 

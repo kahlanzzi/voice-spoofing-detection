@@ -10265,6 +10265,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 266 — F5 historical registry prefix test after Stage 14 append (2026-12-04)
+
+- **Owner:** Malak Ben Salem. PR #211 appended the two Stage 14 run pairs to the canonical registry, preserving its four-line prefix. CI `checks` found that the F5 freeze test compared its historical whole-file registry hash against the new eight-line file; `web` and `e2e` passed. The F5 record and Stage 14 evidence were not changed.
+- **Correction:** The F5 test still compares all other evidence hashes exactly and now hashes the registry's exact byte prefix through the completed v2 Stage 11 record against F5's frozen digest. Later append-only records are allowed; a changed historical prefix fails. The F5 and Stage 11 v2 evidence notes identify the four-line hash as a freeze-time snapshot.
+- **Checks:** `tests/bundle/test_f5_evidence.py`: 6 passed in 0.81s locally. Full CI rerun is pending on PR #211.
+- **AI assistance:** Codex diagnosed the CI failure, changed the test and historical notes, and ran the focused tests. Team review is required before merge.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10364,7 +10373,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 follow-up (Entry 216): review the forced-binary H6 correction, exact approved-commit
   gate, official-only test extraction, val-A timing and documentation; record the check-mode numeric
   estimate (recorded, Entry 263) and explicit all-four H6 approval before any official test access.
-- [ ] Stage 14 v1 official evidence (Entry 265): an independent reviewer checks the copied report and registry hashes, nine-condition metrics, H6 interpretation and the draft stage brief before accepting results. No official rerun is authorized.
+- [ ] Stage 14 v1 official evidence (Entries 265–266): an independent reviewer checks the copied report and registry hashes, nine-condition metrics, H6 interpretation and the draft stage brief before accepting results. The F5 historical-prefix test correction needs green CI and review. No official rerun is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -10839,9 +10848,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-04 (through Entry 265)
+## Current status — updated 2026-12-04 (through Entry 266)
 
-**Stage 14 v1 (Entries 263, 265):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result are in a draft PR for independent review. No repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
+**Stage 14 v1 (Entries 263, 265–266):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result are in PR #211 for independent review. CI exposed an F5 test that treated the historical four-line registry hash as the current whole-file hash; the test now verifies the frozen prefix and awaits full CI. No repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
