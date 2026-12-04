@@ -10255,6 +10255,25 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 265 — Stage 14 v1 official FoR robustness run evidence (2026-12-04)
+
+- **Owner:** Malak Ben Salem. The approved notebook 11 ran both once-only official model lifecycles at `579a79eb737021b1c89ca2c7156c541ecdb786ea`. Section 9 reported two completed runs and a registry with 8 lines. This entry records the observed output for team review; it does not approve the results or permit a rerun.
+- **Evidence:** `docs/audit_evidence/stage14_v1/` copies the small Drive claim, environment, scoring marker, metrics and run reports for `baseline-v1` (`9a83250e224b498c9548a4e970e1457f`) and F4 `cnn-v1-seed0` (`ef6badc0b1434185bc459f3031383ef2`). The canonical `docs/audit_evidence/run_registry.jsonl` was extended from 4 to 8 lines without changing its prior prefix. Its SHA-256 is `e62dbaa3d70f5b0991e39c9cd89ff3541f628e5741750293aa889e6602679077`; metrics SHA-256 values are `612c4bf393f5041447a5b5b3dd40acea44a4ff73da2bc9084768775d6ddac752` and `ef8688a5cec281fc247fd4ea4447b0ace69dcda7a6b622064d37e3eaf74564f4`, respectively. These match the notebook's final Drive read-back. Per-clip score files remain on Drive.
+- **Observed H6:** the CNN's forced-binary REAL false-synthetic rate at the frozen F4 threshold was `0.0022727272727272726` clean and `0.0015151515151515152` under `low_pass_3400hz`; the generated report says `h6_supported: false`. The difference and interval are recorded in `docs/results/stage14_v1.md`. No setting was changed in response.
+- **Checks:** copied registry SHA-256 and line count match section 9; both copied metrics hashes match section 9; the report model IDs, run IDs and code commits match the two completed registry records; `SHA256SUMS.txt` covers the copied files. Independent team review and CI remain the acceptance gate.
+- **AI assistance:** Codex copied only permitted small records from Malak's Drive, checked hashes and consistency, and drafted the evidence summary and PR. Malak and another team member review the output; an AI agent does not approve or merge it.
+
+---
+
+### Entry 266 — F5 historical registry prefix test after Stage 14 append (2026-12-04)
+
+- **Owner:** Malak Ben Salem. PR #211 appended the two Stage 14 run pairs to the canonical registry, preserving its four-line prefix. CI `checks` found that the F5 freeze test compared its historical whole-file registry hash against the new eight-line file; `web` and `e2e` passed. The F5 record and Stage 14 evidence were not changed.
+- **Correction:** The F5 test still compares all other evidence hashes exactly and now hashes the registry's exact byte prefix through the completed v2 Stage 11 record against F5's frozen digest. Later append-only records are allowed; a changed historical prefix fails. The F5 and Stage 11 v2 evidence notes identify the four-line hash as a freeze-time snapshot.
+- **Checks:** `tests/bundle/test_f5_evidence.py`: 6 passed in 0.81s locally. Full CI rerun is pending on PR #211.
+- **AI assistance:** Codex diagnosed the CI failure, changed the test and historical notes, and ran the focused tests. Team review is required before merge.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10328,7 +10347,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   and obtain reviewer sign-off on HANDOFF-v3 before implementation acceptance.
 - [ ] D68 threat-model and design notes (Iheb; D69: designed, not shipped).
 - [x] D69 approval commit before merge (approved 26 Nov, PR #170); reviewer merges.
-- [ ] Malak: Stage 14 compute estimate (D69, Entry 222).
+- [x] Malak: Stage 14 compute estimate (D69, Entry 222; recorded in Entry 263).
 
 **VoiceCheck Enterprise proposal (Entry 218)**
 - [x] Iheb reviews the proposed prototype against the Stage 17 backend/API work and D55 build plan. (done, #166)
@@ -10351,9 +10370,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] V1c: materialize S with `write_selection_set` on Colab T4 runtime 2026.10 and verify both forms with `load_selection_set`, including the Stage 8 val-A known answer (D50 (4), D58; Entries 172, 180, 185, 215). Built and verified by notebook 08; small evidence recorded in Entry 215.
 - [x] V1c: build and verify the deterministic training-half MUSAN/RIR resource cache outside the repo; refuse selection-half or all-zero resources (D50 (5); Entries 180, 185, 211, 215). The reviewed ZIP64 fix was exercised on the real cache; 465 noise and 30,162 RIR entries, with zero all-zero resources, are recorded in Entry 215.
 - [x] V1c: make `FFmpegCodecBackend` verify its pin once per backend instance without changing encode/decode output bytes (codec 0.42 s/item dominates augmentation; Entries 172–173, 185).
-- [ ] Stage 14 v1 follow-up (Entry 216): review the forced-binary H6 correction, exact approved-commit
+- [x] Stage 14 v1 follow-up (Entry 216): review the forced-binary H6 correction, exact approved-commit
   gate, official-only test extraction, val-A timing and documentation; record the check-mode numeric
   estimate (recorded, Entry 263) and explicit all-four H6 approval before any official test access.
+- [ ] Stage 14 v1 official evidence (Entries 265–266): an independent reviewer checks the copied report and registry hashes, nine-condition metrics, H6 interpretation and the draft stage brief before accepting results. The F5 historical-prefix test correction needs green CI and review. No official rerun is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -10828,10 +10848,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-03 (through Entry 264)
+## Current status — updated 2026-12-04 (through Entry 266)
 
-**Stage 14 v1 (Entry 263):** check mode passed at `579a79e`; two-lifecycle estimate 595.5 s. Official run
-proposed Mon 7 09:00–12:00 once the all-four approval record is merged.
+**Stage 14 v1 (Entries 263, 265–266):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result are in PR #211 for independent review. CI exposed an F5 test that treated the historical four-line registry hash as the current whole-file hash; the test now verifies the frozen prefix and awaits full CI. No repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
@@ -11013,12 +11032,7 @@ build passed under notebook 08; Entry 215 commits only their small JSON evidence
 No corpus audio, generated NPZ, dataset or cache is committed. V1c is closed; the Entry 215 evidence
 PR was reviewed and merged as PR #163.
 
-**Stage 14 v1 follow-up (Entries 216, 262):** the check-mode preflight argument fix is awaiting CI and review. H6 uses the
-forced-binary REAL false-synthetic rate at the frozen F4 threshold, with three-way rates descriptive;
-official claims require one exact-commit, all-four approval record. Check mode extracts val-A only
-and measures one condition for the attended-session estimate; official test extraction remains
-blocked pending review, the numeric timing and explicit all-four approval. The once-only marker and
-no-rerun behavior remain unchanged under D46 (8).
+**Stage 14 v1 follow-up (Entries 216, 262, 263, 265):** the approved-commit and all-four H6 gates preceded the completed official run. H6 uses the forced-binary REAL false-synthetic rate at the frozen F4 threshold; the generated report records `h6_supported: false`. Three-way rates are descriptive. The once-only marker and no-rerun behavior remain unchanged under D46 (8). Independent evidence review is open.
 
 **D64 preparation (Entry 201):** the exact requirements-version guard and fail-closed old-vs-new
 recipe comparison are implemented and focused tests pass. No regeneration has been run. Donia must

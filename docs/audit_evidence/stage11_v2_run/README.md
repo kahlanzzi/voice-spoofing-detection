@@ -21,7 +21,7 @@ Byte-identical copies of the files the notebook wrote to Drive under
 
 | File | Drive path | Bytes | SHA-256 | Content |
 |---|---|---|---|---|
-| [`../run_registry.jsonl`](../run_registry.jsonl) | `stage11/run_registry.jsonl` | 1,649 | `7fde1fae8436aa65afac3b841c3840070c83cddaac93d8ce3c6364c6e8d7f27b` | the live run registry (D31, D41, D46 (6)): 4 lines, the v1 pair then the v2 `started` and `completed` |
+| [`../run_registry.jsonl`](../run_registry.jsonl) | `stage11/run_registry.jsonl` | 1,649 at this freeze | `7fde1fae8436aa65afac3b841c3840070c83cddaac93d8ce3c6364c6e8d7f27b` at this freeze | historical 4-line prefix of the append-only live registry (D31, D41, D46 (6)): the v1 pair then the v2 `started` and `completed`; later records may follow |
 | `stage11_v2_export_manifest.json` | `stage11_v2/run/` | 5,518 | `4e241355e81954ed1faf5dae119419791685ea19906e970b1ef382b68dc54473` | SHA-256 and size of the 17 exported files, registry SHA-256 and line count, caches, F3, environment, pytest counts, registry pre-check, `rehearsal_passed` |
 | `metrics_report.json` | `stage11_v2/run/` | 30,372 | `e5dacb00779edf0acf37500805d5e250be4c1a8a062bbc6a5efef6b5b9891750` | `stage11_v2_report` output: 83 integrity checks, D57 metrics, CIs, seed rows; no hypothesis |
 | `claim.json` | `stage11_v2/run/runner/` | 7,980 | `e0cbeb7f44a3fd33e817c5848b11d807068d6b97858dcffba329ace4f61aba49` | the claim: run identity, model set, pre-claim checks (incl. `registry.v1_pair_only`), `registry_sha256` after the claim |

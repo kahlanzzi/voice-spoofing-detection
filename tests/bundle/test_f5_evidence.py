@@ -3,7 +3,7 @@
 Without the v2 evidence (search, risk-v2, v2 Stage 11), F5 must be refused by expected_from_evidence;
 that is checked on a fake repository under tmp_path, so the test runs whatever is committed. The F5
 freeze (D66, Entry 249) pins the real values and the committed F5 files, as test_f4_evidence.py does
-for F4: if a committed evidence file changed, F5 would no longer match its freeze.
+for F4. The append-only run registry may gain later records, but its frozen prefix must not change.
 """
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ def test_expected_from_real_evidence():
 
 def test_committed_f5_files_match_the_freeze_and_the_evidence():
     # The two committed files are the build output byte for byte (D66), and the record's expected
-    # values are still the ones the committed evidence gives.
+    # values are still the ones the committed evidence gives at the F5 freeze.
     manifest_bytes = (F5_DIR / "bundle_manifest.json").read_bytes()
     record_bytes = (F5_DIR / "f5_record.json").read_bytes()
     assert hashlib.sha256(manifest_bytes).hexdigest() == F5_MANIFEST_SHA256
@@ -109,7 +109,22 @@ def test_committed_f5_files_match_the_freeze_and_the_evidence():
     assert len(record["checks"]) == 54 and all(c["ok"] for c in record["checks"])
     e = f5.expected_from_evidence(ROOT)
     for key in ("architecture", "bundle_seed", "f2_ledger_sha256", "protocol_version", "provenance",
-                "selection", "stage11_v2", "evidence_sha256"):
+                "selection", "stage11_v2"):
         assert record[key] == e[key], key
+    registry_path = f5.RUN_REGISTRY
+    assert record["evidence_sha256"].keys() == e["evidence_sha256"].keys()
+    for path, digest in record["evidence_sha256"].items():
+        if path != registry_path:
+            assert digest == e["evidence_sha256"][path], path
+    # F5 froze the registry after the completed v2 Stage 11 record. Later stages append
+    # records, so hash the exact bytes through that completed line, including its newline.
+    lines = (ROOT / registry_path).read_bytes().splitlines(keepends=True)
+    frozen_run = record["stage11_v2"]["run_id"]
+    completions = [i for i, line in enumerate(lines)
+                   if (row := json.loads(line))["run_id"] == frozen_run
+                   and row["status"] == "completed"]
+    assert len(completions) == 1
+    prefix = b"".join(lines[:completions[0] + 1])
+    assert hashlib.sha256(prefix).hexdigest() == record["evidence_sha256"][registry_path]
     for name in ("checkpoint", "policy", "profile"):
         assert {k: record["components"][name][k] for k in e[name]} == e[name], name
