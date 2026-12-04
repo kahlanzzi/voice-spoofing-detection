@@ -1,0 +1,164 @@
+{
+  "clean_scores": {
+    "csv_sha256": "2bc638e46100c577bb79166cd3fc99d1bc3220b166be67aaf3b1134d9d97d81c",
+    "run_id": "d5306a55a77d4e9c85d237d959e3dbae"
+  },
+  "code_commit": "579a79eb737021b1c89ca2c7156c541ecdb786ea",
+  "conditions": [
+    "white_gaussian_noise_30db",
+    "white_gaussian_noise_20db",
+    "white_gaussian_noise_10db",
+    "mp3_128kbps",
+    "mp3_64kbps",
+    "mp3_32kbps",
+    "low_pass_6000hz",
+    "low_pass_4000hz",
+    "low_pass_3400hz"
+  ],
+  "counts": {
+    "label": {
+      "FAKE": 1338,
+      "REAL": 1320
+    },
+    "subgroup": {
+      "FAKE_mp3": 1139,
+      "FAKE_other": 199,
+      "REAL": 1320
+    }
+  },
+  "dataset": "for",
+  "environment_files": {
+    "environment.json": "54d2a6dbd0d0650c89e9bc1fed3e2e4c4402f4f5203ae0be4c4ffadc4e6c2b29",
+    "pip_freeze.txt": "166ce380415dfc5fbb2fead8d156a74b12bf5330a8dd021cdc7378bf4726cf95"
+  },
+  "evaluation_purpose": "stage14_robustness",
+  "model_artifact_sha256": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+  "model_id": "cnn-v1-seed0",
+  "model_kind": "cnn_bundle",
+  "model_role": "cnn_bundle_seed",
+  "official_approval": {
+    "approvals": {
+      "Donia": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/209#issuecomment-7392230422",
+      "Iheb": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/209#issuecomment-7393138179",
+      "Khalil": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/209#issuecomment-7392347531",
+      "Malak": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/209#issuecomment-7392300819"
+    },
+    "approved_commit": "579a79eb737021b1c89ca2c7156c541ecdb786ea",
+    "h6_definition": "forced_binary_false_synthetic_rate_at_frozen_threshold",
+    "schema_version": 1,
+    "scope": "stage14_v1_official"
+  },
+  "official_approval_sha256": "2a5dbb5e28f46c68d3930f3ac5d1ce0f6fdc3263742542361011fca111f71655",
+  "pre_claim_checks": {
+    "clean.model_artifact_sha256": {
+      "actual": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+      "expected": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+      "passed": true
+    },
+    "clean.model_role": {
+      "actual": "cnn_bundle_seed",
+      "expected": "cnn_bundle_seed",
+      "passed": true
+    },
+    "code_commit": {
+      "actual": "579a79eb737021b1c89ca2c7156c541ecdb786ea",
+      "expected": "recorded",
+      "passed": true
+    },
+    "environment.python": {
+      "actual": "3.13",
+      "expected": "3.13",
+      "passed": true
+    },
+    "environment.torch": {
+      "actual": "2.11.0",
+      "expected": "2.11.0",
+      "passed": true
+    },
+    "f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "f2_manifest_sha256_approved": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "f4.bundle_seed": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "f4.checkpoint_sha256": {
+      "actual": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+      "expected": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+      "passed": true
+    },
+    "f4.evidence_checkpoint_sha256": {
+      "actual": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+      "expected": "c33eb82086d3bc40f3dedf1356addc6e5c1924ca2e517b0d4527b447e1958932",
+      "passed": true
+    },
+    "f4.manifest_sha256": {
+      "actual": "edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc",
+      "expected": "edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc",
+      "passed": true
+    },
+    "f4.policy_sha256": {
+      "actual": "a74f1f512b2e7c527df5f34e56acaf5fbe2ceb58071e3d46a441cc2f3f4966c1",
+      "expected": "a74f1f512b2e7c527df5f34e56acaf5fbe2ceb58071e3d46a441cc2f3f4966c1",
+      "passed": true
+    },
+    "f4.profile_sha256": {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "passed": true
+    },
+    "f4.record_sha256": {
+      "actual": "b8f0f5399271083958f828377232e2b36d4a2f70427c50e3c2d2e166dc5355b2",
+      "expected": "b8f0f5399271083958f828377232e2b36d4a2f70427c50e3c2d2e166dc5355b2",
+      "passed": true
+    },
+    "ffmpeg_pin": {
+      "actual": "6.1.1-3ubuntu5",
+      "expected": "recorded",
+      "passed": true
+    },
+    "official_runtime": {
+      "actual": {
+        "colab_runtime_version": "2026.10",
+        "ffmpeg_version_line": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "gpu": "Tesla T4",
+        "implementation": "CPython",
+        "librosa": "0.11.0",
+        "numpy": "2.1.3",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130"
+      },
+      "expected": "recorded",
+      "passed": true
+    },
+    "profile_config_sha256": {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "passed": true
+    },
+    "profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "sample_rate": {
+      "actual": 16000,
+      "expected": 16000,
+      "passed": true
+    }
+  },
+  "registry_sha256": "c8849f4c84c87b2cc0a2c02767452d0a6eb72cfdde555f7c92d8f85728a9851c",
+  "results_ref": "docs/results/stage14_v1.md",
+  "run_id": "ef6badc0b1434185bc459f3031383ef2",
+  "schema_version": 1,
+  "split": "test"
+}

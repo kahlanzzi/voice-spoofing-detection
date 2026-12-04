@@ -1,0 +1,161 @@
+{
+  "conditions": {
+    "low_pass_3400hz": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "low_pass_3400hz",
+      "degraded_eer": 0.42152466367713004,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.42002989536621826,
+        "high": 0.4380389541151313,
+        "low": 0.4002972502318184,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "primary_supported": true,
+      "schema_version": 1
+    },
+    "low_pass_4000hz": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "low_pass_4000hz",
+      "degraded_eer": 0.3961136023916293,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.3946188340807175,
+        "high": 0.41238208391843695,
+        "low": 0.3749030850903305,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "low_pass_6000hz": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "low_pass_6000hz",
+      "degraded_eer": 0.4022727272727273,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.4007779589618155,
+        "high": 0.4208874758651904,
+        "low": 0.382945355863135,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "mp3_128kbps": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "mp3_128kbps",
+      "degraded_eer": 0.001494768310911776,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.0,
+        "high": 0.002225797304708673,
+        "low": 0.0,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "mp3_32kbps": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "mp3_32kbps",
+      "degraded_eer": 0.1,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.09850523168908823,
+        "high": 0.11038158226504236,
+        "low": 0.08605598872432184,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "mp3_64kbps": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "mp3_64kbps",
+      "degraded_eer": 0.002989536621823663,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.001494768310911887,
+        "high": 0.0037622980635862277,
+        "low": 0.0,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "white_gaussian_noise_10db": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "white_gaussian_noise_10db",
+      "degraded_eer": 0.43348281016442447,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.4319880418535127,
+        "high": 0.451356736622012,
+        "low": 0.4145733417084677,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "white_gaussian_noise_20db": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "white_gaussian_noise_20db",
+      "degraded_eer": 0.3621212121212121,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.36062644381030035,
+        "high": 0.37904544344772556,
+        "low": 0.3429028238980138,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    },
+    "white_gaussian_noise_30db": {
+      "clean_eer": 0.001494768310911776,
+      "condition_id": "white_gaussian_noise_30db",
+      "degraded_eer": 0.22122571001494773,
+      "eer_increase": {
+        "confidence": 0.95,
+        "estimate": 0.21973094170403595,
+        "high": 0.23538122685511423,
+        "low": 0.20266823488736246,
+        "n_invalid": 0,
+        "n_resamples": 2000
+      },
+      "model_id": "baseline-v1",
+      "model_role": "baseline",
+      "n_rows": 2658,
+      "schema_version": 1
+    }
+  },
+  "model_id": "baseline-v1",
+  "run_id": "9a83250e224b498c9548a4e970e1457f",
+  "schema_version": 1
+}
