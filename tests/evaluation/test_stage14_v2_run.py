@@ -1,5 +1,6 @@
 """Stage 14 v2 lifecycle guards, using synthetic files and scores only."""
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -71,7 +72,8 @@ def test_two_cpu_score_passes_must_match(monkeypatch):
     values = iter((np.array([0.2], dtype=np.float64), np.array([0.3], dtype=np.float64)))
     monkeypatch.setattr(run, "score_clips", lambda *_args: next(values))
     with pytest.raises(RobustnessError, match="differ between two CPU passes"):
-        run._score_twice(object(), np.zeros((1, 1)), 1, 1)
+        run._score_twice(SimpleNamespace(model=object(), mean=0, std=1),
+                         np.zeros((1, 1)), 1, 1)
 
 
 def test_score_rejects_mismatched_claim_before_test_audio(tmp_path, monkeypatch):

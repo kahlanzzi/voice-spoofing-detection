@@ -203,9 +203,9 @@ def _paired_rows(clean: ClipScores, degraded: ClipScores) -> None:
         raise RobustnessError("clean scores are not from stage11_test")
     if degraded.metadata["evaluation_purpose"] != "stage14_robustness":
         raise RobustnessError("degraded scores are not from stage14_robustness")
-    if clean.metadata["model_role"] not in {"baseline", "cnn_bundle_seed"}:
+    if clean.metadata["model_role"] not in {"baseline", "cnn_bundle_seed", "v2_bundle_seed"}:
         raise RobustnessError(
-            f"Stage 14 v1 does not compare model role {clean.metadata['model_role']!r}")
+            f"Stage 14 does not compare model role {clean.metadata['model_role']!r}")
 
 
 def _ci_record(value) -> dict[str, Any]:
