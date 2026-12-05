@@ -17,6 +17,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief and config template now reflect the merged D48 guard and required F5 inputs; actual-run gates remain open (Entry 259).
 
 ### Added
+- Donia's in-person Stage 14 v1 results review is recorded; the D32 teach-back remains the closure gate (Entry 269).
 - Stage 14 v2 read-only preflight binds F5 and the completed v2 Stage 11 bundle-seed clean scores before any v2 claim or test-audio access (Entry 267).
 - Stage 13 read-only operator preflight checks the pinned checkout and config, frozen inputs, D58 evidence and proposed paths without creating a claim (Entry 268).
 - Stage 14 v1 official FoR robustness evidence, draft results and stage brief for team review (Entry 265); both model sets completed once, with small reports and the append-only registry update. Per-clip scores remain on Drive.
