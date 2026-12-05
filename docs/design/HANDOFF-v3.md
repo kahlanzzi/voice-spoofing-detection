@@ -40,7 +40,9 @@ Fri 18 Dec. The screen PRs update the shipped [`HANDOFF.md`](HANDOFF.md) as each
 The production app uses its existing same-origin API client and server session. Do not introduce a
 browser-only role matrix, new stats endpoint, member endpoint, local result store or mock analyzer as
 part of this design. The `note=missing|present` query is the one additive API change required for
-the full review queue (D67); it is not yet in the current [`HistoryQuery`](../../web/src/api/types.ts).
+the full review queue (D67). The API and [`HistoryQuery`](../../web/src/api/types.ts) now support it;
+the History and Flagged reviews screen builds still need to send the selected value. Counts follow
+the note filter as well as dates/search, while ignoring only the verdict filter (§4.4).
 
 ## 2. Shared shell and visual system (B1)
 
@@ -161,8 +163,8 @@ the full review queue (D67); it is not yet in the current [`HistoryQuery`](../..
   show empty, loading, stale and unavailable states without invented numbers. Do not infer version
   change markers unless an approved endpoint provides them.
 - **Flagged reviews (Malak):** query synthetic and uncertain analyses only. Pending uses
-  `note=missing`, Reviewed uses `note=present`, both with the existing paging and filters once
-  Khalil's additive filter lands. Detail opens by request ID; the existing `PUT
+  `note=missing`, Reviewed uses `note=present`, both with the existing paging and filters.
+  Detail opens by request ID; the existing `PUT
   /api/analyses/{request_id}/note` adds, replaces or removes the single note, with unsaved-change
   confirmation and error/retry states. The `awaiting_note` field of `GET /api/stats` gives an Overview summary;
   it is not a replacement for the paged full queue. No new review endpoint or note history.
