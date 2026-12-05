@@ -2,6 +2,7 @@
 
 Date: 2026-12-05. Prepared for Khalil Dridi, the Live Check consumer; API owner: Iheb Zemzemi.
 Base: `84754dc66fd1a98af5cf36f38bd969a12ec24261` (PR #216).
+Updated onto `009d3b9` after PR #217, preserving its deterministic Stage 13 config validation.
 AI assistance: Codex read the contract and decision records and drafted this review.
 Status: recommendations for human review, not team approval or proof of implementation.
 
@@ -60,3 +61,24 @@ wording and C. Record their responses on the PR before marking these questions c
 Khalil can then implement Live Check against the agreed envelope. A consumer review
 does not certify an unbuilt WebSocket endpoint, the production proxy, P4, or Stage 13.
 The exact-session D58, read-only preflight and all-four Stage 13 run approval remain open.
+
+## Verification record
+
+[verified] Khalil ran the external Linux/PostgreSQL harness against pre-rebase commit
+`c155a0457b246ef66e85bddbaf803bcb3bb55b14`: API smoke `14 passed in 1.01s`;
+full suite `2993 passed, 1 skipped, 6 warnings in 957.62s (0:15:57)`; exit code 0;
+PostgreSQL 18.7. The one skip is AASIST reference parity because `AASIST_REF_DIR` is unset.
+The six warnings concern multiprocessing fork in the training tests.
+The harness used the external telemetry constraints from the earlier operator-preflight retry;
+these are verification-environment constraints, not repository dependency changes.
+
+The local result directory is `live-contract-check-566f4f44f4` under the external
+`live-contract-check-20261205` harness. Codex read its transcript and JUnit XML:
+2,994 collected, zero failures/errors, one skip. SHA-256 of `pytest.xml`:
+`476f3b00f72e6f77ba4a2b30b0b90572072f65c78cc887a226a8776591837dde`.
+
+[verified] After rebasing onto PR #217 and resolving only the log-entry collision,
+`tests/evaluation/test_external_run.py` plus `tests/governance` passed locally:
+`243 passed in 33.44s` (`REQUIRE_TORCH_TESTS=1`). The upstream runner fix is unchanged.
+`git diff --check` is clean. The full Linux result above belongs to its exact tested
+commit; it is not a full-suite claim for the rebased branch. PR CI must check the final head.

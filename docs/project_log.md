@@ -10356,6 +10356,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 ### Entry 272 — L1 consumer contract review draft (2026-12-05)
 
 - **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-review`, base `84754dc` (PR #216).
+  Rebased onto `009d3b9` (PR #217), preserving Donia's config validation fix and Entry 271.
   Entry number provisional until merge; Entry 271 belongs to the merged Stage 13 validation fix.
 - **Scope [doc]:** `docs/live_contract_review.md` answers API design §10 A–C with recommendations:
   bounded worker wait without silent drops, null final result below three kept windows, and null
@@ -10366,12 +10367,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Evidence boundary:** Entry 260 remains descriptive CPU val-B evidence, not live/T4 or external
   performance evidence. Stage 13 still requires actual-session D58, preflight and all-four approval.
 - **Checks [verified]:** `tests/governance/test_deepvoice_access.py`: `4 passed in 0.86s`;
-  `git diff --check` passed. Full Linux/PostgreSQL verification pending: Docker engine pipe access
-  is denied to this agent even after Docker starts. No full-suite pass is claimed for this branch.
+  `git diff --check` passed. Khalil's full Linux run at `c155a04` passed:
+  `2993 passed, 1 skipped, 6 warnings in 957.62s (0:15:57)`, exit 0, PostgreSQL 18.7;
+  API smoke `14 passed in 1.01s`. Skip: external AASIST reference unset.
+  Post-rebase external-run/governance checks: `243 passed in 33.44s` with required Torch tests.
+  Exact tested commit, XML digest and environment caveats: `docs/live_contract_review.md`.
+  Full Linux was not repeated after the rebase; final-head CI remains required.
 - **AI assistance:** Codex compared the approved decisions, API design, W5 plan and D52 review,
   drafted the consumer review and implementation checklist, and ran the governance check.
 - **Gate:** draft recorded; **WAITING FOR HUMAN REVIEW** by Khalil, Iheb and the decision owners,
-  plus full verification before pushing. This does not close L1 acceptance or authorize a data run.
+  plus green final-head CI before merge. This does not close L1 acceptance or authorize a data run.
 
 ---
 
