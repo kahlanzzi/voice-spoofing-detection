@@ -37,6 +37,24 @@ This is an open contract question, not a request to alter the real-model schema.
 
 ## Handoff and acceptance boundary
 
+### Checks required when L1/L2 are implemented
+
+These are review criteria, not executed tests or new product requirements.
+
+| Area | Cases to demonstrate |
+|---|---|
+| Session and Origin | Foreign/missing Origin and missing/expired session refused before upgrade; expiration during capture ends the session. UI distinguishes a failed session check from an unavailable service. |
+| Capture and order | Mono native-rate PCM; one Start; binary only after Ready; even byte count and message cap enforced; complete windows emitted once in index order; partial tail dropped at Stop. |
+| Warm-up | Zero, one and two kept windows leave the running and final result null; the third enables the running result. Interspersed no-speech windows remain visible, with null p, and never advance the kept count. |
+| Decision boundary | Server applies the frozen band to the unrounded mean of kept calibrated p, without a second calibration. Test lower and upper edges, rounded-confidence disagreement, and F5 identity/provenance. UI never reconstructs labels. |
+| Trend | Null through four kept windows, exact last-five mean at the fifth and later; no-speech updates do not change the last-five membership; no trend label. |
+| Congestion and Stop | Timeout/backlog errors contain no verdict or probability; no silent window loss. Normal Stop drains complete windows before one Final and close 1000. Disconnect discards pending work and records its end reason. |
+| Privacy and deployment | Only allowed session metadata persists. No audio or per-window values in disk/log/database writes. Verify nginx upgrade headers, same-origin WSS under CSP, microphone permission/cancellation and localhost/HTTPS capture. |
+
+Use synthetic PCM and controlled scorer fixtures for edge cases. The descriptive D52
+report did not exercise the no-speech path, so it cannot substitute for these checks.
+Measure concurrency and latency in P4 part 2; do not treat a mock UI as performance evidence.
+
 Iheb reviews A and the mock-event question; the D52 decision owners confirm B's
 wording and C. Record their responses on the PR before marking these questions closed.
 Khalil can then implement Live Check against the agreed envelope. A consumer review
