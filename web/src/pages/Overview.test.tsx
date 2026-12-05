@@ -559,3 +559,78 @@ describe('step 4: Analysis activity (14-day chart)', () => {
     expect(screen.queryByRole('region', { name: 'Analysis activity' })).toBeNull()
   })
 })
+
+describe('step 5: Cannot decide rate, verdict distribution, time-zone note', () => {
+  const withShares = (current: number | null, previous: number | null) => {
+    answerA = () => json(200, { ...statsBody(DATES_A), uncertain_share: current })
+    answerB = () => json(200, { ...statsBody(DATES_B), uncertain_share: previous })
+  }
+
+  it('the bottom row after the grid: rate first, then distribution, as the preview', async () => {
+    renderAt('/overview')
+    await screen.findByRole('region', { name: '“Cannot decide” rate' })
+    const row = document.querySelector('.row-bottom')!
+    expect([...row.children].map((child) => child.getAttribute('aria-labelledby'))).toEqual(['rate-h', 'dist-h'])
+    const order = [...document.querySelectorAll('.stats, .dash-grid, .row-bottom')].map((element) => element.className)
+    expect(order).toEqual(['stats', 'dash-grid', 'row-bottom'])
+  })
+
+  it('rate: both service shares as text, the reference named with its policy version', async () => {
+    withShares(0.0125, 0.122)
+    renderAt('/overview')
+    const card = await screen.findByRole('region', { name: '“Cannot decide” rate' })
+    expect(within(card).getByText('Deferral rate on validation data: 9.9% (risk-v1)')).toBeTruthy()
+    const rows = [...card.querySelectorAll('.rate-row')].map((row) => row.textContent)
+    expect(rows).toEqual(['Previous 7 days12.2% · 0 of 14 analyses', 'Last 7 days1.3% · 0 of 14 analyses'])
+    expect(card.querySelector('.ring-text')!.textContent).toBe('1.3%cannot decide')
+    expect(card.querySelector('.rate-note')!.textContent).toContain('It is not a live accuracy measurement or a performance target.')
+  })
+
+  it('rate: no "10 %" target anywhere on the page', async () => {
+    renderAt('/overview')
+    await screen.findByRole('region', { name: '“Cannot decide” rate' })
+    expect(document.body.textContent).not.toMatch(/target 10|10 ?% target|validation target/i)
+  })
+
+  it('rate: Show data table lists both periods and the reference', async () => {
+    withShares(0.0125, 0.122)
+    renderAt('/overview')
+    const card = await screen.findByRole('region', { name: '“Cannot decide” rate' })
+    const toggle = within(card).getByRole('button', { name: 'Show data table' })
+    await userEvent.click(toggle)
+    const rows = within(within(card).getByRole('table')).getAllByRole('row').map((row) => [...row.children].map((cell) => cell.textContent))
+    expect(rows).toEqual([
+      ['Period', 'Cannot decide', 'Share'],
+      ['Previous 7 days', '0 of 14 analyses', '12.2%'],
+      ['Last 7 days', '0 of 14 analyses', '1.3%'],
+      ['Deferral rate on validation data (risk-v1)', '—', '9.9%'],
+    ])
+  })
+
+  it('rate: previous period failed → only the last bar', async () => {
+    answerB = () => apiError(500, 'internal_error')
+    renderAt('/overview')
+    const card = await screen.findByRole('region', { name: '“Cannot decide” rate' })
+    expect(card.querySelectorAll('.rate-row')).toHaveLength(1)
+  })
+
+  it('distribution: the three service counts with their verdict words', async () => {
+    renderAt('/overview')
+    const card = await screen.findByRole('region', { name: 'Verdict distribution' })
+    expect(within(card).getByText('Last 7 days · 14 analyses')).toBeTruthy()
+    expect([...card.querySelectorAll('.split-row')].map((row) => row.textContent)).toEqual(['Likely authentic14', 'Cannot decide0', 'Likely synthetic0'])
+  })
+
+  it('the open time-zone decision is shown under the periods, on loaded and empty pages', async () => {
+    renderAt('/overview')
+    await current()
+    const note = 'Open product decision: the time zone for counting days is not decided yet; days are counted in UTC for now.'
+    expect(document.querySelector('.overview-decision')!.textContent).toBe(note)
+    cleanup()
+    answerA = () => json(200, statsBody(DATES_A, 0))
+    renderAt('/overview')
+    await screen.findByRole('heading', { level: 2, name: 'No analyses in the last 7 days' })
+    expect(document.querySelector('.overview-decision')!.textContent).toBe(note)
+    expect(screen.queryByRole('region', { name: '“Cannot decide” rate' })).toBeNull()
+  })
+})

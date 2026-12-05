@@ -1,7 +1,8 @@
 // S9 Overview (HANDOFF §1 line 31, §6 line 165; HANDOFF-v3 §4; layout: the D67 Enterprise preview
 // docs/design/voicecheck-enterprise-d67.html line 29), Stage 18 Phase 2: step 1 the data, the two periods and the page
 // states; step 2 the page head and stat cards, the line of figures under the heading (today, median, as of) and the
-// mock banner; step 3 the Needs review card; step 4 the activity chart beside it. The uncertain rate comes in step 5.
+// mock banner; step 3 the Needs review card; step 4 the activity chart beside it;
+// step 5 the Cannot decide rate against the deferral line, the verdict distribution and the time-zone note.
 //
 // One load per entry, as History: two GET /api/stats calls (overview/stats.ts), no timer, no polling; Retry loads again.
 // The state is the page's, so each entry starts on the skeleton and an answer that lands after leaving is ignored. A
@@ -27,11 +28,13 @@ import Button from '../components/Button'
 import Icon from '../components/Icon'
 import { buildActivity } from '../overview/activity'
 import { metaFigures, periodName, statCards } from '../overview/figures'
+import { buildDistribution, buildRate } from '../overview/rate'
 import { formatPeriod } from '../overview/period'
 import { loadOverview, type OverviewAnswer } from '../overview/stats'
 import { useNewAnalysis } from '../shell/useNewAnalysis'
 import OverviewActivity from './OverviewActivity'
 import OverviewNeedsReview from './OverviewNeedsReview'
+import { OverviewDistribution, OverviewRate } from './OverviewRate'
 import OverviewStats from './OverviewStats'
 // The shared states (.reminder, .skel, .state, .num) are still in History.css; moving them to page.css would touch
 // History while Phase 1 rebuilds it, so S9 imports them from there for now.
@@ -46,7 +49,8 @@ const SKELETON_WIDTHS = [60, 40, 85, 70]
 
 // Two rows under the heading. Periods: "Last 7 days: 29 Nov – 5 Dec 2026 · days counted in UTC" and "Previous 7 days:
 // 22 Nov – 28 Nov 2026" (or, when B failed, the agreed sentence in place of that line). Figures: today, the median and
-// the time the figures were computed.
+// the time the figures were computed. Then the open time-zone decision (api_design §4.7 open decision 6; HANDOFF §10
+// "time-zone choice marked as undecided"), in the dashed style of S10's open-decision note.
 function Periods({ current, previous }: { current: StatsResponse; previous: StatsResponse | null }) {
   return (
     <div className="overview-periods">
@@ -81,6 +85,12 @@ function Periods({ current, previous }: { current: StatsResponse; previous: Stat
           </div>
         ))}
       </dl>
+      <p className="overview-decision">
+        <Icon name="decision" size={16} />
+        <span>
+          <strong>Open product decision:</strong>{` the time zone for counting days is not decided yet; days are counted in ${current.time_zone} for now.`}
+        </span>
+      </p>
     </div>
   )
 }
@@ -167,6 +177,10 @@ export default function Overview() {
           <div className="dash-grid">
             <OverviewActivity activity={buildActivity(state.current, state.previous)} />
             <OverviewNeedsReview stats={state.current} />
+          </div>
+          <div className="row-bottom">
+            <OverviewRate rate={buildRate(state.current, state.previous)} period={periodName(state.current, 'Last')} />
+            <OverviewDistribution rows={buildDistribution(state.current)} period={periodName(state.current, 'Last')} total={state.current.total} />
           </div>
         </>
       )}
