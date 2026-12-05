@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import { createMemoryRouter } from 'react-router'
@@ -159,7 +159,7 @@ describe('states', () => {
     answerHistory = () => list([record({ id: idOf('a') }), record({ id: idOf('b') })])
     renderAt('/history')
     const headers = within(await table()).getAllByRole('columnheader')
-    expect(headers.map((header) => header.textContent)).toEqual(['Analyzed (GMT+1)', 'Request ID', 'Verdict · risk', 'Analyst note'])
+    expect(headers.map((header) => header.textContent)).toEqual(['Analyzed (local time)', 'Request ID', 'Verdict · risk', 'Analyst note'])
     expect(headers.every((header) => header.getAttribute('scope') === 'col')).toBe(true)
     expect(await bodyRows()).toHaveLength(2)
     expect(screen.queryByRole('alert')).toBeNull()
@@ -191,7 +191,7 @@ describe('the count wording: total for what is stored, the rows for what is on s
     answerHistory = () => list([])
     renderAt('/history')
     await screen.findByRole('heading', { level: 2, name: 'No analyses yet' })
-    expect(document.querySelector('.count-line')).toBeNull()
+    expect(document.querySelector('.count-line')?.textContent).toContain('0 results')
     expect(document.querySelector('.history-showing')).toBeNull()
     expect(announced()).toBe('History loaded. 0 results.')
   })
@@ -207,7 +207,7 @@ describe('the count wording: total for what is stored, the rows for what is on s
     expect(await bodyRows()).toHaveLength(rows)
     expect(document.querySelector('.count-line strong')?.textContent).toBe(count)
     expect(document.querySelector('.count-line .muted')?.textContent).toBe('all stored results')
-    expect(document.querySelector('.history-showing')?.textContent).toBe(showing)
+    expect(document.querySelector('.history-showing > p')?.textContent).toBe(showing)
     expect(announced()).toBe(announcement)
   })
 })
@@ -221,14 +221,14 @@ describe('rows', () => {
 
   it('the time is created_at in the browser zone; the header names the zone', async () => {
     const row = await firstRow({ createdAt: '2026-11-03T23:30:00Z' })
-    expect(within(row).getAllByRole('cell')[0]?.textContent).toBe('4 Nov 2026, 00:30')
-    expect(screen.getByRole('columnheader', { name: 'Analyzed (GMT+1)' })).toBeTruthy()
+    expect(within(row).getAllByRole('cell')[0]?.textContent).toBe('4 Nov 2026, 00:30 GMT+1')
+    expect(screen.getByRole('columnheader', { name: 'Analyzed (local time)' })).toBeTruthy()
   })
 
-  it('the request ID is plain text in full: no link, no button', async () => {
+  it('the full request ID links to the saved result', async () => {
     const row = await firstRow({ id: idOf('c') })
-    expect(within(row).getByText(idOf('c')).tagName).toBe('CODE')
-    expect(within(row).queryByRole('link')).toBeNull()
+    expect(within(row).getByText(idOf('c')).tagName).toBe('A')
+    expect(within(row).getByRole('link').getAttribute('href')).toBe(`/history/${idOf('c')}`)
     expect(within(row).queryByRole('button')).toBeNull()
   })
 
@@ -256,9 +256,9 @@ describe('rows', () => {
     expect(within(row).queryByText('Mock result')).toBeNull()
   })
 
-  it('a record with a note says Added, and never the text', async () => {
+  it('a record with a note says Present, and never the text', async () => {
     const row = await firstRow({ note: { text: 'Called back.', updated_at: '2026-11-03T10:00:00Z', updated_by: 'analyst01' } })
-    expect(within(row).getAllByRole('cell')[3]?.textContent).toBe('Added')
+    expect(within(row).getAllByRole('cell')[3]?.textContent).toBe('Present')
     expect(document.body.textContent).not.toContain('Called back.')
   })
 
@@ -290,13 +290,13 @@ describe('rows', () => {
   })
 })
 
-describe('?verdict= is ignored', () => {
-  it('the GET has no query and every row is shown, as "all stored results"', async () => {
+describe('URL filters are sent to the service', () => {
+  it('the GET forwards verdict; rows stay authoritative from the server', async () => {
     answerHistory = () => list([record({ prediction: 'authentic', risk: 'LOW' })])
     renderAt('/history?verdict=synthetic')
     expect(await screen.findByText('Likely authentic · LOW')).toBeTruthy()
-    expect(gets().map(([path]) => path)).toEqual(['/api/analyses'])
-    expect(screen.getByText('all stored results')).toBeTruthy()
+    expect(gets().map(([path]) => path)).toEqual(['/api/analyses?verdict=synthetic'])
+    expect(screen.getByText('matching filters')).toBeTruthy()
   })
 
   it('the query stays in the URL', async () => {
@@ -305,12 +305,13 @@ describe('?verdict= is ignored', () => {
     expect(router.state.location.search).toBe('?verdict=a&verdict=b')
   })
 
-  it('a query-only change sends no GET', async () => {
+  it('a query-only change sends a fresh GET', async () => {
     const router = renderAt('/history')
     await table()
     await act(() => router.navigate('/history?verdict=uncertain'))
     await table()
-    expect(gets()).toHaveLength(1)
+    expect(gets()).toHaveLength(2)
+    expect(gets()[1]?.[0]).toBe('/api/analyses?verdict=uncertain')
   })
 })
 
@@ -368,6 +369,52 @@ describe('one GET per entry', () => {
     expect(document.querySelectorAll('.skel')).toHaveLength(8)
     expect(screen.queryByText(idOf('a'))).toBeNull()
     expect(gets()).toHaveLength(2)
+  })
+})
+
+describe('Enterprise filter controls', () => {
+  it('applies request search, notes, dates and verdict together and resets the page', async () => {
+    const router = renderAt('/history?page=3')
+    await table()
+    const form = screen.getByRole('form', { name: 'History filters' })
+    fireEvent.change(within(form).getByLabelText('Search request ID'), { target: { value: 'abc' } })
+    fireEvent.change(within(form).getByLabelText('Analyst note'), { target: { value: 'missing' } })
+    fireEvent.change(within(form).getByLabelText('From (UTC)'), { target: { value: '2026-12-01' } })
+    fireEvent.change(within(form).getByLabelText('To (UTC)'), { target: { value: '2026-12-05' } })
+    await userEvent.click(within(form).getByRole('checkbox', { name: /Cannot decide/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+    await table()
+    const params = new URLSearchParams(router.state.location.search)
+    expect(Object.fromEntries(params)).toEqual({ verdict: 'uncertain', from: '2026-12-01', to: '2026-12-05', q: 'abc', note: 'missing' })
+    expect(gets().at(-1)?.[0]).toBe(`/api/analyses${router.state.location.search}`)
+  })
+  it('validates date order without sending a request', async () => {
+    renderAt('/history'); await table()
+    fireEvent.change(screen.getByLabelText('From (UTC)'), { target: { value: '2026-12-05' } })
+    fireEvent.change(screen.getByLabelText('To (UTC)'), { target: { value: '2026-12-01' } })
+    await userEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+    expect(screen.getByRole('alert').textContent).toBe('From must be on or before To.')
+    expect(gets()).toHaveLength(1)
+  })
+  it('distinguishes no matching results from an empty store', async () => {
+    answerHistory = () => list([])
+    renderAt('/history?note=present')
+    await screen.findByRole('heading', { name: 'No matching results' })
+    expect(screen.queryByRole('heading', { name: 'No analyses yet' })).toBeNull()
+  })
+  it('uses server page and total for Next, Previous and Showing', async () => {
+    answerHistory = () => {
+      const url = new URL(String(gets().at(-1)?.[0]), 'https://testserver')
+      const page = Number(url.searchParams.get('page') ?? 1)
+      return json(200, { ...listBody([record({ id: idOf(page) })], 3), page, page_size: 1 })
+    }
+    const router = renderAt('/history?page_size=1&note=missing')
+    await table()
+    await userEvent.click(screen.getByRole('link', { name: 'Next' }))
+    await screen.findByRole('link', { name: idOf(2) })
+    expect(router.state.location.search).toContain('page=2')
+    expect(screen.getByText('Showing 2–2 of 3')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Previous' }).getAttribute('href')).toContain('note=missing')
   })
 })
 
