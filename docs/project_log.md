@@ -10426,7 +10426,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 276 — D67 History note-presence filter prepared (2026-12-05)
+### Entry 276 — Stage 14 v2 val-A timing command prepared (2026-12-05)
+
+- **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-timing`. This read-only preparation unit adds
+  `stage14_v2_timing`: it passes the existing F5/Stage 11 v2 metadata check, selects only F2 val-A
+  rows, times one frozen bandwidth condition and two CPU CRNN score passes, and prints the nine-condition
+  estimate. It cannot claim a registry key, read FoR test rows or write score files.
+- **Checks:** Python compilation passed. Focused pytest could not start locally: the default Python
+  has no pytest or project dependencies, and Windows Application Control blocked the existing project
+  virtual environments. CI remains required; no local test pass is claimed.
+- **Open:** human review, green CI, actual Colab T4 timing, runner, notebook, H9 reporter, exact-commit
+  approval and attended official session. No Stage 14 v2 FoR test audio was opened.
+- **AI assistance:** Codex drafted the command, tests and this record from the reviewed procedure and
+  existing v1/v2 evaluation paths. Human review is required before acceptance.
+
+---
+
+### Entry 277 — D67 History note-presence filter prepared (2026-12-05)
 
 - **Owner:** Khalil Dridi. **Scope:** Stage 18, D67's additive `note=missing|present` query;
   FR-10 History and FR-11 notes. Base: `69fda9b` (PRs #218 and #219 included).
@@ -10447,9 +10463,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 277 — D67 note-filter Linux and web verification (2026-12-05)
+### Entry 278 — D67 note-filter Linux and web verification (2026-12-05)
 
-- **Owner:** Khalil Dridi. Follow-up to Entry 276 (initially provisional Entry 275 before PR #220
+- **Owner:** Khalil Dridi. Follow-up to Entry 277 (initially provisional Entry 275 before PR #220
   merged). Tested implementation: `9991fe2d55e859ff8b82ce1f7a6e646b88e166d1`.
 - **Checks [verified from retained outputs]:** isolated Linux/Python 3.13, PostgreSQL 18.7, required
   Torch and database tests enabled: `222 passed in 10.76s` focused API checks; full suite
@@ -10537,7 +10553,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
-- [ ] Review the Linux/web-verified History `note=missing|present` filter (Entries 276–277), then wire
+- [ ] Review the Linux/web-verified History `note=missing|present` filter (Entries 277–278), then wire
   it into the Enterprise History/Flagged reviews screens in their own builds.
 - [x] Approval by Iheb, Malak, Khalil, then the approval commit. (approved in person 25 Nov; recorded after
   merge in Entry 220)
@@ -10577,7 +10593,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entry 272): written claim/score and H9 procedure drafted for review; runner, notebook, reporter, tests, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276): procedure merged; val-A timing command prepared for review. Actual T4 timing, runner, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11052,10 +11068,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 277)
+## Current status — updated 2026-12-05 (through Entry 278)
 
-**D67 History note filter (Entry 276):** API and TypeScript implementation prepared with regression
-coverage; Linux/PostgreSQL and pinned Node checks passed (Entry 277); teammate review is pending. This
+**D67 History note filter (Entry 277):** API and TypeScript implementation prepared with regression
+coverage; Linux/PostgreSQL and pinned Node checks passed (Entry 278); teammate review is pending. This
 does not ship the Enterprise History or Flagged reviews screens or authorize a Stage 13 run.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
@@ -11070,7 +11086,7 @@ events remain open. This is a review draft, not L1 implementation acceptance or 
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212 with required CI green; it has no claim or score command. The proposed official lifecycle and paired H9 method are drafted for review. Runner, notebook, reporter, timing and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command is prepared for CI and human review; its actual T4 timing has not run. Runner, notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
