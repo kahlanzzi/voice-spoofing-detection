@@ -10353,6 +10353,28 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 272 — L1 consumer contract review draft (2026-12-05)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-review`, base `84754dc` (PR #216).
+  Entry number provisional until merge; Entry 271 belongs to the merged Stage 13 validation fix.
+- **Scope [doc]:** `docs/live_contract_review.md` answers API design §10 A–C with recommendations:
+  bounded worker wait without silent drops, null final result below three kept windows, and null
+  trend below five. It supplies implementation review cases and a link from the documentation index.
+- **Open contract questions:** D52 (5)/(6) Stop/upload equality below warm-up needs an explicit
+  owner-confirmed interpretation; `ready.is_mock` has no specified matching mock live-event schema.
+  No approved decision, API schema, runtime code, frozen config or execution-plan date changed.
+- **Evidence boundary:** Entry 260 remains descriptive CPU val-B evidence, not live/T4 or external
+  performance evidence. Stage 13 still requires actual-session D58, preflight and all-four approval.
+- **Checks [verified]:** `tests/governance/test_deepvoice_access.py`: `4 passed in 0.86s`;
+  `git diff --check` passed. Full Linux/PostgreSQL verification pending: Docker engine pipe access
+  is denied to this agent even after Docker starts. No full-suite pass is claimed for this branch.
+- **AI assistance:** Codex compared the approved decisions, API design, W5 plan and D52 review,
+  drafted the consumer review and implementation checklist, and ran the governance check.
+- **Gate:** draft recorded; **WAITING FOR HUMAN REVIEW** by Khalil, Iheb and the decision owners,
+  plus full verification before pushing. This does not close L1 acceptance or authorize a data run.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10392,7 +10414,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review by Khalil by Tue 1 Dec (`docs/api_design.md` §4.9; questions A, B and C in §10).
+- [ ] L1 contract review by Khalil (due Tue 1 Dec): draft answers to A–C and implementation checklist in `docs/live_contract_review.md` (Entry 272); human review and clarification of short Stop/mock events remain open.
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
@@ -10931,7 +10953,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 271)
+## Current status — updated 2026-12-05 (through Entry 272)
+
+**L1 consumer review (Entry 272):** the draft addresses API design §10 A–C and lists implementation
+checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
+events remain open. This is a review draft, not L1 implementation acceptance or Stage 13 approval.
 
 **Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
 
@@ -11012,7 +11038,8 @@ HANDOFF-v3 merged in #182; B1 shell merged in #190. The shell provides tokens, s
 rail, breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout
 and light/dark axe checks passed. Post-merge main CI passed `checks` and `e2e`, but `web` found a
 sign-in test timing failure; a test-only follow-up awaits review and green CI. Phase 1 and Phase 2
-screens are separate work; Khalil's L1 contract review and D63 implementation remain open.
+screens are separate work; Khalil's L1 consumer-review draft is in Entry 272, with owner responses
+pending. The earlier D63 implementation item is closed by PR #202; L1 implementation remains open.
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed
 (2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
