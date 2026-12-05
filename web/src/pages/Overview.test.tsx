@@ -384,3 +384,103 @@ describe('step 2: the D67 Enterprise head, stat cards, figures line and mock ban
     expect(screen.queryByTestId('meta-asOf')).toBeNull()
   })
 })
+
+describe('step 3: Needs review (awaiting_note)', () => {
+  const idOf = (digit: string) => `req_${digit.repeat(32)}`
+  function awaiting(digit: string, prediction: 'synthetic' | 'uncertain', createdAt: string) {
+    return {
+      analysis: {
+        prediction,
+        confidence: 0.9,
+        risk_level: prediction === 'synthetic' ? 'HIGH' : 'MEDIUM',
+        model_version: 'mock',
+        profile_version: 'preprocessing-v1',
+        policy_version: 'risk-v1',
+        request_id: idOf(digit),
+        notice: 'Decision support only.',
+      },
+      created_at: createdAt,
+      note: null,
+    }
+  }
+  const RECENT = [awaiting('a', 'synthetic', '2026-12-05T09:14:05Z'), awaiting('b', 'uncertain', '2026-12-04T18:02:00Z')]
+  const withAwaiting = (total: number, recent: unknown[]) => () => json(200, { ...statsBody(DATES_A), awaiting_note: { total, recent } })
+  const needs = () => screen.findByRole('region', { name: 'Needs review' })
+  const items = async () => within(within(await needs()).getByRole('list', { name: 'Most recent results awaiting a note, newest first' })).getAllByRole('listitem')
+
+  it('the card after the stat cards: heading, the period in its definition, the count from awaiting_note.total', async () => {
+    answerA = withAwaiting(9, RECENT)
+    renderAt('/overview')
+    const card = await needs()
+    expect(within(card).getByText('Likely synthetic or Cannot decide results from the last 7 days with no analyst note. Not a count of unresolved cases.')).toBeTruthy()
+    expect(screen.getByTestId('needs-count').textContent).toBe('Results awaiting a note: 9')
+    const order = [...document.querySelectorAll('.stats, .needs')].map((element) => element.className)
+    expect(order).toEqual(['stats', 'panel needs'])
+  })
+
+  it('one item per awaiting_note.recent, in the service order: request ID, time in the browser zone, verdict pill', async () => {
+    answerA = withAwaiting(9, RECENT)
+    renderAt('/overview')
+    const [first, second] = await items()
+    expect(within(first!).getByText(idOf('a'))).toBeTruthy()
+    expect(within(first!).getByText('5 Dec 2026, 01:14 GMT-8')).toBeTruthy()
+    expect(within(first!).getByText('Likely synthetic · HIGH')).toBeTruthy()
+    expect(within(second!).getByText(idOf('b'))).toBeTruthy()
+    expect(within(second!).getByText('4 Dec 2026, 10:02 GMT-8')).toBeTruthy()
+    expect(within(second!).getByText('Cannot decide · MEDIUM')).toBeTruthy()
+  })
+
+  it('each Review link names its result and opens the stored result', async () => {
+    answerA = withAwaiting(9, RECENT)
+    const router = renderAt('/overview')
+    await items()
+    const link = screen.getByRole('link', { name: `Review result ${idOf('b')}` })
+    expect(link.getAttribute('href')).toBe(`/history/${idOf('b')}`)
+    await userEvent.click(link)
+    expect(router.state.location.pathname).toBe(`/history/${idOf('b')}`)
+  })
+
+  it('more awaiting than listed: "Showing the 2 most recent of 9."', async () => {
+    answerA = withAwaiting(9, RECENT)
+    renderAt('/overview')
+    expect(within(await needs()).getByText('Showing the 2 most recent of 9.')).toBeTruthy()
+  })
+
+  it('all listed: no "Showing" line', async () => {
+    answerA = withAwaiting(2, RECENT)
+    renderAt('/overview')
+    expect(within(await needs()).queryByText(/^Showing/)).toBeNull()
+  })
+
+  it('none awaiting: count 0, the sentence, no list; Open History stays', async () => {
+    renderAt('/overview')
+    const card = await needs()
+    expect(screen.getByTestId('needs-count').textContent).toBe('Results awaiting a note: 0')
+    expect(within(card).getByText('Every Likely synthetic or Cannot decide result in the period has a note.')).toBeTruthy()
+    expect(within(card).queryByRole('list')).toBeNull()
+    expect(within(card).getByRole('link', { name: 'Open History' })).toBeTruthy()
+  })
+
+  it('Open History goes to /history with no filter', async () => {
+    answerA = withAwaiting(9, RECENT)
+    const router = renderAt('/overview')
+    await userEvent.click(within(await needs()).getByRole('link', { name: 'Open History' }))
+    expect(router.state.location.pathname).toBe('/history')
+    expect(router.state.location.search).toBe('')
+  })
+
+  it('no analyses in the period: no Needs review card', async () => {
+    answerA = () => json(200, statsBody(DATES_A, 0))
+    renderAt('/overview')
+    await screen.findByRole('heading', { level: 2, name: 'No analyses in the last 7 days' })
+    expect(screen.queryByRole('region', { name: 'Needs review' })).toBeNull()
+  })
+
+  it('no request ID or filename is invented: every listed ID is one the service sent', async () => {
+    answerA = withAwaiting(9, RECENT)
+    renderAt('/overview')
+    await items()
+    const ids = [...document.querySelectorAll('.queue-id')].map((element) => element.textContent)
+    expect(ids).toEqual([idOf('a'), idOf('b')])
+  })
+})

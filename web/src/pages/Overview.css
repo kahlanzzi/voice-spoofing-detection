@@ -35,3 +35,43 @@
 @media (max-width: 1000px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .stats { gap: var(--sp-3); } }
 @media (max-width: 540px) { .stat { padding: var(--sp-4); } .stats { gap: 10px; } .stat-value { font-size: var(--fs-xl); } }
+
+/* Step 3: the D67 Needs review card (preview CSS .cardhead, .badge.neutral, .queue, .queueitem, .fileicon, .filename,
+   .filemeta), on the app's tokens. The Review and Open History links are the shared .btn-link (44 px on phones). */
+.needs { margin-top: var(--sp-5); }
+.card-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-5); border-bottom: 1px solid var(--line);
+}
+.card-sub { color: var(--muted); font-size: var(--fs-xs); margin-top: var(--sp-1); }
+.count-badge {
+  flex: none; display: inline-flex; align-items: center; min-width: 28px; justify-content: center; padding: 3px var(--sp-2);
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink-2);
+  font-size: var(--fs-xs); font-weight: 600;
+}
+.queue { list-style: none; margin: 0; padding: 0 var(--sp-5); }
+.queue-item {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center;
+  padding: var(--sp-4) 0; border-bottom: 1px solid var(--line);
+}
+.queue-item:last-child { border-bottom: none; }
+.file-icon {
+  width: 32px; height: 37px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-sm);
+  color: var(--muted); background: var(--surface);
+}
+.queue-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
+.queue-id { font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.queue-meta { font-size: var(--fs-xs); color: var(--muted); }
+.needs-empty { padding: var(--sp-5); }
+.card-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line);
+}
+.card-foot .btn-link { margin-left: auto; }
+
+@media (max-width: 540px) {
+  .queue-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .file-icon { display: none; }
+  .card-head, .needs-empty { padding: var(--sp-4); }
+  .queue { padding: 0 var(--sp-4); }
+}

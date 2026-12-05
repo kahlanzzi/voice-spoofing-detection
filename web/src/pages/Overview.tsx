@@ -1,6 +1,7 @@
-// S9 Overview (HANDOFF §1 line 31, §6 line 165; HANDOFF-v3 §4; prototype lines 1111-1127), Stage 18 Phase 2:
-// step 1 the data, the two periods and the page states; step 2 the D67 Enterprise page head and stat cards, the line of
-// figures under the heading (today, median, as of), and the mock banner. The Needs review list, the charts and the deferral line come in steps 3 to 5.
+// S9 Overview (HANDOFF §1 line 31, §6 line 165; HANDOFF-v3 §4; layout: the D67 Enterprise preview
+// docs/design/voicecheck-enterprise-d67.html line 29), Stage 18 Phase 2: step 1 the data, the two periods and the page
+// states; step 2 the page head and stat cards, the line of figures under the heading (today, median, as of) and the
+// mock banner; step 3 the Needs review card. The activity chart and the uncertain rate come in steps 4 and 5.
 //
 // One load per entry, as History: two GET /api/stats calls (overview/stats.ts), no timer, no polling; Retry loads again.
 // The state is the page's, so each entry starts on the skeleton and an answer that lands after leaving is ignored. A
@@ -15,8 +16,9 @@
 // on the page counts mock results; the banner says so on the loaded and empty states. It is part of the page, so it has
 // no role (Banner.tsx). "As of" is generated_at in the browser's zone with its offset, as S10 (status/checkedAt.ts).
 //
-// Words from the prototype (lines 1116, 1119) except the failure sentence: the prototype's "Analyze and History still
-// work" is a claim this page cannot check, so it says what History says instead. Focus moves only on Retry, which
+// State wording from the analyst prototype (lines 1116, 1119; the D67 preview has no loading, empty or error state),
+// except the failure sentence: the prototype's "Analyze and History still work" is a claim this page cannot check, so
+// it says what History says instead. Focus moves only on Retry, which
 // unmounts the button that holds it (HANDOFF §7). The shell owns main; PageChange moves focus to the h1.
 import { useEffect, useRef, useState } from 'react'
 import type { StatsResponse } from '../api/types'
@@ -27,6 +29,7 @@ import { metaFigures, periodName, statCards } from '../overview/figures'
 import { formatPeriod } from '../overview/period'
 import { loadOverview, type OverviewAnswer } from '../overview/stats'
 import { useNewAnalysis } from '../shell/useNewAnalysis'
+import OverviewNeedsReview from './OverviewNeedsReview'
 import OverviewStats from './OverviewStats'
 // The shared states (.reminder, .skel, .state, .num) are still in History.css; moving them to page.css would touch
 // History while Phase 1 rebuilds it, so S9 imports them from there for now.
@@ -156,7 +159,12 @@ export default function Overview() {
         </Banner>
       )}
       {state.status === 'ready' && <Periods current={state.current} previous={state.previous} />}
-      {state.status === 'ready' && state.current.total > 0 && <OverviewStats cards={statCards(state.current, state.previous)} />}
+      {state.status === 'ready' && state.current.total > 0 && (
+        <>
+          <OverviewStats cards={statCards(state.current, state.previous)} />
+          <OverviewNeedsReview stats={state.current} />
+        </>
+      )}
       {state.status === 'ready' && state.current.total === 0 && (
         <div className="panel state">
           <div className="state-icon">
