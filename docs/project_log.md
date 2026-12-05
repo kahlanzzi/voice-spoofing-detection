@@ -10353,11 +10353,21 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 272 — L1 consumer contract review draft (2026-12-05)
+### Entry 272 — Stage 14 v2 official procedure drafted for review (2026-12-05)
+
+- **Owner:** Malak Ben Salem. The merged read-only v2 preflight remains the only executable v2 Stage 14 operation. `docs/stage14_v2_preflight.md` now proposes the separate, once-only F5 claim/score lifecycle and the stored-score H9 comparison for review.
+- **H9 contract [doc]:** pair the existing F4 and later F5 `white_gaussian_noise_10db` per-clip scores by clip ID and D14 group; compare degraded EER as `EER_v1 - EER_v2` with 2,000 paired group resamples, seed 2026. Support requires a difference of at least 0.05 absolute and a paired interval excluding zero in the lower-v2 direction. Existing v1 scores are reused, never rescored.
+- **Open:** v2 runner, notebook and H9 reporter implementation and tests; actual val-A timing; exact-commit and invocation review; approval record with real references; a non-overlapping attended official session. This draft neither claims a registry key nor authorizes test audio access.
+- **AI assistance:** Codex compared the draft with Protocol §9, D41/D48/D50, H9, the v1 runner and v2 read-only check. Human review is required before acceptance.
+
+---
+
+### Entry 273 — L1 consumer contract review draft (2026-12-05)
 
 - **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-review`, base `84754dc` (PR #216).
   Rebased onto `009d3b9` (PR #217), preserving Donia's config validation fix and Entry 271.
-  Entry number provisional until merge; Entry 271 belongs to the merged Stage 13 validation fix.
+  Entry number provisional until merge; Entry 272 belongs to Malak's merged Stage 14 procedure (PR #215).
+  Merged `507f87a` without changing the upstream Entries 271 or 272; review references now use 273.
 - **Scope [doc]:** `docs/live_contract_review.md` answers API design §10 A–C with recommendations:
   bounded worker wait without silent drops, null final result below three kept windows, and null
   trend below five. It supplies implementation review cases and a link from the documentation index.
@@ -10419,7 +10429,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review by Khalil (due Tue 1 Dec): draft answers to A–C and implementation checklist in `docs/live_contract_review.md` (Entry 272); human review and clarification of short Stop/mock events remain open.
+- [ ] L1 contract review by Khalil (due Tue 1 Dec): draft answers to A–C and implementation checklist in `docs/live_contract_review.md` (Entry 273); human review and clarification of short Stop/mock events remain open.
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
@@ -10483,7 +10493,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [ ] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation: prepare and review the claim/score procedure, H9 comparison and exact-commit approval as separate gates. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entry 272): written claim/score and H9 procedure drafted for review; runner, notebook, reporter, tests, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -10958,9 +10968,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 272)
+## Current status — updated 2026-12-05 (through Entry 273)
 
-**L1 consumer review (Entry 272):** the draft addresses API design §10 A–C and lists implementation
+**L1 consumer review (Entry 273):** the draft addresses API design §10 A–C and lists implementation
 checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
 events remain open. This is a review draft, not L1 implementation acceptance or Stage 13 approval.
 
@@ -10970,7 +10980,7 @@ events remain open. This is a review draft, not L1 implementation acceptance or 
 
 **Stage 14 v1 (Entries 263, 265–266, 269):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. The D32 teach-back and brief acceptance remain open; no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entry 267):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212 with required CI green; it has no claim or score command. The full v2 procedure, H9 reporting and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212 with required CI green; it has no claim or score command. The proposed official lifecycle and paired H9 method are drafted for review. Runner, notebook, reporter, timing and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
@@ -11043,7 +11053,7 @@ HANDOFF-v3 merged in #182; B1 shell merged in #190. The shell provides tokens, s
 rail, breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout
 and light/dark axe checks passed. Post-merge main CI passed `checks` and `e2e`, but `web` found a
 sign-in test timing failure; a test-only follow-up awaits review and green CI. Phase 1 and Phase 2
-screens are separate work; Khalil's L1 consumer-review draft is in Entry 272, with owner responses
+screens are separate work; Khalil's L1 consumer-review draft is in Entry 273, with owner responses
 pending. The earlier D63 implementation item is closed by PR #202; L1 implementation remains open.
 
 **D52 evidence verification (Entry 232):** the user-run full Linux suite passed

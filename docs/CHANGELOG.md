@@ -21,7 +21,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief and config template now reflect the merged D48 guard and required F5 inputs; actual-run gates remain open (Entry 259).
 
 ### Added
-- L1 consumer-review draft with answers to API design questions A–C, short-Stop/mock-event clarifications and implementation checks (Entry 272; pending human review).
+- L1 consumer-review draft with answers to API design questions A–C, short-Stop/mock-event clarifications and implementation checks (Entry 273; pending human review).
 - Donia's in-person Stage 14 v1 results review is recorded; the D32 teach-back remains the closure gate (Entry 269).
 - Stage 14 v2 read-only preflight binds F5 and the completed v2 Stage 11 bundle-seed clean scores before any v2 claim or test-audio access (Entry 267).
 - Stage 13 read-only operator preflight checks the pinned checkout and config, frozen inputs, D58 evidence and proposed paths without creating a claim (Entry 268).
