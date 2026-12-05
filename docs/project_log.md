@@ -10409,62 +10409,6 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 275 — P4 part 1: README matches F5 only and export only (2026-12-05)
-
-- **Owner:** Donia Mabrouk (P4 owner). Branch `docs/stage19-p4-readme-f5` from `main` `69fda9b`.
-  **Scope [doc]:** `tools/loadtest/README.md` only; no code, test or default changed.
-- **Change:** "Before the window" step 1 no longer describes the F4 fallback; part 1 runs on F5 only
-  (Entry 261; Execution Plan v3.0 P4, Entry 270). The preflight accepts either verified hash
-  (`tools/loadtest/runs.py` l. 79–80), so the operator checks that the result header reads
-  `"bundle": "F5"`. Step 8 adds `--export-only` until a backup and restore has been tested
-  (`docs/setup.md` l. 301: no backup yet), as agreed with Khalil on 5 Dec.
-- **Plan [stated by Khalil, 5 Dec]:** `v0.2.0` deploy Mon 7, P4 part 1 Tue 8, 09:00–13:00 (host window),
-  subject to Iheb's readiness; the `loadtest` account is disabled after part 1 and kept for part 2.
-- **AI assistance:** Claude drafted the change and this entry; Donia reviews, commits and pushes. AI does
-  not push, approve or merge.
-- **Gate:** **WAITING FOR REVIEW** (Iheb, `tools/loadtest/` reviewer, D69 (5); the reviewer merges).
-
----
-
-### Entry 276 — Stage 14 v2 val-A timing command prepared (2026-12-05)
-
-- **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-timing`. This read-only preparation unit adds
-  `stage14_v2_timing`: it passes the existing F5/Stage 11 v2 metadata check, selects only F2 val-A
-  rows, times one frozen bandwidth condition and two CPU CRNN score passes, and prints the nine-condition
-  estimate. It cannot claim a registry key, read FoR test rows or write score files.
-- **Checks:** Python compilation passed. Focused pytest could not start locally: the default Python
-  has no pytest or project dependencies, and Windows Application Control blocked the existing project
-  virtual environments. CI remains required; no local test pass is claimed.
-- **Open:** human review, green CI, actual Colab T4 timing, runner, notebook, H9 reporter, exact-commit
-  approval and attended official session. No Stage 14 v2 FoR test audio was opened.
-- **AI assistance:** Codex drafted the command, tests and this record from the reviewed procedure and
-  existing v1/v2 evaluation paths. Human review is required before acceptance.
-
----
-
-### Entry 279 — D67 named as the UI build source in the design docs and AGENTS.md (2026-12-05)
-
-- **Owner:** Donia Mabrouk (Overview owner, D67). Branch `docs/stage18-design-source` from `main` `76d0d83`.
-  **Scope [doc]:** `docs/design/HANDOFF.md` (line 3), `docs/design/README.md` (one paragraph), `AGENTS.md`
-  (one source-of-truth line), `docs/CHANGELOG.md`; no code, test, decision or design changed.
-- **Why:** `HANDOFF.md` line 3 still named HANDOFF-v2 (Direction D) as the target design, and the rest of the
-  design README still called the analyst prototype the "proposed final design reference", while D67 (decision
-  register) adopts the Enterprise prototype "replacing Direction D (its prototype and HANDOFF-v2 stay as
-  history)" and HANDOFF-v3 specifies the build. On 5 Dec an AI-drafted Overview patch followed the analyst
-  prototype's layout instead of the Enterprise one; Donia caught it before commit review and the branch was
-  rebuilt against the D67 preview. `AGENTS.md` (read by every AI session, `CLAUDE.md` imports it) did not
-  name a UI source at all.
-- **Change:** the three files now say which file to build from (D67 preview + HANDOFF-v3), that `HANDOFF.md`
-  describes shipped behaviour only, and that the analyst prototype, Direction D and HANDOFF-v2 are history.
-  Wording follows D67; nothing new is decided.
-- **Numbering:** Entry 279 because `feat/stage18-history-note-filter` (open, Khalil) holds 277–278; whoever
-  merges second renumbers (CONTRIBUTING).
-- **AI assistance:** Claude (claude.ai) drafted the change and this entry; Donia reviews, commits and pushes.
-  AI does not push, approve or merge.
-- **Gate:** **WAITING FOR REVIEW** (Malak, HANDOFF-v3 owner; the reviewer merges).
-
----
-
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10568,7 +10512,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276): procedure merged; val-A timing command prepared for review. Actual T4 timing, runner, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entry 272): written claim/score and H9 procedure drafted for review; runner, notebook, reporter, tests, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11043,11 +10987,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 279)
-
-**UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
-
-**P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
+## Current status — updated 2026-12-05 (through Entry 274)
 
 **L1 consumer review (Entry 273):** the draft addresses API design §10 A–C and lists implementation
 checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
@@ -11059,7 +10999,7 @@ events remain open. This is a review draft, not L1 implementation acceptance or 
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command is prepared for CI and human review; its actual T4 timing has not run. Runner, notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212 with required CI green; it has no claim or score command. The proposed official lifecycle and paired H9 method are drafted for review. Runner, notebook, reporter, timing and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 

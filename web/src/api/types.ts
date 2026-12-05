@@ -68,6 +68,7 @@ export interface VerdictCounts {
 // §4.4
 export interface HistoryQuery {
   verdict?: Verdict[]
+  note?: 'missing' | 'present'
   from?: IsoDate
   to?: IsoDate
   q?: string

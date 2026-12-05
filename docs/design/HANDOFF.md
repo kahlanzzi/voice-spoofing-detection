@@ -16,6 +16,12 @@ Contents: 1 Screen inventory · 2 Navigation and user flows · 3 Layout and resp
 
 ---
 
+**D67 API handover:** `GET /api/analyses` accepts `note=missing|present` alongside verdict/date/ID
+filters. Filtering precedes paging; totals and verdict counts follow note presence (counts ignore
+only verdict). The TypeScript `HistoryQuery` includes the optional parameter. This API addition
+does not add a control to the shipped History screen; the Enterprise History and Flagged reviews
+builds use it as specified in [HANDOFF-v3](HANDOFF-v3.md) and [API §4.4](../api_design.md#44-get-analyses).
+
 ## 1. Screen inventory
 
 | # | Screen | Route (prototype) | Variants and states |
