@@ -8,6 +8,7 @@ D58 evidence, and team review. No dataset audio is opened by importing or testin
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import io
@@ -1183,6 +1184,21 @@ class FrozenArtifacts:
 
 
 @dataclass(frozen=True)
+class VerifiedRunInputs:
+    """Frozen identities, manifest metadata and D58 evidence verified before the claim."""
+
+    artifacts: FrozenArtifacts
+    manifest_files: tuple[ManifestFile, ...]
+    manifest_sha256: str
+    d58_report_sha256: str
+    scorers: Mapping[str, Callable[[np.ndarray], Real]]
+
+    @property
+    def model_set(self) -> tuple[str, ...]:
+        return ("bundle-v1", "bundle-v2", "baseline-v1")
+
+
+@dataclass(frozen=True)
 class PreparedRun:
     """Verified artifacts plus the already-persisted claim required before scoring."""
 
@@ -1337,8 +1353,17 @@ def score_window_models(
 def load_external_config(path: str | Path) -> dict[str, Any]:
     """Load a strict template; all paths are supplied by the reviewed invocation."""
     try:
-        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
+        data = Path(path).read_bytes()
+    except OSError as exc:
+        raise ValueError(f"cannot read external-run config {path}: {exc}") from exc
+    return _parse_external_config(data, path)
+
+
+def _parse_external_config(data: bytes, path: str | Path) -> dict[str, Any]:
+    """Validate the exact configuration bytes, including for a digest-pinned invocation."""
+    try:
+        raw = yaml.safe_load(data.decode("utf-8"))
+    except (UnicodeDecodeError, yaml.YAMLError) as exc:
         raise ValueError(f"cannot read external-run config {path}: {exc}") from exc
     expected = {
         "schema_version",
@@ -1979,27 +2004,19 @@ def load_external_manifest(
     return tuple(files), actual
 
 
-def prepare_guarded_run(
+def verify_run_inputs(
     config: Mapping[str, Any],
     *,
-    run_id: str,
     bundle_verifier: Callable[[Path], Any] | None = None,
     bundle_loader: Callable[[Path], Any] | None = None,
     baseline_loader: Callable[[Path], Any] | None = None,
     baseline_hash: Callable[[Path], str] | None = None,
     f5_verifier: Callable[[Path], Any] | None = None,
     f5_loader: Callable[[Path], Any] | None = None,
-) -> PreparedRun:
-    """Verify the manifest, F4 artifacts, and selected F5 model set before claiming.
-
-    This is the required gate before a caller may open manifest-listed audio or invoke a scorer.
-    Any failed check aborts before the claim; once claimed, any later failure consumes the run.
-    """
-    if not isinstance(run_id, str) or not re.fullmatch(r"[0-9a-f]{32}", run_id):
-        raise ValueError("run_id must be 32 lowercase hexadecimal characters")
+) -> VerifiedRunInputs:
+    """Verify the frozen manifest, models and D58 evidence without claiming or scoring."""
     required = {
         "dataset",
-        "registry_dir",
         "bundle_dir",
         "baseline_dir",
         "f4_record",
@@ -2067,6 +2084,35 @@ def prepare_guarded_run(
         current_environment=current_environment,
     )
     scorers = build_frozen_scorers(artifacts)
+    return VerifiedRunInputs(artifacts, manifest_files, manifest_sha, d58_report_sha256, scorers)
+
+
+def prepare_guarded_run(
+    config: Mapping[str, Any],
+    *,
+    run_id: str,
+    bundle_verifier: Callable[[Path], Any] | None = None,
+    bundle_loader: Callable[[Path], Any] | None = None,
+    baseline_loader: Callable[[Path], Any] | None = None,
+    baseline_hash: Callable[[Path], str] | None = None,
+    f5_verifier: Callable[[Path], Any] | None = None,
+    f5_loader: Callable[[Path], Any] | None = None,
+) -> PreparedRun:
+    """Verify the selected models and persist the one-time claim before scoring."""
+    if not isinstance(run_id, str) or not re.fullmatch(r"[0-9a-f]{32}", run_id):
+        raise ValueError("run_id must be 32 lowercase hexadecimal characters")
+    if "registry_dir" not in config:
+        raise ValueError("prepared-run config is missing ['registry_dir']")
+    verified = verify_run_inputs(
+        config,
+        bundle_verifier=bundle_verifier,
+        bundle_loader=bundle_loader,
+        baseline_loader=baseline_loader,
+        baseline_hash=baseline_hash,
+        f5_verifier=f5_verifier,
+        f5_loader=f5_loader,
+    )
+    artifacts = verified.artifacts
     claim_path, claim_sha = claim_dataset_once(
         config["registry_dir"],
         dataset=DATASET,
@@ -2074,26 +2120,21 @@ def prepare_guarded_run(
         model_artifacts={
             "baseline-v1": artifacts.baseline_artifact_sha256,
             "bundle-v1": artifacts.bundle_manifest_sha256,
-            "deepvoice-manifest": manifest_sha,
-            "d58-rehearsal-report": d58_report_sha256,
-            **({"bundle-v2": v2_manifest_sha256} if v2_manifest_sha256 else {}),
+            "bundle-v2": artifacts.v2_manifest_sha256,
+            "deepvoice-manifest": verified.manifest_sha256,
+            "d58-rehearsal-report": verified.d58_report_sha256,
         },
-    )
-    model_set = (
-        ("bundle-v1", "bundle-v2", "baseline-v1")
-        if v2_model is not None
-        else ("bundle-v1", "baseline-v1")
     )
     return PreparedRun(
         artifacts,
-        manifest_files,
-        manifest_sha,
+        verified.manifest_files,
+        verified.manifest_sha256,
         claim_path,
         claim_sha,
-        d58_report_sha256,
-        scorers,
+        verified.d58_report_sha256,
+        verified.scorers,
         run_id,
-        model_set,
+        verified.model_set,
     )
 
 
@@ -2170,6 +2211,47 @@ def _manifest_audio_path(root: Path, relative_name: str) -> Path:
     if not resolved.is_file():
         raise ValueError(f"manifest audio path is not a regular file: {relative_name}")
     return resolved
+
+
+
+def verify_preflight_paths(
+    config: Mapping[str, Any],
+    audio_root: str | Path,
+    manifest_files: tuple[ManifestFile, ...],
+) -> dict[str, str]:
+    """Check path metadata; leave the registry and output tree untouched."""
+    root = Path(audio_root)
+    registry = Path(config["registry_dir"])
+    output = Path(config["output_dir"])
+    if not root.is_dir():
+        raise ValueError("audio root must be an existing directory")
+    if registry.is_symlink() or not registry.is_dir():
+        raise ValueError("registry must be an existing directory on approved storage")
+    if output.is_symlink() or output.exists():
+        raise ValueError("output destination must be an unused path")
+    if not output.parent.is_dir() or not os.access(output.parent, os.W_OK):
+        raise ValueError("output parent must be an existing writable directory")
+
+    root = root.resolve()
+    registry = registry.resolve()
+    output = output.parent.resolve() / output.name
+    if any((a.is_relative_to(b) or b.is_relative_to(a)) for a, b in (
+        (root, registry), (root, output), (registry, output)
+    )):
+        raise ValueError("audio root, registry, and output paths must be separate")
+    claim_path = _claim_path(registry, config["dataset"])
+    if os.path.lexists(claim_path):
+        raise RuntimeError("single-run claim already exists; preserve it for team review")
+
+    for item in manifest_files:
+        _manifest_audio_path(root, item.file)
+
+    return {
+        "audio_root": str(root),
+        "registry_dir": str(registry),
+        "output_dir": str(output),
+        "claim_path": str(claim_path),
+    }
 
 
 def _decode_audio_bytes(data: bytes, name: str) -> tuple[np.ndarray, int]:
@@ -2631,3 +2713,62 @@ def finalize_claim(
         return hashlib.sha256(verified).hexdigest()
     finally:
         Path(temporary).unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Run the read-only Stage 13 operator preflight."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("preflight", help="Verify inputs without a claim or audio reads.")
+    check.add_argument("--config", required=True, type=Path)
+    check.add_argument("--expect-config-sha256", required=True)
+    check.add_argument("--expect-commit", required=True)
+    check.add_argument("--audio-root", required=True, type=Path)
+    check.add_argument("--run-id", required=True)
+    args = parser.parse_args(argv)
+
+    if not re.fullmatch(r"[0-9a-f]{40}", args.expect_commit):
+        check.error("--expect-commit must be a full lowercase Git SHA")
+    if not _SHA256.fullmatch(args.expect_config_sha256):
+        check.error("--expect-config-sha256 must be a lowercase SHA-256")
+    if not re.fullmatch(r"[0-9a-f]{32}", args.run_id):
+        check.error("--run-id must be 32 lowercase hexadecimal characters")
+    repo = Path(__file__).resolve().parents[2]
+    if Path.cwd().resolve() != repo:
+        check.error("run from the repository root so relative config paths are unambiguous")
+    from src.bundle.f4 import git_state
+
+    head, status = git_state(repo)
+    if head != args.expect_commit or status:
+        check.error("expected commit and clean checkout are required")
+
+    config_path = args.config.resolve(strict=True)
+    config_bytes = config_path.read_bytes()
+    config_digest = hashlib.sha256(config_bytes).hexdigest()
+    if config_digest != args.expect_config_sha256:
+        check.error("configuration SHA-256 does not match the expected digest")
+    config = _parse_external_config(config_bytes, config_path)
+
+    from src.bundle.bundle import load_bundle
+    from src.bundle.model_loader import load_bundle_model
+
+    verified = verify_run_inputs(config, f5_verifier=load_bundle, f5_loader=load_bundle_model)
+    paths = verify_preflight_paths(config, args.audio_root, verified.manifest_files)
+    print(strict_json_dumps({
+        "code_commit": head,
+        "config_path": str(config_path),
+        "config_sha256": config_digest,
+        "run_id": args.run_id,
+        "model_set": verified.model_set,
+        "bundle_v1_manifest_sha256": verified.artifacts.bundle_manifest_sha256,
+        "bundle_v2_manifest_sha256": verified.artifacts.v2_manifest_sha256,
+        "baseline_sha256": verified.artifacts.baseline_artifact_sha256,
+        "manifest_sha256": verified.manifest_sha256,
+        "manifest_files": len(verified.manifest_files),
+        "d58_rehearsal_report_sha256": verified.d58_report_sha256,
+        "paths": paths,
+    }))
+
+
+if __name__ == "__main__":
+    main()

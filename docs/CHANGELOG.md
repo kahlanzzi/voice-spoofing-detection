@@ -18,6 +18,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ### Added
 - Stage 14 v2 read-only preflight binds F5 and the completed v2 Stage 11 bundle-seed clean scores before any v2 claim or test-audio access (Entry 267).
+- Stage 13 read-only operator preflight checks the pinned checkout and config, frozen inputs, D58 evidence and proposed paths without creating a claim (Entry 268).
 - Stage 14 v1 official FoR robustness evidence, draft results and stage brief for team review (Entry 265); both model sets completed once, with small reports and the append-only registry update. Per-clip scores remain on Drive.
 - Donia's independent D52 evidence check script and review: accepted as descriptive val-B evidence with limitations (Entry 260).
 - P4 load test part 1 tools (Entry 255; D53 (3), D69 (5), Iheb's brief of 30 Nov): `tools/loadtest/` client (`python -m tools.loadtest preflight|u1|u2|u3|u7|summarize|audio`) and host script (`tools/loadtest/host.py config|sample|u5|u7|export-purge`, standard library only), seeded synthetic audio kept whole by D17's filter, api/nginx/edge labels for every refusal, `tests/loadtest/` (38 tests, no network), README; no run, no decision.
