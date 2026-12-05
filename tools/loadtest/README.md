@@ -29,8 +29,10 @@ Two programs, because the load and the memory are measured on different machines
 
 ## Before the window
 
-1. The host runs the deployed bundle (F5, or F4 if F5 is not there yet: then U1, U2 and U7 are repeated on F5 in
-   part 2, P4 card). Close other heavy programs on the host and note what is still running.
+1. The host runs F5 (`bundle-v2`, after the `v0.2.0` deploy): part 1 runs on F5 only (agreed 3 Dec, Entry 261;
+   Execution Plan v3.0 P4), so the F4 fallback of the original P4 card no longer applies. The preflight accepts
+   either verified hash (F4 or F5): after it, check that the result header reads `"bundle": "F5"` and stop the
+   run if it reads `"F4"`. Close other heavy programs on the host and note what is still running.
 2. Khalil creates the account at the start of the window:
    `docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml exec api python -m api.admin create-account loadtest`, and sends the password to the
    client operator by private message only.
@@ -52,7 +54,7 @@ repo> --operator <name> --client-label "<machine>" --network "<network>"`, shown
 | 5 | `host.py sample --label U3` | `python -m tools.loadtest u3 …` (K + 1 concurrent, 3 rounds) |
 | 6 | `host.py u7` (restart, READY, wait, read VmHWM; per file) | `python -m tools.loadtest u7 …` (upload when the host says READY) |
 | 7 | | `python -m tools.loadtest summarize <all client files>` (U4: the largest latency at K, every 504 and nginx 503) |
-| 8 | the backup (runbook), then copy the client files to the host and run `host.py export-purge <client files>` | |
+| 8 | the backup (runbook), then copy the client files to the host and run `host.py export-purge <client files>`; until a backup and restore has been tested, add `--export-only` and keep the rows (agreed 5 Dec) | |
 
 Stop a `sample` with Ctrl+C after its client run ends. U2 at levels K and K + 1 gives U6 (K stays 2 in part 1;
 K above 2 only after the Q1 bound, D71 (9)).
