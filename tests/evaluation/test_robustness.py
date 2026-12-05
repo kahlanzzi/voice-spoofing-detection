@@ -224,6 +224,49 @@ def test_clean_score_reader_refuses_a_partial_stage11_model_set(tmp_path, monkey
             run_report_path=tmp_path / "not-read.json")
 
 
+def test_clean_score_reader_binds_v2_bundle_seed_to_exact_v2_run(tmp_path, monkeypatch):
+    model_ids = tuple(f"crnn-v2-seed{i}" for i in range(3))
+    model_id = model_ids[1]
+    manifest = tmp_path / "manifest.csv"
+    manifest.write_bytes(b"path,label\nREAL/a.wav,REAL\n")
+    manifest_sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    monkeypatch.setattr(stage14_module, "F2_MANIFEST_SHA256", manifest_sha)
+    registry_path = tmp_path / "registry.jsonl"
+    registry = RunRegistry(registry_path)
+    run_id = registry.claim("for", "test", model_ids, "a" * 40,
+                            evaluation_purpose="stage11_test")
+    registry.complete(run_id, "stage11_v2/run_report.json")
+    scores = tmp_path / "scores"
+    scores.mkdir()
+    write_clip_scores(
+        scores, evaluation_purpose="stage11_test", run_id=run_id,
+        model_id=model_id, model_role="v2_bundle_seed",
+        model_artifact_sha256="b" * 64, manifest_sha256=manifest_sha,
+        clip_id=["REAL/a.wav"], label=["REAL"], group_id=["g1"],
+        raw_score=[0.1], p=[0.2], prediction=["authentic"],
+    )
+    report = _write_stage11_report(
+        tmp_path, scores, run_id, model_id=model_id, role="v2_bundle_seed")
+    data = json.loads(report.read_text(encoding="utf-8"))
+    data["model_set"] = {
+        name: {"role": "v2_bundle_seed" if name == model_id else "v2_other_seed",
+               "artifact_sha256": "b" * 64}
+        for name in model_ids}
+    report.write_text(json.dumps(data), encoding="utf-8")
+    loaded = read_stage11_clean_scores(
+        scores, model_id=model_id, registry_path=registry_path, manifest_path=manifest,
+        run_report_path=report, expected_model_set=model_ids,
+        expected_roles=("v2_bundle_seed",))
+    assert loaded.metadata["run_id"] == run_id
+    data["model_set"].pop(model_ids[2])
+    report.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(RobustnessError, match="exact approved model set"):
+        read_stage11_clean_scores(
+            scores, model_id=model_id, registry_path=registry_path, manifest_path=manifest,
+            run_report_path=report, expected_model_set=model_ids,
+            expected_roles=("v2_bundle_seed",))
+
+
 def test_clean_score_reader_refuses_wrong_manifest_or_non_primary_role(tmp_path, monkeypatch):
     manifest, manifest_sha, registry, run_id, scores = _clean_score_world(tmp_path, monkeypatch)
     _write_clean(scores, run_id, "c" * 64)
