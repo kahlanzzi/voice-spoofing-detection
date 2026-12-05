@@ -1,24 +1,33 @@
-// S9 Overview (HANDOFF §1 line 31, §6 line 165; HANDOFF-v3 §4; prototype lines 1111-1119), Stage 18 Phase 2 step 1:
-// the data, the two periods and the page states. The cards, the Needs review list, the charts and the deferral line come
-// in steps 2 to 5 (handoff v24 build order); until then the loaded state shows only the two period lines.
+// S9 Overview (HANDOFF §1 line 31, §6 line 165; HANDOFF-v3 §4; prototype lines 1111-1127), Stage 18 Phase 2:
+// step 1 the data, the two periods and the page states; step 2 the D67 Enterprise page head and stat cards, the line of
+// figures under the heading (today, median, as of), and the mock banner. The Needs review list, the charts and the deferral line come in steps 3 to 5.
 //
 // One load per entry, as History: two GET /api/stats calls (overview/stats.ts), no timer, no polling; Retry loads again.
 // The state is the page's, so each entry starts on the skeleton and an answer that lands after leaving is ignored. A
 // null answer is a dropped one (the guard is already moving to S1).
 //
 // States: loading (skeleton + status line); statistics unavailable (A failed: one alert + Retry); no analyses in the
-// period (A total 0); loaded. B failed → "Previous period not available." in place of the comparison period; the
+// period (A total 0: the head, periods and figures line, and the empty panel; no stat cards); loaded. A null figure is
+// "Not available" for that figure only (overview/figures.ts). B failed → "Previous period not available." in place of the comparison period; the
 // current period is shown as usual. Both periods are labelled with their dates and the API's time zone.
+//
+// Mock: monitoring_marker.mock says the mock analyzer is loaded, and a store holds one kind only (§4.7), so every figure
+// on the page counts mock results; the banner says so on the loaded and empty states. It is part of the page, so it has
+// no role (Banner.tsx). "As of" is generated_at in the browser's zone with its offset, as S10 (status/checkedAt.ts).
 //
 // Words from the prototype (lines 1116, 1119) except the failure sentence: the prototype's "Analyze and History still
 // work" is a claim this page cannot check, so it says what History says instead. Focus moves only on Retry, which
 // unmounts the button that holds it (HANDOFF §7). The shell owns main; PageChange moves focus to the h1.
 import { useEffect, useRef, useState } from 'react'
 import type { StatsResponse } from '../api/types'
+import Banner from '../components/Banner'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
-import { dayCount, formatPeriod } from '../overview/period'
+import { metaFigures, periodName, statCards } from '../overview/figures'
+import { formatPeriod } from '../overview/period'
 import { loadOverview, type OverviewAnswer } from '../overview/stats'
+import { useNewAnalysis } from '../shell/useNewAnalysis'
+import OverviewStats from './OverviewStats'
 // The shared states (.reminder, .skel, .state, .num) are still in History.css; moving them to page.css would touch
 // History while Phase 1 rebuilds it, so S9 imports them from there for now.
 import './History.css'
@@ -30,26 +39,22 @@ const LOADING: OverviewState = Object.freeze({ status: 'loading' })
 
 const SKELETON_WIDTHS = [60, 40, 85, 70]
 
-function daysLabel(stats: StatsResponse): string {
-  const days = dayCount(stats.from, stats.to)!
-  return `${days} ${days === 1 ? 'day' : 'days'}`
-}
-
-// "Last 7 days: 29 Nov – 5 Dec 2026 · days counted in UTC" and "Previous 7 days: 22 Nov – 28 Nov 2026", or, when B
-// failed, the agreed sentence in place of the second line.
+// Two rows under the heading. Periods: "Last 7 days: 29 Nov – 5 Dec 2026 · days counted in UTC" and "Previous 7 days:
+// 22 Nov – 28 Nov 2026" (or, when B failed, the agreed sentence in place of that line). Figures: today, the median and
+// the time the figures were computed.
 function Periods({ current, previous }: { current: StatsResponse; previous: StatsResponse | null }) {
   return (
     <div className="overview-periods">
       <dl>
         <div>
-          <dt>{`Last ${daysLabel(current)}`}</dt>
+          <dt>{periodName(current, 'Last')}</dt>
           <dd className="num" data-testid="period-current">
             {`${formatPeriod(current)} · days counted in ${current.time_zone}`}
           </dd>
         </div>
         {previous !== null && (
           <div>
-            <dt>{`Previous ${daysLabel(previous)}`}</dt>
+            <dt>{periodName(previous, 'Previous')}</dt>
             <dd className="num" data-testid="period-previous">
               {formatPeriod(previous)}
             </dd>
@@ -61,6 +66,16 @@ function Periods({ current, previous }: { current: StatsResponse; previous: Stat
           Previous period not available.
         </p>
       )}
+      <dl className="overview-figures">
+        {metaFigures(current).map((figure) => (
+          <div key={figure.key}>
+            <dt>{figure.label}</dt>
+            <dd className="num" data-testid={`meta-${figure.key}`}>
+              {figure.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
@@ -69,6 +84,7 @@ export default function Overview() {
   const [state, setState] = useState<OverviewState>(LOADING)
   const [attempt, setAttempt] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
+  const newAnalysis = useNewAnalysis()
 
   useEffect(() => {
     let here = true
@@ -96,8 +112,11 @@ export default function Overview() {
           <h1 tabIndex={-1} ref={heading}>
             Overview
           </h1>
-          <p className="page-sub">Operational activity from stored results. The service computes every figure.</p>
+          <p className="page-sub">Recent analyses and results that need attention. The service computes every figure.</p>
         </div>
+        <Button variant="primary" icon={<Icon name="plus" size={16} />} onClick={newAnalysis}>
+          Analyze a recording
+        </Button>
       </div>
       <p className="reminder">
         <Icon name="info" size={16} />
@@ -131,14 +150,20 @@ export default function Overview() {
           </Button>
         </div>
       )}
+      {state.status === 'ready' && state.current.monitoring_marker.mock && (
+        <Banner tone="info" icon="info">
+          <strong>Mock data:</strong> the service is running the mock analyzer, so every figure here counts mock results.
+        </Banner>
+      )}
       {state.status === 'ready' && <Periods current={state.current} previous={state.previous} />}
+      {state.status === 'ready' && state.current.total > 0 && <OverviewStats cards={statCards(state.current, state.previous)} />}
       {state.status === 'ready' && state.current.total === 0 && (
         <div className="panel state">
           <div className="state-icon">
             <Icon name="grid" size={22} />
           </div>
           <div className="state-text">
-            <h2>{`No analyses in the last ${daysLabel(state.current)}`}</h2>
+            <h2>{`No analyses in the ${periodName(state.current, 'Last').toLowerCase()}`}</h2>
             <p className="muted small">Figures and charts appear once recordings have been analyzed in this period.</p>
           </div>
         </div>

@@ -287,3 +287,100 @@ describe('the session', () => {
     expect(statsCalls()).toEqual(['/api/stats'])
   })
 })
+
+describe('step 2: the D67 Enterprise head, stat cards, figures line and mock banner', () => {
+  const NAMES = ['Total analyses', 'Likely synthetic', 'Cannot decide', 'Likely authentic']
+  const cards = async () => {
+    renderAt('/overview')
+    await current()
+    return [...document.querySelectorAll<HTMLElement>('.stats > .stat')]
+  }
+  const card = (name: string) => screen.getByRole('region', { name })
+  const value = (name: string) => card(name).querySelector('.stat-value')!.textContent
+  const foot = (name: string) => card(name).querySelector('.stat-foot')?.textContent ?? null
+  const meta = (key: string) => screen.getByTestId(`meta-${key}`).closest('div')!.textContent
+
+  it('the head: subtitle and an "Analyze a recording" button that goes to /analyze', async () => {
+    const router = renderAt('/overview')
+    await current()
+    expect(screen.getByText('Recent analyses and results that need attention. The service computes every figure.')).toBeTruthy()
+    await userEvent.click(within(screen.getByRole('main')).getByRole('button', { name: 'Analyze a recording' }))
+    expect(router.state.location.pathname).toBe('/analyze')
+  })
+
+  it('four cards named by their h2, in the preview order, with the service counts', async () => {
+    const found = await cards()
+    expect(found.map((region) => within(region).getByRole('heading', { level: 2 }).textContent)).toEqual(NAMES)
+    expect(NAMES.map(value)).toEqual(['14', '0', '0', '14'])
+  })
+
+  it('footers: the previous total on Total, "of N analyses" on two verdicts, the service share on Cannot decide', async () => {
+    await cards()
+    expect(NAMES.map(foot)).toEqual(['14 in the previous 7 days', 'of 14 analyses', '0.0% of analyses', 'of 14 analyses'])
+  })
+
+  it('previous period failed: Total has no footer; the sentence is in the period line', async () => {
+    answerB = () => apiError(500, 'internal_error')
+    expect(await cards()).toHaveLength(4)
+    expect(foot('Total analyses')).toBeNull()
+    expect(screen.getByTestId('period-previous').textContent).toBe('Previous period not available.')
+  })
+
+  it('the figures line: today with its UTC day, the median, and the time in the browser zone (09:14Z = 01:14 here)', async () => {
+    await cards()
+    expect(meta('today')).toBe('Today (5 Dec 2026, UTC day)2 analyses')
+    expect(meta('median')).toBe('Median processing time0.84 s')
+    expect(meta('asOf')).toBe('Figures as of5 Dec 2026, 01:14 GMT-8')
+  })
+
+  it('one figure null: "Not available" for that figure only; no alert', async () => {
+    answerA = () => json(200, { ...statsBody(DATES_A), median_processing_ms: null })
+    await cards()
+    expect(meta('median')).toBe('Median processing timeNot available')
+    expect(screen.getAllByText('Not available')).toHaveLength(1)
+    expect(value('Total analyses')).toBe('14')
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('no analyses in the period: the figures line stays, no cards', async () => {
+    answerA = () => json(200, statsBody(DATES_A, 0))
+    renderAt('/overview')
+    await screen.findByRole('heading', { level: 2, name: 'No analyses in the last 7 days' })
+    expect(document.querySelector('.stats')).toBeNull()
+    expect(meta('today')).toBe('Today (5 Dec 2026, UTC day)0 analyses')
+    expect(meta('median')).toBe('Median processing timeNot available')
+  })
+
+  it('mock: the banner on the loaded and the empty state, with no role', async () => {
+    renderAt('/overview')
+    const text = 'Mock data: the service is running the mock analyzer, so every figure here counts mock results.'
+    const banner = (await screen.findByText('Mock data:')).closest('.banner-info')!
+    expect(banner.textContent).toBe(text)
+    expect(banner.getAttribute('role')).toBeNull()
+    cleanup()
+    answerA = () => json(200, statsBody(DATES_A, 0))
+    renderAt('/overview')
+    await screen.findByRole('heading', { level: 2, name: 'No analyses in the last 7 days' })
+    expect(screen.getByText('Mock data:')).toBeTruthy()
+  })
+
+  it('not mock: no banner', async () => {
+    const body = statsBody(DATES_A)
+    answerA = () => json(200, { ...body, monitoring_marker: { ...body.monitoring_marker, mock: false } })
+    renderAt('/overview')
+    await current()
+    expect(screen.queryByText('Mock data:')).toBeNull()
+  })
+
+  it.each<[string, () => Response | Promise<Response>]>([
+    ['loading', () => deferred().promise],
+    ['unavailable', () => apiError(500, 'internal_error')],
+  ])('%s: no banner, no cards, no figures line', async (_label, answer) => {
+    answerA = answer
+    renderAt('/overview')
+    await screen.findByText(/^(Loading statistics…|Statistics are unavailable)$/)
+    expect(screen.queryByText('Mock data:')).toBeNull()
+    expect(document.querySelector('.stats')).toBeNull()
+    expect(screen.queryByTestId('meta-asOf')).toBeNull()
+  })
+})
