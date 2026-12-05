@@ -10409,6 +10409,27 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 275 — D67 History note-presence filter prepared (2026-12-05)
+
+- **Owner:** Khalil Dridi. **Scope:** Stage 18, D67's additive `note=missing|present` query;
+  FR-10 History and FR-11 notes. Base: `69fda9b` (PRs #218 and #219 included).
+- **Changes:** the authenticated History endpoint validates note presence and applies it in the
+  PostgreSQL query before paging. Total and verdict counts follow note/date/search filters; counts
+  still ignore the verdict selection. No migration, new endpoint, screen control or note content
+  change. TypeScript `HistoryQuery` and API/design handovers describe the same contract.
+- **Regression coverage prepared:** missing/present paging, counts with combined filters, empty
+  results, invalid values, saving/replacing/removing notes, and unchanged stored analysis values.
+- **Checks [verified]:** Python compilation and `git diff --check` passed; DEEP-VOICE governance:
+  `4 passed in 0.74s`. Linux/PostgreSQL and pinned Node checks are pending: the agent receives
+  Docker engine permission denied although Khalil's PowerShell reports server `29.9.2`.
+- **AI assistance:** Codex implemented the filter, regression coverage and handover docs; prepared
+  an isolated verification harness outside the repository. No external audio, model or run registry
+  was accessed by this work.
+- **Gate:** **WAITING FOR VERIFICATION AND HUMAN REVIEW**; do not push as verified until the
+  Linux/PostgreSQL and web checks pass. The Enterprise screen builds remain separate work.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10474,6 +10495,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
+- [ ] Verify and review the prepared History `note=missing|present` filter (Entry 275), then wire
+  it into the Enterprise History/Flagged reviews screens in their own builds.
 - [x] Approval by Iheb, Malak, Khalil, then the approval commit. (approved in person 25 Nov; recorded after
   merge in Entry 220)
 - [x] Execution Plan status update PR (docs/stage19-plan-status-w4), reviewer merges. (merged #169; post-merge review by Khalil)
@@ -10987,7 +11010,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 274)
+## Current status — updated 2026-12-05 (through Entry 275)
+
+**D67 History note filter (Entry 275):** API and TypeScript implementation prepared with regression
+coverage; Linux/PostgreSQL and pinned Node verification, then teammate review, are pending. This
+does not ship the Enterprise History or Flagged reviews screens or authorize a Stage 13 run.
 
 **L1 consumer review (Entry 273):** the draft addresses API design §10 A–C and lists implementation
 checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
