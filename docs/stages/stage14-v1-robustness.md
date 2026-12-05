@@ -4,8 +4,8 @@
 |---|---|
 | **Stage** | 14 — FoR robustness, v1 model sets |
 | **Owner** | Malak Ben Salem |
-| **Reviewer(s)** | Donia Mabrouk reviewed and approved the results in person on 2026-12-05 (reported by Malak); Iheb Zemzemi and Khalil Dridi are listed for review, with no outcome recorded; D32 teach-back pending |
-| **Status** | Results reviewed; stage closure pending D32 teach-back |
+| **Reviewer(s)** | Donia Mabrouk (Stage 14 reviewer): results reviewed and approved in person on 2026-12-05 (reported by Malak); D32 teach-back on 2026-12-05, all six §7 questions answered without the author, brief accepted with no corrections (Entry 274). Iheb Zemzemi and Khalil Dridi are listed for review, with no outcome recorded |
+| **Status** | v1 accepted (D32 teach-back, Entry 274); Stage 14 stays open for v2 (H9) |
 | **Date** | 2026-12-04 |
 | **Related PRs** | Runner and approval record: #208 and #209; evidence: #211 |
 
@@ -63,7 +63,7 @@ experimental protocol.
 ## 6. Limitations
 
 - These FoR test results do not establish performance on DEEP-VOICE or other external data.
-- H6's confidence interval includes zero, and `h6_supported: false` is the generated report's conclusion for this frozen run. Donia's results review was reported in person on 2026-12-05; the D32 teach-back remains open.
+- H6's confidence interval includes zero, and `h6_supported: false` is the generated report's conclusion for this frozen run. Donia's results review was reported in person on 2026-12-05; her D32 teach-back on the same day accepted the brief (Entry 274).
 - The evidence PR contains file hashes for per-clip condition scores, not the score files themselves. Reviewers with Drive access can inspect them there.
 - The once-only run must not be repeated to improve or reinterpret the observed outcome.
 
@@ -72,7 +72,7 @@ experimental protocol.
 1. **Why two runs?** D41 gives the baseline and CNN bundle separate model sets and registry claims.
 2. **Was the threshold tuned on test?** No. H6 uses the previously frozen F4 threshold.
 3. **What is the primary H6 measure?** Change in the forced-binary false-synthetic rate on REAL clips under the 3.4 kHz limit.
-4. **Did H6 receive support?** The generated report records `h6_supported: false`; Donia approved the results review, while the D32 teach-back is pending.
+4. **Did H6 receive support?** The generated report records `h6_supported: false`; Donia approved the results review and accepted the brief after the D32 teach-back (Entry 274).
 5. **Are all nine conditions preserved?** Yes, the reports list nine conditions and each condition's score and feature hashes.
 6. **Where are the clip scores?** On Drive only; they are excluded from Git.
 

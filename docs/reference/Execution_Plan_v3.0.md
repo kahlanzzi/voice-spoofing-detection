@@ -19,7 +19,7 @@
 | **DONE** | P1 and P2 | P2a PostgreSQL (#155, Entry 207); P2b process pool (#162, Entry 214); P1 F4 bundle in the process pool (#165, Entry 217). |
 | **DONE** | D63 and F5 in the API | D63 windowed upload and schema 0002 (#202, Entry 256); F5 swap (#207, Entry 261); release `v0.2.0` tagged on `4fee79a`. |
 | **DONE** | Decisions | D63 (calibrated p) and D65 (UI Direction D) approved 17 Nov; SRS v4.1 adopted (Entry 206); D67 (VoiceCheck Enterprise, replaces Direction D) and D68 (identity and roles) approved 25 Nov (#167, #168, Entries 219–220); D69 (delivery scope) and D70 (staging removed; the professor's request withdrawn in writing, 25 Nov) approved 26 Nov (#170, #171, Entries 222–223). |
-| **DONE** | Stage 14 v1 run | Official run once on Thu 4 Dec at `579a79e`, after the all-four H6 approval record (#209, Entry 263): both model sets, evidence merged in #211 (Entry 265), `h6_supported: false`. Results review recorded (#214, Entry 269); the D32 teach-back and brief acceptance remain open. No rerun (D46 (8)). |
+| **DONE** | Stage 14 v1 run | Official run once on Thu 4 Dec at `579a79e`, after the all-four H6 approval record (#209, Entry 263): both model sets, evidence merged in #211 (Entry 265), `h6_supported: false`. Results review recorded (#214, Entry 269); brief accepted after Donia's D32 teach-back (Entry 274). No rerun (D46 (8)). |
 | **NOW** | Stage 13 | Preparation merged (Entries 259, 264, 268; PRs #205, #210, #213). Not authorized: D58 on the actual run-session T4, the read-only preflight there, and all-four approval of the exact commit, invocation and configuration. The Sat 5 – Sun 6 Dec run depends on these gates. |
 | **NOW** | Stage 14 v2 | Read-only preflight merged (#212, Entry 267). The claim/score procedure, H9 reporting and exact-commit approval are open; no v2 test access. |
 | **NOW** | Production (P3) | Repo side merged (#189, Entries 243–244); host: Khalil's PC in fixed windows (D71, Proposed). Production serves `v0.1.0` (mock) until `v0.2.0` is deployed (Iheb, target Sun 6 Dec). |
@@ -295,13 +295,13 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 - **Run:** Sat 5–Sun 6 Dec, after F5 or the cut-off, only once D58 passes on the actual run-session T4, the read-only preflight passes there and all four approve the exact commit, invocation and configuration (Entries 264, 268); otherwise the date is set at the Mon 7 sync. Review by all four.
 - **Report:** H2, H8 (paired v1–v2), RQ2 (CNN vs baseline), the live rule's end-of-call accuracy via D34, 87.5% FAKE share and RVC-only scope stated.
 
-#### 14 · Robustness (FoR test only) — v1 RUN DONE (Thu 4 Dec, Entry 265; D32 teach-back open, Entry 269); v2 PREFLIGHT MERGED (#212, Entry 267)
+#### 14 · Robustness (FoR test only) — v1 DONE (run Thu 4 Dec, Entry 265; brief accepted after the D32 teach-back, Entry 274); v2 PREFLIGHT MERGED (#212, Entry 267)
 
 - **Owner:** Malak; review Donia.
 - **Tasks:**
   - Complete §9 grid for `baseline-v1`, v1 bundle CNN and v2 bundle model (one `stage14_robustness` claim each), reusing each model's Stage 11 clean scores (D41).
   - For v2, label conditions: white noise = unseen family, MP3 = seen family / unseen bitrates, bandwidth = seen family (D50 (3)). H4, H6 (v1), H9.
-- **Dates:** v1 official run done once on Thu 4 Dec at `579a79e` (both model sets; `h6_supported: false`; Entry 265); v1 closes after Donia's D32 teach-back and brief acceptance (Entry 269); no rerun (D46 (8)). v2 from Mon 7 Dec, after the reviewed claim/score procedure, H9 reporting and exact-commit approval; registry writers never overlap (Entry 216).
+- **Dates:** v1 official run done once on Thu 4 Dec at `579a79e` (both model sets; `h6_supported: false`; Entry 265); v1 closed by Donia's D32 teach-back and brief acceptance on Sat 5 Dec (Entry 274); no rerun (D46 (8)). v2 from Mon 7 Dec, after the reviewed claim/score procedure, H9 reporting and exact-commit approval; registry writers never overlap (Entry 216).
 
 #### 15–16 · Calibration and error analysis — TO DO
 
@@ -405,7 +405,7 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 
 ## 14. Open items (W5, from 5 Dec)
 
-1. Donia: Stage 13 all-four review; Stage 14 v1 D32 teach-back and brief acceptance (Entry 269); review of the Stage 14 v2 procedure and of Stages 15–16; P4 part 1 Mon 7 – Tue 8 Dec on F5, then part 2 and the P4 decision before production acceptance; Overview from Wed 9 Dec (by Fri 18 Dec); UML figures before the report; plan status by PR on Fridays.
+1. Donia: Stage 13 all-four review; review of the Stage 14 v2 procedure and of Stages 15–16; P4 part 1 Mon 7 – Tue 8 Dec on F5, then part 2 and the P4 decision before production acceptance; Overview from Wed 9 Dec (by Fri 18 Dec); UML figures before the report; plan status by PR on Fridays.
 2. Malak: 390 px and accessibility review of the corrected preview (Phase 1 sign-off); Stage 14 v2 claim/score procedure, H9 reporting and exact-commit approval; Flagged reviews by Fri 18 Dec; Stage 14 report material.
 3. Khalil: Stage 13 D58 on the actual T4, read-only preflight, run record and all-four approval (Entries 264, 268); Analyse, Result, History and Live check by Thu 10 Dec; Stages 15–16 Mon 7 – Sun 13 Dec; L1 contract review (still open in the log); confirmation of the D71 host windows.
 4. Iheb: `v0.2.0` deploy (target Sun 6 Dec) and the P4 part 1 date; L1, then on the production host; D68 notes by Fri 18 Dec.
