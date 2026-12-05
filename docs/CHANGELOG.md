@@ -12,6 +12,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - History API `note=missing|present` filter (D67), with note-filtered totals/counts and a matching TypeScript query type; no schema migration or new screen controls.
 
 ### Changed
+- P4 load-test README: part 1 on F5 only (check the header's bundle), export only until a backup and restore is tested (Entry 275).
+
+### Changed
 - Stage 14 v1 brief accepted after Donia's D32 teach-back; v1 closed, Stage 14 open for v2 (Entry 274).
 
 ### Fixed

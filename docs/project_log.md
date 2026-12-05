@@ -10409,7 +10409,24 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 275 — D67 History note-presence filter prepared (2026-12-05)
+### Entry 275 — P4 part 1: README matches F5 only and export only (2026-12-05)
+
+- **Owner:** Donia Mabrouk (P4 owner). Branch `docs/stage19-p4-readme-f5` from `main` `69fda9b`.
+  **Scope [doc]:** `tools/loadtest/README.md` only; no code, test or default changed.
+- **Change:** "Before the window" step 1 no longer describes the F4 fallback; part 1 runs on F5 only
+  (Entry 261; Execution Plan v3.0 P4, Entry 270). The preflight accepts either verified hash
+  (`tools/loadtest/runs.py` l. 79–80), so the operator checks that the result header reads
+  `"bundle": "F5"`. Step 8 adds `--export-only` until a backup and restore has been tested
+  (`docs/setup.md` l. 301: no backup yet), as agreed with Khalil on 5 Dec.
+- **Plan [stated by Khalil, 5 Dec]:** `v0.2.0` deploy Mon 7, P4 part 1 Tue 8, 09:00–13:00 (host window),
+  subject to Iheb's readiness; the `loadtest` account is disabled after part 1 and kept for part 2.
+- **AI assistance:** Claude drafted the change and this entry; Donia reviews, commits and pushes. AI does
+  not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, `tools/loadtest/` reviewer, D69 (5); the reviewer merges).
+
+---
+
+### Entry 276 — D67 History note-presence filter prepared (2026-12-05)
 
 - **Owner:** Khalil Dridi. **Scope:** Stage 18, D67's additive `note=missing|present` query;
   FR-10 History and FR-11 notes. Base: `69fda9b` (PRs #218 and #219 included).
@@ -10495,7 +10512,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
-- [ ] Verify and review the prepared History `note=missing|present` filter (Entry 275), then wire
+- [ ] Verify and review the prepared History `note=missing|present` filter (Entry 276), then wire
   it into the Enterprise History/Flagged reviews screens in their own builds.
 - [x] Approval by Iheb, Malak, Khalil, then the approval commit. (approved in person 25 Nov; recorded after
   merge in Entry 220)
@@ -11010,11 +11027,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 275)
+## Current status — updated 2026-12-05 (through Entry 276)
 
-**D67 History note filter (Entry 275):** API and TypeScript implementation prepared with regression
+**D67 History note filter (Entry 276):** API and TypeScript implementation prepared with regression
 coverage; Linux/PostgreSQL and pinned Node verification, then teammate review, are pending. This
 does not ship the Enterprise History or Flagged reviews screens or authorize a Stage 13 run.
+
+**P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
 **L1 consumer review (Entry 273):** the draft addresses API design §10 A–C and lists implementation
 checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
