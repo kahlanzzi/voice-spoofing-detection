@@ -38,6 +38,39 @@ export const ANALYSIS_RESPONSE_FIELDS = [
 ] as const satisfies readonly (keyof AnalysisResponse)[]
 
 // §4.6
+export interface PolicyProvenance {
+  threshold: number
+  half_width: number
+  target_deferral: number
+  deferral_on_fit: number
+  n_spoof_fit: number
+  n_bonafide_fit: number
+  model_version: string
+  bundle_manifest_sha256: string
+}
+
+export interface AnalysisWindow {
+  index: number
+  start_s: number
+  end_s: number
+  p: number | null
+  label: Verdict | 'no_speech'
+}
+
+export interface AnalysisSummary extends AnalysisResponse {
+  spoof_probability: number | null
+  threshold: number | null
+  uncertain_band: [number, number] | null
+  policy_provenance: PolicyProvenance | null
+}
+
+export interface AnalysisDetail extends AnalysisSummary {
+  windows: AnalysisWindow[] | null
+}
+
+// Legacy eight-field responses show no score or invented windows.
+export type DisplayAnalysis = AnalysisResponse & Partial<Omit<AnalysisDetail, keyof AnalysisResponse>>
+
 export interface Note {
   text: string
   updated_at: UtcTimestamp
@@ -54,7 +87,7 @@ export interface NoteResponse {
 
 // §5
 export interface StoredAnalysis {
-  analysis: AnalysisResponse
+  analysis: DisplayAnalysis
   created_at: UtcTimestamp
   note: Note | null
 }
