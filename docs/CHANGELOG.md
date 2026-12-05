@@ -12,6 +12,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - History API `note=missing|present` filter (D67), with note-filtered totals/counts and a matching TypeScript query type; no schema migration or new screen controls.
 
 ### Changed
+- Design docs and `AGENTS.md` name the D67 Enterprise preview and HANDOFF-v3 as the UI build source; the analyst prototype and HANDOFF-v2 are marked as history (Entry 279).
+
+### Changed
 - P4 load-test README: part 1 on F5 only (check the header's bundle), export only until a backup and restore is tested (Entry 275).
 
 ### Changed
