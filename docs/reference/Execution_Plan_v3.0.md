@@ -5,25 +5,27 @@
 *Execution Plan v3.0: from the midterm to delivery, with model v2, live analysis and production, stage by stage, and who owns what*
 
 - **Team:** Donia Mabrouk · Iheb Zemzemi · Malak Ben Salem · Khalil Dridi
-- **Version / date:** v3.0 · 10 November 2026 (replaces v2.1 and the unadopted v2.2 draft) · **status updated 26 November 2026** (`main` `15cb08d`)
+- **Version / date:** v3.0 · 10 November 2026 (replaces v2.1 and the unadopted v2.2 draft) · **status updated 5 December 2026** (`main` `2bc7fcb`)
 - **PDF:** `Execution_Plan_v3.0.pdf` is the 10 November baseline; this Markdown is the current plan. The PDF is regenerated once, at the feature freeze (Fri 18 Dec, D69 (4)).
 - **Repository:** github.com/kahlanzzi/voice-spoofing-detection
 - **Controlling documents:** Decision register (D1–D71) › SRS v4.1 › SDD v2.0 (draft for team review) › Protocol v1.0 + addendum › this plan › Proposal
 
-### Where we are today (26 November 2026)
+### Where we are today (5 December 2026)
 
 | | Item | Detail |
 |---|---|---|
 | **DONE** | Stages 0–12 | Stage 11 official run once (Entry 161) and closed (Entry 163); F4 `bundle-v1` frozen 12 Nov (`edf4a205…40efc`, D60, Entry 168), hand-over verified by Iheb and Khalil 15 Nov (Entry 174). |
-| **DONE** | Track V code and rehearsal | V1 corpora, augmentation, S and the training resource cache (evidence #163, Entry 215); V2 candidates and training code; V4–V7 code and notebooks 09–10 (PRs #129–#159). T4 rehearsal by Khalil 23 Nov (`rehearsal/20261123T220530Z/`): all five checks passed, cut line 29.5 h (23.0 h without `aasist`) against 95 h; `aasist` kept on timing (D48 (6)), decided before any search result [stated by Donia]. |
+| **DONE** | Track V (V1–V5) | Search winner `crnn` (log-Mel), bundle seed 1 (Entry 240); risk-v2 (Entry 245); v2 Stage 11 run once on Tue 1 Dec at `534935f` (Entry 248), closed after the D32 teach-back (Entry 254, PR #199); F5 `bundle-v2` (`64d7464e…`) frozen Tue 1 Dec, before the Fri 4 Dec cut-off (Entry 249; D66, PR #195), hand-over verified (Entry 250). |
 | **DONE** | P1 and P2 | P2a PostgreSQL (#155, Entry 207); P2b process pool (#162, Entry 214); P1 F4 bundle in the process pool (#165, Entry 217). |
+| **DONE** | D63 and F5 in the API | D63 windowed upload and schema 0002 (#202, Entry 256); F5 swap (#207, Entry 261); release `v0.2.0` tagged on `4fee79a`. |
 | **DONE** | Decisions | D63 (calibrated p) and D65 (UI Direction D) approved 17 Nov; SRS v4.1 adopted (Entry 206); D67 (VoiceCheck Enterprise, replaces Direction D) and D68 (identity and roles) approved 25 Nov (#167, #168, Entries 219–220); D69 (delivery scope) and D70 (staging removed; the professor's request withdrawn in writing, 25 Nov) approved 26 Nov (#170, #171, Entries 222–223). |
-| **DONE** | Track V search (V3) | Relay from `d5ffe18`, Tue 24 – Sun 29 Nov: winner `crnn` (log-Mel), bundle seed 1 (median of seeds 0–2, D49); reports committed in `docs/audit_evidence/v2_search/` (Entry 240). |
-| **DONE** | Track V V4–V5 | Notebook 10 (risk-v2) done Tue 1 Dec (Entry 245); notebook 09 (v2 Stage 11) dry run and official run done Tue 1 Dec at `534935f` (Entry 248; evidence in `docs/audit_evidence/stage11_v2_run/`); F5 built and verified Tue 1 Dec at `c022bc8` (`bundle-v2`, `64d7464e…`; Entry 249, evidence in `docs/audit_evidence/v2_bundle/`); D66 approved (PR #195); handed over to Iheb and Khalil 1 Dec (Entry 250); v2 Stage 11 closed 1 Dec (brief accepted after the teach-back, Entry 254; PR #199). Next (Track L): Iheb's D63, then the API swap F4 → F5 on top of it, from Wed 2 Dec (D69 (6); Entry 253). |
-| **NOW** | Stage 14 v1 | Follow-up merged (#164, Entry 216); **official run waits** for review and the all-four H6 approval. |
-| **NOW** | D55 build (P5) | Phase 1, by Thu 10 Dec: prototype corrections, HANDOFF-v3, B1 + shell, note filter, Analyse, Result, History, Live check (D67; prototype #166, Entry 218). |
-| **LATE** | Track P hosting (P3) | Iheb's D54 (9) hosting amendment is in progress (not merged): one free VM (D70 (5)); Vercel cannot run the stack [stated by Iheb, 26 Nov]. The production host follows it (no staging, D70), then P4 and production acceptance. |
-| **DATE** | Hard dates | v2 freeze (F5) cut-off: Fri 4 Dec 2026, 23:59 Tunis (D48 (4)). Feature freeze: Fri 18 Dec 2026 (D69 (4)). Delivery target: Wed 23 Dec 2026, to be confirmed against the course calendar. |
+| **DONE** | Stage 14 v1 run | Official run once on Thu 4 Dec at `579a79e`, after the all-four H6 approval record (#209, Entry 263): both model sets, evidence merged in #211 (Entry 265), `h6_supported: false`. Results review recorded (#214, Entry 269); the D32 teach-back and brief acceptance remain open. No rerun (D46 (8)). |
+| **NOW** | Stage 13 | Preparation merged (Entries 259, 264, 268; PRs #205, #210, #213). Not authorized: D58 on the actual run-session T4, the read-only preflight there, and all-four approval of the exact commit, invocation and configuration. The Sat 5 – Sun 6 Dec run depends on these gates. |
+| **NOW** | Stage 14 v2 | Read-only preflight merged (#212, Entry 267). The claim/score procedure, H9 reporting and exact-commit approval are open; no v2 test access. |
+| **NOW** | Production (P3) | Repo side merged (#189, Entries 243–244); host: Khalil's PC in fixed windows (D71, Proposed). Production serves `v0.1.0` (mock) until `v0.2.0` is deployed (Iheb, target Sun 6 Dec). |
+| **NEXT** | P4 part 1 | `tools/loadtest/` part 1 merged (#201, Entry 255). Runs Mon 7 – Tue 8 Dec in the host windows, on F5 only (Entry 261), after the `v0.2.0` deploy. |
+| **NOW** | D55 build (P5) | Prototype corrections (#179), HANDOFF-v3 (#182) and the B1 shell (#190) merged; the 390 px and accessibility review of the corrected preview is open. Phase 1 screens by Thu 10 Dec. |
+| **DATE** | Hard dates | v2 freeze (F5) cut-off met (F5 frozen Tue 1 Dec). Feature freeze: Fri 18 Dec 2026 (D69 (4)). Delivery target: Wed 23 Dec 2026, to be confirmed against the course calendar. |
 
 ## Contents
 
@@ -284,22 +286,22 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 
 ## 10. Part D — joint external run and analyses (Stages 13–16) · Khalil, Malak
 
-#### 13 · DEEP-VOICE external run (once, guarded) — TO DO
+#### 13 · DEEP-VOICE external run (once, guarded) — PREPARATION MERGED (Entries 264, 268); RUN NOT AUTHORIZED
 
 - **Prepare:**
   - Stage 13 runner (D35) for three model sets in one pass: v1 bundle CNN, v2 bundle model, `baseline-v1`; one stored-score file per model with identical columns (D36); D17 filter, D19 per-speaker table, D33, D34 file-level view.
   - Governance allowlist decision before the run (Protocol §8 open item); durable claim beyond Colab (D35).
   - D52 warm-up analysis on simulated calls from val-B (descriptive).
-- **Run:** Sat 5–Sun 6 Dec, after F5 or the cut-off. Review by all four.
+- **Run:** Sat 5–Sun 6 Dec, after F5 or the cut-off, only once D58 passes on the actual run-session T4, the read-only preflight passes there and all four approve the exact commit, invocation and configuration (Entries 264, 268); otherwise the date is set at the Mon 7 sync. Review by all four.
 - **Report:** H2, H8 (paired v1–v2), RQ2 (CNN vs baseline), the live rule's end-of-call accuracy via D34, 87.5% FAKE share and RVC-only scope stated.
 
-#### 14 · Robustness (FoR test only) — v1 FOLLOW-UP MERGED (#164, Entry 216); official run waits for the all-four H6 approval
+#### 14 · Robustness (FoR test only) — v1 RUN DONE (Thu 4 Dec, Entry 265; D32 teach-back open, Entry 269); v2 PREFLIGHT MERGED (#212, Entry 267)
 
 - **Owner:** Malak; review Donia.
 - **Tasks:**
   - Complete §9 grid for `baseline-v1`, v1 bundle CNN and v2 bundle model (one `stage14_robustness` claim each), reusing each model's Stage 11 clean scores (D41).
   - For v2, label conditions: white noise = unseen family, MP3 = seen family / unseen bitrates, bandwidth = seen family (D50 (3)). H4, H6 (v1), H9.
-- **Dates:** v1 official run after notebook 09 on Wed 2 Dec, unless its registry evidence is merged by Tue 1 Dec; registry writers never overlap (Entry 216). v2 from Mon 7 Dec.
+- **Dates:** v1 official run done once on Thu 4 Dec at `579a79e` (both model sets; `h6_supported: false`; Entry 265); v1 closes after Donia's D32 teach-back and brief acceptance (Entry 269); no rerun (D46 (8)). v2 from Mon 7 Dec, after the reviewed claim/score procedure, H9 reporting and exact-commit approval; registry writers never overlap (Entry 216).
 
 #### 15–16 · Calibration and error analysis — TO DO
 
@@ -334,7 +336,7 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 
 ## 12. Track P — platform and production (P1–P5, Stage 19) · Iheb
 
-#### P1 · Real model in the API — DONE (#165, Entry 217)
+#### P1 · Real model in the API — DONE (#165, Entry 217); F5 swap merged (#207, Entry 261)
 
 - **Tasks:**
   - Replace `MockAnalyzer` with the verified F4 bundle behind the existing analyzer interface; versions in every record (NFR-07, NFR-09).
@@ -348,21 +350,22 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
   - Bounded process pool (kills timed-out work); `503` + `Retry-After` when full; no broker.
 - **Dates:** W1–W2.
 
-#### P3 · Production (D54; no staging, D70) — LATE (D54 (9) hosting amendment in progress, not merged)
+#### P3 · Production (D54; no staging, D70) — REPO SIDE DONE (#189); host per D71 (Proposed); `v0.2.0` NOT YET DEPLOYED
 
 - **Tasks:**
   - Hosting provider chosen and recorded (one free VM, one Compose project, D70 (5)); images to GHCR once per `main` commit; before each release tag the images run on the dev `vsd-real` stack from GHCR by that SHA (D70 (2)); production from a release tag with a required reviewer; HTTPS; smoke test and rollback; until production acceptance the host serves only the team and the usability test (D70 (3)).
 - **Dates:** Iheb's order (25 Nov; D69 (6), D70), after the D54 amendment: production host Mon 30 Nov – Tue 1 Dec · D63 Wed 2 Dec · F5 swap by Sun 6 Dec if the winner takes log-Mel input · L1 from Thu 3 Dec · production acceptance Sun 13 Dec if L1, the F5 swap and the P4 decision are done, otherwise right after them.
+- **Status (5 Dec):** host: Khalil's PC in fixed windows (D71, Proposed; Khalil's confirmation TBD-CHECKS), which replaces the D54 (9) amendment (D70 (5)); stated windows 09:00–13:00 Tunis on Mon 7 – Tue 8 and Fri 11 – Sun 13 Dec [stated by Khalil, 1 Dec; Entry 244]. Production serves `v0.1.0` (mock); the `v0.2.0` deploy (D63, F5, schema 0002) is Iheb's, target Sun 6 Dec in a Khalil window (Entry 261 open item; Sun 6 is not among the windows stated on 1 Dec).
 
-#### P4 · Load test and limits (D53 (3)) — TO DO
+#### P4 · Load test and limits (D53 (3)) — PART 1 TOOLS MERGED (#201, Entry 255)
 
 - **Owner:** Donia (from Iheb, agreed 25 Nov).
 - **Tasks:**
   - Iheb's brief; `tools/loadtest/` PR; reference workload on the production host with the deployed bundle, before production acceptance (D70 (3)); every result file records the loaded model version and bundle hash from `/status` (D69 (5)).
   - Part 1 (uploads): measurements only. Part 2 (live sessions: L, `analysis_timeout_s`, `L_MAX`) after L1 is on the production host, date set then.
   - One decision records K, L, `analysis_timeout_s`, `L_MAX`, tmpfs, Retry-After, the worker start timeout and the Q1 decoded-size bound after part 2, before production acceptance (SDD v2.0 §7.4, D53 (3), NFR-15).
-  - Values are decided on the deployed bundle (F5 by D48 (5)). If F5 is not on the production host by Mon 7 Dec, part 1 runs on F4 and its upload measurements are repeated on F5 in part 2. If F5 misses Fri 4 Dec, F4 stays deployed (D48 (4)) and both parts run on F4.
-- **Dates:** Brief by Mon 30 Nov · `tools/loadtest/` PR Sat 5 – Sun 6 Dec (Donia, reviewed by Iheb; no dry run, D69 (5)) · part 1 Mon 7 – Tue 8 Dec · part 2 after L1 is on the production host.
+  - Values are decided on the deployed bundle (F5 by D48 (5)). F5 froze before the cut-off (Entry 249), so the F4 fallbacks no longer apply: part 1 runs on F5 only, after the `v0.2.0` deploy (agreed with Donia on 3 Dec, Entry 261).
+- **Dates:** Brief Mon 30 Nov (done) · `tools/loadtest/` part 1 merged Tue 1 Dec (#201, reviewed and merged by Iheb; no dry run, D69 (5)) · part 1 Mon 7 – Tue 8 Dec in the host windows, on F5 after the `v0.2.0` deploy · part 2 after L1 is on the production host.
 
 #### P5 · Interface redesign and usability (D55) — DIRECTION CHANGED (D67, approved 25 Nov); identity and roles D68 designed, not shipped (D69 (2))
 
@@ -400,14 +403,14 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 | Merge before approval commit | Approval commit on the branch before merge (Section 5.1); record PR otherwise, as #112. |
 | AI-generated errors accepted unchecked | Line-by-line review, real test output, CI with torch; ground truth over self-report. |
 
-## 14. Open items (W3–W4, from 26 Nov)
+## 14. Open items (W5, from 5 Dec)
 
-1. Donia: search sessions and selection (target Fri 27 Nov, estimate Sat 28); search evidence PR; notebooks 10 and 09; F5 by Fri 4 Dec 23:59; P4 (Iheb's brief Mon 30, `tools/loadtest/` PR Sat 5 – Sun 6, D69 (5)); Overview from Wed 9 Dec.
-2. Malak: prototype corrections D67 (1)–(7); HANDOFF-v3 (Phase 1 parts first); B1 + shell; Stage 14 v1 official run after the all-four approval (§10 dates); Stage 14 compute estimate (D69, Entry 222).
-3. Khalil: note filter and L1 contract review by Tue 1 Dec; Analyse, Result, History and Live check by Thu 10 Dec; search sessions; Stage 13 runner review for the Sat 5 – Sun 6 Dec run (status to confirm).
-4. Iheb: D54 (9) hosting amendment (one free VM, D70 (5); date to set); P4 brief by Mon 30 Nov; production host Mon 30 Nov – Tue 1 Dec; D63 Wed 2 Dec; F5 swap by Sun 6 Dec if the winner takes log-Mel input (D69 (6)); L1 from Thu 3 Dec; the `/api/live` contract in SDD v2.0 by Sun 29 Nov; D68 notes by Fri 18 Dec.
-5. All: all-four H6 approval for Stage 14 before any Stage 14 test access; usability test W5 on the production host or `vsd-real` (D69 (3), D70) (or Mon 14 – Tue 15 Dec, §12 P5).
-6. Dates still missing: hosting provider and the production host date (after the D54 amendment).
+1. Donia: Stage 13 all-four review; Stage 14 v1 D32 teach-back and brief acceptance (Entry 269); review of the Stage 14 v2 procedure and of Stages 15–16; P4 part 1 Mon 7 – Tue 8 Dec on F5, then part 2 and the P4 decision before production acceptance; Overview from Wed 9 Dec (by Fri 18 Dec); UML figures before the report; plan status by PR on Fridays.
+2. Malak: 390 px and accessibility review of the corrected preview (Phase 1 sign-off); Stage 14 v2 claim/score procedure, H9 reporting and exact-commit approval; Flagged reviews by Fri 18 Dec; Stage 14 report material.
+3. Khalil: Stage 13 D58 on the actual T4, read-only preflight, run record and all-four approval (Entries 264, 268); Analyse, Result, History and Live check by Thu 10 Dec; Stages 15–16 Mon 7 – Sun 13 Dec; L1 contract review (still open in the log); confirmation of the D71 host windows.
+4. Iheb: `v0.2.0` deploy (target Sun 6 Dec) and the P4 part 1 date; L1, then on the production host; D68 notes by Fri 18 Dec.
+5. All: Stage 13 all-four approval before the run; Mon 7 sync; usability test Fri 11 – Sun 13 Dec on the production host or `vsd-real` (D69 (3), D70), or Mon 14 – Tue 15 Dec (§12 P5).
+6. Dates still missing: Stage 13 run if its gates are not met on Sat 5 – Sun 6 Dec; P4 part 2; production acceptance (target Sun 13 Dec).
 
 <!-- pagebreak -->
 
