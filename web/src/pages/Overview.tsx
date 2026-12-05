@@ -1,7 +1,7 @@
 // S9 Overview (HANDOFF §1 line 31, §6 line 165; HANDOFF-v3 §4; layout: the D67 Enterprise preview
 // docs/design/voicecheck-enterprise-d67.html line 29), Stage 18 Phase 2: step 1 the data, the two periods and the page
 // states; step 2 the page head and stat cards, the line of figures under the heading (today, median, as of) and the
-// mock banner; step 3 the Needs review card. The activity chart and the uncertain rate come in steps 4 and 5.
+// mock banner; step 3 the Needs review card; step 4 the activity chart beside it. The uncertain rate comes in step 5.
 //
 // One load per entry, as History: two GET /api/stats calls (overview/stats.ts), no timer, no polling; Retry loads again.
 // The state is the page's, so each entry starts on the skeleton and an answer that lands after leaving is ignored. A
@@ -25,10 +25,12 @@ import type { StatsResponse } from '../api/types'
 import Banner from '../components/Banner'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
+import { buildActivity } from '../overview/activity'
 import { metaFigures, periodName, statCards } from '../overview/figures'
 import { formatPeriod } from '../overview/period'
 import { loadOverview, type OverviewAnswer } from '../overview/stats'
 import { useNewAnalysis } from '../shell/useNewAnalysis'
+import OverviewActivity from './OverviewActivity'
 import OverviewNeedsReview from './OverviewNeedsReview'
 import OverviewStats from './OverviewStats'
 // The shared states (.reminder, .skel, .state, .num) are still in History.css; moving them to page.css would touch
@@ -162,7 +164,10 @@ export default function Overview() {
       {state.status === 'ready' && state.current.total > 0 && (
         <>
           <OverviewStats cards={statCards(state.current, state.previous)} />
-          <OverviewNeedsReview stats={state.current} />
+          <div className="dash-grid">
+            <OverviewActivity activity={buildActivity(state.current, state.previous)} />
+            <OverviewNeedsReview stats={state.current} />
+          </div>
         </>
       )}
       {state.status === 'ready' && state.current.total === 0 && (

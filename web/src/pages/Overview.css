@@ -38,11 +38,7 @@
 
 /* Step 3: the D67 Needs review card (preview CSS .cardhead, .badge.neutral, .queue, .queueitem, .fileicon, .filename,
    .filemeta), on the app's tokens. The Review and Open History links are the shared .btn-link (44 px on phones). */
-.needs { margin-top: var(--sp-5); }
-.card-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3);
-  padding: var(--sp-5); border-bottom: 1px solid var(--line);
-}
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) 0; }
 .card-sub { color: var(--muted); font-size: var(--fs-xs); margin-top: var(--sp-1); }
 .count-badge {
   flex: none; display: inline-flex; align-items: center; min-width: 28px; justify-content: center; padding: 3px var(--sp-2);
@@ -72,6 +68,57 @@
 @media (max-width: 540px) {
   .queue-item { grid-template-columns: minmax(0, 1fr) auto; }
   .file-icon { display: none; }
-  .card-head, .needs-empty { padding: var(--sp-4); }
+  .card-head { padding: var(--sp-4) var(--sp-4) 0; }
+  .needs-empty { padding: var(--sp-4); }
   .queue { padding: 0 var(--sp-4); }
+}
+
+/* Step 4: the D67 grid (preview .dashgrid: 1.8fr / 290 px, 1.4fr / 1fr from 1200 px, one column from 1000 px) and the
+   activity card (preview .chart 212 px, 190 px at 540 px; .chartaxis; .barlabel, every other label hidden at 540 px;
+   .chartfooter; .charttable). Bars: --accent, today --accent-active (WCAG 1.4.11, see OverviewActivity.tsx). */
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr); gap: var(--sp-5); }
+.needs { display: flex; flex-direction: column; }
+.needs .card-foot { margin-top: auto; }
+.activity-body { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+.activity-summary { font-size: var(--fs-sm); color: var(--ink-2); }
+.chart { display: flex; gap: var(--sp-3); height: 212px; margin-top: var(--sp-5); }
+.chart-axis {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; min-width: 2ch;
+  font-size: var(--fs-xs); color: var(--muted); padding-bottom: 24px; line-height: 1; margin-top: -6px;
+}
+.chart-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.chart-plot { flex: 1; width: 100%; min-height: 0; overflow: visible; display: block; }
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-split { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart-bar { fill: var(--accent); }
+.chart-bar-today { fill: var(--accent-active); }
+.chart-hit { fill: transparent; outline: none; }
+.chart-hit:focus-visible { stroke: var(--focus); stroke-width: 3; }
+.chart-labels { display: flex; height: 24px; align-items: flex-end; }
+.chart-label { flex: 1; min-width: 0; text-align: center; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+.chart-label-today { color: var(--ink); font-weight: 600; }
+.chart-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  border-top: 1px solid var(--line); margin-top: var(--sp-4); padding-top: var(--sp-3); font-size: var(--fs-xs); color: var(--muted);
+}
+.legend-key { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.key { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.chart-table { margin-top: var(--sp-4); }
+.chart-table table.data th, .chart-table table.data td { padding: 7px 10px; }
+.chart-table th[scope="row"] { font-weight: 400; color: var(--ink); background: none; font-size: var(--fs-sm); }
+
+@media (max-width: 1200px) {
+  .dash-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .needs .queue-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .needs .file-icon { display: none; }
+}
+@media (max-width: 1000px) {
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .needs .queue-item { grid-template-columns: 32px minmax(0, 1fr) auto; }
+  .needs .file-icon { display: grid; }
+}
+@media (max-width: 540px) {
+  .chart { height: 190px; }
+  .activity-body { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+  .chart-label:nth-child(even):not(.chart-label-today) { visibility: hidden; }
 }

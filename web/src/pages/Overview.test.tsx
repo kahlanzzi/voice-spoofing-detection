@@ -484,3 +484,78 @@ describe('step 3: Needs review (awaiting_note)', () => {
     expect(ids).toEqual([idOf('a'), idOf('b')])
   })
 })
+
+describe('step 4: Analysis activity (14-day chart)', () => {
+  const card = () => screen.findByRole('region', { name: 'Analysis activity' })
+  const bars = () => within(screen.getByRole('group', { name: /^Analyses per day, / })).getAllByRole('img')
+
+  it('the card beside Needs review in one grid: chart first, as the preview', async () => {
+    renderAt('/overview')
+    await card()
+    const grid = document.querySelector('.dash-grid')!
+    expect([...grid.children].map((child) => child.getAttribute('aria-labelledby'))).toEqual(['activity-h', 'needs-h'])
+  })
+
+  it('head: the 14-day range and badge; the summary describes the card', async () => {
+    renderAt('/overview')
+    const region = await card()
+    expect(within(region).getByText('22 Nov – 5 Dec 2026')).toBeTruthy()
+    expect(within(region).getByText('14 days')).toBeTruthy()
+    const summary = document.getElementById(region.getAttribute('aria-describedby')!)!
+    expect(summary.textContent).toBe('Previous 7 days: 14 analyses; last 7 days: 14 analyses. Busiest day: 22 Nov (2 analyses). Days counted in UTC.')
+  })
+
+  it('14 focusable bars, previous period first, each with its full label', async () => {
+    renderAt('/overview')
+    await card()
+    const all = bars()
+    expect(all).toHaveLength(14)
+    expect(all.every((bar) => bar.getAttribute('tabindex') === '0')).toBe(true)
+    expect(all[0]!.getAttribute('aria-label')).toBe('22 Nov 2026: 2 analyses; 0 likely synthetic, 0 cannot decide, 2 likely authentic')
+    expect(all[13]!.getAttribute('aria-label')).toBe('5 Dec 2026 (today, UTC day): 2 analyses; 0 likely synthetic, 0 cannot decide, 2 likely authentic')
+  })
+
+  it('the axis says "Today" under the last bar, and the today bar has its own class', async () => {
+    renderAt('/overview')
+    await card()
+    const labels = [...document.querySelectorAll('.chart-label')].map((label) => label.textContent)
+    expect(labels).toEqual(['22', '23', '24', '25', '26', '27', '28', '29', '30', '1', '2', '3', '4', 'Today'])
+    expect(document.querySelectorAll('.chart-bar-today')).toHaveLength(1)
+  })
+
+  it('Show data table: expands, names the table, and lists the 14 days with period and the three counts', async () => {
+    renderAt('/overview')
+    const region = await card()
+    const toggle = within(region).getByRole('button', { name: 'Show data table' })
+    const tableBox = document.getElementById(toggle.getAttribute('aria-controls')!)!
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(tableBox.hidden).toBe(true)
+    await userEvent.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(toggle.textContent).toBe('Hide data table')
+    expect(tableBox.hidden).toBe(false)
+    const table = within(tableBox).getByRole('table', { name: 'Analyses per day by verdict, 22 Nov – 5 Dec 2026' })
+    const rows = within(table).getAllByRole('row')
+    expect(rows).toHaveLength(15)
+    expect([...rows[1]!.children].map((cell) => cell.textContent)).toEqual(['22 Nov 2026', 'Previous', '0', '0', '2', '2'])
+    expect([...rows[14]!.children].map((cell) => cell.textContent)).toEqual(['5 Dec 2026 (today, UTC day)', 'Last', '0', '0', '2', '2'])
+    await userEvent.click(toggle)
+    expect(tableBox.hidden).toBe(true)
+  })
+
+  it('previous period failed: 7 bars, "7 days", and the summary says why', async () => {
+    answerB = () => apiError(500, 'internal_error')
+    renderAt('/overview')
+    const region = await card()
+    expect(bars()).toHaveLength(7)
+    expect(within(region).getByText('7 days')).toBeTruthy()
+    expect(document.getElementById(region.getAttribute('aria-describedby')!)!.textContent).toContain('(the previous period is not available)')
+  })
+
+  it('no analyses in the period: no chart', async () => {
+    answerA = () => json(200, statsBody(DATES_A, 0))
+    renderAt('/overview')
+    await screen.findByRole('heading', { level: 2, name: 'No analyses in the last 7 days' })
+    expect(screen.queryByRole('region', { name: 'Analysis activity' })).toBeNull()
+  })
+})
