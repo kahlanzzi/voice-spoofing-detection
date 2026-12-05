@@ -75,3 +75,9 @@ the seen/unseen family labels in the report; H6 is v1-only.
   behavior, score/hash verification, paired H9 formula and evidence-copy list.
 - Record the observed val-A timing and the exact-commit approvals before scheduling
   the official session. Do not overlap another registry writer, including Stage 13.
+
+The separate `python -m src.evaluation.stage14_v2_timing` command is a candidate for
+that val-A timing gate. It runs the read-only F5/Stage 11 check first, selects only F2
+`val-A` rows, times one `low_pass_3400hz` condition and two CPU score passes, and prints
+an estimate without writing a claim or score file. Its actual Colab output remains to
+be reviewed before an official session is scheduled.
