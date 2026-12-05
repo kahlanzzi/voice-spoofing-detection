@@ -132,6 +132,42 @@ describe('the request and the parser', () => {
   })
 })
 
+describe('Enterprise paging and saved detail', () => {
+  it('keeps server counts/page and accepts an empty page beyond the last result', () => {
+    expect(history.parseHistoryPage({ ...BODY, items: [], page: 9 })).toEqual({ ...BODY, items: [], page: 9 })
+  })
+  it.each([{ page: 0 }, { page_size: 0 }, { counts: { synthetic: -1, uncertain: 0, authentic: 0 } }, { items: ['broken'] }])('fails closed on invalid paging data %j', (change) => {
+    expect(history.parseHistoryPage({ ...BODY, ...change })).toBeNull()
+  })
+  it('passes the complete query, including notes, to the API and shares identical in-flight requests', async () => {
+    const pending = deferred(); fetchMock.mockReturnValueOnce(pending.promise)
+    const query = { verdict: ['uncertain'] as ['uncertain'], note: 'missing' as const, page: 2 }
+    const first = history.loadHistoryPage(query); const second = history.loadHistoryPage(query)
+    expect(first).toBe(second)
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/analyses?verdict=uncertain&note=missing&page=2')
+    pending.resolve(json(200, { ...BODY, page: 2 }))
+    expect(await first).toMatchObject({ page: 2, total: 1 })
+  })
+  it('shares detail requests and rejects a mismatched request ID', async () => {
+    const pending = deferred(); fetchMock.mockReturnValueOnce(pending.promise)
+    const first = history.loadStoredResult(ID); const second = history.loadStoredResult(ID)
+    expect(first).toBe(second)
+    pending.resolve(json(200, { ...RECORD, analysis: { ...ANALYSIS, request_id: `req_${'b'.repeat(32)}` } }))
+    expect(await first).toBe('failed')
+  })
+  it('maps an unknown result to not found, not to a fabricated analysis', async () => {
+    fetchMock.mockResolvedValueOnce(apiError(404, 'not_found'))
+    expect(await history.loadStoredResult(ID)).toBe('missing')
+  })
+  it('drops an old-session page after sign-out', async () => {
+    const pending = deferred(); fetchMock.mockReturnValueOnce(pending.promise)
+    const request = history.loadHistoryPage({ note: 'present' })
+    session.markSignedOut()
+    pending.resolve(json(200, BODY))
+    expect(await request).toBeNull()
+  })
+})
+
 describe('the fetch rule', () => {
   it('concurrent loads share one GET', async () => {
     const pending = deferred()
