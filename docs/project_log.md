@@ -10362,6 +10362,25 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 274 — Stage 14 v1 D32 teach-back and brief acceptance (2026-12-05)
+
+- **Owner:** Donia Mabrouk (Stage 14 reviewer, Execution Plan §10). Branch `docs/stage14-v1-closeout` from
+  `main` `507f87a`. **Scope [doc]:** Stage 14 v1 brief, stage index, Execution Plan status, log; no code, no
+  evidence or registry change.
+- **Teach-back [stated by Donia, 5 Dec]:** Donia read §1–§6 of `docs/stages/stage14-v1-robustness.md` and
+  answered the six §7 questions alone, without the author (Malak) and without AI assistance on the answers
+  (D32). All six answered with no gaps; the brief is accepted with no corrections.
+- **Changes:** brief reviewer and status rows, the §6 limitation and §7 Q4 now record the teach-back; stage
+  index row 14 (v1 accepted, v2 pending); Execution Plan §10 and status rows; Open items; Current status.
+- **Not changed:** H6 remains not supported (`h6_supported: false`, Entry 265); no rerun (D46 (8)).
+  Stage 14 stays open for v2 (H9): the proposed procedure (Entry 272) and its remaining gates.
+- **AI assistance:** Claude drafted this record from Donia's reported outcome; it gave no answers to the
+  teach-back questions. Donia reviews, commits and pushes. AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW**. Approval of this PR confirms the teach-back record (as for briefs
+  7–12); a reviewer other than Donia merges (Malak, as stage owner, or Khalil).
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10463,7 +10482,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   gate, official-only test extraction, val-A timing and documentation; record the check-mode numeric
   estimate (recorded, Entry 263) and explicit all-four H6 approval before any official test access.
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
-- [ ] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
+- [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
 - [ ] Stage 14 v2 official preparation (Entry 272): written claim/score and H9 procedure drafted for review; runner, notebook, reporter, tests, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
@@ -10940,13 +10959,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 272)
+## Current status — updated 2026-12-05 (through Entry 274)
 
 **Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
 
 **Execution Plan (Entry 270):** status updated to 5 Dec (`main` `2bc7fcb`): Track V and the Stage 14 v1 run done; Stage 13, Stage 14 v2, the `v0.2.0` deploy and P4 part 1 (F5 only) are the W5 gates.
 
-**Stage 14 v1 (Entries 263, 265–266, 269):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. The D32 teach-back and brief acceptance remain open; no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
+**Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
 **Stage 14 v2 (Entries 267, 272):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212 with required CI green; it has no claim or score command. The proposed official lifecycle and paired H9 method are drafted for review. Runner, notebook, reporter, timing and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
@@ -11130,7 +11149,7 @@ build passed under notebook 08; Entry 215 commits only their small JSON evidence
 No corpus audio, generated NPZ, dataset or cache is committed. V1c is closed; the Entry 215 evidence
 PR was reviewed and merged as PR #163.
 
-**Stage 14 v1 follow-up (Entries 216, 262, 263, 265, 269):** the approved-commit and all-four H6 gates preceded the completed official run. H6 uses the forced-binary REAL false-synthetic rate at the frozen F4 threshold; the generated report records `h6_supported: false`. Three-way rates are descriptive. The once-only marker and no-rerun behavior remain unchanged under D46 (8). Donia's results review is reported complete; D32 teach-back remains open.
+**Stage 14 v1 follow-up (Entries 216, 262, 263, 265, 269):** the approved-commit and all-four H6 gates preceded the completed official run. H6 uses the forced-binary REAL false-synthetic rate at the frozen F4 threshold; the generated report records `h6_supported: false`. Three-way rates are descriptive. The once-only marker and no-rerun behavior remain unchanged under D46 (8). Donia's results review is reported complete; her D32 teach-back accepted the v1 brief (Entry 274).
 
 **D64 preparation (Entry 201):** the exact requirements-version guard and fail-closed old-vs-new
 recipe comparison are implemented and focused tests pass. No regeneration has been run. Donia must

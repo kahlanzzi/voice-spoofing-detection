@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Changed
+- Stage 14 v1 brief accepted after Donia's D32 teach-back; v1 closed, Stage 14 open for v2 (Entry 274).
+
 ### Fixed
 - Stage 13 config validation checks path keys in a fixed order, so the placeholder-template test no longer depends on the hash seed (Entry 271).
 
