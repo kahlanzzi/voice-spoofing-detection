@@ -30,10 +30,18 @@ function deferred(): { promise: Promise<Response>; resolve: (response: Response)
   return { promise, resolve }
 }
 
+function expectNeutral(file: File | null): void {
+  const selected = draft.getSnapshot()
+  if (file === null) { expect(selected).toBeNull(); return }
+  expect(selected).not.toBe(file)
+  const ext = file.name.split('.').at(-1)
+  expect(selected).toMatchObject({ name: `upload.${ext}`, size: file.size, type: file.type, lastModified: file.lastModified })
+}
+
 function withDraft(): void {
   session.markSignedIn('analyst01')
   draft.setFileDraft(FILE)
-  expect(draft.getSnapshot()).toBe(FILE)
+  expectNeutral(FILE)
 }
 
 async function toUnavailable(): Promise<void> {
@@ -76,12 +84,12 @@ describe('the store', () => {
     expect(draft.getSnapshot()).toBeNull()
   })
 
-  it('keeps the same File object and notifies once', () => {
+  it('keeps neutral file metadata and notifies once', () => {
     session.markSignedIn('analyst01')
     const listener = vi.fn()
     draft.subscribe(listener)
     draft.setFileDraft(FILE)
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
     expect(listener).toHaveBeenCalledTimes(1)
   })
 
@@ -96,7 +104,7 @@ describe('the store', () => {
   it('another File replaces it', () => {
     withDraft()
     draft.setFileDraft(OTHER_FILE)
-    expect(draft.getSnapshot()).toBe(OTHER_FILE)
+    expectNeutral(OTHER_FILE)
   })
 
   it('clearing notifies; clearing nothing does not', () => {
@@ -132,7 +140,7 @@ describe('the store', () => {
     draft.subscribe(after)
     expect(() => draft.setFileDraft(FILE)).not.toThrow()
     expect(after).toHaveBeenCalledTimes(1)
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
     expect(queued).toHaveLength(1)
     expect(() => queued[0]?.()).toThrow(boom)
   })
@@ -180,7 +188,7 @@ describe('explicit sign-out clears it', () => {
     withDraft()
     fetchMock.mockImplementationOnce(answer)
     expect(await session.signOut()).toBe(false)
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
   })
 
   it('expiry, then sign-out from S1 state clears', () => {
@@ -207,7 +215,7 @@ describe('explicit sign-out clears it', () => {
     answer.resolve(new Response(null, { status: 204 }))
     expect(await call).toBe(true)
     expect(session.getSnapshot()).toEqual({ status: 'signedOut', reason: 'expired' })
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
   })
 })
 
@@ -217,7 +225,7 @@ describe('expiry keeps it, and the next sign-in compares usernames', () => {
     const listener = vi.fn()
     draft.subscribe(listener)
     session.expire()
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
     expect(listener).not.toHaveBeenCalled()
   })
 
@@ -225,7 +233,7 @@ describe('expiry keeps it, and the next sign-in compares usernames', () => {
     withDraft()
     session.expire()
     session.markSignedIn('analyst01')
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
   })
 
   it('expiry then a different username clears', () => {
@@ -266,7 +274,7 @@ describe('expiry keeps it, and the next sign-in compares usernames', () => {
     session.expire()
     fetchMock.mockResolvedValueOnce(json(200, INFO))
     await session.checkSession()
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
   })
 })
 
@@ -277,9 +285,9 @@ describe('a failed check never clears it (A19)', () => {
   ])('unavailable keeps it; then %s', async (_label, username, expected) => {
     withDraft()
     await toUnavailable()
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
     session.markSignedIn(username)
-    expect(draft.getSnapshot()).toBe(expected)
+    expectNeutral(expected)
   })
 
   it.each([
@@ -288,9 +296,9 @@ describe('a failed check never clears it (A19)', () => {
   ])('signed out with no reason keeps it; then %s', async (_label, username, expected) => {
     withDraft()
     await toSignedOutNone()
-    expect(draft.getSnapshot()).toBe(FILE)
+    expectNeutral(FILE)
     session.markSignedIn(username)
-    expect(draft.getSnapshot()).toBe(expected)
+    expectNeutral(expected)
   })
 })
 

@@ -75,9 +75,9 @@ export default function AnalyzeFile({ file, limits, headingRef, submitting, onAn
       <div className="file">
         <div className="file-info">
           <h2 id="file-h" className="file-title muted" tabIndex={-1} ref={headingRef}>
-            Selected recording <span className="tag">shown on this screen only, not stored</span>
+            Selected recording <span className="tag">Ready for review</span>
           </h2>
-          <div className="file-name">{file.name}</div>
+          <div className="file-name">Recording selected</div>
           <div className="small muted">{`${formatSize(file.size)} · ${durationLine(duration)}`}</div>
         </div>
         {!submitting && (
