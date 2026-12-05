@@ -76,6 +76,19 @@ the seen/unseen family labels in the report; H6 is v1-only.
 - Record the observed val-A timing and the exact-commit approvals before scheduling
   the official session. Do not overlap another registry writer, including Stage 13.
 
+The v2-only runner draft is `python -m src.evaluation.stage14_v2_run`. Its `check`
+command remains read-only. `claim` checks F5 and Stage 11 v2 identities, the CPU
+scoring pins, the current registry and a four-person approval record bound to the exact
+commit; it does not read FoR test audio. It writes one started registry claim and
+`claim.json` to a new output folder. After a Drive flush/remount and byte check,
+`score` verifies that exact started claim, creates `scoring_started.json` before
+reading test waveforms, and refuses any retry. It scores each condition twice on CPU,
+re-reads each score pair, and completes the registry only after the nine-condition
+report is durable. The approval record must use scope `stage14_v2_official`,
+`h9_definition: paired_white_gaussian_noise_10db_eer_v1_minus_v2`, the exact
+`approved_commit`, and real references for Donia, Iheb, Khalil and Malak.
+This draft needs CI and human review; it is not authorization to claim or score.
+
 The separate `python -m src.evaluation.stage14_v2_timing` command is a candidate for
 that val-A timing gate. It runs the read-only F5/Stage 11 check first, selects only F2
 `val-A` rows, times one `low_pass_3400hz` condition and two CPU score passes, and prints

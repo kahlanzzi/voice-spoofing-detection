@@ -36,7 +36,7 @@ STAGE11_V2_REPORT = ROOT / "docs/audit_evidence/stage11_v2_run/run_report.json"
 
 def check(*, registry_path, clean_scores, stage11_run_report, profile_path,
           manifest_path, robustness_config, augmentation_config, colab_runtime_version,
-          f5_bundle, f5_record) -> dict:
+          f5_bundle, f5_record, expected_started_run_id=None) -> dict:
     """Verify identities and pins using metadata and the bundle only; write nothing."""
     checks = {}
     commit = code_version()["git_commit"]
@@ -91,10 +91,15 @@ def check(*, registry_path, clean_scores, stage11_run_report, profile_path,
     earlier = [r for r in RunRegistry(registry_path).records()
                if (r.dataset, r.split, r.evaluation_purpose, r.model_set)
                == (DATASET, SPLIT, PURPOSE, (model_id,))]
-    if earlier:
+    if expected_started_run_id is None and earlier:
         raise RobustnessError(
             f"Stage 14 v2 already has a {earlier[0].status} claim for {model_id}; "
             "do not start another run")
+    if expected_started_run_id is not None and (
+        len(earlier) != 1 or earlier[0].run_id != expected_started_run_id
+        or earlier[0].status != "started" or earlier[0].code_commit != commit
+    ):
+        raise RobustnessError("registry does not hold exactly the matching started Stage 14 v2 claim")
     return {
         "schema_version": 1,
         "code_commit": commit,

@@ -10442,6 +10442,26 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 277 — Stage 14 v2 guarded runner drafted (2026-12-05)
+
+- **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-runner`. The new runner checks
+  the frozen F5 bundle and Stage 11 v2 clean scores, requires an exact-commit
+  four-person approval record, makes one registry claim, then uses a durable scoring
+  marker before any FoR test waveform read. It scores all nine frozen conditions
+  twice on CPU, re-reads stored per-clip scores and writes a run report before
+  registry completion. The read-only v2 check still refuses prior claims.
+- **Checks:** Python compilation passed. Focused pytest could not start locally:
+  `C:\Python314\python.exe: No module named pytest`; the existing virtual environment
+  executable remains blocked by Windows Application Control. CI has not run yet.
+- **Open:** CI and human review of the claim and interruption sequence; the official
+  notebook, stored-score H9 reporter, observed T4 timing, exact-commit approvals
+  and attended official session. No Stage 14 v2 claim or test audio access occurred.
+- **AI assistance:** Codex drafted the runner, synthetic tests and this record from
+  the reviewed procedure and existing Stage 14 v1/v2 code. Human review is required.
+- **Gate:** **WAITING FOR REVIEW**. An official v2 run is not authorized.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10545,7 +10565,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276): procedure merged; val-A timing command prepared for review. Actual T4 timing, runner, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276–277): procedure and val-A timing command merged; guarded runner drafted for review. Actual T4 timing, runner review, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11020,7 +11040,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 276)
+## Current status — updated 2026-12-05 (through Entry 277)
+
+**Stage 14 v2 (Entry 277):** the guarded claim/score runner and synthetic tests
+are drafted for review. No v2 registry claim or FoR test audio access occurred.
+The official notebook, H9 reporter, observed val-A timing and exact-commit approval
+remain before any official session.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
