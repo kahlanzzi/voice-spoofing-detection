@@ -1,0 +1,44 @@
+# L1 consumer review — Live Check
+
+Date: 2026-12-05. Prepared for Khalil Dridi, the Live Check consumer; API owner: Iheb Zemzemi.
+Base: `84754dc66fd1a98af5cf36f38bd969a12ec24261` (PR #216).
+AI assistance: Codex read the contract and decision records and drafted this review.
+Status: recommendations for human review, not team approval or proof of implementation.
+
+## Scope and evidence
+
+[doc] Reviewed [API design §4.9, §5 and §10](api_design.md),
+[D51–D53 and D63](decisions/README.md), [ADR 0014](decisions/0014-live-analysis.md),
+and the W5 actions in [Execution Plan v3.0 §14](reference/Execution_Plan_v3.0.md).
+The decision register takes precedence. This review changes no contract, policy or run config.
+
+[doc] The D52 warm-up review (project-log Entry 260, PR #206) accepts descriptive val-B
+evidence only: CPU runtime, policy-fit split, stitched clips, no rejected no-speech windows,
+and four ancillary files covered only by SHA256SUMS.txt. It cannot establish live latency,
+external/v2 accuracy or a better warm-up count. The frozen three-window rule stays unchanged.
+
+## Answers to the three open questions
+
+| Question in API design §10 | Recommendation | Reason and remaining approval |
+|---|---|---|
+| A: busy worker pool | Keep the bounded wait per window, then an explicit error and close; never silently drop a complete window. | A missing kept window changes the D34 mean. Do not reject merely because all workers happen to be busy at Start. Iheb must confirm the timeout/backlog implementation; P4 part 2 determines safe concurrency. No capacity or latency pass is claimed. |
+| B: Stop after one or two kept windows | Keep `final.running_result: null` and explain that more speech is needed. Send the window timeline normally. | D52 (6) explicitly requires three kept windows; D63 uploads may return a result with one or two. D52 (5)'s unconditional Stop/upload equality is ambiguous below warm-up. Ask the decision owners to confirm that equality applies after warm-up, and record that clarification before claiming the question is resolved. This review does not amend D52. |
+| C: trend before five kept windows | Keep `last5_mean_p: null` until five kept windows; then use exactly the last five kept values. | Matches D52 (7)'s five-window definition without inventing a shorter-window trend. No-speech windows stay visible and do not advance the kept-window count. The trend has no verdict label. |
+
+## Contract clarification needed from the API owner
+
+[doc] `ready.is_mock` explicitly supports MockAnalyzer, but §5's `LiveWindowUpdate`
+requires numeric threshold/band and non-null provenance. The same section says mock
+and older analysis results have null D63 fields. It does not specify a mock live event.
+Before L2 fixtures or a mock server become an integration contract, Iheb should choose
+and document its exact shape: either a clearly separate UI-only fixture, or an agreed
+mock live envelope. Do not fabricate a calibrated probability or bundle provenance.
+This is an open contract question, not a request to alter the real-model schema.
+
+## Handoff and acceptance boundary
+
+Iheb reviews A and the mock-event question; the D52 decision owners confirm B's
+wording and C. Record their responses on the PR before marking these questions closed.
+Khalil can then implement Live Check against the agreed envelope. A consumer review
+does not certify an unbuilt WebSocket endpoint, the production proxy, P4, or Stage 13.
+The exact-session D58, read-only preflight and all-four Stage 13 run approval remain open.
