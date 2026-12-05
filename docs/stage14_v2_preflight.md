@@ -20,3 +20,58 @@ with the existing v1 scores, exact approved commit and team review must be prepa
 accepted before a once-only official run. Registry writers must not overlap the Stage 13
 session. H6 remains a v1-only hypothesis; for v2, white Gaussian noise is an unseen
 training family, MP3 is a seen family at unseen bitrates, and bandwidth is a seen family.
+
+## Proposed official procedure — for review, not execution
+
+This section fixes the intended hand-off for the next implementation PR. It does not add
+a claim or score command, create an approval record, or authorize FoR test access.
+
+1. Pin one full, reviewed code commit and the corresponding notebook. On the actual Colab
+   2026.10 Tesla T4 session, verify Python, torch, CUDA, FFmpeg, F2, F3, F5, the Stage 11
+   v2 clean-score pair and the current append-only registry. Run the read-only v2 check
+   before any official operation. A val-A-only timing pass must size the attended session.
+2. Before the claim, obtain the team's exact-commit review of the runner, notebook,
+   invocation, nine-condition configuration, H9 calculation and approval record. Confirm
+   that no other registry writer is active and that the registry has no Stage 14 v2 key.
+   The approval record must contain actual review references, never placeholders.
+3. In the official session, make **one** `stage14_robustness` claim for the single frozen F5
+   bundle-seed model ID. Preserve the resulting started record and claim on Drive; flush,
+   remount and verify their bytes before scoring. The scoring-started marker must be
+   created exclusively before the first test waveform is decoded. An interrupted or
+   failed claim is not retried without a new team decision.
+4. Reuse the matching Stage 11 v2 bundle-seed clean scores. For each of the nine frozen
+   conditions, apply the degradation to the verified 16 kHz waveform before unchanged
+   F3 preprocessing, score the frozen F5 model twice on CPU, require identical raw score
+   bytes, and store per-clip scores with clip ID, label, D14 group, model and artifact
+   identity. Re-read each stored score pair before calculating paired metrics. Do not
+   fit, change thresholds, recalibrate, select a model or make a second clean pass.
+5. Complete the registry record only after all nine condition folders, their feature
+   and score hashes, metrics report and run report are durable. Flush and remount Drive,
+   then verify the run ID, approved commit, model ID, nine conditions and registry
+   hash/line count. Copy only small permitted records to a reviewed evidence PR; leave
+   audio, features, checkpoints and per-clip scores on Drive.
+
+## H9 calculation and reporting contract
+
+H9 compares the frozen F5 bundle seed with the frozen F4 CNN bundle seed at
+`white_gaussian_noise_10db` on the **same FoR test clips**. Verify the existing v1
+completed run and the v1 degraded per-clip score hashes against its committed run
+report; never score v1 again. Verify the v2 completed run and score hashes in the
+same way. Pair the two degraded files by stable clip ID and require matching labels
+and D14 groups. Calculate each model's degraded EER and the paired difference
+`EER_v1 - EER_v2`. Use 2,000 D14-group bootstrap resamples with seed 2026 for a
+95% percentile interval on that difference, retaining invalid-resample counts.
+H9 is supported only if the v2 EER is at least **0.05 absolute** below v1 and the
+paired difference interval has a lower bound above zero. Report the values
+and outcome regardless of support. Do not infer H9 from separate model intervals or
+from clean-to-degraded changes. Preserve H4's v2 clean-to-severe comparisons and
+the seen/unseen family labels in the report; H6 is v1-only.
+
+## Remaining review gates
+
+- Implement and test a v2-only claim/score runner, official notebook and stored-score
+  H9 reporter. Keep the read-only check as the first gate and reject any prior claim.
+- Have a teammate review the exact command paths, durable claim sequence, interruption
+  behavior, score/hash verification, paired H9 formula and evidence-copy list.
+- Record the observed val-A timing and the exact-commit approvals before scheduling
+  the official session. Do not overlap another registry writer, including Stage 13.
