@@ -130,7 +130,7 @@ describe('values from the response', () => {
 
   it('the request ID', () => {
     show()
-    expect(screen.getByText(ID).tagName).toBe('CODE')
+    expect(screen.getAllByText(ID).some((element) => element.tagName === 'CODE')).toBe(true)
   })
 
   it("the notice is the response's text", () => {
@@ -150,10 +150,10 @@ describe('values from the response', () => {
 })
 
 describe('the rest of the card', () => {
-  it('the storage line names the file', () => {
+  it('the storage line never names the file', () => {
     show()
-    const dd = [...document.querySelectorAll('.result-body dd')].at(-1)!
-    expect(dd.textContent).toBe('call.wav is visible on this screen only and is not stored. The audio is deleted when processing finishes.')
+    const dd = [...document.querySelectorAll('.result-aside .kv dd')][1]!
+    expect(dd.textContent).toBe('No audio or original filename is stored. The audio is deleted when processing finishes.')
   })
 
   it('no Analyzed or Processing time row: the response has neither', () => {
@@ -170,9 +170,9 @@ describe('the rest of the card', () => {
     }
   })
 
-  it('the fixed order: verdict, risk, action, meaning, request, details, notice', () => {
+  it('the Enterprise order: verdict, notice, risk, actions and technical details', () => {
     const text = show().textContent!
-    const order = ['Cannot decide', 'MEDIUM RISK', 'Manual verification required', 'What this result means', 'Request ID', 'Technical details', 'Notice from the service']
+    const order = ['Cannot decide', 'Notice from the service', 'MEDIUM RISK', 'Manual verification required', 'Technical details']
     const places = order.map((part) => text.indexOf(part))
     expect(places).toEqual([...places].sort((a, b) => a - b))
     expect(places).not.toContain(-1)

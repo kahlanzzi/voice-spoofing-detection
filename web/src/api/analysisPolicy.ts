@@ -28,6 +28,7 @@ export function parsePolicy(value: unknown): ParsedPolicy | null | undefined {
   if (!object(value)) return null
   if (!FIELDS.some((field) => field in value) && !('windows' in value)) return undefined
   const allNull = FIELDS.every((field) => value[field] === null)
+  if (value.model_version === 'mock' && !allNull) return null
   const band = value.uncertain_band
   if (!allNull && !(probability(value.spoof_probability) && probability(value.threshold)
     && Array.isArray(band) && band.length === 2 && probability(band[0]) && probability(band[1])

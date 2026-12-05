@@ -39,4 +39,7 @@ describe('D63 response parsing', () => {
   it('does not derive the verdict or risk from p', () => {
     expect(parseAnalysis({ ...real, prediction: 'authentic', risk_level: 'HIGH' })).toMatchObject({ prediction: 'authentic', risk_level: 'HIGH' })
   })
+  it('rejects non-null calibrated evidence attached to a mock record', () => {
+    expect(parseAnalysis({ ...real, model_version: 'mock', policy_provenance: { ...real.policy_provenance, model_version: 'mock' } })).toBeNull()
+  })
 })
