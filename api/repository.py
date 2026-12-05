@@ -19,6 +19,7 @@ import json
 import re
 from dataclasses import astuple, dataclass, fields
 from pathlib import Path
+from typing import Literal
 
 import psycopg
 from psycopg.types.json import Jsonb
@@ -67,6 +68,7 @@ def schema_files(directory: Path | None = None) -> list[tuple[int, str, str]]:
 
 
 VERDICTS = ("synthetic", "uncertain", "authentic")
+NoteFilter = Literal["missing", "present"]
 
 
 @dataclass(frozen=True)
@@ -120,18 +122,20 @@ class StoredNote:
 @dataclass(frozen=True)
 class HistoryQuery:
     """The §4.4 filters, already validated. An empty verdicts means all verdicts; days are
-    YYYY-MM-DD in UTC (open decision 6); q is matched as a plain substring, ignoring case."""
+    YYYY-MM-DD in UTC (open decision 6); q is matched as a plain substring, ignoring case.
+    note filters row presence, not the contents of the note (D67)."""
     verdicts: frozenset[str] = frozenset()
     day_from: str | None = None
     day_to: str | None = None
     q: str | None = None
+    note: NoteFilter | None = None
 
 
 @dataclass(frozen=True)
 class HistoryPage:
     items: list[tuple[AnalysisRecord, StoredNote | None]]
     total: int  # matching all filters
-    counts: dict[str, int]  # per verdict, matching day_from, day_to and q only
+    counts: dict[str, int]  # per verdict, matching day_from, day_to, q and note only
 
 
 @dataclass(frozen=True)
@@ -193,6 +197,10 @@ def _where(query: HistoryQuery, with_verdicts: bool) -> tuple[str, list]:
         # strpos, not LIKE: % and _ in q are plain characters. Request IDs are lower case (§2).
         clauses.append("strpos(r.request_id, %s) > 0")
         params.append(query.q.lower())
+    if query.note is not None:
+        # EXISTS also works in the count queries, which do not join analysis_note.
+        presence = "EXISTS (SELECT 1 FROM analysis_note AS note_filter WHERE note_filter.request_id = r.request_id)"
+        clauses.append(("NOT " if query.note == "missing" else "") + presence)
     if with_verdicts and query.verdicts:
         clauses.append("r.prediction = ANY(%s)")
         params.append(sorted(query.verdicts))
