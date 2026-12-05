@@ -10511,7 +10511,38 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 280 — D67 Analyze, Result and History implementation prepared (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `feat/stage18-enterprise-screens`; D67/ADR 0018,
+  HANDOFF-v3 and the corrected Enterprise preview. PR #222 supplies the merged note filter.
+- **Change:** Enterprise upload/result layouts, neutral recording names, returned D63 policy/windows,
+  saved-result loading and notes, and URL-backed History filters/paging with Back scroll restoration.
+  Verdicts and risk remain server-owned; mock/legacy records receive no invented scores or windows.
+  Overview's `parseStored` export and shared History CSS selectors are preserved.
+- **Python [verified from Khalil's retained Linux output/XML]:** tested commit
+  `6fcece60bf2bc6bdabb3e22b1127b4225b6a863a`; PostgreSQL 18.7, required Torch/database tests enabled:
+  `222 passed in 10.57s` focused API; full `3005 passed, 1 skipped, 6 warnings in 936.95s (0:15:36)`.
+  Skip: optional external AASIST reference; warnings: multiprocessing/fork deprecations.
+  `pip check`: no broken requirements. Pytest XML SHA-256:
+  `177ecf442186e0dec8b0eecf1f329d2787e50802a0300631f9aededd4c95635f`.
+- **Web [verified]:** pinned Node 26.13.0; 1,462 unit tests, typecheck, ESLint and build passed.
+  Twelve isolated browser checks passed at 1440/1024/390 px, including light/dark axe checks,
+  note save, URL/page restoration and scroll restoration. UI fixtures are not model evidence.
+  Separate governance check: `4 passed in 0.77s`.
+- **Integration:** rebased onto `main` `0430625` (PR #223). This adds documentation only to the
+  tested base; subsequent edits update browser assertions/comments and this handoff, not Python
+  runtime code. Outputs remain outside the repository; no audio/model/data artifacts are committed.
+- **Open:** real-stack Chromium verification, manual keyboard/screen-reader pass, Malak's visual
+  review and final-head CI. Live check, Overview and Flagged reviews remain separate work units.
+  Entry number checked against main and open PRs; #224's provisional 277 needs its owner's renumbering.
+- **AI assistance:** Codex implemented the screens/tests and inspected retained outputs; Khalil ran
+  Linux verification. **Gate: WAITING FOR HUMAN REVIEW.** No Stage 13 claim/scoring occurred here.
+
+---
+
 ## Open items
+
+- [ ] D67 Analyze/Result/History acceptance (Entry 280): real-stack Chromium, manual keyboard/screen-reader and Malak visual review, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
 
@@ -11091,13 +11122,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 279)
+## Current status — updated 2026-12-06 (through Entry 280)
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
-**D67 History note filter (Entry 277):** API and TypeScript implementation prepared with regression
-coverage; Linux/PostgreSQL and pinned Node checks passed (Entry 278); teammate review is pending. This
-does not ship the Enterprise History or Flagged reviews screens or authorize a Stage 13 run.
+**D67 Phase 1 (Entry 280):** Analyze, Result, History and saved-result notes are implemented on
+`feat/stage18-enterprise-screens` against HANDOFF-v3, pending real-stack checks and human acceptance.
+The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and web checks pass;
+UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
+None of this authorizes or completes Stage 13.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
