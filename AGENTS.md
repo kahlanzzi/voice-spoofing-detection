@@ -26,6 +26,9 @@ documents, propose a fix, and wait for approval.
   hand-overs from the midterm to delivery (D48–D55). v2.1 (D26) and the unadopted v2.2 draft are kept
   for history; the v1 `docs/reference/Execution_Plan.md` is superseded.
 - `docs/reference/Voice_Spoofing_Detection_Project_Proposal.docx` — motivation and framing
+- `docs/design/HANDOFF-v3.md` + `docs/design/voicecheck-enterprise-d67.html` — **UI build source for every
+  screen (D67, ADR 0018)**; `docs/design/HANDOFF.md` describes the shipped screens' behaviour only;
+  `analyst-console-prototype.html`, Direction D and `HANDOFF-v2.md` are history, never a layout source.
 - `docs/dataset_audit.md` (Stage 1) · `docs/threat_model.md` (Stage 2) · `docs/project_log.md` (living log)
 - `docs/experimental_protocol.md` — Stage 3, v1.0 frozen (F1)
 - `CONTRIBUTING.md` — branches, commits, PRs, AI use

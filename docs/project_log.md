@@ -10442,6 +10442,29 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 279 — D67 named as the UI build source in the design docs and AGENTS.md (2026-12-05)
+
+- **Owner:** Donia Mabrouk (Overview owner, D67). Branch `docs/stage18-design-source` from `main` `76d0d83`.
+  **Scope [doc]:** `docs/design/HANDOFF.md` (line 3), `docs/design/README.md` (one paragraph), `AGENTS.md`
+  (one source-of-truth line), `docs/CHANGELOG.md`; no code, test, decision or design changed.
+- **Why:** `HANDOFF.md` line 3 still named HANDOFF-v2 (Direction D) as the target design, and the rest of the
+  design README still called the analyst prototype the "proposed final design reference", while D67 (decision
+  register) adopts the Enterprise prototype "replacing Direction D (its prototype and HANDOFF-v2 stay as
+  history)" and HANDOFF-v3 specifies the build. On 5 Dec an AI-drafted Overview patch followed the analyst
+  prototype's layout instead of the Enterprise one; Donia caught it before commit review and the branch was
+  rebuilt against the D67 preview. `AGENTS.md` (read by every AI session, `CLAUDE.md` imports it) did not
+  name a UI source at all.
+- **Change:** the three files now say which file to build from (D67 preview + HANDOFF-v3), that `HANDOFF.md`
+  describes shipped behaviour only, and that the analyst prototype, Direction D and HANDOFF-v2 are history.
+  Wording follows D67; nothing new is decided.
+- **Numbering:** Entry 279 because `feat/stage18-history-note-filter` (open, Khalil) holds 277–278; whoever
+  merges second renumbers (CONTRIBUTING).
+- **AI assistance:** Claude (claude.ai) drafted the change and this entry; Donia reviews, commits and pushes.
+  AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak, HANDOFF-v3 owner; the reviewer merges).
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11020,7 +11043,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 276)
+## Current status — updated 2026-12-05 (through Entry 279)
+
+**UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 

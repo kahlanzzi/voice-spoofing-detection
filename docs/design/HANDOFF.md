@@ -1,6 +1,6 @@
 # Analyst console: design handoff (prototype v4)
 
-**Describes the shipped UI until the D55 build PRs replace it; target design: [HANDOFF-v2.md](HANDOFF-v2.md).** Design reference for the Stage 18 React build (D38 / [ADR 0008](../decisions/0008-web-frontend-react.md)).
+**Describes the shipped UI screen by screen until the D67 build PRs replace it. Target design (D67, [ADR 0018](../decisions/0018-ui-direction-enterprise.md)): [HANDOFF-v3.md](HANDOFF-v3.md) and the [corrected Enterprise preview](voicecheck-enterprise-d67.html). Use this file for the behaviour of screens already shipped, never for the layout of new work; [HANDOFF-v2.md](HANDOFF-v2.md) (Direction D) is history.** Design reference for the Stage 18 React build (D38 / [ADR 0008](../decisions/0008-web-frontend-react.md)).
 The prototype is [`analyst-console-prototype.html`](analyst-console-prototype.html); open it in a
 browser, click **Enter demo without credentials**, and use **Prototype controls** for the other
 states. The **Design system** button in the yellow banner opens the component reference page.
