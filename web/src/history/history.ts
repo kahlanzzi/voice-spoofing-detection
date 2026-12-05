@@ -47,7 +47,8 @@ function parseNote(value: unknown): Note | null | undefined {
   return { text, updated_at: updatedAt, updated_by: updatedBy }
 }
 
-function parseStored(value: unknown): StoredAnalysis | null {
+// Also used by overview/stats.ts: awaiting_note.recent holds the same StoredAnalysis items (§4.7).
+export function parseStored(value: unknown): StoredAnalysis | null {
   if (!isRecord(value)) return null
   const analysis = parseAnalysis(value.analysis)
   const note = parseNote(value.note)

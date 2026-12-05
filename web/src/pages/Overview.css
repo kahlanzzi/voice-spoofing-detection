@@ -1,0 +1,11 @@
+/* S9 Overview, step 1: tokens only. The loading panel keeps roughly the height of the loaded page (prototype line 1115,
+   min-height 420px) so the page does not jump; the period lines are the prototype's meta line (line 1112). */
+
+.overview-loading { min-height: 420px; }
+.overview-skel { padding: var(--sp-5); display: flex; flex-direction: column; gap: 20px; }
+
+.overview-periods, .overview-periods dl { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-sm); margin: 0; }
+.overview-periods dl > div { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.overview-periods dt { color: var(--muted); }
+.overview-periods dt::after { content: ":"; }
+.overview-periods dd { margin: 0; }
