@@ -1397,11 +1397,11 @@ def _parse_external_config(data: bytes, path: str | Path) -> dict[str, Any]:
         raw["manifest_sha256"]
     ):
         raise ValueError("manifest_sha256 must be a lowercase SHA-256")
-    for key in (expected | (optional & raw.keys())) - {
+    for key in sorted((expected | (optional & raw.keys())) - {
         "schema_version",
         "dataset",
         "manifest_sha256",
-    }:
+    }):
         if key == "d58_rehearsal_report_sha256":
             if not isinstance(raw[key], str) or not _SHA256.fullmatch(raw[key]):
                 raise ValueError(
