@@ -10442,6 +10442,52 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 277 — D67 History note-presence filter prepared (2026-12-05)
+
+- **Owner:** Khalil Dridi. **Scope:** Stage 18, D67's additive `note=missing|present` query;
+  FR-10 History and FR-11 notes. Base: `69fda9b` (PRs #218 and #219 included).
+- **Changes:** the authenticated History endpoint validates note presence and applies it in the
+  PostgreSQL query before paging. Total and verdict counts follow note/date/search filters; counts
+  still ignore the verdict selection. No migration, new endpoint, screen control or note content
+  change. TypeScript `HistoryQuery` and API/design handovers describe the same contract.
+- **Regression coverage prepared:** missing/present paging, counts with combined filters, empty
+  results, invalid values, saving/replacing/removing notes, and unchanged stored analysis values.
+- **Checks [verified]:** Python compilation and `git diff --check` passed; DEEP-VOICE governance:
+  `4 passed in 0.74s`. Linux/PostgreSQL and pinned Node checks are pending: the agent receives
+  Docker engine permission denied although Khalil's PowerShell reports server `29.9.2`.
+- **AI assistance:** Codex implemented the filter, regression coverage and handover docs; prepared
+  an isolated verification harness outside the repository. No external audio, model or run registry
+  was accessed by this work.
+- **Gate:** **WAITING FOR VERIFICATION AND HUMAN REVIEW**; do not push as verified until the
+  Linux/PostgreSQL and web checks pass. The Enterprise screen builds remain separate work.
+
+---
+
+### Entry 278 — D67 note-filter Linux and web verification (2026-12-05)
+
+- **Owner:** Khalil Dridi. Follow-up to Entry 277 (initially provisional Entry 275 before PR #220
+  merged). Tested implementation: `9991fe2d55e859ff8b82ce1f7a6e646b88e166d1`.
+- **Checks [verified from retained outputs]:** isolated Linux/Python 3.13, PostgreSQL 18.7, required
+  Torch and database tests enabled: `222 passed in 10.76s` focused API checks; full suite
+  `3003 passed, 1 skipped, 6 warnings in 951.19s (0:15:51)`. Skip: optional external AASIST reference
+  unset. Warnings: six multiprocessing/fork deprecations. `pip check`: no broken requirements.
+- **Web [verified from Khalil's supplied container output]:** Node 26.13.0, lockfile install;
+  typecheck, ESLint and production build passed; `44` test files and `1395` tests passed.
+  The install reported 10 dependency vulnerabilities (9 moderate, 1 critical). This branch changes
+  no dependency manifest or lockfile; the warning is not a claim of security acceptance or a reason
+  to apply an unreviewed dependency upgrade here.
+- **Evidence:** local harness result directory `stage18-history-note-check/vsd-note-check-a5df59ee92/`;
+  full pytest XML SHA-256 `c865ef9897a34b82d4a7c037a9b0617a631838559e520ed170fefd5e629a8842`.
+  Outputs stay outside the repository. No dataset, audio or generated model artifact is committed.
+- **Integration:** merged `origin/main` `490809e` (PR #220); preserved Donia's Entry 275 and P4 docs
+  unchanged, renumbered this branch's preparation record to 276. Only documentation changed after
+  the tested implementation; full suites were not repeated. Final-head CI remains required.
+- **AI assistance:** Codex inspected the output/XML and resolved the documentation overlap. Khalil
+  executed the Docker verification. **Gate: WAITING FOR HUMAN REVIEW** (API owner Iheb; Malak
+  consumes the filter). No Stage 13 execution is authorized by these checks.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10507,6 +10553,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
+- [ ] Review the Linux/web-verified History `note=missing|present` filter (Entries 277–278), then wire
+  it into the Enterprise History/Flagged reviews screens in their own builds.
 - [x] Approval by Iheb, Malak, Khalil, then the approval commit. (approved in person 25 Nov; recorded after
   merge in Entry 220)
 - [x] Execution Plan status update PR (docs/stage19-plan-status-w4), reviewer merges. (merged #169; post-merge review by Khalil)
@@ -11020,7 +11068,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 276)
+## Current status — updated 2026-12-05 (through Entry 278)
+
+**D67 History note filter (Entry 277):** API and TypeScript implementation prepared with regression
+coverage; Linux/PostgreSQL and pinned Node checks passed (Entry 278); teammate review is pending. This
+does not ship the Enterprise History or Flagged reviews screens or authorize a Stage 13 run.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
