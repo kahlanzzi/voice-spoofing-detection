@@ -10314,6 +10314,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 270 — Execution Plan v3.0 status update for W5 (2026-12-05)
+
+- **Owner:** Donia Mabrouk. Branch `docs/stage19-plan-status-w5` from `main` `2bc7fcb`.
+- **Scope (docs only):** `docs/reference/Execution_Plan_v3.0.md` (Markdown only; the PDF is regenerated at
+  the feature freeze): status date, "Where we are today", §10 Stages 13 and 14, §12 P1, P3 and P4, §14 Open
+  items; Open items, Current status, CHANGELOG and this entry. §7 timeline and Appendices B and C unchanged.
+- **Sources:** Entries 240–269 and PRs #199–#214 on `main` [verified]; D71 (Proposed) row [doc]; host
+  windows [stated by Khalil, 1 Dec; Entry 244]; P4 part 1 on F5 only (Entry 261).
+- **Timing:** due Fri 4 Dec (Execution Plan §5.3: plan status by PR when a gate passes); done Sat 5 Dec.
+- **Noted, not changed:** the `v0.2.0` deploy target Sun 6 Dec is not among the host windows Khalil stated
+  on 1 Dec; to confirm with Iheb and Khalil.
+- **AI assistance:** Claude drafted the changes from `main` in a read-only clone; Donia applies, reviews
+  the diff, commits and pushes. AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (a reviewer other than Donia merges; Execution Plan §13, risk "PR merged by its author").
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10366,7 +10383,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Entry 226: metadata-only export reviewed and merged in #174.
 
 **Plan (Entry 224)**
-- [ ] Execution Plan status update for D69/D70 (Entry 224), reviewer merges.
+- [x] Execution Plan status update for D69/D70 (Entry 224), reviewer merges. (merged #172)
+- [ ] Execution Plan status update for W5 (Entry 270), reviewer merges.
 
 **D70 (Entry 223)**
 - [x] D70 approval commit before merge (approved 26 Nov, PR #171); reviewer merges.
@@ -10891,7 +10909,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 269)
+## Current status — updated 2026-12-05 (through Entry 270)
+
+**Execution Plan (Entry 270):** status updated to 5 Dec (`main` `2bc7fcb`): Track V and the Stage 14 v1 run done; Stage 13, Stage 14 v2, the `v0.2.0` deploy and P4 part 1 (F5 only) are the W5 gates.
 
 **Stage 14 v1 (Entries 263, 265–266, 269):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. The D32 teach-back and brief acceptance remain open; no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 

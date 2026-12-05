@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Changed
+- Execution Plan v3.0 status updated to 5 Dec: Track V and the Stage 14 v1 run done; Stage 13, Stage 14 v2, the `v0.2.0` deploy and P4 part 1 on F5 only are the W5 gates (Entry 270).
 - Stage 13 operator review checklist and current-T4-session D58 evidence fields in the run template (Entry 264).
 - Stage 14 v1 check-mode timing (595.5 s two-lifecycle estimate) and the all-four approval procedure recorded (Entry 263).
 - F5 swap (D66, D69 (6)): the API's bundle analyzer serves `crnn` (F5) next to `cnn` (F4), the configs and the `vsd-real` stack pin F5 (`bundle-v2`, `64d7464e…8ba484`; F4 is the config-only rollback), production mounts the external `vsd-bundle` volume read-only, and CI's image check scores a synthetic `crnn` bundle; `configs/api.yaml` stays `analyzer: mock` (Entry 261).
