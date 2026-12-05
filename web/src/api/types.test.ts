@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import apiDesign from '../../../docs/api_design.md?raw'
 import schemas from '../../../api/schemas.py?raw'
-import { ANALYSIS_RESPONSE_FIELDS, ERROR_CODES, type AnalysisResponse, type ErrorCode } from './types'
+import { ANALYSIS_RESPONSE_FIELDS, ERROR_CODES, type AnalysisResponse, type ErrorCode, type HistoryQuery } from './types'
 
 // The web types against the contract: the AnalysisResponse fields in api/schemas.py and the codes in the
 // docs/api_design.md §6 table. Both files are only read.
@@ -37,5 +37,11 @@ describe('ErrorCode', () => {
 
   it('the code list and the type agree', () => {
     expectTypeOf<(typeof ERROR_CODES)[number]>().toEqualTypeOf<ErrorCode>()
+  })
+})
+
+describe('HistoryQuery', () => {
+  it('accepts only the optional D67 note-presence values', () => {
+    expectTypeOf<HistoryQuery['note']>().toEqualTypeOf<'missing' | 'present' | undefined>()
   })
 })
