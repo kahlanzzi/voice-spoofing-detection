@@ -86,7 +86,13 @@ def test_check_binds_f5_and_v2_clean_scores_and_refuses_prior_claim(tmp_path, mo
     assert observed["expected_roles"] == ("v2_bundle_seed",)
     assert not registry.exists()
 
-    RunRegistry(registry).claim("for", "test", (model_id,), "a" * 40,
-                                evaluation_purpose="stage14_robustness")
+    run_id = RunRegistry(registry).claim("for", "test", (model_id,), "a" * 40,
+                                         evaluation_purpose="stage14_robustness")
     with pytest.raises(RobustnessError, match="already has a started claim"):
         v2.check(**kwargs)
+    assert v2.check(**kwargs, expected_started_run_id=run_id)["model_id"] == model_id
+    with pytest.raises(RobustnessError, match="matching started"):
+        v2.check(**kwargs, expected_started_run_id="f" * 32)
+    RunRegistry(registry).complete(run_id, results_ref="stage14/v2/run_report.json")
+    with pytest.raises(RobustnessError, match="matching started"):
+        v2.check(**kwargs, expected_started_run_id=run_id)

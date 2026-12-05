@@ -366,6 +366,24 @@ def test_paired_bundle_comparison_reports_h6_real_false_synthetic(config):
     assert result["h6_supported"] is True
 
 
+def test_v2_bundle_comparison_keeps_rates_without_reusing_h6(config):
+    clean = _scores(
+        role="v2_bundle_seed", purpose="stage11_test",
+        raw=[0.1, 0.9, 0.2, 0.8, 0.3, 0.7, 0.4, 0.6],
+        p=[0.1, 0.9, 0.2, 0.8, 0.3, 0.7, 0.4, 0.6],
+        prediction=["authentic", "synthetic"] * 4)
+    degraded = _scores(
+        role="v2_bundle_seed", purpose="stage14_robustness",
+        raw=[0.2, 0.9, 0.3, 0.8, 0.4, 0.7, 0.5, 0.6],
+        p=[0.2, 0.9, 0.3, 0.8, 0.4, 0.7, 0.5, 0.6],
+        prediction=["authentic", "synthetic"] * 4)
+    result = compare_condition(clean, degraded, condition_id="low_pass_3400hz",
+                               config=config, forced_binary_threshold=0.5)
+    assert result["model_role"] == "v2_bundle_seed"
+    assert "descriptive_three_way_rates" in result
+    assert "h6_supported" not in result
+
+
 def test_paired_bundle_comparison_requires_frozen_threshold(config):
     clean = _scores(
         role="cnn_bundle_seed", purpose="stage11_test", raw=[0.1] * 8,
