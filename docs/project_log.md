@@ -10331,6 +10331,28 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 271 — Stage 13 config validation order made deterministic (2026-12-05)
+
+- **Owner:** Donia Mabrouk. Branch `fix/stage13-config-key-order` from `main` after #216 (Entry 270); review: Khalil (Stage 13 owner).
+- **Problem [verified]:** PR #216 (docs only) failed the required `checks` job:
+  `test_config_template_is_strict_and_does_not_accept_placeholders` expected `concrete` and got
+  `d58_rehearsal_report_sha256 must be lowercase SHA-256`. `_parse_external_config` checks the path keys by
+  iterating over a `set` of key names, whose order depends on Python's per-process string-hash seed. The
+  template has several placeholders, so the first one checked decides the message. At `2bc7fcb` the test
+  failed with `PYTHONHASHSEED=5` (1 of seeds 0–29 in a local run); CI hit such a seed on #216.
+- **Fix:** iterate over `sorted(...)` of the same keys. The checked keys, every check and every message are
+  unchanged; only the order is fixed (alphabetical), so the same invalid config always gives the same error.
+  No test, threshold or Stage 13 gate changed.
+- **Checks:** the test passed for all 30 seeds after the fix; `tests/evaluation/test_external_run.py` and
+  `tests/governance`: 239 passed, 4 skipped (Torch-only); `git diff --check` clean. Full suite: CI on this PR.
+- **Stage 13:** this changes `src/evaluation/external_run.py`, so the exact commit for the Stage 13 all-four
+  approval must include it (Entry 264 checklist).
+- **AI assistance:** Claude reproduced the failure, wrote the fix and ran the checks above; Donia reviews,
+  commits and pushes. AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil reviews and merges).
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10909,7 +10931,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 270)
+## Current status — updated 2026-12-05 (through Entry 271)
+
+**Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
 
 **Execution Plan (Entry 270):** status updated to 5 Dec (`main` `2bc7fcb`): Track V and the Stage 14 v1 run done; Stage 13, Stage 14 v2, the `v0.2.0` deploy and P4 part 1 (F5 only) are the W5 gates.
 

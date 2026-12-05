@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Fixed
+- Stage 13 config validation checks path keys in a fixed order, so the placeholder-template test no longer depends on the hash seed (Entry 271).
+
 ### Changed
 - Execution Plan v3.0 status updated to 5 Dec: Track V and the Stage 14 v1 run done; Stage 13, Stage 14 v2, the `v0.2.0` deploy and P4 part 1 on F5 only are the W5 gates (Entry 270).
 - Stage 13 operator review checklist and current-T4-session D58 evidence fields in the run template (Entry 264).
