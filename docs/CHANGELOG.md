@@ -11,6 +11,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ### Added
 - WebSocket `/api/live` (L1): handshake checks before accept (Origin, session), live protocol core, windows scored one at a time in the analysis pool, every §4.9 error and close code, idle and stream-time limits, `final`, and one `live_session` record per session (schema 0003, rollback in `docs/setup.md`) (Entry 293).
 - nginx `location = /api/live` with HTTP/1.1, constant upgrade headers and the forwarded headers still blanked; e2e test of the live socket from the page under the CSP (Entry 293).
+- Part C draft completed: C.5 Stage 11 FoR test run, C.6 Stage 12 F4 freeze and hand-over, C.7 discussion and limitations (Entry 293).
 - Overview review answers recorded (deviations, stale banner, time-zone note accepted); manual keyboard/screen-reader pass still open (Entry 292).
 - Stage 14 v2 check-mode Colab notebook and read-only stored-score H9 comparison; observed T4 timing and exact-commit approvals remain pending.
 - Report folder `docs/report/` (writing rules) and Part C draft `part-c.md`: outline, C.0 introduction, C.1 Stage 7, C.2 Stage 8, C.3 Stage 9, C.4 Stage 10 (Entry 290).
