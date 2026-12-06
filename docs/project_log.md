@@ -10728,6 +10728,30 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 288 — Stage 14 v2 guarded runner drafted (2026-12-06)
+
+- **Numbering:** Entry 287 is the merged Overview PR #228; this entry
+  follows Entry 287 without rewriting another owner's record.
+- **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-runner`. The runner checks
+  the frozen F5 bundle and Stage 11 v2 clean scores, requires an exact-commit
+  four-person approval record, makes one registry claim, then uses a durable scoring
+  marker before any FoR test waveform read. It scores all nine frozen conditions
+  twice on CPU, re-reads stored per-clip scores and writes a run report before
+  registry completion. The read-only v2 check still refuses prior claims.
+- **Checks:** Python compilation and `git diff --check` passed. Focused pytest could not
+  start locally: `C:\Python314\python.exe: No module named pytest`; Windows Application
+  Control blocked the existing virtual environment. Initial CI: `2998 passed, 1 skipped,
+  2 failed` in 985.37 s; failures exposed the missing v2 role in the paired comparison
+  guard and an incomplete synthetic model stub. Both were corrected; final-head CI is required.
+- **Open:** CI and human review of the claim and interruption sequence; the official
+  notebook, stored-score H9 reporter, observed T4 timing, exact-commit approvals
+  and attended official session. No Stage 14 v2 claim or test audio access occurred.
+- **AI assistance:** Codex drafted the runner, synthetic tests and this record from
+  the reviewed procedure and existing Stage 14 v1/v2 code. Human review is required.
+- **Gate:** **WAITING FOR REVIEW**. An official v2 run is not authorized.
+
+---
+
 ### Entry 289 — Track V brief (V1–V5) for the Stage 19 report (2026-12-06)
 
 - **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** D32 brief format
@@ -10868,7 +10892,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276): procedure merged; val-A timing command prepared for review. Actual T4 timing, runner, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288): procedure merged; val-A timing command and runner prepared for review. Actual T4 timing, final-head CI, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11343,9 +11367,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 287)
+## Current status — updated 2026-12-06 (through Entry 289)
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); waiting for Malak's review and CI.
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
+
+**Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
 **L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
 
@@ -11371,7 +11397,7 @@ final-head CI and human review remain open.
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command is prepared for CI and human review; its actual T4 timing has not run. Runner, notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276, 288):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command and guarded runner are prepared for CI and human review; actual T4 timing has not run. The notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 

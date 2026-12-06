@@ -203,9 +203,9 @@ def _paired_rows(clean: ClipScores, degraded: ClipScores) -> None:
         raise RobustnessError("clean scores are not from stage11_test")
     if degraded.metadata["evaluation_purpose"] != "stage14_robustness":
         raise RobustnessError("degraded scores are not from stage14_robustness")
-    if clean.metadata["model_role"] not in {"baseline", "cnn_bundle_seed"}:
+    if clean.metadata["model_role"] not in {"baseline", "cnn_bundle_seed", "v2_bundle_seed"}:
         raise RobustnessError(
-            f"Stage 14 v1 does not compare model role {clean.metadata['model_role']!r}")
+            f"Stage 14 does not compare model role {clean.metadata['model_role']!r}")
 
 
 def _ci_record(value) -> dict[str, Any]:
@@ -248,16 +248,16 @@ def compare_condition(
             confidence=float(settings["confidence"]),
         )),
     }
-    if clean.metadata["model_role"] == "cnn_bundle_seed":
+    if clean.metadata["model_role"] in {"cnn_bundle_seed", "v2_bundle_seed"}:
         if clean.p is None or degraded.p is None:
-            raise RobustnessError("CNN bundle H6 scores require calibrated probabilities")
+            raise RobustnessError("bundle comparison requires calibrated probabilities")
         if (not isinstance(forced_binary_threshold, (int, float))
                 or not np.isfinite(forced_binary_threshold)
                 or not 0.0 < float(forced_binary_threshold) < 1.0):
             raise RobustnessError(
-                "CNN bundle H6 requires its finite frozen threshold strictly inside (0, 1)")
+                "bundle comparison requires its finite frozen threshold strictly inside (0, 1)")
         if clean.prediction is None or degraded.prediction is None:
-            raise RobustnessError("CNN bundle descriptive rates require three-way predictions")
+            raise RobustnessError("bundle comparison requires three-way predictions")
         threshold_value = float(forced_binary_threshold)
         clean_p = np.asarray(clean.p, dtype=np.float64)
         degraded_p = np.asarray(degraded.p, dtype=np.float64)
@@ -269,7 +269,7 @@ def compare_condition(
         clean_prediction = np.asarray(clean.prediction, dtype=object)
         degraded_prediction = np.asarray(degraded.prediction, dtype=object)
         if not np.any(labels == 0):
-            raise RobustnessError("CNN H6 comparison requires at least one REAL clip")
+            raise RobustnessError("bundle comparison requires at least one REAL clip")
 
         def false_synthetic_delta(indices: np.ndarray) -> float:
             real = indices[labels[indices] == 0]
