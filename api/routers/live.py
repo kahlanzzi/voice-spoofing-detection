@@ -26,7 +26,9 @@ After accept:
   as at server shutdown) sends nothing. The window in flight is cancelled (the pool kills and replaces its
   worker) and waiting windows are discarded.
 - Record: one live_session row (schema 0003) for every session that reached ready, on every end path, written
-  in a task shielded from the handler's cancellation; a failed write is logged, never sent to the client.
+  in a task shielded from the handler's cancellation; a failed write is logged, never sent to the client. The
+  task is held in app.state.live_writes (asyncio keeps only weak references to tasks) until it is done, and the
+  lifespan shutdown awaits the pending ones before it closes the pool and the database (finish_record_writes).
 
 Logged: one event when ready is sent and one at the end (session ID, account ID, sample rate, window counts,
 end reason, latency p50/p95/max). Never logged: the client address, the vsd_session cookie or its hash, audio,
@@ -35,6 +37,7 @@ or any window value or result.
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
 from dataclasses import dataclass
 
@@ -114,6 +117,26 @@ def latency_summary_ms(latencies_s: list[float]) -> tuple[int, int, int] | tuple
         return None, None, None
     ms = [value * 1000 for value in latencies_s]
     return (round(float(np.percentile(ms, 50))), round(float(np.percentile(ms, 95))), round(max(ms)))
+
+
+def _record_write_done(writes: set, task: asyncio.Task) -> None:
+    """Done-callback of a record-write task: drop it from the set; log an exception it raised (the type only)."""
+    writes.discard(task)
+    if not task.cancelled() and task.exception() is not None:
+        log.error("live session record write failed, session_id=%s error=%s", task.get_name(),
+                  type(task.exception()).__name__)
+
+
+async def finish_record_writes(writes: set, timeout_s: float) -> None:
+    """At shutdown, before the pool and the database close: wait up to timeout_s for the pending record writes.
+    A write still pending after that is logged with its session ID and cancelled (its record is lost)."""
+    pending = set(writes)
+    if not pending:
+        return
+    _, pending = await asyncio.wait(pending, timeout=timeout_s)
+    for task in pending:
+        log.error("live session record not stored before shutdown, session_id=%s", task.get_name())
+        task.cancel()
 
 
 async def refuse(websocket: WebSocket, code: str) -> None:
@@ -385,9 +408,9 @@ class _LiveRun:
                  self.session_id, self.account.account_id, self.core.sample_rate, self.sent_total, self.sent_kept,
                  self.end_reason, p50, p95, max_ms)
         writes: set = self.app.state.live_writes
-        task = asyncio.ensure_future(self._write(self._record()))
+        task = asyncio.get_running_loop().create_task(self._write(self._record()), name=self.session_id)
         writes.add(task)
-        task.add_done_callback(writes.discard)
+        task.add_done_callback(functools.partial(_record_write_done, writes))
         await asyncio.shield(task)
 
     async def run(self) -> None:

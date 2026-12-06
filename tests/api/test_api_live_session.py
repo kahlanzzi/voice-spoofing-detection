@@ -16,6 +16,7 @@ import dataclasses
 import functools
 import logging
 import struct
+import threading
 import time
 from typing import Callable
 
@@ -535,3 +536,94 @@ def test_latency_percentiles_use_the_load_test_method(values):
 
 def test_no_latency_without_a_window():
     assert latency_summary_ms([]) == (None, None, None)
+
+
+# --- record writes at shutdown (app.state.live_writes, finish_record_writes) --------------------------------
+
+def write_names(app) -> list[str]:
+    return sorted(task.get_name() for task in list(app.state.live_writes))
+
+
+def test_a_record_write_is_held_in_the_set_while_it_runs_and_dropped_after(live_app, monkeypatch):
+    client, cfg = live_app()
+    repository = client.app.state.live_repository
+    original, gate = repository.add, threading.Event()
+
+    def gated(record):
+        assert gate.wait(WAIT_S)
+        original(record)
+    monkeypatch.setattr(repository, "add", gated)
+    with client.websocket_connect(LIVE) as websocket:
+        sid = started_session(websocket)
+        websocket.send_json(STOP)
+        assert until_close(websocket)[1] == 1000
+        wait_until(lambda: write_names(client.app) == [sid])  # held (strong reference) while it runs
+        gate.set()
+        wait_until(lambda: write_names(client.app) == [])  # the done-callback dropped it
+    assert record_of(cfg, sid).end_reason == "stopped"
+
+
+@pytest.fixture
+def own_app(config, control):
+    """make(**changes) -> (app, entered TestClient, config); the test exits the client itself (shutdown)."""
+    def make(**changes):
+        cfg = dataclasses.replace(config, **{"live_idle_timeout_s": 30, "analysis_timeout_s": 1,
+                                             "analysis_retry_after_s": 1, **changes})
+        app = create_app(cfg, analyzer_factory=functools.partial(LiveFakeAnalyzer, str(control)))
+        client = TestClient(app, base_url=HTTPS)
+        client.__enter__()
+        signed_in(client)
+        return app, client, cfg
+    return make
+
+
+def test_a_record_write_pending_at_shutdown_is_stored_before_the_database_closes(own_app, monkeypatch):
+    app, client, cfg = own_app()
+    original = app.state.live_repository.add
+    stored_at = []
+
+    def slow(record):
+        time.sleep(1.0)
+        original(record)
+        stored_at.append(time.monotonic())
+    monkeypatch.setattr(app.state.live_repository, "add", slow)
+    try:
+        with client.websocket_connect(LIVE) as websocket:
+            sid = started_session(websocket)
+        # Leaving the socket cancels the handler; its record write is still running.
+        wait_until(lambda: write_names(app) == [sid])
+    finally:
+        shutdown_at = time.monotonic()
+        client.__exit__(None, None, None)  # lifespan shutdown: awaits the write, then closes pool and database
+    assert stored_at and stored_at[0] > shutdown_at  # still pending when shutdown began
+    assert write_names(app) == []
+    record = record_of(cfg, sid)
+    assert (record.end_reason, record.windows_total) == ("disconnected", 0)
+
+
+def test_a_record_write_that_never_finishes_is_cancelled_after_the_bound_and_logged(own_app, monkeypatch, caplog):
+    caplog.set_level(logging.INFO, logger="api")
+    app, client, cfg = own_app(database_timeout_s=1)
+    gate = threading.Event()
+    monkeypatch.setattr(app.state.live_repository, "add", lambda record: gate.wait(WAIT_S))
+    try:
+        with client.websocket_connect(LIVE) as websocket:
+            sid = started_session(websocket)
+        wait_until(lambda: write_names(app) == [sid])
+        line = f"live session record not stored before shutdown, session_id={sid}"
+
+        def release_after_the_log():
+            # The thread running add() cannot be cancelled; the loop's own cleanup waits for it. Release it only
+            # once the lifespan has given up on it, so this shows the lifespan bound itself.
+            wait_until(lambda: any(r.getMessage() == line for r in caplog.records))
+            gate.set()
+        watcher = threading.Thread(target=release_after_the_log, daemon=True)
+        watcher.start()
+        started_at = time.monotonic()
+    finally:
+        client.__exit__(None, None, None)
+        gate.set()
+    assert time.monotonic() - started_at < WAIT_S
+    watcher.join(WAIT_S)
+    assert [r.getMessage() for r in caplog.records].count(line) == 1
+    assert rows(cfg) == []

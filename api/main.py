@@ -29,7 +29,7 @@ from api.middleware import RequestIdMiddleware
 from api.pool import AnalysisPool, AnalyzerFactory
 from api.repository import AccountRepository, AnalysisRepository, LiveSessionRepository
 from api.routers import analyses, health, limits, live, notes, session, stats, status
-from api.routers.live import LiveAdmission
+from api.routers.live import LiveAdmission, finish_record_writes
 from api.session_guard import SessionGuard
 
 API_PREFIX = "/api"
@@ -54,7 +54,12 @@ async def lifespan(app: FastAPI):
             app.state.repository.require_one_kind(mock=app.state.pool.info().mock)
             yield
         finally:
-            await app.state.pool.close()
+            try:
+                # Live session records still being written (a session cancelled at shutdown): stored before the
+                # pool and the database close, or logged and cancelled after database_timeout_s.
+                await finish_record_writes(app.state.live_writes, config.database_timeout_s)
+            finally:
+                await app.state.pool.close()
     finally:
         database.close()
 
