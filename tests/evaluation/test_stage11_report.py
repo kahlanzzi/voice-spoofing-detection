@@ -638,7 +638,7 @@ def test_fixture_key_lists_equal_the_runners():
 def test_report_module_is_not_test_split_access_for_the_guard():
     # D31: later uses read the stored files, so the module needs no allow-list entry; the guard finds
     # no test-split request in it (it never names the split) and ALLOWED holds only the three exact
-    # runners plus the reviewed Stage 14 official notebook, not this report module.
+    # runners plus the two reviewed Stage 14 official notebooks, not this report module.
     rel = "src/evaluation/stage11_report.py"
     assert file_hits(rel, (REPO_ROOT / rel).read_text(encoding="utf-8")) == []
     assert ALLOWED == (
@@ -646,6 +646,7 @@ def test_report_module_is_not_test_split_access_for_the_guard():
         "src/evaluation/stage11_v2_run.py",
         "src/evaluation/stage14_run.py",
         "notebooks/11_stage14_v1_for_test.ipynb",
+        "notebooks/12_stage14_v2_for_test.ipynb",
     )
 
 
