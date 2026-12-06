@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- L1 consumer-review follow-up: source-pinned short-Stop, mock-envelope and message-ordering findings for Iheb, with L1/L2 integration checks (Entry 283; owner responses pending).
 - History API `note=missing|present` filter (D67), with note-filtered totals/counts and a matching TypeScript query type; no schema migration or new screen controls.
 
 ### Changed

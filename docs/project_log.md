@@ -10511,6 +10511,34 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 283 — L1 consumer-review findings handed off for owner responses (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-findings`, clean base
+  `0430625742b5db4b48e670dd74c73de2bd2899c4`. PR #218 already merged the first review;
+  this follow-up records the consumer inspection, not acceptance of an unbuilt endpoint.
+- **Scope [verified: source inspection]:** API design §4.9/§5/§10, D51–D53/D63,
+  ADR 0014/0016 and the D67 HANDOFF-v3 Live screen. No runtime code, message schema,
+  scientific policy, execution-plan date or approved decision was changed.
+- **Findings:** L1-R1 carries forward the short-Stop/D52 interpretation; L1-R2 carries
+  forward the unspecified mock live envelope; L1-R3 requests explicit Stop/startup/drain
+  transitions. Iheb and the relevant decision owners must record their answers; merging
+  this review alone closes none of those questions.
+- **Handoff:** `docs/live_contract_review.md` includes concrete integration cases for
+  no-speech/warm-up/trend, precision/unclamped bands, indexes beyond 29, Stop races,
+  capture cleanup and the proxy. They are proposed implementation checks, not executed
+  WebSocket tests. API design's builder notes and the docs index point to the review.
+- **Checks [verified]:** governance `4 passed in 0.75s`; `git diff --check` passed.
+  Full Linux/PostgreSQL verification has not run for this branch: this agent's Docker
+  connection returned permission denied. An external exact-commit PowerShell harness
+  is prepared before push; no earlier full-suite result is claimed for this head.
+- **Numbering:** main ends at Entry 279; open PR #225 reserves Entries 280–282.
+  Entry 283 is provisional until merge and must be rechecked against other PRs.
+- **AI assistance:** Codex inspected the source and previous PR, drafted findings and
+  integration cases, and ran the stated check. **Gate: WAITING FOR HUMAN REVIEW** by
+  Khalil/Iheb and the decision owners, plus final-head CI. No Stage 13 run was started.
+
+---
+
 ## Open items
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -10550,7 +10578,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review by Khalil (due Tue 1 Dec): draft answers to A–C and implementation checklist in `docs/live_contract_review.md` (Entry 273); human review and clarification of short Stop/mock events remain open.
+- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 283); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open.
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
@@ -11091,7 +11119,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 279)
+## Current status — updated 2026-12-06 (through Entry 283; Entries 280–282 reserved by PR #225)
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
@@ -11101,9 +11129,10 @@ does not ship the Enterprise History or Flagged reviews screens or authorize a S
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
-**L1 consumer review (Entry 273):** the draft addresses API design §10 A–C and lists implementation
-checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
-events remain open. This is a review draft, not L1 implementation acceptance or Stage 13 approval.
+**L1 consumer review (Entries 273, 283):** source-pinned consumer findings and integration cases
+are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
+need explicit owner responses. This records the inspection, not L1 implementation acceptance or
+Stage 13 approval; full branch verification and human review remain open.
 
 **Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
 
