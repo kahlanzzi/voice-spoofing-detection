@@ -23,8 +23,10 @@ MIN_GAIN = 0.05
 def _verified_scores(root: Path, report_path: Path, registry: RunRegistry, role: str):
     report = json.loads(report_path.read_text(encoding="utf-8"))
     if (report.get("schema_version"), report.get("dataset"), report.get("split"),
-            report.get("evaluation_purpose"), report.get("model_role")) != (
-            1, "for", "test", "stage14_robustness", role):
+            report.get("evaluation_purpose"), report.get("model_role"),
+            report.get("model_kind")) != (
+            1, "for", "test", "stage14_robustness", role,
+            "cnn_bundle" if role == "cnn_bundle_seed" else "v2_bundle"):
         raise RobustnessError(f"{report_path}: wrong Stage 14 report identity")
     if set(report.get("conditions", {})) != set(CONDITION_IDS):
         raise RobustnessError(f"{report_path}: nine-condition grid differs")
@@ -80,6 +82,12 @@ def compare_h9(*, registry_path, v1_root, v1_evidence_report, v2_root) -> dict:
     return {
         "schema_version": 1, "hypothesis": "H9", "condition_id": CONDITION,
         "n_clips": len(labels), "n_groups": len(set(old.group_id)),
+        "f2_manifest_sha256": old.metadata["manifest_sha256"],
+        "registry_sha256": sha256_file(Path(registry_path)),
+        "v1_report_sha256": sha256_file(v1_evidence_report),
+        "v2_report_sha256": sha256_file(v2_root / RUN_REPORT),
+        "v1_score_csv_sha256": v1["conditions"][CONDITION]["csv_sha256"],
+        "v2_score_csv_sha256": v2["conditions"][CONDITION]["csv_sha256"],
         "v1_run_id": v1["run_id"], "v2_run_id": v2["run_id"],
         "v1_model_id": v1["model_id"], "v2_model_id": v2["model_id"],
         "v1_degraded_eer": old_eer, "v2_degraded_eer": new_eer,

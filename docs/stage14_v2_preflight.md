@@ -112,7 +112,9 @@ registry records and claim hashes, the nine-condition report identities, and the
 10 dB CSV/sidecar hashes before pairing rows. It reports the v1 and v2 degraded EERs,
 the paired group-bootstrap gain and interval, invalid resamples, and the H9 outcome.
 It has no audio-root argument and never scores a model. Its output is a small record
-for the results evidence PR; per-clip scores remain on Drive.
+for the results evidence PR. The notebook writes that small JSON once under the v2
+metadata folder, flushes and remounts Drive to verify its bytes. Per-clip scores remain
+on Drive.
 
 The observed T4 timing, exact-commit approval references, non-overlapping registry
 window, and official run are still pending. Do not create a placeholder approval JSON

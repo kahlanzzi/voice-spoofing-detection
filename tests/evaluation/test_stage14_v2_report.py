@@ -44,6 +44,7 @@ def _world(tmp_path):
             "schema_version": 1, "dataset": "for", "split": "test",
             "evaluation_purpose": "stage14_robustness", "run_id": run_id,
             "code_commit": "a" * 40, "model_id": model_id, "model_role": role,
+            "model_kind": "cnn_bundle" if index == 0 else "v2_bundle",
             "model_artifact_sha256": "b" * 64,
             "claim_sha256": sha256_file(claim), "conditions": conditions}
         (root / "run_report.json").write_text(json.dumps(report), encoding="utf-8")
