@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- S9 Overview on the D67 layout: two `GET /api/stats` periods, stat cards, 14-day activity chart, Needs review linked to filtered History, "Cannot decide" rate against the deferral rate on validation data, verdict distribution, and the open time-zone decision; unit and e2e tests with axe (Entry 287).
 - L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
 
 ### Fixed
