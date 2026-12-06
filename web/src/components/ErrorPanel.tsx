@@ -20,7 +20,7 @@ export interface ErrorPanelProps {
   children: ReactNode
 }
 
-export default function ErrorPanel({ tone, icon, badge, title, body, fileName, requestId, headingRef, children }: ErrorPanelProps) {
+export default function ErrorPanel({ tone, icon, badge, title, body, requestId, headingRef, children }: ErrorPanelProps) {
   return (
     <section className={`alert k-${tone}`} aria-labelledby="err-h">
       <span className={`alert-kind kind-${tone}`}>
@@ -35,7 +35,7 @@ export default function ErrorPanel({ tone, icon, badge, title, body, fileName, r
       <dl className="kv">
         <dt>Recording</dt>
         <dd>
-          <span className="mono">{fileName}</span> <span className="muted">(this screen only)</span>
+          <span>Recording selected. The original filename is not displayed or stored.</span>
         </dd>
         <dt>Request ID</dt>
         {requestId === null ? (

@@ -47,8 +47,8 @@ function countGets(page: Page): Request[] {
 
 // Only the GET: a POST goes on to the real API.
 function answerGet(page: Page, status: number, body: unknown) {
-  return page.route('**/api/analyses', (route: Route) =>
-    route.request().method() === 'GET'
+  return page.route('**/api/analyses*', (route: Route) =>
+    isListGet(route.request())
       ? route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
       : route.fallback(),
   )
@@ -94,10 +94,10 @@ test('the real stack: three analyses from this spec, each row with its own value
   await expect(page.locator('tbody tr').first()).toBeVisible()
 
   expect(await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone)).toBe('Africa/Tunis')
-  await expect(page.getByRole('columnheader', { name: 'Analyzed (GMT+1)' })).toBeVisible()
+  await expect(page.getByRole('columnheader', { name: 'Analyzed (local time)' })).toBeVisible()
   await expect(announcer(page)).toHaveText(`History loaded. ${total} results.`)
   await expect(page.locator('.count-line strong')).toHaveText(`${total} results`)
-  await expect(page.locator('.history-showing')).toHaveText(`Showing 1–${items.length} of ${total}`)
+  await expect(page.locator('.history-showing > p')).toHaveText(`Showing 1–${items.length} of ${total}`)
 
   for (const body of created) {
     const row = page.locator('tbody tr').filter({ hasText: body.request_id })
@@ -105,10 +105,10 @@ test('the real stack: three analyses from this spec, each row with its own value
     await expect(row).toHaveCount(1)
     await expect(row.locator('.pill')).toHaveText(`${SHORT[body.prediction]} · ${body.risk_level}`)
     await expect(row.getByText('Mock result')).toBeVisible()
-    await expect(row.locator('td').first()).toHaveText(ROW_TIME.format(new Date(record.created_at)))
-    await expect(row.getByRole('link')).toHaveCount(0)
+    await expect(row.locator('td').first()).toHaveText(`${ROW_TIME.format(new Date(record.created_at))} GMT+1`)
+    await expect(row.getByRole('link', { name: body.request_id, exact: true })).toHaveCount(1)
   }
-  const shown = await page.locator('tbody code').allTextContents()
+  const shown = await page.locator('tbody .history-id').allTextContents()
   const places = created.map((body) => shown.indexOf(body.request_id))
   expect(places[2]!).toBeLessThan(places[1]!)
   expect(places[1]!).toBeLessThan(places[0]!)
@@ -132,11 +132,11 @@ test('one GET per entry; an hour on the page sends no other', async ({ signedInP
   expect(gets).toHaveLength(2)
 })
 
-test('/history?verdict=synthetic: the GET has no query and the URL keeps it', async ({ signedInPage: page }) => {
+test('/history?verdict=synthetic: the GET applies the verdict filter and the URL keeps it', async ({ signedInPage: page }) => {
   const gets = countGets(page)
   await page.goto('/history?verdict=synthetic')
   await expect(announcer(page)).toContainText('History loaded.')
-  expect(gets.map((request) => new URL(request.url()).search)).toEqual([''])
+  expect(gets.map((request) => new URL(request.url()).search)).toEqual(['?verdict=synthetic'])
   await expect(page).toHaveURL(/\/history\?verdict=synthetic$/)
 })
 
@@ -157,7 +157,7 @@ test('a 500: the failure, no axe violation; Retry gets the real list with focus 
   await expect(page.getByRole('alert')).toContainText(FAILURE)
   await expect(announcer(page)).toHaveText('')
   await expectNoAxeViolations(page, 'S7 failed')
-  await page.unroute('**/api/analyses')
+  await page.unroute('**/api/analyses*')
   await page.getByRole('button', { name: 'Retry' }).click()
   await expect(announcer(page)).toContainText('History loaded.')
   await expect(page.getByRole('alert')).toHaveCount(0)
@@ -184,9 +184,9 @@ test('390 px: cards with their labels, the full ID, no sideways scroll; no axe v
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/history')
   await expect(page.locator('tbody tr')).toHaveCount(3)
-  await expect(page.locator('.history-showing')).toHaveText('Showing 1–3 of 37')
+  await expect(page.locator('.history-showing > p')).toHaveText('Showing 1–3 of 37')
   await expect(announcer(page)).toHaveText('History loaded. 37 results.')
-  await expect(page.locator('tbody tr').first().locator('td').first()).toHaveText('3 Nov 2026, 10:14')
+  await expect(page.locator('tbody tr').first().locator('td').first()).toHaveText('3 Nov 2026, 10:14 GMT+1')
   await expect(page.getByText(`req_${'a'.repeat(32)}`)).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   expect(await page.locator('.table-wrap').evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)

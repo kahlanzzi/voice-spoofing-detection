@@ -34,7 +34,7 @@ vi.mock('../upload/limits', () => {
 })
 
 // History's GET is pinned in pages/History.test.tsx; here the page stays on its skeleton and sends nothing.
-vi.mock('../history/history', () => ({ loadHistory: () => new Promise(() => undefined) }))
+vi.mock('../history/history', async (original) => ({ ...await original<typeof import('../history/history')>(), loadHistory: () => new Promise(() => undefined), loadHistoryPage: () => new Promise(() => undefined) }))
 
 vi.mock('../session/session', () => ({
   getSnapshot: () => store.get(),

@@ -129,8 +129,10 @@ username, `vsd`, `voice` or `spoof`. Never put it in a command, a file or the re
 2. **Upload:** on "Analyze a recording", choose a file. The page checks it against the limits below.
 3. **Read the verdict:** select **Analyze recording**. The result shows authentic, synthetic or
    uncertain, a LOW/MEDIUM/HIGH risk level, a request ID and the service's notice; the model's output
-   value is under **Technical details**.
-4. **Open History:** the newest 10 results appear, each with its verdict and risk.
+   confidence is under **Technical details**. A real D63 response also supplies the calibrated
+   synthetic score, decision board and per-window timeline; these are unavailable for mock records.
+4. **Open History:** filter by verdict, date, request ID or note presence, then page through the
+   matching results. Open a request ID to reload its saved result and save or remove an analyst note.
 
 | Limit (from `GET /api/limits`, which needs a session) | Value |
 |---|---|
@@ -164,11 +166,7 @@ its integration; FR-04 inference preprocessing comes with it.
 
 ### Not in this MVP
 
-- Overview and Details: placeholder pages. Overview keeps its link in the side menu.
-- Analyst notes: History has the column and the result mentions the note, but none can be written.
-- History filters: not built.
-- History pager: only the newest 10 results can be reached.
-- History row links: rows do not open a result.
+- Overview: placeholder page, with its link in the side menu; its Enterprise build is separate work.
 - Toast: no message when an answer arrives on another page.
 - Drag-and-drop: choose the file with the button.
 - Copy button: the request ID has none.

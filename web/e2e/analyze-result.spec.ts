@@ -67,7 +67,7 @@ async function expectResult(page: Page, response: Response) {
   await expect(resultTitle(page)).toHaveText(VERDICTS[body.prediction]!)
   await expect(page.locator('.risk')).toHaveText(`${body.risk_level} RISK`)
   await expect(page.locator('.api-notice')).toHaveText(`Notice from the service: ${body.notice}`)
-  await expect(page.locator('.result-body code')).toHaveText(body.request_id)
+  await expect(page.locator('.result-id')).toHaveText(body.request_id)
   await expect(page.getByText('Mock result')).toBeVisible()
   return body
 }

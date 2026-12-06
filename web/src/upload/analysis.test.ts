@@ -200,7 +200,7 @@ describe('the session and the draft', () => {
     expect(analysis.getSnapshot()).toEqual({ status: 'error', kind: 'session', requestId: null })
     session.expire()
     expect(analysis.getSnapshot()).toEqual({ status: 'idle' })
-    expect(draft.getSnapshot()).toBe(FILE)
+    expect(draft.getSnapshot()).toMatchObject({ name: 'upload.wav', size: FILE.size })
   })
 
   it('sign-out at a result clears both', async () => {
@@ -225,7 +225,7 @@ describe('the session and the draft', () => {
     await analysis.startAnalysis(FILE)
     session.expire()
     session.markSignedIn('analyst01')
-    expect(draft.getSnapshot()).toBe(FILE)
+    expect(draft.getSnapshot()).toMatchObject({ name: 'upload.wav', size: FILE.size })
     expect(analysis.getSnapshot()).toEqual(toEqualResult())
   })
 })
