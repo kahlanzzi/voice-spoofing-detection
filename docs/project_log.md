@@ -10584,7 +10584,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 283 — L1 consumer-review findings handed off for owner responses (2026-12-06)
+### Entry 284 — L1 consumer-review findings handed off for owner responses (2026-12-06)
 
 - **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-findings`, clean base
   `0430625742b5db4b48e670dd74c73de2bd2899c4`. PR #218 already merged the first review;
@@ -10604,17 +10604,17 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   Full Linux/PostgreSQL verification has not run for this branch: this agent's Docker
   connection returned permission denied. An external exact-commit PowerShell harness
   is prepared before push; no earlier full-suite result is claimed for this head.
-- **Numbering:** main ends at Entry 279; open PR #225 reserves Entries 280–282.
-  Entry 283 is provisional until merge and must be rechecked against other PRs.
+- **Numbering:** main includes Entries 280–282 from merged PR #225; open PR #226 reserves Entry 283.
+  Entry 284 is provisional until merge and must be rechecked against other PRs.
 - **AI assistance:** Codex inspected the source and previous PR, drafted findings and
   integration cases, and ran the stated check. **Gate: WAITING FOR HUMAN REVIEW** by
   Khalil/Iheb and the decision owners, plus final-head CI. No Stage 13 run was started.
 
 ---
 
-### Entry 284 — L1 review full Linux verification passed; PR #225 integrated (2026-12-06)
+### Entry 285 — L1 review full Linux verification passed; PR #225 integrated (2026-12-06)
 
-- **Owner:** Khalil Dridi. Follow-up to Entry 283 on `docs/stage18-live-contract-findings`.
+- **Owner:** Khalil Dridi. Follow-up to Entry 284 on `docs/stage18-live-contract-findings`.
 - **Checks [verified from Khalil's output and retained XML]:** exact tested source
   `da0203faf85a6e9f312a314c05f2282b09c0d45c`; Linux/Python 3.13, PostgreSQL 18.7,
   required Torch/database tests enabled; `3005 passed, 1 skipped, 6 warnings in
@@ -10624,7 +10624,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   XML has 3,006 tests, zero failures/errors and one skip. SHA-256:
   `7b3e9611c0c3ea91f939d5895e91238bc46384e51475a45915c1fa6ff9bc4406`.
 - **Integration:** PR #225 merged to `main` `ec64271` during verification. Merge commit
-  `75b7322` preserves its Entries 280–282 before Entry 283 and both changelog updates.
+  `75b7322` preserves its Entries 280–282 before Entry 284 and both changelog updates.
   The review's diff against current main remains five Markdown files; runtime code
   is identical to main. Final-head CI must check the combined tree; the full local
   result is not relabelled as a run of the merge commit.
@@ -10676,7 +10676,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 283); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open.
+- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open.
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
@@ -11217,7 +11217,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 284)
+## Current status — updated 2026-12-06 (through Entry 285)
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
@@ -11229,10 +11229,10 @@ None of this authorizes or completes Stage 13.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
-**L1 consumer review (Entries 273, 283):** source-pinned consumer findings and integration cases
+**L1 consumer review (Entries 273, 284):** source-pinned consumer findings and integration cases
 are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
 need explicit owner responses. This records the inspection, not L1 implementation acceptance or
-Stage 13 approval. Full Linux verification passed at the exact pre-merge source (Entry 284);
+Stage 13 approval. Full Linux verification passed at the exact pre-merge source (Entry 285);
 final-head CI and human review remain open.
 
 **Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
