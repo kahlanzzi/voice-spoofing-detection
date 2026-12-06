@@ -21,6 +21,7 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | [setup.md](setup.md) | Full steps to run the project locally and in Colab | the setup steps change |
 | [architecture.md](architecture.md) | Summary of the SDD: components, data flow, diagram | the structure changes |
 | [stages/](stages/) | Stage briefs (D32): one short explanation per closed stage, from `stages/TEMPLATE.md` | a stage closes |
+| [report/](report/) | Final report sections (Stage 19), one file per owner's part, written from the stage briefs; writing rules in `report/README.md` | an owner drafts or revises a section |
 
 ## Requirements, decisions and project history
 

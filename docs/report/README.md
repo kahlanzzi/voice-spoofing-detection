@@ -1,0 +1,27 @@
+# Final report — sections (Stage 19)
+
+The final report is assembled from the stage briefs (`docs/stages/README.md`, "Process" step 4;
+Execution Plan v3.0 §12, Stage 19: "each owner writes their stages"). Each owner writes the report
+text for their stages here, in Markdown, reviewed by PR like any other document. The files are
+converted to the final format at Stage 19.
+
+| File | Sections | Owner | Source briefs | Status |
+|---|---|---|---|---|
+| [part-c.md](part-c.md) | Part C — v1 model pipeline (Stages 7–12, F4) | Donia | [stage07](../stages/stage07-baseline.md) … [stage12](../stages/stage12-bundle-freeze.md) | C.0–C.4 drafted; C.5–C.7 to write |
+| `track-v.md` | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | to write |
+
+## Writing rules
+
+1. **Every number has a source.** Cite the evidence file (path under `docs/audit_evidence/` unless
+   stated), the results page, or the log entry. No number from memory. A log entry is cited by
+   number and title where the number is used twice (Entries 236, 250, 254).
+2. **Every choice has its reason and its decision number** (D-number or ADR).
+3. **Say what kind of result it is.** Validation, FoR test (in-domain) or external. Hypotheses and
+   inferences are labelled as such in the text.
+4. **Separation.** No Stage 13 (DEEP-VOICE) or Stage 14 result appears in Part C or Track V: those
+   are other owners' stages and the external test is kept apart from model building (Execution Plan
+   v3.0 §6, "Separation that protects the result").
+5. **Brief → report.** Brief §1–6 become the section text; §7 (professor questions) stays in the
+   brief for the defence; §8 (re-run commands) goes to a reproducibility appendix.
+6. **Language and style:** English, past tense for what was done, short sentences, the terms used in
+   the briefs (val-A, val-B, F4, M, …) defined at first use.
