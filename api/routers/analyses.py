@@ -43,6 +43,7 @@ from api.routers.status import utc_now_iso
 from api.schemas import (REQUEST_ID_PATTERN, AnalysisDetail, AnalysisResponse, AnalysisSummary, HistoryResponse,
                          Note, PolicyProvenance, StoredAnalysis, StoredAnalysisDetail, Verdict, VerdictCounts)
 from api.windows_schema import WINDOWS_SCHEMA_VERSION
+from src.risk.aggregate import uncertain_band
 
 log = logging.getLogger("api")
 
@@ -84,7 +85,7 @@ def _d63_fields(record: AnalysisRecord) -> dict:
         return {"spoof_probability": None, "threshold": None, "uncertain_band": None, "policy_provenance": None}
     threshold, half_width = record.threshold, record.half_width
     return {"spoof_probability": record.spoof_probability, "threshold": threshold,
-            "uncertain_band": (threshold - half_width, threshold + half_width),
+            "uncertain_band": uncertain_band(threshold, half_width),
             "policy_provenance": PolicyProvenance(
                 threshold=threshold, half_width=half_width, target_deferral=record.target_deferral,
                 deferral_on_fit=record.deferral_on_fit, n_spoof_fit=record.n_spoof_fit,

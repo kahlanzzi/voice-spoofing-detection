@@ -7,7 +7,14 @@ over its own pipe. Workers share no queue, lock or semaphore, so one of them can
 without touching the others; it is then replaced by a new worker built with the same factory.
 
 There is no queue: slot() raises PoolBusy when every worker is busy (the route answers 503 with
-Retry-After). Workers never touch the database: the parent stores the record after the worker answers.
+Retry-After). A live window may wait for a worker: slot(wait_s) waits up to wait_s for one to be freed
+(§4.9: analysis_timeout_s), with no reservation, so an upload can take a freed worker first and the window
+keeps waiting until its deadline. Workers never touch the database: the parent stores the record after the
+worker answers.
+
+Jobs travel over the worker's pipe in memory, as tagged tuples: ("file", path) for an upload and
+("window", pcm_s16le bytes, sample_rate) for one live window, which is never written to disk or tmpfs
+(§4.9 privacy); None stops the worker.
 
 The factory is pickled into each worker, so it must be a module-level callable (a class or a function, or
 a functools.partial of one). P1 passes a factory that loads and verifies the frozen ModelBundle; raising in
@@ -22,6 +29,7 @@ import asyncio
 import dataclasses
 import enum
 import logging
+import math
 import multiprocessing
 import os
 import signal
@@ -81,13 +89,19 @@ def _worker_main(conn: Connection, factory: AnalyzerFactory) -> None:
         return
     while True:
         try:
-            path = conn.recv()
+            message = conn.recv()
         except EOFError:  # the parent is gone: exit, never linger as an orphan
             return
-        if path is None:  # clean stop
+        if message is None:  # clean stop
             return
         try:
-            reply = ("ok", analyzer.analyze(Path(path)))
+            kind = message[0] if isinstance(message, tuple) and message else None
+            if kind == "file":
+                reply = ("ok", analyzer.analyze(Path(message[1])))
+            elif kind == "window":
+                reply = ("ok", analyzer.window_p(message[1], message[2]))
+            else:
+                reply = ("error", f"unknown job kind {kind!r}")
         except AnalyzerUnavailable:
             reply = ("unavailable", None)
         except NoSpeech:  # an answer about the recording, not a failure: no traceback, the worker stays usable
@@ -125,6 +139,10 @@ async def _readable(conn: Connection, timeout_s: float) -> None:
         await asyncio.wait_for(ready, timeout_s)
     finally:
         loop.remove_reader(fd)
+
+
+def _is_probability(value) -> bool:
+    return isinstance(value, float) and math.isfinite(value) and 0.0 <= value <= 1.0
 
 
 class _Worker:
@@ -167,6 +185,7 @@ class AnalysisPool:
         self._started = False
         self._closing = False
         self._broken = False
+        self._waiters: set[asyncio.Future] = set()  # slot(wait_s) callers waiting for a freed worker
 
     # --- start and stop ---------------------------------------------------------------------------
 
@@ -222,6 +241,7 @@ class AnalysisPool:
         """Stop every worker: idle ones are asked to stop, then anything still alive is killed. Pending
         replacements are cancelled. Safe to call more than once and after a failed start."""
         self._closing = True
+        self._wake_waiters()  # they raise PoolUnavailable at once
         for task in list(self._tasks):
             task.cancel()
         if self._tasks:
@@ -268,16 +288,54 @@ class AnalysisPool:
             self._retire(worker)
         return None
 
-    @asynccontextmanager
-    async def slot(self) -> AsyncIterator[Job]:
-        """Take one idle worker for one request, without waiting. Raise PoolUnavailable or PoolBusy.
-        On exit the worker goes back to idle if no job is in flight on it, otherwise it is killed and
-        replaced. The check and the pop run with no await between them, on the event-loop thread."""
-        if self._info is None or not self.info().ready:
+    def _can_serve(self) -> bool:
+        return self._info is not None and self.info().ready
+
+    def _wake_waiters(self) -> None:
+        """Wake every slot(wait_s) waiter: a worker was freed, or the pool closed or broke. No reservation:
+        each waiter checks again, and one that finds no idle worker waits again until its deadline."""
+        for waiter in self._waiters:
+            if not waiter.done():
+                waiter.set_result(None)
+
+    async def _take(self, wait_s: float | None) -> _Worker:
+        if not self._can_serve():
             raise PoolUnavailable("the analysis pool cannot serve")
         worker = self._pop_idle()
-        if worker is None:
+        if worker is not None:
+            return worker
+        if wait_s is None:
             raise PoolBusy()
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + wait_s
+        while True:
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                raise PoolBusy()
+            waiter = loop.create_future()
+            self._waiters.add(waiter)
+            try:
+                await asyncio.wait_for(waiter, remaining)
+            except TimeoutError:
+                raise PoolBusy() from None
+            finally:
+                self._waiters.discard(waiter)
+            # Woken: the check and the pop run with no await between them, then the caller holds the worker.
+            if not self._can_serve():
+                raise PoolUnavailable("the analysis pool cannot serve")
+            worker = self._pop_idle()
+            if worker is not None:
+                return worker
+
+    @asynccontextmanager
+    async def slot(self, wait_s: float | None = None) -> AsyncIterator[Job]:
+        """Take one idle worker for one request. Without wait_s, never wait: raise PoolUnavailable or PoolBusy
+        at once (uploads). With wait_s (live windows), wait up to wait_s for a freed worker, then raise
+        PoolBusy; a pool that closes or breaks during the wait raises PoolUnavailable at once; a cancelled
+        waiter holds no worker. On exit the worker goes back to idle if no job is in flight on it, otherwise
+        it is killed and replaced. The check and the pop run with no await between them, on the event-loop
+        thread."""
+        worker = await self._take(wait_s)
         job = Job(worker)
         self._held.add(worker)
         try:
@@ -296,17 +354,18 @@ class AnalysisPool:
             self._kill(worker)
             return
         self._idle.append(worker)
+        self._wake_waiters()
 
-    async def run(self, job: Job, path: Path, timeout_s: float) -> AnalysisOutcome:
-        """Run one analysis on the job's worker. On timeout, cancellation or a lost worker, the worker is
-        killed and reaped here, before the exception leaves (so the caller's temp file is not held open
-        by it). Raise TimeoutError, AnalyzerUnavailable, NoSpeech, AnalyzerFailed or WorkerLost."""
+    async def _exchange(self, job: Job, message: tuple, timeout_s: float) -> tuple:
+        """Send one job on the job's worker and return its (kind, payload) reply. On timeout, cancellation or
+        a lost worker, the worker is killed and reaped here, before the exception leaves. Raise TimeoutError,
+        WorkerLost or the cancellation."""
         if job.state is not JobState.IDLE:
             raise RuntimeError("one job per slot")
         worker = job.worker
         job.state = JobState.SENT
         try:
-            worker.conn.send(str(path))
+            worker.conn.send(message)
             await _readable(worker.conn, timeout_s)
             kind, payload = worker.conn.recv()
         except TimeoutError:  # before OSError: TimeoutError is an OSError subclass
@@ -322,6 +381,13 @@ class AnalysisPool:
             job.state = JobState.RETIRED
             raise
         job.state = JobState.DONE
+        return kind, payload
+
+    async def run(self, job: Job, path: Path, timeout_s: float) -> AnalysisOutcome:
+        """Run one analysis on the job's worker. On timeout, cancellation or a lost worker, the worker is
+        killed and reaped here, before the exception leaves (so the caller's temp file is not held open
+        by it). Raise TimeoutError, AnalyzerUnavailable, NoSpeech, AnalyzerFailed or WorkerLost."""
+        kind, payload = await self._exchange(job, ("file", str(path)), timeout_s)
         if kind == "ok" and isinstance(payload, AnalysisOutcome):
             return payload
         if kind == "unavailable":
@@ -331,6 +397,19 @@ class AnalysisPool:
         if kind == "error":
             raise AnalyzerFailed(str(payload))
         raise AnalyzerFailed(f"unexpected worker reply {kind!r}")
+
+    async def run_window(self, job: Job, pcm: bytes, sample_rate: int, timeout_s: float) -> float | None:
+        """Score one live window on the job's worker: its calibrated p, or None if D17 drops it (§4.9). Same
+        timeout, kill and replace path as run(). Raise TimeoutError, AnalyzerUnavailable, AnalyzerFailed or
+        WorkerLost; never NoSpeech."""
+        kind, payload = await self._exchange(job, ("window", bytes(pcm), int(sample_rate)), timeout_s)
+        if kind == "ok" and (payload is None or _is_probability(payload)):
+            return payload
+        if kind == "unavailable":
+            raise AnalyzerUnavailable()
+        if kind == "error":
+            raise AnalyzerFailed(str(payload))
+        raise AnalyzerFailed(f"unexpected worker reply {kind!r} to a window job")
 
     # --- kill and replace -------------------------------------------------------------------------
 
@@ -376,11 +455,13 @@ class AnalysisPool:
             if worker is not None:
                 self._kill(worker)
             self._broken = True
+            self._wake_waiters()  # they raise PoolUnavailable at once
             log.error("analysis pool broken: a replacement worker did not start; restart the API (%s)", exc)
         else:
             if self._closing:
                 self._kill(worker)
             else:
                 self._idle.append(worker)
+                self._wake_waiters()
         finally:
             self._restarting -= 1

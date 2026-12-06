@@ -255,18 +255,57 @@ def test_logs_use_the_address_free_format_and_errors_only_at_crit():
     assert HTTP.find("server_tokens")[0].args == ["off"]
 
 
+def proxy_headers(location: Node) -> dict[str, str]:
+    """The proxy_set_header lines nginx applies in a location: its own if it has any, else the server's."""
+    level = location if location.find("proxy_set_header") else SERVER
+    return {n.args[0]: n.args[1] for n in level.find("proxy_set_header")}
+
+
 def test_forwarded_headers_are_cleared_towards_the_api():
     cleared = {n.args[0]: n.args[1] for n in SERVER.find("proxy_set_header")}
     assert cleared == {"X-Forwarded-For": "", "X-Real-IP": "", "Forwarded": ""}
-    # A location with its own proxy_set_header would not inherit these.
-    assert not any(node.find("proxy_set_header") for node in LOCATIONS.values())
+    # A location with its own proxy_set_header does not inherit these: only /api/live has its own, and it
+    # repeats them (test_live_location_sets_the_server_headers_plus_upgrade_only).
+    assert [loc for loc, node in LOCATIONS.items() if node.find("proxy_set_header")] == ["= /api/live"]
+    for loc, node in LOCATIONS.items():
+        if node.find("proxy_pass"):
+            assert {name: proxy_headers(node).get(name) for name in cleared} == cleared, loc
+
+
+# WebSocket /api/live (§4.9, L1)
+
+def test_live_location_upgrades_with_http_1_1_and_constant_headers():
+    assert resolve("/api/live") == "= /api/live"
+    live = LOCATIONS["= /api/live"]
+    assert live.find("proxy_http_version")[0].args == ["1.1"]
+    headers_set = proxy_headers(live)
+    assert (headers_set["Upgrade"], headers_set["Connection"]) == ("websocket", "upgrade")
+    assert not [n for n in live.walk() for a in n.args if "$" in a]  # never a request-header variable
+
+
+def test_live_location_sets_the_server_headers_plus_upgrade_only():
+    live = [(n.args[0], n.args[1]) for n in LOCATIONS["= /api/live"].find("proxy_set_header")]
+    server = [(n.args[0], n.args[1]) for n in SERVER.find("proxy_set_header")]
+    assert live == server + [("Upgrade", "websocket"), ("Connection", "upgrade")]
+
+
+def test_live_idle_timeout_is_below_the_proxy_read_timeout():
+    # The location sets no timeout of its own, so the server's proxy_read_timeout closes a silent socket; the
+    # API's own live_idle_timeout_s must end the session first, in every shipped config.
+    live = LOCATIONS["= /api/live"]
+    assert not live.find("proxy_read_timeout") and not live.find("proxy_send_timeout")
+    (timeout,) = SERVER.find("proxy_read_timeout")
+    for name in ("api.yaml", "api.bundle.yaml"):
+        config = load_api_config(REPO / "configs" / name)
+        assert seconds(timeout.args[0]) > config.live_idle_timeout_s, name
 
 
 # Routing (§2)
 
 def test_only_api_paths_are_proxied_and_root_redirects_to_analyze():
     proxied = {loc: node.find("proxy_pass")[0].args for loc, node in LOCATIONS.items() if node.find("proxy_pass")}
-    assert proxied == {"= /api/session": ["http://api:8000"], "/api/": ["http://api:8000"]}
+    assert proxied == {"= /api/session": ["http://api:8000"], "= /api/live": ["http://api:8000"],
+                       "/api/": ["http://api:8000"]}
     assert LOCATIONS["= /"].find("return")[0].args == ["302", "/analyze"]
     assert SERVER.find("absolute_redirect")[0].args == ["off"]  # Location: /analyze, not http://localhost:80/...
     assert LOCATIONS["/"].find("return")[0].args == ["404"]
@@ -278,6 +317,9 @@ def test_api_blocks_gain_only_the_security_headers():
     assert rest("= /api/session") == [("limit_req", ["zone=signin", "burst=5", "nodelay"]),
                                       ("proxy_pass", ["http://api:8000"])]
     assert rest("/api/") == [("proxy_pass", ["http://api:8000"])]
+    # /api/live: everything of /api/ plus the upgrade (HTTP/1.1, the repeated server headers, Upgrade, Connection).
+    assert [entry for entry in rest("= /api/live") if entry[0] not in ("proxy_http_version", "proxy_set_header")] == \
+        rest("/api/")
 
 
 def test_app_routes_serve_index_html_without_caching():

@@ -5,7 +5,7 @@ import copy
 
 import pytest
 
-from api.windows_schema import LABELS, MAX_WINDOWS, WINDOWS_SCHEMA_VERSION, validate_windows
+from api.windows_schema import LABELS, MAX_WINDOWS, WINDOWS_SCHEMA_VERSION, validate_window_entry, validate_windows
 
 
 def window(index: int, p: float | None = 0.25, label: str = "authentic") -> dict:
@@ -84,3 +84,14 @@ def test_entry_keys_are_exact(change):
         windows[2] = [2, 4.0, 6.0, 0.5, "uncertain"]
     with pytest.raises(ValueError, match="exactly the keys"):
         validate_windows(windows)
+
+
+def test_validate_window_entry_checks_one_entry_and_returns_its_end():
+    assert validate_window_entry(window(0), 0) == 2.0
+    assert validate_window_entry(window(40), 40, 80.0) == 82.0  # no 30-entry cap on one entry
+    with pytest.raises(ValueError, match="index must be 1"):
+        validate_window_entry(window(0), 1)
+    with pytest.raises(ValueError, match="before the previous window ends"):
+        validate_window_entry(window(1), 1, 3.0)
+    with pytest.raises(ValueError, match="p must be null"):
+        validate_window_entry(window(0, 0.2, "no_speech"), 0)
