@@ -692,6 +692,10 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
 
 #### Notes for the builders (not contract)
 
+- **Consumer review:** [Khalil's source-pinned follow-up](live_contract_review.md#follow-up-findings--6-december-2026)
+  records the short-Stop interpretation, mock-event shape and Stop/message-ordering questions
+  for Iheb, plus L1/L2 integration cases. These are review findings, not changes to this contract;
+  record the owner/decision responses before treating those questions as resolved.
 - **nginx (L1):** a `location = /api/live` with `proxy_http_version 1.1`, `Upgrade` and `Connection`
   headers set for the upgrade, and the security-headers include, as every location; the existing
   `/api/` location has no upgrade headers [to verify in L1].
