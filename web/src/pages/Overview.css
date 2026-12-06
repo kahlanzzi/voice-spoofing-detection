@@ -14,7 +14,9 @@
 /* Step 2: the D67 Enterprise stat cards (preview CSS .stats, .stat, .stathead, .staticon, .statval, .statfoot and its
    1000 / 720 / 540 px rules), on the app's tokens: 4 in a row, 2 from 1000 px down, as the preview. The preview's 650
    weight is 600 (only Public Sans 400/600 are self-hosted). Verdict cards are tinted as in the preview, with the shipped
-   verdict pairs (--syn-bg / --syn-fg etc., checked at 4.5:1 as pairs in tokens.test.ts), not the preview's raw colours. */
+   verdict pairs (--syn-bg / --syn-fg etc., checked at 4.5:1 as pairs in tokens.test.ts), not the preview's raw colours.
+   `.panel.stat-<verdict> h2` must outrank `.panel.stat h2` (muted), or the heading stays grey on the tint (axe
+   color-contrast, found by the step 6 e2e scan). */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
 .stat { padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
 .stat-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
@@ -28,9 +30,9 @@
 .stat-synthetic { background: var(--syn-bg); }
 .stat-uncertain { background: var(--unc-bg); }
 .stat-authentic { background: var(--auth-bg); }
-.stat-synthetic .stat-icon, .stat-synthetic .stat-value, .stat-synthetic h2, .stat-synthetic .stat-foot { color: var(--syn-fg); }
-.stat-uncertain .stat-icon, .stat-uncertain .stat-value, .stat-uncertain h2, .stat-uncertain .stat-foot { color: var(--unc-fg); }
-.stat-authentic .stat-icon, .stat-authentic .stat-value, .stat-authentic h2, .stat-authentic .stat-foot { color: var(--auth-fg); }
+.stat-synthetic .stat-icon, .stat-synthetic .stat-value, .panel.stat-synthetic h2, .stat-synthetic .stat-foot { color: var(--syn-fg); }
+.stat-uncertain .stat-icon, .stat-uncertain .stat-value, .panel.stat-uncertain h2, .stat-uncertain .stat-foot { color: var(--unc-fg); }
+.stat-authentic .stat-icon, .stat-authentic .stat-value, .panel.stat-authentic h2, .stat-authentic .stat-foot { color: var(--auth-fg); }
 
 @media (max-width: 1000px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .stats { gap: var(--sp-3); } }
