@@ -190,7 +190,7 @@ describe('the enable rule', () => {
     inputs.limits = { status: 'loading' }
     show()
     expect(screen.queryByRole('button', { name: 'Analyze recording' })).toBeNull()
-    expect(getDraft()).toBe(file)
+    expect(getDraft()).toMatchObject({ name: 'upload.wav', size: file.size })
   })
 
   it('status Unavailable shows the warning and the button stays enabled', async () => {
@@ -384,7 +384,7 @@ describe('the draft after a result', () => {
     const { answer } = await waiting()
     await finish(answer)
     expect(getDraft()).not.toBeNull()
-    expect(document.querySelector('.result-body')?.textContent).toContain('call.wav')
+    expect(document.querySelector('.result-body')?.textContent).not.toContain('call.wav')
   })
 
   it("the result's New analysis clears it and gives S2", async () => {
@@ -532,6 +532,6 @@ describe('S5', () => {
 
   it('the file name row', async () => {
     await failed(apiError(500, 'internal_error'))
-    expect(document.querySelector('.alert .kv dd')?.textContent).toBe('call.wav (this screen only)')
+    expect(document.querySelector('.alert .kv dd')?.textContent).toBe('Recording selected. The original filename is not displayed or stored.')
   })
 })

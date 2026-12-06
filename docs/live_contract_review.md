@@ -6,6 +6,66 @@ Updated onto `009d3b9` after PR #217, preserving its deterministic Stage 13 conf
 AI assistance: Codex read the contract and decision records and drafted this review.
 Status: recommendations for human review, not team approval or proof of implementation.
 
+## Follow-up findings — 6 December 2026
+
+[verified: source inspection] Re-reviewed against clean `main`
+`0430625742b5db4b48e670dd74c73de2bd2899c4`. The first review merged in
+[PR #218](https://github.com/kahlanzzi/voice-spoofing-detection/pull/218); its merge
+record does not answer the contract questions below. Only PR #225 was open when
+this follow-up checked for overlapping work; its scope excludes Live check.
+This is a consumer review for Iheb, not an amendment of the API or decisions.
+
+### Findings requiring an owner response
+
+Line references below are to `docs/api_design.md` at the source commit above.
+
+| ID | Evidence and integration risk | Requested response |
+|---|---|---|
+| L1-R1 · short Stop | §4.9 lines 606–612 returns a null running/final result below three kept windows; §10 B explicitly records the tension with D52 (5)'s Stop/upload equality. Uploads with one or two kept windows have a result under D63. A consumer must not turn a short live session into an upload verdict. | Iheb and the D52 decision owners: confirm the existing null-final interpretation for 0/1/2 kept windows and qualify the equality statement through the decision process. Keep the three-kept-window rule meanwhile. This is the same unresolved issue raised in PR #218. |
+| L1-R2 · mock wire shape | §4.9 line 585 permits `ready.is_mock: true`, but §5 lines 747–760 requires real policy identity/provenance and a scored kept-window probability in every live update. No mock live envelope is defined. A fixture must not invent calibrated evidence. | Iheb: specify whether mock live Start is refused, or supply an explicitly agreed mock schema. Keep any UI-only fixture clearly separate from the server contract. Do not silently relax D63's real-result schema. |
+| L1-R3 · Stop/message ordering | §4.9 lines 574–588 specifies one Start, audio after Ready, one Stop, then a draining Final. The invalid-request list at lines 634–637 does not explicitly settle Stop before Ready, a duplicate Stop, or audio received after Stop while work drains. L1 and L2 could otherwise implement incompatible transitions. | Iheb: state the accepted transitions, rejection/close behavior and whether terminal paths emit Final or Error. Include the case where processing a queued window fails during Stop; do not report successful completion after an error. Preserve the existing normal drain and disconnect rules. |
+
+### Consumer conclusions already supported by the contract
+
+- **A:** recommend the existing bounded worker wait, explicit timeout/overload and no
+  silently dropped complete window. This is not evidence that a concurrency setting is safe.
+- **C:** use `last5_mean_p: null` through four kept windows, then the server's exact last-five
+  mean. No-speech windows remain visible and do not advance either warm-up or trend counts.
+- §5 returns the policy band without clamping it to `[0, 1]`. L2 must distinguish a
+  probability from finite band endpoints; an out-of-range endpoint alone is not malformed.
+- The upload persistence limit of 30 windows is not a live timeline limit. A live session
+  uses its stream indexes and the limits returned by Ready; per-window values stay in memory.
+
+### Response and completion record
+
+The consumer inspection is recorded here. Iheb's implementation and the open decisions are
+not accepted by this document. Please answer on this follow-up PR with `L1-R1`, `L1-R2`
+and `L1-R3`, the chosen wording, and the contract/decision commit that records each answer.
+Do not mark an item resolved merely because the review PR merges. The lower sections
+retain the earlier recommendations and their exact verification provenance.
+
+### L1/L2 integration cases for the implementation PR
+
+These are expected checks, **not executed WebSocket tests**. Use synthetic PCM and
+controlled probabilities; there is no dataset or microphone capture in this review.
+
+| Case | Required observation / question binding |
+|---|---|
+| Handshake and capture | Missing/foreign Origin and invalid cookie fail before accept. Start uses the actual mono capture rate; no binary data is sent before Ready. L2 consumes Ready's limits and mock marker. |
+| Interleaved no speech | Feed kept/no-speech/kept/kept windows: updates have indexes 0/1/2/3; index 1 has null p, the running result remains null through index 2, and index 3 enables it. Trend is still null. |
+| Trend after warm-up | At the fifth kept window the trend is that window plus the previous four kept values. A later no-speech window changes neither the mean's membership nor the kept count. The client does not calculate a trend or verdict. |
+| Precision and bounds | Values exactly at lower and upper band edges use the server labels (lower inclusive uncertain, upper inclusive synthetic). Preserve unrounded p and finite unclamped band endpoints; confidence cannot substitute for p. |
+| Long session | Index 30 and later remain valid live windows, with stream-time offsets. Do not reuse the upload array-length cap or persist the live timeline. |
+| Short Stop | Cover zero, one and two kept windows, and a trailing partial window. Display the agreed L1-R1 final state, not a fabricated score or upload result. |
+| Stop and overload races | Cover L1-R3 transitions, queued complete windows, worker failure during drain and unexpected transport close. One terminal outcome; never treat a close without Final as confirmed successful completion. A stale callback from a previous socket must not update a new session. |
+| Capture cleanup | Permission refusal, Stop, sign-out, page exit and terminal failure release microphone tracks and AudioWorklet/AudioContext resources. Confirm the listening indicator ends and no audio or window p enters storage/logs. |
+| Real proxy | Check the same-origin worklet asset, nginx upgrade and CSP/WSS path in the deployment target. Localhost is suitable for the local usability setup; mock fixtures do not establish F5 behavior or P4 latency/capacity. |
+
+Iheb's L1 PR should supply server/proxy tests; Khalil's L2 PR supplies browser lifecycle
+tests. R1 needs the decision owners' interpretation, R2/R3 need Iheb's explicit wire
+behavior, and P4 part 2 separately measures capacity. This review does not select a new
+timeout, backlog, sample-rate range, policy threshold or warm-up count.
+
 ## Scope and evidence
 
 [doc] Reviewed [API design §4.9, §5 and §10](api_design.md),
@@ -82,3 +142,22 @@ The local result directory is `live-contract-check-566f4f44f4` under the externa
 `243 passed in 33.44s` (`REQUIRE_TORCH_TESTS=1`). The upstream runner fix is unchanged.
 `git diff --check` is clean. The full Linux result above belongs to its exact tested
 commit; it is not a full-suite claim for the rebased branch. PR CI must check the final head.
+
+### Follow-up verification — 6 December 2026
+
+[verified] Khalil's isolated Linux/Python 3.13/PostgreSQL 18.7 harness passed at
+`da0203faf85a6e9f312a314c05f2282b09c0d45c`: `3005 passed, 1 skipped, 6 warnings in
+944.87s (0:15:44)`. Required Torch and PostgreSQL tests were enabled; `pip check`
+reported no broken requirements. The skip is the optional external AASIST reference
+parity test; warnings concern multiprocessing/fork in training tests.
+
+Codex independently inspected the saved XML: 3,006 tests, zero failures, zero errors,
+one skip. XML SHA-256: `7b3e9611c0c3ea91f939d5895e91238bc46384e51475a45915c1fa6ff9bc4406`.
+Evidence remains outside the repository in
+`live-contract-followup-check/vsd-live-review-ba7858d86f/`.
+
+PR #225 merged while verification ran. The branch subsequently merged `main`
+`ec64271`, preserving its Entries 280–282 before Entry 283 and keeping both changelog
+updates. The only new changes beyond that main are the five review documents.
+The full result belongs to the exact commit above; final-head CI is still required.
+No WebSocket implementation, live microphone or production acceptance was tested here.

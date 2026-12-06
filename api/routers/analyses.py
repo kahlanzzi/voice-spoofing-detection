@@ -38,7 +38,7 @@ from api.errors import HTTP_ERRORS, INTERNAL, ApiError
 from api.intake import received_upload
 from api.middleware import request_id_of
 from api.pool import AnalyzerFailed, PoolBusy, PoolUnavailable, WorkerLost
-from api.repository import AnalysisRecord, HistoryQuery, StoredNote
+from api.repository import AnalysisRecord, HistoryQuery, NoteFilter, StoredNote
 from api.routers.status import utc_now_iso
 from api.schemas import (REQUEST_ID_PATTERN, AnalysisDetail, AnalysisResponse, AnalysisSummary, HistoryResponse,
                          Note, PolicyProvenance, StoredAnalysis, StoredAnalysisDetail, Verdict, VerdictCounts)
@@ -202,6 +202,7 @@ def list_analyses(
     day_from: Annotated[str | None, Query(alias="from")] = None,
     to: str | None = None,
     q: str | None = None,
+    note: NoteFilter | None = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int | None, Query(ge=1)] = None,
 ) -> HistoryResponse:
@@ -215,7 +216,7 @@ def list_analyses(
         raise invalid_request()
     query = HistoryQuery(verdicts=frozenset(verdict or ()),
                          day_from=None if first is None else first.isoformat(),
-                         day_to=None if last is None else last.isoformat(), q=q or None)
+                         day_to=None if last is None else last.isoformat(), q=q or None, note=note)
     result = request.app.state.repository.history(query, limit=page_size, offset=(page - 1) * page_size)
     return HistoryResponse(items=[to_stored(record, note) for record, note in result.items],
                            total=result.total, page=page, page_size=page_size,

@@ -228,6 +228,7 @@ Query parameters:
 | `verdict` | Repeatable: `?verdict=synthetic&verdict=uncertain`. None given = all verdicts | all |
 | `from`, `to` | Inclusive day range (`YYYY-MM-DD`) | no limit |
 | `q` | Part of a request ID, case-insensitive | none |
+| `note` | `missing` (no note) or `present` (has a note), D67 | all |
 | `page` | Page number, from 1 | 1 |
 | `page_size` | Items per page, 1 to `page_size_max` | 10 |
 
@@ -246,7 +247,7 @@ Response `200`:
 - `items`: stored results (`StoredAnalysis`, section 5), newest first. Each `analysis` is an
   `AnalysisSummary`: no `windows` (the History query does not read them).
 - `total`: number of results matching all filters.
-- `counts`: results per verdict matching `from`, `to` and `q`, **ignoring** the verdict filter, so
+- `counts`: results per verdict matching `from`, `to`, `q` and `note`, **ignoring** the verdict filter, so
   each verdict chip shows how many results it would add (as in the prototype).
 - A page past the last one returns `200` with empty `items` and the correct `total`.
 - Newest first means by `created_at`; results stored in the same second come last-stored first.
@@ -254,9 +255,14 @@ Response `200`:
   (open decision 6); no time-zone conversion is done. Any other `stats_time_zone` stops the API at start.
 - `q` matches anywhere in the request ID, ignoring case; an empty `q` is no filter; a `q` that matches
   nothing returns empty `items`, not an error.
+- `note` filters the presence of the separate note row before counting and paging. Omit it for all
+  records; an empty or unknown value is `400 invalid_request`. Saving a note moves a result into
+  `present`; replacing it keeps it there; removing it (section 4.6) moves it into `missing`.
+  Combine it with repeated verdicts, dates and request-ID search. For the D67 Flagged reviews queue,
+  use `?verdict=synthetic&verdict=uncertain&note=missing` (Pending), or `note=present` (Reviewed).
 - `counts` always lists all three verdicts, with 0 when there are none. A repeated `verdict` counts once.
   Unknown query parameters are ignored. If `page_size_max` is below 10, the default `page_size` is `page_size_max`.
-- `page < 1`, `page_size` out of range, an unknown `verdict`, a malformed date, or `from` after
+- `page < 1`, `page_size` out of range, an unknown `verdict` or `note`, a malformed date, or `from` after
   `to` → `400 invalid_request`.
 - Items include `confidence` because they carry the whole §11 object. The History table does not
   show it (HANDOFF §10).
@@ -686,6 +692,10 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
 
 #### Notes for the builders (not contract)
 
+- **Consumer review:** [Khalil's source-pinned follow-up](live_contract_review.md#follow-up-findings--6-december-2026)
+  records the short-Stop interpretation, mock-event shape and Stop/message-ordering questions
+  for Iheb, plus L1/L2 integration cases. These are review findings, not changes to this contract;
+  record the owner/decision responses before treating those questions as resolved.
 - **nginx (L1):** a `location = /api/live` with `proxy_http_version 1.1`, `Upgrade` and `Connection`
   headers set for the upgrade, and the security-headers include, as every location; the existing
   `/api/` location has no upgrade headers [to verify in L1].

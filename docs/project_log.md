@@ -10426,7 +10426,271 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 276 — Stage 14 v2 val-A timing command prepared (2026-12-05)
+
+- **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-timing`. This read-only preparation unit adds
+  `stage14_v2_timing`: it passes the existing F5/Stage 11 v2 metadata check, selects only F2 val-A
+  rows, times one frozen bandwidth condition and two CPU CRNN score passes, and prints the nine-condition
+  estimate. It cannot claim a registry key, read FoR test rows or write score files.
+- **Checks:** Python compilation passed. Focused pytest could not start locally: the default Python
+  has no pytest or project dependencies, and Windows Application Control blocked the existing project
+  virtual environments. CI remains required; no local test pass is claimed.
+- **Open:** human review, green CI, actual Colab T4 timing, runner, notebook, H9 reporter, exact-commit
+  approval and attended official session. No Stage 14 v2 FoR test audio was opened.
+- **AI assistance:** Codex drafted the command, tests and this record from the reviewed procedure and
+  existing v1/v2 evaluation paths. Human review is required before acceptance.
+
+---
+
+### Entry 277 — D67 History note-presence filter prepared (2026-12-05)
+
+- **Owner:** Khalil Dridi. **Scope:** Stage 18, D67's additive `note=missing|present` query;
+  FR-10 History and FR-11 notes. Base: `69fda9b` (PRs #218 and #219 included).
+- **Changes:** the authenticated History endpoint validates note presence and applies it in the
+  PostgreSQL query before paging. Total and verdict counts follow note/date/search filters; counts
+  still ignore the verdict selection. No migration, new endpoint, screen control or note content
+  change. TypeScript `HistoryQuery` and API/design handovers describe the same contract.
+- **Regression coverage prepared:** missing/present paging, counts with combined filters, empty
+  results, invalid values, saving/replacing/removing notes, and unchanged stored analysis values.
+- **Checks [verified]:** Python compilation and `git diff --check` passed; DEEP-VOICE governance:
+  `4 passed in 0.74s`. Linux/PostgreSQL and pinned Node checks are pending: the agent receives
+  Docker engine permission denied although Khalil's PowerShell reports server `29.9.2`.
+- **AI assistance:** Codex implemented the filter, regression coverage and handover docs; prepared
+  an isolated verification harness outside the repository. No external audio, model or run registry
+  was accessed by this work.
+- **Gate:** **WAITING FOR VERIFICATION AND HUMAN REVIEW**; do not push as verified until the
+  Linux/PostgreSQL and web checks pass. The Enterprise screen builds remain separate work.
+
+---
+
+### Entry 278 — D67 note-filter Linux and web verification (2026-12-05)
+
+- **Owner:** Khalil Dridi. Follow-up to Entry 277 (initially provisional Entry 275 before PR #220
+  merged). Tested implementation: `9991fe2d55e859ff8b82ce1f7a6e646b88e166d1`.
+- **Checks [verified from retained outputs]:** isolated Linux/Python 3.13, PostgreSQL 18.7, required
+  Torch and database tests enabled: `222 passed in 10.76s` focused API checks; full suite
+  `3003 passed, 1 skipped, 6 warnings in 951.19s (0:15:51)`. Skip: optional external AASIST reference
+  unset. Warnings: six multiprocessing/fork deprecations. `pip check`: no broken requirements.
+- **Web [verified from Khalil's supplied container output]:** Node 26.13.0, lockfile install;
+  typecheck, ESLint and production build passed; `44` test files and `1395` tests passed.
+  The install reported 10 dependency vulnerabilities (9 moderate, 1 critical). This branch changes
+  no dependency manifest or lockfile; the warning is not a claim of security acceptance or a reason
+  to apply an unreviewed dependency upgrade here.
+- **Evidence:** local harness result directory `stage18-history-note-check/vsd-note-check-a5df59ee92/`;
+  full pytest XML SHA-256 `c865ef9897a34b82d4a7c037a9b0617a631838559e520ed170fefd5e629a8842`.
+  Outputs stay outside the repository. No dataset, audio or generated model artifact is committed.
+- **Integration:** merged `origin/main` `490809e` (PR #220); preserved Donia's Entry 275 and P4 docs
+  unchanged, renumbered this branch's preparation record to 276. Only documentation changed after
+  the tested implementation; full suites were not repeated. Final-head CI remains required.
+- **AI assistance:** Codex inspected the output/XML and resolved the documentation overlap. Khalil
+  executed the Docker verification. **Gate: WAITING FOR HUMAN REVIEW** (API owner Iheb; Malak
+  consumes the filter). No Stage 13 execution is authorized by these checks.
+
+---
+
+### Entry 279 — D67 named as the UI build source in the design docs and AGENTS.md (2026-12-05)
+
+- **Owner:** Donia Mabrouk (Overview owner, D67). Branch `docs/stage18-design-source` from `main` `76d0d83`.
+  **Scope [doc]:** `docs/design/HANDOFF.md` (line 3), `docs/design/README.md` (one paragraph), `AGENTS.md`
+  (one source-of-truth line), `docs/CHANGELOG.md`; no code, test, decision or design changed.
+- **Why:** `HANDOFF.md` line 3 still named HANDOFF-v2 (Direction D) as the target design, and the rest of the
+  design README still called the analyst prototype the "proposed final design reference", while D67 (decision
+  register) adopts the Enterprise prototype "replacing Direction D (its prototype and HANDOFF-v2 stay as
+  history)" and HANDOFF-v3 specifies the build. On 5 Dec an AI-drafted Overview patch followed the analyst
+  prototype's layout instead of the Enterprise one; Donia caught it before commit review and the branch was
+  rebuilt against the D67 preview. `AGENTS.md` (read by every AI session, `CLAUDE.md` imports it) did not
+  name a UI source at all.
+- **Change:** the three files now say which file to build from (D67 preview + HANDOFF-v3), that `HANDOFF.md`
+  describes shipped behaviour only, and that the analyst prototype, Direction D and HANDOFF-v2 are history.
+  Wording follows D67; nothing new is decided.
+- **Numbering:** Entry 279: 276 is PR #221's and 277–278 are PR #222's (merged 5 Dec 23:55); `origin/main`
+  merged into this branch after #222, keeping both entries unchanged.
+- **AI assistance:** Claude (claude.ai) drafted the change and this entry; Donia reviews, commits and pushes.
+  AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak, HANDOFF-v3 owner; the reviewer merges).
+
+---
+
+### Entry 280 — D67 Analyze, Result and History implementation prepared (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `feat/stage18-enterprise-screens`; D67/ADR 0018,
+  HANDOFF-v3 and the corrected Enterprise preview. PR #222 supplies the merged note filter.
+- **Change:** Enterprise upload/result layouts, neutral recording names, returned D63 policy/windows,
+  saved-result loading and notes, and URL-backed History filters/paging with Back scroll restoration.
+  Verdicts and risk remain server-owned; mock/legacy records receive no invented scores or windows.
+  Overview's `parseStored` export and shared History CSS selectors are preserved.
+- **Python [verified from Khalil's retained Linux output/XML]:** tested commit
+  `6fcece60bf2bc6bdabb3e22b1127b4225b6a863a`; PostgreSQL 18.7, required Torch/database tests enabled:
+  `222 passed in 10.57s` focused API; full `3005 passed, 1 skipped, 6 warnings in 936.95s (0:15:36)`.
+  Skip: optional external AASIST reference; warnings: multiprocessing/fork deprecations.
+  `pip check`: no broken requirements. Pytest XML SHA-256:
+  `177ecf442186e0dec8b0eecf1f329d2787e50802a0300631f9aededd4c95635f`.
+- **Web [verified]:** pinned Node 26.13.0; 1,462 unit tests, typecheck, ESLint and build passed.
+  Twelve isolated browser checks passed at 1440/1024/390 px, including light/dark axe checks,
+  note save, URL/page restoration and scroll restoration. UI fixtures are not model evidence.
+  Separate governance check: `4 passed in 0.77s`.
+- **Integration:** rebased onto `main` `0430625` (PR #223). This adds documentation only to the
+  tested base; subsequent edits update browser assertions/comments and this handoff, not Python
+  runtime code. Outputs remain outside the repository; no audio/model/data artifacts are committed.
+- **Open:** real-stack Chromium verification, manual keyboard/screen-reader pass, Malak's visual
+  review and final-head CI. Live check, Overview and Flagged reviews remain separate work units.
+  Entry number checked against main and open PRs; #224's provisional 277 needs its owner's renumbering.
+- **AI assistance:** Codex implemented the screens/tests and inspected retained outputs; Khalil ran
+  Linux verification. **Gate: WAITING FOR HUMAN REVIEW.** No Stage 13 claim/scoring occurred here.
+
+---
+
+### Entry 281 — Windows Playwright launcher corrected before real-stack verification (2026-12-06)
+
+- **Owner:** Khalil Dridi. Follow-up to Entry 280 on `feat/stage18-enterprise-screens`.
+- **Observed failure [verified from Khalil's transcript]:** the isolated API, database and web
+  images built and all three services became healthy at `263eec4`. No browser test started:
+  Windows could not spawn the extensionless `node_modules/.bin/playwright` shim (`ENOENT`).
+  The disposable stack was removed and Khalil's existing `vsd-test-web-1` was restored.
+- **Fix:** launch the installed `@playwright/test/cli` JavaScript entry with the same pinned Node
+  executable and separate arguments. No shell is introduced. Secret redaction, output scanning,
+  private session cleanup, project ordering and nginx sign-in budget checks remain in the runner.
+  Child-process launch errors now reject through its cleanup path.
+- **Checks [verified]:** `24` Playwright configuration/launcher tests passed, including starting
+  the actual installed CLI with `--version` on Windows; TypeScript and ESLint passed.
+  Entry 280's Python/runtime UI implementation is unchanged; its real-stack browser gate remains
+  open until the corrected launcher completes the suite. No browser success is claimed here.
+- **AI assistance:** Codex diagnosed the supplied output, fixed the launcher and added regression
+  checks. Khalil executes the isolated Docker verification. **Gate: WAITING FOR HUMAN REVIEW.**
+
+---
+
+### Entry 282 — D67 real-stack Chromium verification passed (2026-12-06)
+
+- **Owner:** Khalil Dridi. Follow-up to Entries 280–281; tested commit
+  `629149c35bd4685cdfeeffba61d7f6ba5efba80d` on `feat/stage18-enterprise-screens`.
+- **Checks [verified from retained transcript and JSON]:** `80 passed (1.7m)`; report has
+  80 expected, zero unexpected, zero flaky and zero skipped tests. Real nginx/API/PostgreSQL
+  containers built and became healthy. Sign-in budget: 12 POSTs and one 429, exactly planned.
+  Secret scan: `0 matches in 8 files`. No exclusions or retries were added for this run.
+- **Boundary:** the stack uses its mock analyzer; the four Enterprise fixture scenarios exercise
+  D63-shaped display and notes without running a model. These are interface/integration checks,
+  not F5 accuracy, production acceptance or research evidence. Entry 280's Linux/Python results
+  remain tied to its stated commit; subsequent runtime changes are limited to the test launcher.
+- **Evidence:** retained outside the repository in
+  `stage18-enterprise-check/vsd-enterprise-e2e-e4a9c5b477/`; report SHA-256
+  `72fa06055d2b5661106344e366b5412333167c31d1fef432b63fe80fe3219c59`.
+  The isolated test project and volumes were removed; `vsd-test-web-1` was restored.
+- **Review:** `origin/main` remains `0430625` (PR #223); no newer main change to integrate.
+  Manual keyboard/screen-reader and Malak's visual review remain open; final-head CI and a
+  teammate's review are required before acceptance. Live check remains separate work.
+- **AI assistance:** Codex inspected the supplied transcript/report and prepared the handoff;
+  Khalil ran Docker verification. **Gate: WAITING FOR HUMAN REVIEW.** No Stage 13 claim/scoring.
+
+---
+
+### Entry 283 — L1 commit 1: websockets pinned and the seven `live_*` config keys (2026-12-06)
+
+- **Owner:** Iheb Zemzemi (L1, Track L). Branch `feat/stage17-live-l1` from `main` `0430625`, rebased onto `ec64271` (PR #225).
+  **Scope:** `requirements.txt`, `requirements-api.txt`, `api/config.py`, `configs/api.yaml`,
+  `configs/api.bundle.yaml`, `tests/api/test_api_config.py`; no endpoint, route, nginx or deploy change yet.
+- **Keys [doc]:** the seven `live_*` keys of `docs/api_design.md` §9 (`live_sessions_max`,
+  `live_max_message_bytes`, `live_window_backlog`, `live_idle_timeout_s`, `live_max_session_s`,
+  `live_sample_rate_min`, `live_sample_rate_max`; values 1, 65,536, 2, 30, 600, 8,000, 192,000) are
+  required positive ints in `ApiConfig` and in both shipped configs. Entry 236's "six `live_*` keys in §9"
+  counts table rows: `live_sample_rate_min` / `live_sample_rate_max` share one row. `live_sessions_max` is a
+  mock, not measured; the other six are proposals; all are set by the P4 decision (D53 (3), NFR-15).
+- **Checks in the loader:** `live_sample_rate_min` must not exceed `live_sample_rate_max`;
+  `live_max_message_bytes` must be even and at least 2, because §4.9 (line 575) says "Each message holds
+  whole samples (even byte count) and at most `live_max_message_bytes`."
+- **Dependency:** `websockets==17.4` in both requirement files (uvicorn 0.54.0's `standard` extra
+  allows `websockets>=13.0`); installed in `.venv` and the P1 venv.
+- **Smoke test [verified, local, Python 3.14.6, outside the repo]:** a Starlette echo route on uvicorn
+  0.54.0 + websockets 17.4, client `websockets.sync.client`: `ping` → `ping` PASS with `--ws websockets`,
+  `--ws auto` and `--ws websockets-sansio`. `--ws websockets` raised 3 deprecation warnings (websockets'
+  legacy module; uvicorn's `UvicornDeprecationWarning` for the `websockets` implementation; "remove second
+  argument of ws_handler"); `auto` and `websockets-sansio` raised 0.
+- **Checks [verified]:** `.venv/bin/python -m pytest -q tests/api/test_api_config.py tests/deploy`:
+  `230 passed in 3.48s`. Full suite before the PR: see the PR report.
+- **Open for the deploy step:** run uvicorn with `--ws websockets-sansio`, set explicitly (`auto` depends
+  on the installed packages); keep uvicorn's `--ws-max-size` at or above `live_max_message_bytes`, so an
+  oversized message reaches the API's own `message_too_large` (close 1009, §4.9) instead of being refused
+  by the protocol layer. Default [verified, uvicorn 0.54.0 `uvicorn --help`: "WebSocket max size message in
+  bytes [default: 16777216]"; `uvicorn/config.py:207` `ws_max_size: int = 16 * 1024 * 1024`], above 65,536.
+  The uvicorn docs site could not be reached (DNS failure) and Context7 refused the key, so the installed
+  package is the source.
+- **AI assistance:** Claude Code (Claude Opus 5.5) wrote the change, the tests, the smoke script and this
+  entry, from Iheb's step-by-step brief; Iheb reviewed each step. AI does not open, approve or merge PRs.
+- **Gate:** **WAITING FOR REVIEW** (Khalil, L1 consumer; D26).
+
+---
+
+### Entry 284 — L1 consumer-review findings handed off for owner responses (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-findings`, clean base
+  `0430625742b5db4b48e670dd74c73de2bd2899c4`. PR #218 already merged the first review;
+  this follow-up records the consumer inspection, not acceptance of an unbuilt endpoint.
+- **Scope [verified: source inspection]:** API design §4.9/§5/§10, D51–D53/D63,
+  ADR 0014/0016 and the D67 HANDOFF-v3 Live screen. No runtime code, message schema,
+  scientific policy, execution-plan date or approved decision was changed.
+- **Findings:** L1-R1 carries forward the short-Stop/D52 interpretation; L1-R2 carries
+  forward the unspecified mock live envelope; L1-R3 requests explicit Stop/startup/drain
+  transitions. Iheb and the relevant decision owners must record their answers; merging
+  this review alone closes none of those questions.
+- **Handoff:** `docs/live_contract_review.md` includes concrete integration cases for
+  no-speech/warm-up/trend, precision/unclamped bands, indexes beyond 29, Stop races,
+  capture cleanup and the proxy. They are proposed implementation checks, not executed
+  WebSocket tests. API design's builder notes and the docs index point to the review.
+- **Checks [verified]:** governance `4 passed in 0.75s`; `git diff --check` passed.
+  Full Linux/PostgreSQL verification has not run for this branch: this agent's Docker
+  connection returned permission denied. An external exact-commit PowerShell harness
+  is prepared before push; no earlier full-suite result is claimed for this head.
+- **Numbering:** main includes Entries 280–282 from merged PR #225; open PR #226 reserves Entry 283.
+  Entry 284 is provisional until merge and must be rechecked against other PRs.
+- **AI assistance:** Codex inspected the source and previous PR, drafted findings and
+  integration cases, and ran the stated check. **Gate: WAITING FOR HUMAN REVIEW** by
+  Khalil/Iheb and the decision owners, plus final-head CI. No Stage 13 run was started.
+
+---
+
+### Entry 285 — L1 review full Linux verification passed; PR #225 integrated (2026-12-06)
+
+- **Owner:** Khalil Dridi. Follow-up to Entry 284 on `docs/stage18-live-contract-findings`.
+- **Checks [verified from Khalil's output and retained XML]:** exact tested source
+  `da0203faf85a6e9f312a314c05f2282b09c0d45c`; Linux/Python 3.13, PostgreSQL 18.7,
+  required Torch/database tests enabled; `3005 passed, 1 skipped, 6 warnings in
+  944.87s (0:15:44)`. `pip check` reported no broken requirements. Skip: optional
+  external AASIST reference parity. Warnings: multiprocessing/fork in training tests.
+- **Evidence:** external directory `live-contract-followup-check/vsd-live-review-ba7858d86f/`;
+  XML has 3,006 tests, zero failures/errors and one skip. SHA-256:
+  `7b3e9611c0c3ea91f939d5895e91238bc46384e51475a45915c1fa6ff9bc4406`.
+- **Integration:** PR #225 merged to `main` `ec64271` during verification. Merge commit
+  `75b7322` preserves its Entries 280–282 before Entry 284 and both changelog updates.
+  The review's diff against current main remains five Markdown files; runtime code
+  is identical to main. Final-head CI must check the combined tree; the full local
+  result is not relabelled as a run of the merge commit.
+- **Open:** Iheb/decision-owner responses to L1-R1/R2/R3 and human review. No live
+  endpoint, microphone session, production acceptance or Stage 13 run was executed.
+- **AI assistance:** Codex inspected retained evidence, resolved documentation conflicts
+  without deleting either side and recorded provenance. **Gate: WAITING FOR HUMAN REVIEW.**
+
+---
+
+### Entry 286 — PR #227 updated after the L1 groundwork merge (2026-12-06)
+
+- **Owner:** Khalil Dridi. Merge `main` `c9c452ddb709a190c88cb20f1d8320637890cdb1`
+  (PR #226) into `docs/stage18-live-contract-findings`; only the shared project log
+  required manual conflict resolution. Both changelog additions merged automatically.
+- **Preservation [verified]:** main's historical Entries 0–283 remain byte-for-byte
+  unchanged, followed by this branch's Entries 284–285. Iheb's two deployment reminders
+  (`--ws websockets-sansio`, `--ws-max-size`) and the L1-R1/R2/R3 review item remain.
+  All incoming runtime/config/requirement/test files are identical to main.
+- **Checks [verified]:** governance `4 passed in 0.86s`; `git diff --check` passed.
+  The full Linux result in Entry 285 remains tied to `da0203f`; it was not rerun on
+  this merge. Final-head CI and human review remain required before PR acceptance.
+- **AI assistance:** Codex resolved the documentation conflict and checked both sides'
+  preservation. No API contract, policy or Stage 13 execution changed.
+
+---
+
 ## Open items
+
+- [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
 
@@ -10465,7 +10729,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review by Khalil (due Tue 1 Dec): draft answers to A–C and implementation checklist in `docs/live_contract_review.md` (Entry 273); human review and clarification of short Stop/mock events remain open.
+- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open.
+- [ ] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283).
+- [ ] L1 deploy: keep uvicorn's `--ws-max-size` (default 16,777,216) at or above `live_max_message_bytes`, so the API's own `message_too_large` check runs (Entry 283).
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
@@ -10491,6 +10757,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Add real-run evidence and D32 teach-back before accepting the brief and closing Stage 13.
 
 **D67/D68 (Entry 219)**
+- [ ] Review the Linux/web-verified History `note=missing|present` filter (Entries 277–278), then wire
+  it into the Enterprise History/Flagged reviews screens in their own builds.
 - [x] Approval by Iheb, Malak, Khalil, then the approval commit. (approved in person 25 Nov; recorded after
   merge in Entry 220)
 - [x] Execution Plan status update PR (docs/stage19-plan-status-w4), reviewer merges. (merged #169; post-merge review by Khalil)
@@ -10529,7 +10797,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entry 272): written claim/score and H9 procedure drafted for review; runner, notebook, reporter, tests, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276): procedure merged; val-A timing command prepared for review. Actual T4 timing, runner, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11004,13 +11272,25 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-05 (through Entry 275)
+## Current status — updated 2026-12-06 (through Entry 286)
+
+**L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
+
+**UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
+
+**D67 Phase 1 (Entry 280):** Analyze, Result, History and saved-result notes are implemented on
+`feat/stage18-enterprise-screens` against HANDOFF-v3. Real-stack Chromium passed (Entry 282); human acceptance remains.
+The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and web checks pass;
+UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
+None of this authorizes or completes Stage 13.
 
 **P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
 
-**L1 consumer review (Entry 273):** the draft addresses API design §10 A–C and lists implementation
-checks. Decision-owner clarification of Stop before warm-up and API-owner definition of mock live
-events remain open. This is a review draft, not L1 implementation acceptance or Stage 13 approval.
+**L1 consumer review (Entries 273, 284):** source-pinned consumer findings and integration cases
+are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
+need explicit owner responses. This records the inspection, not L1 implementation acceptance or
+Stage 13 approval. Full Linux verification passed at the exact pre-merge source (Entry 285);
+final-head CI and human review remain open.
 
 **Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
 
@@ -11018,7 +11298,7 @@ events remain open. This is a review draft, not L1 implementation acceptance or 
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212 with required CI green; it has no claim or score command. The proposed official lifecycle and paired H9 method are drafted for review. Runner, notebook, reporter, timing and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command is prepared for CI and human review; its actual T4 timing has not run. Runner, notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 

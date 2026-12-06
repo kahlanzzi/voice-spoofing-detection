@@ -10,6 +10,12 @@ remain separate work. The SHA-pinned original is unchanged.
 [`HANDOFF-v3.md`](HANDOFF-v3.md) specifies the D67 build, screen/API boundaries and review gates.
 Direction D and HANDOFF-v2 remain historical references.
 
+**Which file to build from:** new or rebuilt screens take their layout from the corrected preview
+[`voicecheck-enterprise-d67.html`](voicecheck-enterprise-d67.html) and [`HANDOFF-v3.md`](HANDOFF-v3.md).
+[`HANDOFF.md`](HANDOFF.md) describes the behaviour of the screens already shipped. Everything below
+this paragraph describes the earlier analyst prototype (`analyst-console-prototype.html`, D38 / v4)
+and is kept as history: do not copy its layout into new work.
+
 `analyst-console-prototype.html` is the clickable prototype of the analyst interface approved in
 D38 / [ADR 0008](../decisions/0008-web-frontend-react.md). It is a **design reference for Stage 18,
 not production code**: one self-contained HTML file with mock data, no backend and no model.

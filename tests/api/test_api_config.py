@@ -16,6 +16,13 @@ SECTION_9 = {
     "analysis_workers": 2,
     "analysis_retry_after_s": 30,
     "analysis_worker_start_timeout_s": 20,
+    "live_sessions_max": 1,
+    "live_max_message_bytes": 65_536,
+    "live_window_backlog": 2,
+    "live_idle_timeout_s": 30,
+    "live_max_session_s": 600,
+    "live_sample_rate_min": 8_000,
+    "live_sample_rate_max": 192_000,
     "page_size_max": 50,
     "note_max_chars": 2000,
     "stats_time_zone": "UTC",
@@ -204,3 +211,49 @@ def test_durations_up_to_30_windows_are_accepted(tmp_path, seconds):
 def test_a_duration_allowing_more_than_30_windows_is_refused_citing_d63(tmp_path, seconds):
     with pytest.raises(ValueError, match=r"max_duration_s .* D63 stores at most 30"):
         load_api_config(write_config(tmp_path, max_duration_s=seconds))
+
+
+# --- live analysis /api/live (§4.9, §9; D53 (2), (6)) -------------------------------------------------
+
+LIVE_KEYS = ("live_sessions_max", "live_max_message_bytes", "live_window_backlog", "live_idle_timeout_s",
+             "live_max_session_s", "live_sample_rate_min", "live_sample_rate_max")
+LIVE_VALUES = (1, 65_536, 2, 30, 600, 8_000, 192_000)
+
+
+@pytest.mark.parametrize("name", ["api.yaml", "api.bundle.yaml"])
+def test_shipped_configs_load_the_live_values(name):
+    config = load_api_config(DEFAULT_PATH.with_name(name))
+    assert tuple(getattr(config, key) for key in LIVE_KEYS) == LIVE_VALUES
+
+
+def test_live_keys_are_positive_and_in_section_9():
+    from api.config import POSITIVE, TYPES
+    assert all(key in POSITIVE and TYPES[key] is int and key in SECTION_9 for key in LIVE_KEYS)
+
+
+@pytest.mark.parametrize("key", LIVE_KEYS)
+@pytest.mark.parametrize("value", [0, -1, 1.5, True, "1", None, ...])
+def test_live_keys_must_be_positive_ints(tmp_path, key, value):
+    with pytest.raises(ValueError, match=key if value is not ... else "missing keys"):
+        load_api_config(write_config(tmp_path, **{key: value}))
+
+
+def test_live_sample_rate_min_above_max_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="live_sample_rate_min must not exceed live_sample_rate_max"):
+        load_api_config(write_config(tmp_path, live_sample_rate_min=48_001, live_sample_rate_max=48_000))
+
+
+def test_live_sample_rate_min_equal_to_max_is_accepted(tmp_path):
+    config = load_api_config(write_config(tmp_path, live_sample_rate_min=48_000, live_sample_rate_max=48_000))
+    assert (config.live_sample_rate_min, config.live_sample_rate_max) == (48_000, 48_000)
+
+
+@pytest.mark.parametrize("cap", [1, 3, 65_535])
+def test_live_message_cap_below_two_or_odd_is_refused(tmp_path, cap):
+    with pytest.raises(ValueError, match=r"live_max_message_bytes must be an even number of at least 2 .*§4\.9"):
+        load_api_config(write_config(tmp_path, live_max_message_bytes=cap))
+
+
+@pytest.mark.parametrize("cap", [2, 65_536])
+def test_live_message_cap_even_and_at_least_two_is_accepted(tmp_path, cap):
+    assert load_api_config(write_config(tmp_path, live_max_message_bytes=cap)).live_max_message_bytes == cap

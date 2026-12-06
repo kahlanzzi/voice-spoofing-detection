@@ -34,7 +34,7 @@ vi.mock('../upload/limits', () => {
 })
 
 // History's GET is pinned in pages/History.test.tsx; here the page stays on its skeleton and sends nothing.
-vi.mock('../history/history', () => ({ loadHistory: () => new Promise(() => undefined) }))
+vi.mock('../history/history', async (original) => ({ ...await original<typeof import('../history/history')>(), loadHistory: () => new Promise(() => undefined), loadHistoryPage: () => new Promise(() => undefined) }))
 
 // The same for S9: its two GETs are pinned in pages/Overview.test.tsx and overview/stats.test.ts.
 vi.mock('../overview/stats', () => ({ loadOverview: () => new Promise(() => undefined) }))

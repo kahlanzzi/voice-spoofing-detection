@@ -23,6 +23,11 @@ type ErrorText = Pick<ErrorPanelProps, 'tone' | 'icon' | 'badge' | 'title' | 'bo
 const REFUSED: readonly Action[] = ['replace', 'remove']
 
 const ERRORS: Record<AnalysisErrorKind, ErrorText> = {
+  no_speech: {
+    tone: 'input', icon: 'file', badge: 'No speech detected', title: 'No speech was found in the recording',
+    body: 'Choose a recording with audible speech. No analysis record was stored and no verdict was made.',
+    actions: REFUSED,
+  },
   network: {
     tone: 'net',
     icon: 'wifi',

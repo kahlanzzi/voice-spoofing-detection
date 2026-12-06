@@ -8,6 +8,20 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Added
+- L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
+
+### Fixed
+- The browser-test wrapper starts Playwright through pinned Node on Windows and Unix, preserving the secret scan and nginx sign-in budget (Entry 281).
+
+### Added
+- L1 consumer-review follow-up: source-pinned short-Stop, mock-envelope and message-ordering findings for Iheb, with L1/L2 integration checks (Entry 284; owner responses pending).
+- D67 Enterprise Analyze, Result and History screens: filename privacy, returned D63 policy/windows, saved-result notes, URL filters and paging with Back restoration (Entry 280).
+- History API `note=missing|present` filter (D67), with note-filtered totals/counts and a matching TypeScript query type; no schema migration or new screen controls.
+
+### Changed
+- Design docs and `AGENTS.md` name the D67 Enterprise preview and HANDOFF-v3 as the UI build source; the analyst prototype and HANDOFF-v2 are marked as history (Entry 279).
+
 ### Changed
 - P4 load-test README: part 1 on F5 only (check the header's bundle), export only until a backup and restore is tested (Entry 275).
 

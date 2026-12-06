@@ -1,127 +1,81 @@
-// ResultCard (Stage 18 PR B; HANDOFF lines 144, 224-225, 283; prototype lines 981-999): verdict, risk, required action,
-// explanation, request, technical details, in that fixed order, with the service's notice at the foot (FR-08, NFR-05).
-// Every value comes from the response as it is: the browser computes nothing and has no default (HANDOFF line 270), and
-// risk comes from risk_level, not from the verdict. The model output stays inside Technical details (HANDOFF line 199).
-//
-// The response has no mock field: is_mock is stored, never returned (api/routers/analyses.py). model_version "mock" is
-// what the server's MockAnalyzer reports, and the only sign of it in the 8 fields (Entry 146 Q26). The other two
-// versions are real names, so they mark nothing.
-//
-// Left out: the prototype's Analyzed and Processing time rows, which the response does not carry, and its Copy button,
-// which needs a timer (Entry 146 Q29). PR 13 adds the prop `fresh` and the stored-result storage line.
-import type { Ref } from 'react'
-import type { AnalysisResponse, RiskLevel, Verdict } from '../api/types'
+// D67 Enterprise Result: server verdict/risk, D63 policy and windows, then review actions and metadata.
+import type { ReactNode, Ref } from 'react'
+import type { DisplayAnalysis, RiskLevel, Verdict } from '../api/types'
+import { formatAnalyzedAt, timeZoneLabel } from '../history/analyzedAt'
+import AudioWindows from './AudioWindows'
+import DecisionBoard from './DecisionBoard'
 import Icon, { type IconName } from './Icon'
 import { EXPLANATION, isMockResult, REQUIRED_ACTION, RISK_TEXT, VERDICT_TEXT } from './resultText'
 import './ResultCard.css'
 
-const VERDICT_LOOK: Record<Verdict, { className: string; icon: IconName }> = {
-  synthetic: { className: 'r-syn', icon: 'alert' },
-  uncertain: { className: 'r-unc', icon: 'help' },
-  authentic: { className: 'r-auth', icon: 'shieldcheck' },
+const LOOK: Record<Verdict, { className: string; icon: IconName }> = {
+  synthetic: { className: 'r-syn', icon: 'alert' }, uncertain: { className: 'r-unc', icon: 'help' }, authentic: { className: 'r-auth', icon: 'shieldcheck' },
 }
-
 const RISK_ICON: Record<RiskLevel, IconName> = { LOW: 'down', MEDIUM: 'minus', HIGH: 'up' }
 
-interface ResultCardProps {
-  analysis: AnalysisResponse
-  fileName: string
+interface Props {
+  analysis: DisplayAnalysis
+  fileName?: string // Compatibility only; never rendered (D67 (4)).
+  createdAt?: string
   headingRef?: Ref<HTMLHeadingElement>
+  children?: ReactNode
 }
 
-export default function ResultCard({ analysis, fileName, headingRef }: ResultCardProps) {
+export default function ResultCard({ analysis, createdAt, headingRef, children }: Props) {
   const { prediction, risk_level: risk } = analysis
-  const look = VERDICT_LOOK[prediction]
+  const look = LOOK[prediction]
   const action = REQUIRED_ACTION[prediction]
   const output = analysis.confidence.toFixed(2)
+  const available = analysis.spoof_probability != null && analysis.threshold != null && analysis.uncertain_band != null
+  const provenance = analysis.policy_provenance
   return (
-    <article className={`result ${look.className}`} aria-labelledby="res-h">
-      <div className="result-top">
-        <p className="kicker">Model verdict</p>
-        <h2 id="res-h" tabIndex={-1} ref={headingRef}>
-          <Icon name={look.icon} size={26} />
-          {VERDICT_TEXT[prediction]}
-        </h2>
-        <div className="meta-row">
-          <span className="risk">
-            <Icon name={RISK_ICON[risk]} size={14} />
-            {RISK_TEXT[risk].toUpperCase()}
-          </span>
-          {isMockResult(analysis) && <span className="tag tag-demo">Mock result</span>}
-        </div>
-      </div>
-      <div className="result-body">
-        <section className="todo" aria-labelledby="todo-h">
-          <h3 id="todo-h">
-            <Icon name={prediction === 'uncertain' ? 'alert' : 'check'} size={18} />
-            {action.heading}
-          </h3>
-          <ul>
-            {action.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby="why-h">
-          <h3 className="section-h" id="why-h">
-            What this result means
-          </h3>
-          <p className="explain">{EXPLANATION[prediction]}</p>
-        </section>
-        <section aria-labelledby="meta-h">
-          <h3 className="section-h" id="meta-h">
-            Request
-          </h3>
-          <dl className="kv">
-            <dt>Request ID</dt>
-            <dd>
-              <code className="mono">{analysis.request_id}</code>
-            </dd>
-            <dt>Storage</dt>
-            <dd>
-              <span className="mono">{fileName}</span>{' '}
-              <span className="muted">is visible on this screen only and is not stored. The audio is deleted when processing finishes.</span>
-            </dd>
-          </dl>
-        </section>
-      </div>
-      <details className="more">
-        <summary>Technical details</summary>
-        <div className="more-body">
-          <div className="score-def">
-            <p>
-              <strong>Calibrated model output:</strong> <span className="score-val">{output}</span>{' '}
-              <span className="muted">(range 0.50 to 1.00)</span>
-            </p>
-            <p>
-              It is the model’s calibrated output for whichever outcome it finds more likely. The frozen risk policy, not this
-              number alone, determines the verdict and the risk band
-              {prediction === 'uncertain' && ', which is why a “Cannot decide” result can show a high value'}.
-            </p>
-            <p>
-              It is <strong>not</strong>:
-            </p>
-            <ul>
-              <li>the probability that fraud occurred;</li>
-              <li>the probability that the verdict is correct;</li>
-              <li>{`a percentage of certainty (${output} does not mean “${Math.round(analysis.confidence * 100)}% certain”).`}</li>
-            </ul>
+    <article className={`result-layout ${look.className}`} aria-labelledby="res-h">
+      <div className="result-main">
+        <section className="result">
+          <div className="result-top">
+            <div className="page-head"><p className="kicker">Analysis complete</p>{isMockResult(analysis) && <span className="tag tag-demo">Mock result</span>}</div>
+            <h2 id="res-h" tabIndex={-1} ref={headingRef}><Icon name={look.icon} size={26} />{VERDICT_TEXT[prediction]}</h2>
+            <p className="explain">{EXPLANATION[prediction]}</p>
+            <p className="mono small result-id">{analysis.request_id}</p>
           </div>
-          <dl className="kv">
-            <dt>Model version</dt>
-            <dd className="mono">{analysis.model_version}</dd>
-            <dt>Preprocessing profile</dt>
-            <dd className="mono">{analysis.profile_version}</dd>
-            <dt>Risk policy</dt>
-            <dd className="mono">{analysis.policy_version}</dd>
-            <dt>API fields</dt>
-            <dd className="mono">{`prediction = ${prediction}, confidence = ${output}, risk_level = ${risk}`}</dd>
-          </dl>
-        </div>
-      </details>
-      <p className="api-notice">
-        <strong>Notice from the service:</strong> {analysis.notice}
-      </p>
+          <p className="api-notice"><strong>Notice from the service:</strong> {analysis.notice}</p>
+          <div className="result-body">
+            <div className="result-metrics">
+              <div><p className="small muted">Synthetic score</p><strong className="result-number mono">{available ? analysis.spoof_probability!.toPrecision(6) : 'Exact score not available'}</strong><p className="small muted">{available ? 'Calibrated probability · 0 to 1' : 'This record has no calibrated spoof probability.'}</p></div>
+              <div><p className="small muted">Risk level</p><span className="risk"><Icon name={RISK_ICON[risk]} size={14} />{RISK_TEXT[risk].toUpperCase()}</span><p className="small muted">Based on the server’s decision policy</p></div>
+            </div>
+            {available && <DecisionBoard policy={{ spoof_probability: analysis.spoof_probability!, threshold: analysis.threshold!, uncertain_band: analysis.uncertain_band! }} />}
+            {available && provenance && <p className="small muted">The binary threshold is the val-B EER point. The band was fitted for a deferral target of {(provenance.target_deferral * 100).toPrecision(3)}%; observed deferral on the fit set: {(provenance.deferral_on_fit * 100).toPrecision(3)}%. These are validation-policy values, not a guarantee for this recording.</p>}
+          </div>
+        </section>
+        <AudioWindows windows={analysis.windows} />
+        <p className="reminder"><Icon name="info" size={16} /><span><strong>Decision support only:</strong> results do not prove fraud or verify identity.</span></p>
+      </div>
+      <aside className="result-aside">
+        <section className="panel panel-pad todo" aria-labelledby="todo-h">
+          <h3 id="todo-h"><Icon name={prediction === 'uncertain' ? 'alert' : 'check'} size={18} />{action.heading}</h3>
+          <ul>{action.items.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <section className="panel" aria-labelledby="meta-h">
+          <div className="panel-pad"><h3 className="section-h" id="meta-h">Recording details</h3>
+            <dl className="kv"><dt>Request ID</dt><dd><code className="mono">{analysis.request_id}</code></dd>
+              {createdAt && <><dt>Analyzed</dt><dd><time dateTime={createdAt}>{formatAnalyzedAt(createdAt)} {timeZoneLabel(createdAt)}</time></dd></>}
+              <dt>Storage</dt><dd>No audio or original filename is stored. The audio is deleted when processing finishes.</dd>
+            </dl>
+          </div>
+          <details className="more"><summary>Technical details</summary><div className="more-body">
+            <div className="score-def"><p><strong>Calibrated model output:</strong> <span className="score-val">{output}</span> <span className="muted">(range 0.50 to 1.00)</span></p>
+              <p>Confidence is the model’s output for whichever outcome it finds more likely. The frozen risk policy determines the verdict and risk band{prediction === 'uncertain' && ', which is why a “Cannot decide” result can show a high value'}.</p>
+              <p>It is <strong>not</strong>:</p><ul><li>the probability that fraud occurred;</li><li>the probability that the verdict is correct;</li><li>{`a percentage of certainty (${output} does not mean “${Math.round(analysis.confidence * 100)}% certain”).`}</li></ul>
+            </div>
+            <dl className="kv"><dt>Model version</dt><dd className="mono">{analysis.model_version}</dd><dt>Preprocessing profile</dt><dd className="mono">{analysis.profile_version}</dd><dt>Risk policy</dt><dd className="mono">{analysis.policy_version}</dd><dt>API fields</dt><dd className="mono">{`prediction = ${prediction}, confidence = ${output}, risk_level = ${risk}`}</dd>
+              {available && <><dt>Unrounded mean p</dt><dd className="mono">{String(analysis.spoof_probability)}</dd><dt>Uncertain band</dt><dd className="mono">{analysis.uncertain_band!.join(' – ')}</dd></>}
+              {provenance && <><dt>Fit set counts (spoof / bona fide)</dt><dd className="mono">{provenance.n_spoof_fit} / {provenance.n_bonafide_fit}</dd><dt>Bundle manifest SHA-256</dt><dd className="mono">{provenance.bundle_manifest_sha256}</dd></>}
+            </dl>
+          </div></details>
+        </section>
+        {children}
+      </aside>
     </article>
   )
 }

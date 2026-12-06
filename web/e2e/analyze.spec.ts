@@ -80,7 +80,8 @@ test('a valid WAV → S3: all checks passed, Analyze recording enabled; no axe v
   await expect(page.getByRole('alert')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Analyze recording' })).toBeEnabled()
   await expect(page.locator('#file-h')).toBeFocused()
-  await expect(page.locator('#analyze-announcer')).toHaveText('File selected: call.wav. All checks passed.')
+  await expect(page.locator('#analyze-announcer')).toHaveText('Recording selected. All checks passed.')
+  await expect(page.locator('body')).not.toContainText('call.wav')
   await expectNoAxeViolations(page, 'S3 all checks passed')
 })
 

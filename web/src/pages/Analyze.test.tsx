@@ -238,7 +238,7 @@ describe('S2: the page', () => {
   it('no drop heading: there is no drop target', () => {
     show(READY)
     expect(screen.queryByText(/drop/i)).toBeNull()
-    expect(within(screen.getByRole('region', { name: 'Choose the recorded segment' })).getByText('Browse for it on your computer.')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Choose the recorded segment' })).getByText('Select the segment you want to review. The service checks the recording before returning a result.')).toBeTruthy()
   })
 
   it('Choose recording opens the input', async () => {
@@ -252,7 +252,7 @@ describe('S2: the page', () => {
     show(READY)
     const file = new File(['audio'], 'call.wav')
     await userEvent.upload(fileInput()!, file)
-    expect(getDraft()).toBe(file)
+    expect(getDraft()).toMatchObject({ name: 'upload.wav', size: file.size })
   })
 })
 
@@ -262,7 +262,7 @@ describe('S3: the file card', () => {
     show(READY)
     // fireEvent: userEvent.upload refocuses the input after its stand-in dialog, which a browser does not do.
     fireEvent.change(fileInput()!, { target: { files: [file] } })
-    expect(getDraft()).toBe(file)
+    expect(getDraft()).toMatchObject({ name: 'upload.wav', size: file.size })
     expect(document.activeElement).toBe(fileHeading())
   })
 
@@ -270,12 +270,12 @@ describe('S3: the file card', () => {
     const file = wav()
     await picked(file)
     fireEvent.change(fileInput()!, { target: { files: [] } })
-    expect(getDraft()).toBe(file)
+    expect(getDraft()).toMatchObject({ name: 'upload.wav', size: file.size })
   })
 
   it('name, size and the duration line', async () => {
     await picked(wav('call-with-a-customer.wav', 2048))
-    expect(screen.getByText('call-with-a-customer.wav')).toBeTruthy()
+    expect(screen.getByText('Recording selected')).toBeTruthy()
     expect(screen.getByText('2 KB · reading duration…')).toBeTruthy()
     readDone(12.5)
     expect(screen.getByText('2 KB · duration 12.5 s')).toBeTruthy()
@@ -356,10 +356,10 @@ describe('S3: the file card', () => {
     await picked(wav('good.wav'))
     expect(announcer().textContent).toBe('')
     readDone(12.5)
-    expect(announcer().textContent).toBe('File selected: good.wav. All checks passed.')
+    expect(announcer().textContent).toBe('Recording selected. All checks passed.')
     await userEvent.upload(fileInput()!, wav('long.wav'))
     readDone(61)
-    expect(announcer().textContent).toBe('File selected: long.wav.')
+    expect(announcer().textContent).toBe('Recording selected.')
   })
 
   it('the announcement does not repeat on a remount', async () => {
