@@ -63,7 +63,7 @@ def row_identity(repo, request_id):
 def test_0002_on_a_schema_1_database_keeps_legacy_rows_with_null_d63_values(schema_1_repo):
     before = row_identity(schema_1_repo, LEGACY.request_id)
     schema_1_repo.create_schema()
-    assert schema_1_repo.schema_versions() == [1, 2]
+    assert schema_1_repo.schema_versions() == [1, 2, 3]
     assert schema_1_repo.get(LEGACY.request_id) == LEGACY
     assert all(getattr(schema_1_repo.get(LEGACY.request_id), name) is None for name in D63_FIELDS)
     assert row_identity(schema_1_repo, LEGACY.request_id) == before  # adding nullable columns rewrites no row

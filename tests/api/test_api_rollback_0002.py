@@ -13,6 +13,7 @@ import pytest
 from api.repository import AnalysisRecord, AnalysisRepository
 from tests.api._pg import columns, query
 from tests.api.conftest import admin_connect
+from tests.api.test_api_rollback_0003 import rollback_sql as rollback_0003_sql
 
 SETUP = Path(__file__).resolve().parents[2] / "docs" / "setup.md"
 D63_COLUMNS = ["spoof_probability", "threshold", "half_width", "target_deferral", "deferral_on_fit", "n_spoof_fit",
@@ -59,8 +60,10 @@ def test_the_documented_rollback_removes_0002_and_keeps_every_row(repo, pg_datab
     repo.add(MOCK)
     assert set(D63_COLUMNS) <= set(columns(repo.db, "analysis_record"))
 
-    # As the page says: psql as postgres in the database, the block as written (its own BEGIN and COMMIT).
+    # As the page says: "Rolling back schema 0003" first, then this block, each as written (its own BEGIN and
+    # COMMIT), with psql as postgres in the database.
     with admin_connect(pg_database) as admin:
+        admin.execute(rollback_0003_sql())
         admin.execute(rollback_sql())
 
     left = columns(repo.db, "analysis_record")
@@ -72,8 +75,8 @@ def test_the_documented_rollback_removes_0002_and_keeps_every_row(repo, pg_datab
         (MOCK.request_id, MOCK.prediction), (REAL.request_id, REAL.prediction)]
     assert query(repo.db, "SELECT conname FROM pg_constraint WHERE conname = 'analysis_record_d63_all_or_none'") == []
 
-    repo.create_schema()  # the next D63 start applies 0002 again
-    assert repo.schema_versions() == [1, 2]
+    repo.create_schema()  # the next start applies 0002 (and 0003) again
+    assert repo.schema_versions() == [1, 2, 3]
     assert set(D63_COLUMNS) <= set(columns(repo.db, "analysis_record"))
     again = repo.get(REAL.request_id)
     assert again.prediction == REAL.prediction and again.spoof_probability is None  # the deleted values stay gone
