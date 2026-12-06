@@ -10688,10 +10688,50 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 287 — S9 Overview built on the D67 layout (2026-12-06)
+
+- **Owner:** Donia Mabrouk (P5 Phase 2, Overview). Branch `feat/stage18-overview`, commits `d2e92b7` (step 1)
+  through `c43519a` (step 6), with `main` merged at `c1fff03`. Sources: HANDOFF-v3 §4, the corrected
+  Enterprise preview, api_design §4.4 and §4.7, ADR 0008 §8; decisions with Malak on 5 Dec (handoff v24).
+- **Change:** `web/src/overview/` (`period.ts` UTC day maths, `stats.ts` loader and strict §4.7 parser,
+  `figures.ts`, `activity.ts`, `rate.ts`), `web/src/pages/Overview*.tsx` and `Overview.css`, unit tests and
+  `web/e2e/overview.spec.ts`. No API, model, data or decision change.
+- **Decisions recorded (Donia, 5–6 Dec):** (1) call A = the API default period, call B = the same length just
+  before it, so the browser never picks "today"; (2) no stale banner (deviation from the HANDOFF §1 S9 state
+  list; the page loads per visit and never polls); (3) strict §4.7 sums: a broken body is "unavailable", never a
+  chart that contradicts its cards; (4) failure text "The service did not return the statistics. No results
+  were changed." (the prototype's "Analyze and History still work" cannot be checked by the page); (5) shared
+  state styles imported from `History.css` until they move to `page.css`; (6) no browser-computed share;
+  (7) today, median and as-of in one line under the heading, `awaiting_note.total` as the Needs review badge;
+  (8) the shipped verdict words and colour tokens, not the preview's; (9) chart bars `--accent`, today
+  `--accent-active` plus the word "Today" (WCAG 1.4.11); (10) the rate card compares the two service shares
+  with `deferral_on_fit`; the preview's rolling line would need browser-computed shares; (11) Verdict
+  distribution included; (12) the open time-zone decision (api_design open decision 6) shown on the page;
+  (13) "View all in History" uses History's filters from PR 225.
+- **Found and fixed by the tests:** a hidden link text read "Reviewresult req_…" (leading space dropped from
+  the accessible name); the verdict card headings stayed muted on their tint (axe `color-contrast`, serious),
+  found by the e2e scan, fixed with `.panel.stat-<verdict> h2`; the repo colour scanner flagged a hex value and
+  "#225" in comments (reworded).
+- **Process note:** a first step 2 followed the analyst prototype's layout instead of D67; it was reset before
+  any push and rebuilt from the D67 preview (the reason for Entry 279).
+- **Web [verified, Donia's Windows output]:** Node 26.13.0, `npm ci`; typecheck and ESLint clean;
+  `Test Files 55 passed (55)`, `Tests 1677 passed (1677)` at `c43519a` (tree `483d60b5…`). `Shell.limits.test.tsx`
+  timed out at 5 s twice in full runs while the PC was loaded (passes alone in 0.3 s; not changed here).
+- **Browser [Claude's sandbox, not the real stack]:** `overview.spec.ts` 4 passed in Chrome against
+  `vite preview` with `/api` fixtures, axe 0 violations in light and dark; the sandbox ran Node 22, not the
+  pinned 26.13. The real-stack run is the PR's CI `web` job (Docker Desktop did not start on Donia's PC on 6 Dec).
+- **Open:** CI on the final head; Malak's review and answers on the deviations, the dropped stale banner and
+  the time-zone note; a manual keyboard/screen-reader pass. Entry number checked against `main` and open branches.
+- **AI assistance:** Claude (claude.ai) drafted the code, tests and this entry and ran the sandbox checks;
+  Donia reviewed each step, applied and committed it, and ran the Windows tests. AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak; the reviewer merges).
+
+---
+
 ### Entry 288 — Stage 14 v2 guarded runner drafted (2026-12-06)
 
-- **Numbering:** Entry 287 is reserved by the pending Overview PR #228; this entry
-  follows main's Entry 286 without rewriting another owner's record.
+- **Numbering:** Entry 287 is the merged Overview PR #228; this entry
+  follows Entry 287 without rewriting another owner's record.
 - **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-runner`. The runner checks
   the frozen F5 bundle and Stage 11 v2 clean scores, requires an exact-commit
   four-person approval record, makes one registry claim, then uses a durable scoring
@@ -10709,6 +10749,37 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** Codex drafted the runner, synthetic tests and this record from
   the reviewed procedure and existing Stage 14 v1/v2 code. Human review is required.
 - **Gate:** **WAITING FOR REVIEW**. An official v2 run is not authorized.
+
+---
+
+### Entry 289 — Track V brief (V1–V5) for the Stage 19 report (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** D32 brief format
+  (`docs/stages/TEMPLATE.md`); `docs/stages/README.md` "Process" step 4 (the final report is
+  assembled from the briefs); Execution Plan v3.0 §9, §12 Stage 19 ("each owner writes their
+  stages"). Docs only: no code, config, evidence, decision or data access. **Branch:**
+  `docs/trackV-brief` from `main` `1747c47` (merge of #228). Entry number: 287 is on `main` and 288
+  on `feat/stage14-v2-runner` (checked 2026-12-06), so this is 289; provisional until merge
+  (Execution Plan v3.0 §5.1).
+- **Why [verified]:** the brief index had rows for Stages 0–19 but none for V1–V5; Track V was
+  closed in Entry 254 with a brief only for the v2 FoR test run (Stage 11 §9). The report section
+  for Track V needs a reviewed source like every other stage.
+- **What we did:** `docs/stages/trackV-model-v2.md` in the template's eight sections: V1–V5 in order
+  (V1 credited to Malak), decisions D48–D50, D56, D61, D64, D45, D66, D40 and D58 (1), evidence
+  from the committed files only (per-candidate val-A EER per S condition, seeds, risk-v2, F5),
+  limitations, eight questions, and a verification snippet; the v2 test run is linked to Stage 11
+  §9, not repeated. Index row added (draft).
+- **Evidence [verified]:** the snippet, run on a clone of `main` at `1747c47` (Linux, Python 3),
+  printed `True` on all 12 lines: the 8 `evidence_sha256` of `v2_bundle/f5_record.json` (the
+  registry by its first 4 lines, because Stage 14 v1 appended 4 more, Entry 265), 54/54 F5 checks
+  `ok`, the manifest hash, the winner and the bundle seed recomputed from the search reports. The
+  per-condition EERs average to each candidate's `best_selection_m` exactly.
+- **Not decided here:** whether the team wants a D32 teach-back for this brief (Track V is already
+  closed, Entry 254); to raise at the Mon 7 sync.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the brief, the index row and this
+  entry from the committed evidence and log, and ran the snippet. Donia checks every number against
+  its source. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Malak for step V1). A reviewer merges.
 
 ---
 
@@ -11296,7 +11367,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 288)
+## Current status — updated 2026-12-06 (through Entry 289)
+
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
+
+**Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
 **L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
 
