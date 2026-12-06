@@ -66,6 +66,19 @@ def test_status_values_come_from_the_analyzer_info(config):
     assert body["mock"] is False
 
 
+STATUS_KEYS = {"state", "checked_at", "checks", "versions", "bundle_manifest_sha256", "deferral_on_fit", "mock"}
+
+
+def test_status_is_unchanged_by_the_policy_values_in_the_info(config):
+    with_policy = dataclasses.replace(BUNDLE_INFO, threshold=0.57, half_width=0.43, target_deferral=0.1,
+                                      n_spoof_fit=669, n_bonafide_fit=660)
+    response = status_of(config, info_only(with_policy))
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) == STATUS_KEYS
+    assert body["deferral_on_fit"] == 0.12 and body["mock"] is False
+
+
 def test_status_is_unavailable_when_the_analyzer_is_not_ready(config):
     info = dataclasses.replace(BUNDLE_INFO, ready=False)
     response = status_of(config, info_only(info))

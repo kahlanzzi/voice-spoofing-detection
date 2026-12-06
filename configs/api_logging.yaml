@@ -7,6 +7,11 @@ disable_existing_loggers: false
 formatters:
   default:
     format: "%(asctime)s %(levelname)s %(name)s %(message)s"
+filters:
+  # docs/api_design.md section 4.9: no client address. uvicorn --ws websockets-sansio logs each WebSocket
+  # handshake as '%s - "WebSocket %s" ...' with the client address; this drops only those records.
+  no_websocket_client_address:
+    (): api.logging_filters.DropWebSocketClientAddress
 handlers:
   stderr:
     class: logging.StreamHandler
@@ -18,8 +23,9 @@ loggers:
     handlers: [stderr]
     propagate: false
   uvicorn.error:
-    level: INFO
+    level: INFO  # kept at INFO: the startup lines are read (P4 U5)
     handlers: [stderr]
+    filters: [no_websocket_client_address]
     propagate: false
   uvicorn.access:
     level: CRITICAL

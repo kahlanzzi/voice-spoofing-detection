@@ -1,9 +1,10 @@
 """All SQL of the API (docs/api_design.md §7): the analysis_record and analysis_note tables, and
-the sign-in tables account, session and sign_in_failure (§4.8).
+the sign-in tables account, session and sign_in_failure (§4.8), and live_session (§4.9, FR-25).
 probe() is the read-only check behind GET /api/status; get_stored() and history() serve §4.5 and
 §4.4; save_note() and delete_note() serve §4.6; stats() serves §4.7. Notes live in their own table
 and never change analysis_record (FR-11). AccountRepository serves the admin command (api/admin.py), sign-in
-(api/routers/session.py) and the session check (api/session_guard.py).
+(api/routers/session.py) and the session check (api/session_guard.py). LiveSessionRepository writes one
+live_session row per live session that reached ready, at its end; nothing reads that table in L1.
 
 The store is PostgreSQL (D53 (4)); the tables are defined in api/schema/NNNN_*.sql and applied by
 create_schema(); connections and the driver-error mapping are in api/db.py.
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import functools
 import json
+import math
 import re
 from dataclasses import astuple, dataclass, fields
 from pathlib import Path
@@ -39,7 +41,7 @@ CREATE TABLE IF NOT EXISTS schema_migration (
     applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
 )
 """
-TABLES = ("analysis_record", "account", "analysis_note", "session", "sign_in_failure")
+TABLES = ("analysis_record", "account", "analysis_note", "session", "sign_in_failure", "live_session")
 
 # Transaction-level advisory locks (pg_advisory_xact_lock(namespace, key)): released at commit or rollback.
 LOCK_SCHEMA = 5301  # key 0: one schema change at a time (API start and admin commands can race)
@@ -529,3 +531,122 @@ class AccountRepository:
         """Delete one session (sign-out). True if it existed."""
         with self.db.transaction() as conn:
             return conn.execute("DELETE FROM session WHERE session_hash = %s", (session_hash,)).rowcount > 0
+
+
+# --- live_session (schema 0003; §4.9, §7, FR-25) -------------------------------------------------------
+
+LIVE_SESSION_ID = re.compile(r"live_[0-9a-f]{32}")
+UTC_SECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
+MANIFEST_SHA256 = re.compile(r"[0-9a-f]{64}")
+END_REASONS = ("stopped", "disconnected", "idle_timeout", "too_long", "overloaded", "unavailable", "timeout",
+               "session_expired", "error")
+LIVE_WARMUP_KEPT = 3  # D52 (6): a running result exists exactly when 3 or more windows were kept
+LIVE_RISK_LEVELS = {"synthetic": "HIGH", "uncertain": "MEDIUM", "authentic": "LOW"}  # FR-07
+
+
+@dataclass(frozen=True)
+class LiveSessionRecord:
+    """One live_session row (schema 0003); field order = column order. Written once, at the end of a session
+    that reached ready. windows_total counts windows that got a window_update, windows_kept the kept ones among
+    them. The running result (prediction, spoof_probability, confidence, risk_level) is set exactly when
+    windows_kept >= 3, whatever the end reason; latencies (integer ms, rounded) exactly when windows_total > 0."""
+    session_id: str
+    account_id: int
+    started_at: str  # UTC, ISO 8601 with Z
+    ended_at: str
+    end_reason: str
+    sample_rate: int
+    windows_total: int
+    windows_kept: int
+    prediction: str | None
+    spoof_probability: float | None
+    confidence: float | None
+    risk_level: str | None
+    model_version: str
+    profile_version: str
+    policy_version: str
+    bundle_manifest_sha256: str | None
+    latency_p50_ms: int | None
+    latency_p95_ms: int | None
+    latency_max_ms: int | None
+    is_mock: bool
+
+
+LIVE_SESSION_COLUMNS = tuple(f.name for f in fields(LiveSessionRecord))
+
+
+def _is_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _unit_float(value) -> bool:
+    return isinstance(value, float) and math.isfinite(value) and 0.0 <= value <= 1.0
+
+
+def validate_live_session(record: LiveSessionRecord) -> None:
+    """Raise ValueError unless the record meets every CHECK of schema 0003, and confidence is the rounded
+    max(p, 1 - p) of spoof_probability (FR-06; enforced here only: see 0003's header)."""
+    r = record
+    if not (isinstance(r.session_id, str) and LIVE_SESSION_ID.fullmatch(r.session_id)):
+        raise ValueError(f"session_id must be live_ and 32 lower-case hex characters, got {r.session_id!r}")
+    if not (_is_int(r.account_id) and r.account_id > 0):
+        raise ValueError(f"account_id must be a positive int, got {r.account_id!r}")
+    for name in ("started_at", "ended_at"):
+        value = getattr(r, name)
+        if not (isinstance(value, str) and UTC_SECOND.fullmatch(value)):
+            raise ValueError(f"{name} must be UTC ISO 8601 with Z, to the second, got {value!r}")
+    if r.ended_at < r.started_at:
+        raise ValueError("ended_at is before started_at")
+    if r.end_reason not in END_REASONS:
+        raise ValueError(f"end_reason must be one of {END_REASONS}, got {r.end_reason!r}")
+    if not (_is_int(r.sample_rate) and r.sample_rate > 0):
+        raise ValueError(f"sample_rate must be a positive int, got {r.sample_rate!r}")
+    if not (_is_int(r.windows_total) and _is_int(r.windows_kept) and 0 <= r.windows_kept <= r.windows_total):
+        raise ValueError(f"need 0 <= windows_kept <= windows_total, got {r.windows_kept!r}, {r.windows_total!r}")
+    result = (r.prediction, r.spoof_probability, r.confidence, r.risk_level)
+    if r.windows_kept >= LIVE_WARMUP_KEPT:
+        if any(value is None for value in result):
+            raise ValueError("a session with 3 or more kept windows stores its running result, all four values")
+        if r.prediction not in LIVE_RISK_LEVELS or r.risk_level != LIVE_RISK_LEVELS[r.prediction]:
+            raise ValueError(f"prediction and risk_level do not match FR-07: {r.prediction!r}, {r.risk_level!r}")
+        if not (_unit_float(r.spoof_probability) and _unit_float(r.confidence)):
+            raise ValueError("spoof_probability and confidence must be finite floats in [0, 1]")
+        if r.confidence != round(max(r.spoof_probability, 1.0 - r.spoof_probability), 2):
+            raise ValueError("confidence must be round(max(p, 1 - p), 2) of spoof_probability")
+        if r.is_mock:
+            raise ValueError("a mock session never stores a running result")
+    elif any(value is not None for value in result):
+        raise ValueError("below 3 kept windows the running result is null, all four values")
+    for name in ("model_version", "profile_version", "policy_version"):
+        if not (isinstance(getattr(r, name), str) and getattr(r, name)):
+            raise ValueError(f"{name} must be a non-empty string")
+    if not isinstance(r.is_mock, bool):
+        raise ValueError(f"is_mock must be a bool, got {r.is_mock!r}")
+    if r.is_mock != (r.bundle_manifest_sha256 is None):
+        raise ValueError("bundle_manifest_sha256 is set exactly when the session is not mock")
+    if r.bundle_manifest_sha256 is not None and not (isinstance(r.bundle_manifest_sha256, str)
+                                                     and MANIFEST_SHA256.fullmatch(r.bundle_manifest_sha256)):
+        raise ValueError("bundle_manifest_sha256 must be 64 lower-case hex characters")
+    latencies = (r.latency_p50_ms, r.latency_p95_ms, r.latency_max_ms)
+    if r.windows_total > 0:
+        if not all(_is_int(value) and value >= 0 for value in latencies):
+            raise ValueError("a session with answered windows stores three non-negative integer latencies")
+        if not r.latency_p50_ms <= r.latency_p95_ms <= r.latency_max_ms:
+            raise ValueError("latencies must be ordered p50 <= p95 <= max")
+    elif any(value is not None for value in latencies):
+        raise ValueError("a session with no answered window stores no latency")
+
+
+class LiveSessionRepository:
+    """The live_session table (schema 0003): one write per session, no read in L1 (§7: no read endpoint)."""
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def add(self, record: LiveSessionRecord) -> None:
+        """Validate (ValueError, nothing written), then insert one row in one transaction."""
+        validate_live_session(record)
+        placeholders = ", ".join("%s" for _ in LIVE_SESSION_COLUMNS)
+        with self.db.transaction() as conn:
+            conn.execute(f"INSERT INTO live_session ({', '.join(LIVE_SESSION_COLUMNS)}) VALUES ({placeholders})",
+                         astuple(record))

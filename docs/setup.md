@@ -352,6 +352,7 @@ schema versions [2] that this API does not know"). To go back to such an image:
 3. **Otherwise run the SQL below.** It deletes every D63 value stored since the deploy (calibrated
    probability, policy values, windows); rows, their eleven schema-1 values, notes, accounts and sessions
    stay. One transaction: an error leaves the database as it was.
+   If schema 0003 is applied, run "Rolling back schema 0003" first: every image without 0002 also lacks 0003.
 
    ```sql
    BEGIN;
@@ -373,6 +374,35 @@ schema versions [2] that this API does not know"). To go back to such an image:
 4. **Start the previous image tag** (`VSD_IMAGE_TAG`, `docker-compose.prod.yml`).
 
 Starting a D63 image again later re-applies 0002; the D63 values deleted in step 3 do not come back.
+
+### Rolling back schema 0003
+
+`api/schema/0003_live_session.sql` (L1, FR-25) is version 3 in `schema_migration`. It is forward-only: an API
+image without it, v0.2.0 included, refuses to start on a database that has it (`SchemaError`, "the database has
+schema versions [3] that this API does not know"). To go back to such an image:
+
+1. **Stop the API:** `docker compose stop api` (with the same `-f` files and project as the running stack).
+2. **Preferred: restore the `pg_dump` taken before the deploy** (D71 (6), ADR 0020 point 6, proposed: a backup before each deploy). It
+   is the only way to keep the data exactly as it was.
+3. **Otherwise run the SQL below.** It deletes every live-session metadata record; analysis rows, notes,
+   accounts, sessions and sign-in failures stay. One transaction: an error leaves the database as it was.
+
+   ```sql
+   BEGIN;
+   DROP TABLE live_session;
+   DELETE FROM schema_migration WHERE version = 3;
+   COMMIT;
+   ```
+
+   Save it as `rollback_0003.sql` and run it in the `db` container, over its local socket as in the rest of
+   this section. On the production host:
+   `docker compose -p vsd -f docker-compose.yml -f docker-compose.prod.yml exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0003.sql`;
+   the dev stack uses plain `docker compose` (`docker compose exec -T db psql -U postgres -d vsd -v ON_ERROR_STOP=1 < rollback_0003.sql`).
+   `tests/api/test_api_rollback_0003.py` runs this exact block (read from this page) on the test database.
+4. **Start the previous image tag** (`VSD_IMAGE_TAG`, `docker-compose.prod.yml`).
+
+Starting an L1 image again later re-applies 0003 with an empty table; the records deleted in step 3 do not come
+back.
 
 ### Database troubleshooting
 

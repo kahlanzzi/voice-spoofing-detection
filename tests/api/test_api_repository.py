@@ -72,7 +72,7 @@ def test_create_schema_is_idempotent_and_keeps_rows(repo):
     repo.create_schema()
     assert repo.count() == 1
     assert repo.get_stored(RECORD.request_id)[1] is not None
-    assert repo.schema_versions() == [1, 2]
+    assert repo.schema_versions() == [1, 2, 3]
 
 
 def test_note_for_an_unknown_record_is_rejected(repo):
@@ -137,7 +137,7 @@ def test_delete_note_reports_whether_a_note_was_removed(repo, author):
 # --- Schema files and the migration runner (D53 (4)) ------------------------------------------------
 
 def test_schema_files_are_numbered_from_one(tmp_path):
-    assert [version for version, _, _ in schema_files()] == [1, 2]
+    assert [version for version, _, _ in schema_files()] == [1, 2, 3]
     (tmp_path / "0001_a.sql").write_text("SELECT 1;")
     (tmp_path / "0003_c.sql").write_text("SELECT 1;")
     with pytest.raises(SchemaError, match="no gap"):
@@ -153,7 +153,7 @@ def test_create_schema_builds_every_table_on_an_empty_database(empty_db):
     AnalysisRepository(empty_db).create_schema()
     assert tables(empty_db) == sorted([*TABLES, "schema_migration"])
     assert query(empty_db, "SELECT version, name FROM schema_migration ORDER BY version") == [
-        (1, "0001_initial.sql"), (2, "0002_d63_policy_and_windows.sql")]
+        (1, "0001_initial.sql"), (2, "0002_d63_policy_and_windows.sql"), (3, "0003_live_session.sql")]
 
 
 def test_a_failed_schema_file_leaves_the_database_as_it_was(empty_db, tmp_path, monkeypatch):
@@ -167,8 +167,8 @@ def test_a_failed_schema_file_leaves_the_database_as_it_was(empty_db, tmp_path, 
 
 
 def test_create_schema_refuses_a_database_newer_than_the_code(repo):
-    query(repo.db, "INSERT INTO schema_migration (version, name) VALUES (3, '0003_future.sql')")
-    with pytest.raises(SchemaError, match=r"\[3\]"):
+    query(repo.db, "INSERT INTO schema_migration (version, name) VALUES (4, '0004_future.sql')")
+    with pytest.raises(SchemaError, match=r"\[4\]"):
         repo.create_schema()
 
 
@@ -188,7 +188,7 @@ def test_two_starts_at_once_apply_the_schema_once(empty_db):
     for thread in threads:
         thread.join()
     assert errors == []
-    assert AnalysisRepository(empty_db).schema_versions() == [1, 2]
+    assert AnalysisRepository(empty_db).schema_versions() == [1, 2, 3]
 
 
 def test_note_writes_for_an_unknown_record_return_none_and_store_nothing(repo, author):
@@ -374,8 +374,16 @@ def test_sign_in_tables_have_exactly_the_section_7_columns(repo, table):
 
 def test_no_table_has_an_ip_user_agent_or_clear_secret_column(repo):
     for table in TABLES:
-        assert not set(columns(repo.db, table)) & {"ip", "client_ip", "ip_address", "user_agent", "password",
-                                                  "session_id", "file_name", "audio"}
+        forbidden = {"ip", "client_ip", "ip_address", "user_agent", "password", "session_id", "file_name", "audio"}
+        if table == "live_session":
+            # The live ID is public (§4.9) and a cookie ID can never match its pattern, so session_id is allowed
+            # only while a CHECK pins that pattern; the cookie's hash is never stored there.
+            checks = query(repo.db, "SELECT pg_get_constraintdef(oid) FROM pg_constraint "
+                                    "WHERE conrelid = 'live_session'::regclass AND contype = 'c'")
+            if any("^live_[0-9a-f]{32}$" in definition for (definition,) in checks):
+                forbidden = forbidden - {"session_id"}
+            forbidden = forbidden | {"session_hash"}
+        assert not set(columns(repo.db, table)) & forbidden
 
 
 def test_create_schema_twice_keeps_accounts(repo, accounts):

@@ -6,6 +6,8 @@ RiskPolicy.decide() on it would calibrate a second time (ADR 0016).
 
 - label_windows(): one label per window. A dropped window (p is None) is "no_speech"; a kept window
   gets the three_way_decisions label of its own p.
+- uncertain_band(): the band's bounds [threshold - half_width, threshold + half_width], computed as
+  three_way_decisions computes them and not clamped to [0, 1]; shared by uploads and live (api/).
 - file_decision(): spoof_probability is the unrounded float64 mean of the kept p values (the D34 mean,
   the same np.mean as Stage 13); the verdict is three_way_decisions on that exact mean; confidence is
   max(p, 1 - p) of the same mean rounded to two decimals (FR-06); risk level from RISK_LEVELS (FR-07).
@@ -38,6 +40,11 @@ def _probability(value) -> float:
     if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value) or not 0 <= value <= 1:
         raise ValueError(f"a calibrated probability must be a number in [0, 1], got {value!r}")
     return float(value)
+
+
+def uncertain_band(threshold: float, half_width: float) -> tuple[float, float]:
+    """(lower, upper) = (threshold - half_width, threshold + half_width), the three_way_decisions bounds."""
+    return (threshold - half_width, threshold + half_width)
 
 
 def label_windows(p_values: Sequence[float | None], policy) -> list[str]:

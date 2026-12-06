@@ -4,8 +4,9 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from src.risk.aggregate import NO_SPEECH, FileDecision, file_decision, label_windows
+from src.risk.aggregate import NO_SPEECH, FileDecision, file_decision, label_windows, uncertain_band
 from src.risk.calibration import PlattCalibration
+from src.risk.decisions import three_way_decisions
 from src.risk.policy import RiskPolicy
 
 
@@ -106,3 +107,11 @@ def test_invalid_probabilities_raise(policy, bad):
         file_decision([0.5, bad], policy)
     with pytest.raises(ValueError, match="calibrated probability"):
         label_windows([None, bad], policy)
+
+
+@pytest.mark.parametrize("threshold, half_width", [(0.5, 0.1), (0.633, 0.364), (0.9, 0.3), (0.5691620221947037, 0.4288160673715899)])
+def test_uncertain_band_is_the_three_way_bounds_unclamped(threshold, half_width):
+    lower, upper = uncertain_band(threshold, half_width)
+    assert (lower, upper) == (threshold - half_width, threshold + half_width)
+    p = np.array([np.nextafter(lower, -1.0), lower, np.nextafter(upper, -1.0), upper])
+    assert list(three_way_decisions(p, threshold, half_width)) == ["authentic", "uncertain", "uncertain", "synthetic"]

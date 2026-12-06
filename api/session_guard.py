@@ -24,7 +24,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from api.db import STORE_ERRORS
 from api.errors import HTTP_ERRORS, INTERNAL, error_body
-from api.repository import AccountRepository
+from api.repository import AccountRepository, ActiveSession
 
 log = logging.getLogger("api")
 
@@ -102,6 +102,19 @@ def needs_session(method: str, path: str) -> bool:
     return under_api and (method, path) not in OPEN_ROUTES
 
 
+async def current_session(accounts: AccountRepository, headers: Headers,
+                          idle_minutes: int) -> ActiveSession | None:
+    """The valid session the vsd_session cookie names, or None (no cookie, unknown, expired or idle;
+    disabling an account ends its sessions). A valid session's last_seen_at is updated. A store error
+    (STORE_ERRORS) is raised to the caller. Shared by SessionGuard and the /api/live handshake (api/routers/live.py)."""
+    session_id = session_id_of(headers)
+    if session_id is None:
+        return None
+    now = utc_now()
+    return await run_in_threadpool(accounts.touch_session, session_hash(session_id), iso(now),
+                                   idle_before(now, idle_minutes))
+
+
 def guard_error(code: str) -> JSONResponse:
     status, message = ERRORS[code] if code in ERRORS else (500, INTERNAL[1])
     return JSONResponse(error_body(code, message), status_code=status)
@@ -130,18 +143,13 @@ class SessionGuard:
             await guard_error("origin_not_allowed")(scope, receive, send)
             return
         if needs_session(method, path):
-            session_id = session_id_of(headers)
-            session = None
-            if session_id is not None:
-                now = utc_now()
-                try:
-                    session = await run_in_threadpool(self.accounts.touch_session, session_hash(session_id),
-                                                      iso(now), idle_before(now, self.idle_minutes))
-                except STORE_ERRORS as exc:
-                    log.error("session check failed, error=%s", type(exc).__name__)
-                    code = "sign_in_unavailable" if path == SESSION_PATH else INTERNAL[0]
-                    await guard_error(code)(scope, receive, send)
-                    return
+            try:
+                session = await current_session(self.accounts, headers, self.idle_minutes)
+            except STORE_ERRORS as exc:
+                log.error("session check failed, error=%s", type(exc).__name__)
+                code = "sign_in_unavailable" if path == SESSION_PATH else INTERNAL[0]
+                await guard_error(code)(scope, receive, send)
+                return
             if session is None:
                 response = guard_error("session_expired")
                 clear_session_cookie(response)
