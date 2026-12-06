@@ -48,5 +48,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=5s --start-period=50s --retries=3 \
     CMD ["python", "-c", "import sys, urllib.request; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).status != 200)"]
 # No access log and no proxy headers: no client IP is logged or read (§1, §7). The api logger runs at INFO.
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", \
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--ws", "websockets-sansio", \
      "--no-access-log", "--no-proxy-headers", "--log-config", "configs/api_logging.yaml"]

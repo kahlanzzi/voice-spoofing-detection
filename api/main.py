@@ -28,7 +28,7 @@ from api.intake import ContentLengthGuard, body_limit, note_body_limit
 from api.middleware import RequestIdMiddleware
 from api.pool import AnalysisPool, AnalyzerFactory
 from api.repository import AccountRepository, AnalysisRepository
-from api.routers import analyses, health, limits, notes, session, stats, status
+from api.routers import analyses, health, limits, live, notes, session, stats, status
 from api.session_guard import SessionGuard
 
 API_PREFIX = "/api"
@@ -103,6 +103,7 @@ def create_app(config: ApiConfig | None = None, analyzer_factory: AnalyzerFactor
     app.include_router(notes.router, prefix=API_PREFIX)
     app.include_router(stats.router, prefix=API_PREFIX)
     app.include_router(session.router, prefix=API_PREFIX)
+    app.include_router(live.router, prefix=API_PREFIX)
     app.include_router(health.router, prefix=API_PREFIX)
     return app
 
