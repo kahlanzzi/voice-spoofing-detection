@@ -10560,9 +10560,33 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 282 — D67 real-stack Chromium verification passed (2026-12-06)
+
+- **Owner:** Khalil Dridi. Follow-up to Entries 280–281; tested commit
+  `629149c35bd4685cdfeeffba61d7f6ba5efba80d` on `feat/stage18-enterprise-screens`.
+- **Checks [verified from retained transcript and JSON]:** `80 passed (1.7m)`; report has
+  80 expected, zero unexpected, zero flaky and zero skipped tests. Real nginx/API/PostgreSQL
+  containers built and became healthy. Sign-in budget: 12 POSTs and one 429, exactly planned.
+  Secret scan: `0 matches in 8 files`. No exclusions or retries were added for this run.
+- **Boundary:** the stack uses its mock analyzer; the four Enterprise fixture scenarios exercise
+  D63-shaped display and notes without running a model. These are interface/integration checks,
+  not F5 accuracy, production acceptance or research evidence. Entry 280's Linux/Python results
+  remain tied to its stated commit; subsequent runtime changes are limited to the test launcher.
+- **Evidence:** retained outside the repository in
+  `stage18-enterprise-check/vsd-enterprise-e2e-e4a9c5b477/`; report SHA-256
+  `72fa06055d2b5661106344e366b5412333167c31d1fef432b63fe80fe3219c59`.
+  The isolated test project and volumes were removed; `vsd-test-web-1` was restored.
+- **Review:** `origin/main` remains `0430625` (PR #223); no newer main change to integrate.
+  Manual keyboard/screen-reader and Malak's visual review remain open; final-head CI and a
+  teammate's review are required before acceptance. Live check remains separate work.
+- **AI assistance:** Codex inspected the supplied transcript/report and prepared the handoff;
+  Khalil ran Docker verification. **Gate: WAITING FOR HUMAN REVIEW.** No Stage 13 claim/scoring.
+
+---
+
 ## Open items
 
-- [ ] D67 Analyze/Result/History acceptance (Entry 280): real-stack Chromium, manual keyboard/screen-reader and Malak visual review, followed by green CI and teammate approval.
+- [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
 
@@ -11142,12 +11166,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 281)
+## Current status — updated 2026-12-06 (through Entry 282)
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
 **D67 Phase 1 (Entry 280):** Analyze, Result, History and saved-result notes are implemented on
-`feat/stage18-enterprise-screens` against HANDOFF-v3, pending real-stack checks and human acceptance.
+`feat/stage18-enterprise-screens` against HANDOFF-v3. Real-stack Chromium passed (Entry 282); human acceptance remains.
 The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and web checks pass;
 UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
 None of this authorizes or completes Stage 13.

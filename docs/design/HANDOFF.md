@@ -35,8 +35,9 @@ below remain historical where this implementation note supersedes them.
 
 **Verification boundary:** isolated browser fixtures passed at 1440, 1024 and 390 px, light/dark,
 including axe WCAG A/AA checks, note saving and Back restoration. Fixture outputs are UI checks,
-not model evidence. Linux/Python/PostgreSQL checks passed (Entry 280). The real-stack browser suite,
-manual keyboard/screen-reader pass and Malak's visual review remain acceptance gates.
+not model evidence. Linux/Python/PostgreSQL checks passed (Entry 280). The real-stack Chromium
+suite passed all 80 tests with the mock backend (Entry 282), including its secret scan and sign-in
+budget. A manual keyboard/screen-reader pass and Malak's visual review remain acceptance gates.
 
 ## 1. Screen inventory
 
