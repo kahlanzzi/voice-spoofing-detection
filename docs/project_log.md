@@ -11041,10 +11041,29 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 297 — Flagged reviews screen (2026-12-06)
+
+- **Owner:** Malak Ben Salem. Branch `feat/stage18-flagged-reviews`, rebased on `main` `b5d14ba`. Entry 296 belongs to the merged L1 work; this entry remains provisional until merge.
+- **What:** added `/reviews` to the Enterprise shell and nginx routes. The queue reads only
+  synthetic and uncertain analyses through the existing paged `GET /api/analyses`. Pending uses
+  `note=missing`; Reviewed uses `note=present`. Request-ID and UTC date filters, paging and status
+  live in the URL. Each result opens the existing detail view by request ID, with a return link to
+  the same queue; the existing note editor handles writes and unsaved changes. No new endpoint,
+  audio storage, filename display or note history.
+- **Checks:** web type-check and lint passed; Vitest: 57 files, 1,687 tests passed. Local Node
+  24.21.0 was used with the Node 26 engine check disabled for dependency install; CI remains the
+  pinned-runtime check. Manual 390 px and keyboard/screen-reader acceptance remain open.
+- **AI assistance:** Codex implemented the screen, tests and this entry; Malak and reviewers must
+  inspect behavior and approve the PR.
+- **Gate:** waiting for CI and teammate review before merge.
+
+---
+
 ## Open items
 
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
 - [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
+- [ ] Flagged reviews acceptance (Entry 297): CI, Malak's 390 px and manual keyboard/screen-reader review, and teammate approval remain before merge.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11631,7 +11650,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 296)
+## Current status — updated 2026-12-06 (through Entry 297)
+
+**Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
+paging and request-ID detail return path are implemented on a separate branch. CI and human
+acceptance remain; the screen is not merged.
 
 **L1 (Entry 296):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003

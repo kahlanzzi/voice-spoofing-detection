@@ -168,6 +168,9 @@ the note filter as well as dates/search, while ignoring only the verdict filter 
   /api/analyses/{request_id}/note` adds, replaces or removes the single note, with unsaved-change
   confirmation and error/retry states. The `awaiting_note` field of `GET /api/stats` gives an Overview summary;
   it is not a replacement for the paged full queue. No new review endpoint or note history.
+  The implementation route is `/reviews`. It keeps status, request-ID/date filters and page in the
+  URL, opens `/history/{request_id}` with a return link to the same queue, and reuses the existing
+  detail note editor. Results expose request IDs and notes, never original filenames or audio.
 - **Administration (Iheb):** retain the `/status` System view. The Members tab is informational:
   “Accounts are created by an administrator on the server.” D68's email, roles and member actions
   remain designed but unshipped under D69. Do not create clickable fake management controls.

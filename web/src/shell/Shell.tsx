@@ -29,6 +29,7 @@ const NAV: readonly { to: string; label: string; icon: IconName }[] = [
   { to: '/overview', label: 'Overview', icon: 'grid' },
   { to: '/analyze', label: 'Analyze', icon: 'upload' },
   { to: '/history', label: 'History', icon: 'history' },
+  { to: '/reviews', label: 'Flagged reviews', icon: 'flag' },
   { to: '/status', label: 'System status', icon: 'server' },
 ]
 

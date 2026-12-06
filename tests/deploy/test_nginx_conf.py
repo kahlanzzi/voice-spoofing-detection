@@ -26,7 +26,7 @@ SECURITY_HEADERS = {  # team decision A13
     "Content-Security-Policy": "default-src 'self'; media-src 'self' blob:; base-uri 'self'; form-action 'self'; "
                                "frame-ancestors 'none'; object-src 'none'",
 }
-APP_ROUTE = '~ ^/(signin|analyze|history|history/req_[0-9a-f]{32}|overview|status)$'
+APP_ROUTE = '~ ^/(signin|analyze|history|history/req_[0-9a-f]{32}|overview|reviews|status)$'
 ESCAPES = {"n": "\n", "t": "\t", "r": "\r"}
 UNITS = {"": 1, "k": 1024, "m": 1024 ** 2, "g": 1024 ** 3}
 
@@ -324,7 +324,7 @@ def test_api_blocks_gain_only_the_security_headers():
 
 def test_app_routes_serve_index_html_without_caching():
     paths = ["/signin", "/analyze", "/history", "/history/req_" + "0" * 32, "/history/req_" + "a1" * 16,
-             "/overview", "/status"]
+             "/overview", "/reviews", "/status"]
     for path in paths:
         assert resolve(path) == APP_ROUTE, path
     app = LOCATIONS[APP_ROUTE]
@@ -335,7 +335,7 @@ def test_app_routes_serve_index_html_without_caching():
 
 def test_other_paths_are_not_routed_to_the_app():
     paths = ["/history/foo", "/history/req_" + "0" * 31, "/history/req_" + "A" * 32, "/history/req_" + "0" * 33,
-             "/signinx", "/analyze/", "/Analyze", "/index.html", "/history/", "/docs", "/favicon.ico"]
+             "/signinx", "/analyze/", "/Analyze", "/reviews/", "/Reviews", "/index.html", "/history/", "/docs", "/favicon.ico"]
     for path in paths:
         assert resolve(path) == "/", path  # the catch-all 404
 
