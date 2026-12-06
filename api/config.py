@@ -37,6 +37,13 @@ TYPES = {
     "analysis_workers": int,
     "analysis_retry_after_s": int,
     "analysis_worker_start_timeout_s": int,
+    "live_sessions_max": int,
+    "live_max_message_bytes": int,
+    "live_window_backlog": int,
+    "live_idle_timeout_s": int,
+    "live_max_session_s": int,
+    "live_sample_rate_min": int,
+    "live_sample_rate_max": int,
     "page_size_max": int,
     "note_max_chars": int,
     "stats_time_zone": str,
@@ -61,7 +68,9 @@ TYPES = {
     "allowed_origins": list,
 }
 POSITIVE = ("max_size_bytes", "max_duration_s", "analysis_timeout_s", "analysis_workers", "analysis_retry_after_s",
-            "analysis_worker_start_timeout_s", "page_size_max", "note_max_chars",
+            "analysis_worker_start_timeout_s", "live_sessions_max", "live_max_message_bytes", "live_window_backlog",
+            "live_idle_timeout_s", "live_max_session_s", "live_sample_rate_min", "live_sample_rate_max",
+            "page_size_max", "note_max_chars",
             "session_idle_minutes", "session_absolute_hours", "lockout_threshold", "lockout_minutes",
             "password_min_chars", "password_max_chars", "database_port", "database_pool_max",
             "database_timeout_s")
@@ -83,6 +92,13 @@ class ApiConfig:
     analysis_workers: int
     analysis_retry_after_s: int
     analysis_worker_start_timeout_s: int
+    live_sessions_max: int
+    live_max_message_bytes: int
+    live_window_backlog: int
+    live_idle_timeout_s: int
+    live_max_session_s: int
+    live_sample_rate_min: int
+    live_sample_rate_max: int
     page_size_max: int
     note_max_chars: int
     stats_time_zone: str
@@ -149,6 +165,12 @@ def load_api_config(path=None) -> ApiConfig:
     if cfg["analysis_retry_after_s"] > cfg["analysis_timeout_s"]:
         # The analysis deadline is the longest an analysis holds a worker (D53 (2)).
         raise ValueError(f"{path}: analysis_retry_after_s must not exceed analysis_timeout_s")
+    if cfg["live_sample_rate_min"] > cfg["live_sample_rate_max"]:
+        raise ValueError(f"{path}: live_sample_rate_min must not exceed live_sample_rate_max")
+    if cfg["live_max_message_bytes"] < 2 or cfg["live_max_message_bytes"] % 2:
+        # §4.9: a binary message holds whole pcm_s16le samples (2 bytes each), so an even byte count.
+        raise ValueError(f"{path}: live_max_message_bytes must be an even number of at least 2 (whole 2-byte "
+                         f"pcm_s16le samples, an even byte count, §4.9), got {cfg['live_max_message_bytes']!r}")
     if cfg["analyzer"] not in ANALYZERS:
         raise ValueError(f"{path}: analyzer must be one of {ANALYZERS}, got {cfg['analyzer']!r}")
     if not cfg["bundle_dir"].startswith("/"):  # a mount point in the container, never a folder of the repo
