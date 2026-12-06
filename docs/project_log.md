@@ -10728,6 +10728,37 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 289 — Track V brief (V1–V5) for the Stage 19 report (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** D32 brief format
+  (`docs/stages/TEMPLATE.md`); `docs/stages/README.md` "Process" step 4 (the final report is
+  assembled from the briefs); Execution Plan v3.0 §9, §12 Stage 19 ("each owner writes their
+  stages"). Docs only: no code, config, evidence, decision or data access. **Branch:**
+  `docs/trackV-brief` from `main` `1747c47` (merge of #228). Entry number: 287 is on `main` and 288
+  on `feat/stage14-v2-runner` (checked 2026-12-06), so this is 289; provisional until merge
+  (Execution Plan v3.0 §5.1).
+- **Why [verified]:** the brief index had rows for Stages 0–19 but none for V1–V5; Track V was
+  closed in Entry 254 with a brief only for the v2 FoR test run (Stage 11 §9). The report section
+  for Track V needs a reviewed source like every other stage.
+- **What we did:** `docs/stages/trackV-model-v2.md` in the template's eight sections: V1–V5 in order
+  (V1 credited to Malak), decisions D48–D50, D56, D61, D64, D45, D66, D40 and D58 (1), evidence
+  from the committed files only (per-candidate val-A EER per S condition, seeds, risk-v2, F5),
+  limitations, eight questions, and a verification snippet; the v2 test run is linked to Stage 11
+  §9, not repeated. Index row added (draft).
+- **Evidence [verified]:** the snippet, run on a clone of `main` at `1747c47` (Linux, Python 3),
+  printed `True` on all 12 lines: the 8 `evidence_sha256` of `v2_bundle/f5_record.json` (the
+  registry by its first 4 lines, because Stage 14 v1 appended 4 more, Entry 265), 54/54 F5 checks
+  `ok`, the manifest hash, the winner and the bundle seed recomputed from the search reports. The
+  per-condition EERs average to each candidate's `best_selection_m` exactly.
+- **Not decided here:** whether the team wants a D32 teach-back for this brief (Track V is already
+  closed, Entry 254); to raise at the Mon 7 sync.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the brief, the index row and this
+  entry from the committed evidence and log, and ran the snippet. Donia checks every number against
+  its source. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Malak for step V1). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
