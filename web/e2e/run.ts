@@ -10,7 +10,7 @@ import { appendFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
-import { isBrowser, playwrightArgs } from './support/args.ts'
+import { isBrowser, playwrightLaunch } from './support/args.ts'
 import { budgetProblem, countLoggedSignIns, PLAN, webLogSince } from './support/budget.ts'
 import {
   newPassword, PASSWORD_ENV, passwordProblem, scanOutputs, secretKind, STATE_DIR_ENV, stateCookieValues,
@@ -70,13 +70,17 @@ const startedAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString()
 
 let code: number | null
 try {
-  const child = spawn(join(WEB, 'node_modules', '.bin', 'playwright'), playwrightArgs(browser), {
+  const launch = playwrightLaunch(browser)
+  const child = spawn(launch.command, launch.args, {
     cwd: WEB,
     env: { ...process.env, [PASSWORD_ENV]: password, [STATE_DIR_ENV]: stateDir },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   const relayed = Promise.all([relay(child.stdout, process.stdout), relay(child.stderr, process.stderr)])
-  code = await new Promise<number | null>((done) => child.on('close', done))
+  code = await new Promise<number | null>((done, fail) => {
+    child.once('error', fail)
+    child.once('close', done)
+  })
   await relayed
 
   // The sign-in budget: exactly the planned POSTs and 429s on a green run, at most that on a failed one.

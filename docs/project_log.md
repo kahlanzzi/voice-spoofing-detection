@@ -10540,6 +10540,26 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 281 — Windows Playwright launcher corrected before real-stack verification (2026-12-06)
+
+- **Owner:** Khalil Dridi. Follow-up to Entry 280 on `feat/stage18-enterprise-screens`.
+- **Observed failure [verified from Khalil's transcript]:** the isolated API, database and web
+  images built and all three services became healthy at `263eec4`. No browser test started:
+  Windows could not spawn the extensionless `node_modules/.bin/playwright` shim (`ENOENT`).
+  The disposable stack was removed and Khalil's existing `vsd-test-web-1` was restored.
+- **Fix:** launch the installed `@playwright/test/cli` JavaScript entry with the same pinned Node
+  executable and separate arguments. No shell is introduced. Secret redaction, output scanning,
+  private session cleanup, project ordering and nginx sign-in budget checks remain in the runner.
+  Child-process launch errors now reject through its cleanup path.
+- **Checks [verified]:** `24` Playwright configuration/launcher tests passed, including starting
+  the actual installed CLI with `--version` on Windows; TypeScript and ESLint passed.
+  Entry 280's Python/runtime UI implementation is unchanged; its real-stack browser gate remains
+  open until the corrected launcher completes the suite. No browser success is claimed here.
+- **AI assistance:** Codex diagnosed the supplied output, fixed the launcher and added regression
+  checks. Khalil executes the isolated Docker verification. **Gate: WAITING FOR HUMAN REVIEW.**
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entry 280): real-stack Chromium, manual keyboard/screen-reader and Malak visual review, followed by green CI and teammate approval.
@@ -11122,7 +11142,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 280)
+## Current status — updated 2026-12-06 (through Entry 281)
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
