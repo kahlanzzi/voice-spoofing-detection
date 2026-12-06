@@ -7,6 +7,7 @@ import Analyze from '../pages/Analyze'
 import History from '../pages/History'
 import NotFound from '../pages/NotFound'
 import Overview from '../pages/Overview'
+import FlaggedReviews from '../pages/FlaggedReviews'
 import Status from '../pages/Status'
 import Root from '../shell/Root'
 import Shell from '../shell/Shell'
@@ -33,6 +34,7 @@ export const routes: RouteObject[] = [
                   { path: '/history', caseSensitive: true, Component: History },
                   { path: '/history/:requestId', caseSensitive: true, Component: AnalysisDetails },
                   { path: '/overview', caseSensitive: true, Component: Overview },
+                  { path: '/reviews', caseSensitive: true, Component: FlaggedReviews },
                   { path: '/status', caseSensitive: true, Component: Status },
                 ],
               },

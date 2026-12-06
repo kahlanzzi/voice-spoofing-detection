@@ -2,7 +2,7 @@
 // built screen uses. Always beside visible text, so hidden from assistive technology.
 import type { JSX } from 'react'
 
-export type IconName = 'wave' | 'alert' | 'clock' | 'lock' | 'upload' | 'plus' | 'history' | 'grid' | 'server' | 'menu' | 'dot' | 'x' | 'check' | 'refresh' | 'decision' | 'info' | 'help' | 'shieldcheck' | 'wifi' | 'file' | 'up' | 'down' | 'minus'
+export type IconName = 'wave' | 'alert' | 'clock' | 'lock' | 'upload' | 'plus' | 'history' | 'flag' | 'grid' | 'server' | 'menu' | 'dot' | 'x' | 'check' | 'refresh' | 'decision' | 'info' | 'help' | 'shieldcheck' | 'wifi' | 'file' | 'up' | 'down' | 'minus'
 
 const PATHS: Record<IconName, JSX.Element> = {
   wave: (
@@ -52,6 +52,12 @@ const PATHS: Record<IconName, JSX.Element> = {
       <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
       <path d="M3 3v5h5" />
       <path d="M12 7v5l3 2" />
+    </>
+  ),
+  flag: (
+    <>
+      <path d="M5 3v18" />
+      <path d="M5 4c3-2 5 2 8 0s5-1 6 0v11c-3-1-4-2-6 0s-5-2-8 0" />
     </>
   ),
   grid: (

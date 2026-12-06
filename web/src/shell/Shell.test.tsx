@@ -118,8 +118,8 @@ describe('layout and landmarks', () => {
     expect(within(rail()).getByText('VoiceCheck')).toBeTruthy()
     expect(within(rail()).getByRole('button', { name: 'New analysis' })).toBeTruthy()
     const links = within(nav()).getAllByRole('link')
-    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Analyze', 'History', 'System status'])
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/overview', '/analyze', '/history', '/status'])
+    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Analyze', 'History', 'Flagged reviews', 'System status'])
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/overview', '/analyze', '/history', '/reviews', '/status'])
   })
 
   it('the rail foot holds the analyst, the theme and Sign out (PR 6b; the status line is PR 7)', () => {
@@ -135,6 +135,7 @@ describe('the current page', () => {
   it.each([
     ['/analyze', 'Analyze'],
     ['/history', 'History'],
+    ['/reviews', 'Flagged reviews'],
     [`/history/${ID}`, 'History'],
     ['/overview', 'Overview'],
     ['/status', 'System status'],
@@ -164,17 +165,17 @@ describe('skip link and keyboard order', () => {
     expect(document.activeElement).toBe(within(main()).getByRole('heading', { level: 1 }))
   })
 
-  it('Tab order (wide, top bar hidden): skip, New analysis, the four pages, the status line, the theme, Sign out', async () => {
+  it('Tab order (wide, top bar hidden): skip, New analysis, the five pages, the status line, the theme, Sign out', async () => {
     renderAt('/overview')
     await screen.findByRole('link', { name: 'Service status: Ready for analysis (mock)' })
     const order: (string | null)[] = []
-    for (let i = 0; i < 9; i += 1) {
+    for (let i = 0; i < 10; i += 1) {
       await userEvent.tab()
       const active = document.activeElement
       order.push(active instanceof HTMLSelectElement ? `select ${active.id}` : (active?.textContent ?? null))
     }
     expect(order).toEqual([
-      'Skip to main content', 'New analysis', 'Overview', 'Analyze', 'History', 'System status',
+      'Skip to main content', 'New analysis', 'Overview', 'Analyze', 'History', 'Flagged reviews', 'System status',
       'Service status: Ready for analysis (mock)', 'select rail-theme', 'Sign out',
     ])
   })

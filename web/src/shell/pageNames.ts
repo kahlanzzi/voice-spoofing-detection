@@ -8,6 +8,7 @@ export const PAGE_NAMES: Record<AppRoute, string> = {
   '/signin': 'Sign in',
   '/analyze': 'Analyze a recording',
   '/history': 'History',
+  '/reviews': 'Flagged reviews',
   '/history/:requestId': 'Analysis details',
   '/overview': 'Overview',
   '/status': 'System status',
