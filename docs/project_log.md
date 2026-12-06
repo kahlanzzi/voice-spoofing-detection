@@ -10783,11 +10783,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 292 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
+### Entry 294 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
 
 - **Owner:** Khalil Dridi. Branch `docs/stage13-session-approval-rule`, originally based on
   `035daa6233586a23f31f49a1f97ceccda7d4e367` (PR #230), integrated with main at
-  `c207f787d000ea0a549454d2813ae133ff9cbae5`. This records Donia's proposed
+  `a68a618b8615f07842d5c8805c5cf2e2d571e7f9`. This records Donia's proposed
   fixed/session-dependent review split; no new session, claim or scoring is authorized.
 - **Scope:** operator checklist §4.1–4.2 lists fixed source/manifest/model identities,
   scoring procedure, durable registry rule and approved Drive target. Allowed session
@@ -10800,10 +10800,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Approval status:** all four must explicitly approve the same procedure revision;
   procedure approval is separate from exact-session confirmation. No approvals are
   fabricated from the pasted discussion, silence or CI. The table remains unfilled.
-- **Decision numbering:** the register at the base has no D72/D73 row. After main advanced,
-  PR #231 occupies Entry 291, so this unmerged log entry is renumbered 292; its final number
-  remains provisional until merge (§5.1). Whether to register the rule as D73 or clarify
-  existing decisions remains for the Mon 7 sync; no new D-ID or approved status is added.
+- **Decision numbering:** the register at the base has no D72/D73 row. PR #232 now occupies
+  Entry 292 and open PR #234 reserves Entry 293, so this unmerged entry is renumbered 294;
+  its number remains provisional until merge (§5.1). Whether to register the rule as D73 or
+  clarify existing decisions remains for the Mon 7 sync; no new D-ID or approved status is added.
 - **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
   Focused external-run/governance suite: `239 passed, 4 skipped in 8.74s` locally;
   skipped tests are not claimed as passes and require the dependency-inclusive CI gate.
@@ -10869,13 +10869,34 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 292 — Overview review answers recorded; manual accessibility pass still open (2026-12-06)
+
+- **Owner:** Donia Mabrouk (P5 Phase 2, Overview). Follow-up to Entry 287; that entry stays unchanged
+  ("Log entries are append-only", top of this file). Docs only: no code, config, evidence or decision change.
+  **Branch:** `docs/overview-review-followup` from `main` `035daa6` (merge of #230), rebased on
+  `c207f78` (merge of #231). Entry number: 291 is the highest on `main` (#231) and on every open
+  branch (checked 2026-12-06 17:00), so this is 292; provisional until merge (Execution Plan v3.0 §5.1).
+- **Merge [verified, git]:** PR #228 was merged by Malak at `1747c47` (2026-12-06 04:27), so the
+  reviewer merged, not the author (Execution Plan v3.0 §5.1).
+- **Malak's answers (6 Dec) to the three questions left open in Entry 287:** (1) the deviations from the
+  D67 preview and HANDOFF-v3 recorded there: accepted; (2) no stale banner (decision 2): accepted;
+  (3) the time-zone note on the page (decision 12): clear. Answer (3) is about the note only: api_design
+  open decision 6 (which time zone the day boundaries use) stays open, and the page keeps saying so.
+- **Still open:** Overview is added to Malak's 390 px and accessibility review of the D67 screens; the
+  sign-in screen stays with Iheb. The **manual keyboard and screen-reader pass** of Overview has not
+  been run: her approval of PR #228 does not close it, and the sandbox axe scans in Entry 287 do not
+  replace it (axe finds rule violations, not whether the page can be used without a mouse or eyes).
+  Added to Open items.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Entry 287, the git
+  history and Donia's record of Malak's answers. Donia checks it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak). A reviewer merges.
 
 ---
 
 ## Open items
 
-- [ ] Stage 13 session-review procedure (Entry 292): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
-
+- [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
+- [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11458,13 +11479,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 292)
+## Current status — updated 2026-12-06 (through Entry 294)
 
-**Stage 13 session rule (Entry 292):** proposed fixed/session-dependent review split and
+**Stage 13 session rule (Entry 294):** proposed fixed/session-dependent review split and
 separate approval records prepared. All-four procedure approval and the D73 question remain
 open. This does not approve a session, a restart or external-data scoring.
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
+
+**Report Part C (Entry 290):** `docs/report/` and C.0–C.4 merged in PR #230; C.5–C.7 next.
 
 **Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
