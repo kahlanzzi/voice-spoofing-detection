@@ -10,8 +10,8 @@
 
 [D63](decisions/0016-calibrated-spoof-probability.md) is implemented for uploads: a result carries the
 unrounded calibrated spoof probability, the policy values it was decided with and its ordered 2 s windows
-(sections 4.3–4.5, 5, 7), and a recording with no kept window is `422 no_speech`. The D63 fields of the
-live WebSocket (section 4.9, section 5 "D63 live event") are L1 targets.
+(sections 4.3–4.5, 5, 7), and a recording with no kept window is `422 no_speech`. The live WebSocket
+(section 4.9), with the D63 fields of section 5 "D63 live event", is built in L1 (project log Entry 291).
 
 ## 1. Principles
 
@@ -63,7 +63,7 @@ Paths are relative to `/api`.
 | POST | `/session` | Sign in (section 4.8) | S1 Sign in |
 | GET | `/session` | Who am I | S1 on load |
 | DELETE | `/session` | Sign out | Rail sign-out, D1 |
-| GET | `/live` | Live analysis, WebSocket (section 4.9; target, L1) | Live check screen (D67) |
+| GET | `/live` | Live analysis, WebSocket (section 4.9; built in L1) | Live check screen (D67) |
 | GET | `/health` | Container liveness, no data | none |
 
 ## 4. Endpoints
@@ -536,9 +536,9 @@ session) and `403 access_denied` (signed in, not allowed; reserved earlier and k
 
 ### 4.9 `GET /live` (WebSocket)
 
-**Target (L1; D51 (b), D52, D53 (2), (6), D63; FR-22–FR-25, UC-12, UC-13).** Not built. This is the
-contract the Live check screen (D67) is built against with a mock, from Mon 30 Nov; review by Khalil
-by Tue 1 Dec. Where SDD v2.0 §3.2 and §4.2 speak of the streaming endpoint, this section is its
+**Built in L1 (project log Entry 291; D51 (b), D52, D53 (2), (6), D63; FR-22–FR-25, UC-12, UC-13).**
+`api/routers/live.py` (socket, timers, pool, record) and `api/live_protocol.py` (messages, windows,
+values). This is the contract the Live check screen (D67) is built against; review by Khalil. Where SDD v2.0 §3.2 and §4.2 speak of the streaming endpoint, this section is its
 contract (SDD v2.1 points here). The browser opens `wss://<host>/api/live`; on the dev stack
 `ws://localhost:8001/api/live`.
 
@@ -554,14 +554,22 @@ contract (SDD v2.1 points here). The browser opens `wss://<host>/api/live`; on t
   - No valid session (the `vsd_session` cookie, `Path=/api`, is sent by the browser on this
     same-origin request) → refused, no upgrade.
 
-  A refused handshake answers HTTP 403; a 401 for the session case only where the ASGI server supports
-  a denial response [to verify in L1]. L1 adds a test that a handshake with a foreign `Origin` is
-  refused.
+  A refusal is an HTTP denial response in the section 6 shape: `403 origin_not_allowed`, `401
+  session_expired`, and `500 internal_error` if the session store fails [verified: uvicorn 0.54 with
+  `--ws websockets-sansio`, `deploy/api.Dockerfile`, which offers the `websocket.http.response`
+  extension]. Under a server without that extension the socket is closed before accept, which answers
+  HTTP 403. `tests/api/test_api_live_handshake.py` covers each refusal, the foreign `Origin` included.
 - A failed handshake gives the page no HTTP status (the browser reports only a failed connection), so
   the client calls `GET /session` first, as the session guard already does, and treats a failed
   handshake after a valid session as "service unavailable".
 - After the upgrade, if `L` live sessions are already open (`live_sessions_max`, D53 (2)), the server
-  sends one `error` with `analysis_unavailable` and `retry_after_s`, then closes with 1013.
+  sends one `error` with `analysis_unavailable` and `retry_after_s`, then closes with 1013. `L` is
+  counted per API process; the stack runs one uvicorn process.
+- **Mock analyzer (L1-R2, proposed in the L1 PR for Khalil's confirmation):** a `start` while the
+  MockAnalyzer is active is refused with `analysis_unavailable` and `retry_after_s`, close 1013, so no
+  `window_update` is ever built from mock values and `ready.is_mock` is `false` in L1.
+- `live_idle_timeout_s` also runs before `start` (L1 Q1): a socket that sends no `start` in time ends
+  with `live_idle_timeout`, close 4408, and holds its admission slot no longer.
 
 #### Messages
 
@@ -582,14 +590,26 @@ profile rate is the server's (D52 (1)).
 
 | Message | Shape | When |
 |---|---|---|
-| `ready` | `{"type": "ready", "session_id": "live_…", "window_s": 2, "warmup_kept_windows": 3, "max_message_bytes": 65536, "idle_timeout_s": 30, "max_session_s": 600, "is_mock": false}` | Once, after a valid `start`. The values come from config and D52; the client uses them, never constants. `is_mock` is true while the MockAnalyzer is active, so the screen shows its mock marker. |
+| `ready` | `{"type": "ready", "session_id": "live_…", "window_s": 2, "warmup_kept_windows": 3, "max_message_bytes": 65536, "idle_timeout_s": 30, "max_session_s": 600, "is_mock": false}` | Once, after a valid `start`. The values come from config and D52; the client uses them, never constants. `is_mock` would be true under the MockAnalyzer; in L1 a start under it is refused (L1-R2, Handshake above), so it is always `false`. |
 | `window_update` | D63 `LiveWindowUpdate`, unchanged (section 5) | Once per complete window, in index order. |
 | `trend` | `{"type": "trend", "window_index": 4, "last5_mean_p": 0.15 \| null}` | Right after each `window_update`, same `window_index`. No label (D52 (7)). |
 | `final` | `{"type": "final", "session_id": "live_…", "windows_total": 14, "windows_kept": 11, "running_result": RunningResult \| null}` | Once, after `stop`, when every complete window has its `window_update`. Then the server closes with 1000. |
 | `error` | `{"type": "error", "error": {"code": "…", "message": "…", "request_id": null}, "session_id": "live_…" \| null, "retry_after_s": 30}` | Once, then the server closes (table below). `retry_after_s` only with `analysis_unavailable`. No probability, verdict or window (FR-23). |
 
 `session_id` is `live_` plus 32 lowercase hex characters, random, generated by the server; it names the
-metadata record (section 7) and the log events, and nothing else.
+metadata record (section 7) and the log events, and nothing else. It exists from `ready` on: an `error`
+before `ready` carries `session_id: null` and no record is written.
+
+#### Message order (L1-R3)
+
+| Phase | Accepted | Then | Anything else |
+|---|---|---|---|
+| Before `start` | `start` (valid) | `ready`; streaming | `invalid_request` (audio, `stop`, not JSON, unknown `type`); a bad `sample_rate` or `format` is `unsupported_audio`; both 4400 |
+| Streaming | audio; `stop` | windows answered in order; at `stop`, draining | `invalid_request` 4400 (a second `start`, odd byte count, any other text) |
+| Draining (after `stop`) | nothing | `final` once every queued window has its `window_update`, then close 1000 | `invalid_request` 4400 (audio, a second `stop`, any text) |
+
+A text message must be exactly `{"type": "start", "sample_rate", "format"}` or `{"type": "stop"}`, with no
+other key (section 5); anything else is `invalid_request`, close 4400.
 
 #### Windows (D52, D63)
 
@@ -609,12 +629,14 @@ metadata record (section 7) and the log events, and nothing else.
   unrounded mean `p` of the last 5 kept windows, `null` until 5 windows are kept. The client draws it
   without a label and computes nothing (section 1); D63's `window_update` is unchanged.
 - At `stop`, a remainder shorter than 2 s is dropped (D52 (2)). `final.running_result` is the last
-  `running_result`, and **`null` if fewer than 3 windows were kept** (D52 (6); see section 10, question B).
+  `running_result`, and **`null` if fewer than 3 windows were kept** (D52 (6); L1-R1, built as written;
+  section 10, question B, stays open).
 
 #### Capacity, limits and timing (D53)
 
 - Windows run in the same process pool of K workers as uploads (D53 (2)). Each session has at most one
-  window in flight and at most `live_window_backlog` complete windows waiting (2, *proposed*).
+  window in flight and at most `live_window_backlog` complete windows waiting (2, *proposed*). A window
+  counts as waiting until it holds a worker (L1 Q5), so one waiting for a free worker counts too.
 - A waiting window waits for a free worker at most `analysis_timeout_s`; if none frees up, the session
   ends with `analysis_unavailable` (close 1013). It is never dropped silently, because a missing kept
   window would change the mean (see section 10, question A). More waiting windows than
@@ -628,6 +650,10 @@ metadata record (section 7) and the log events, and nothing else.
   out, disabled, or past its absolute limit → `session_expired`, close 4401.
 - Latency per window = from its last sample's arrival to its `window_update` being sent. The values are
   kept per session (p50, p95, max) for P4 part 2 and `L_MAX` (NFR-01); no latency target is claimed here.
+  p50 and p95 use NumPy's default linear method, the same as `tools/loadtest/results.py`; each value is
+  rounded to whole milliseconds, like `processing_ms`.
+- `windows_total` (in `final` and the record) counts the windows that got a `window_update`;
+  `windows_kept` the kept ones among them.
 
 #### Errors and close codes
 
@@ -694,14 +720,25 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
 
 - **Consumer review:** [Khalil's source-pinned follow-up](live_contract_review.md#follow-up-findings--6-december-2026)
   records the short-Stop interpretation, mock-event shape and Stop/message-ordering questions
-  for Iheb, plus L1/L2 integration cases. These are review findings, not changes to this contract;
-  record the owner/decision responses before treating those questions as resolved.
-- **nginx (L1):** a `location = /api/live` with `proxy_http_version 1.1`, `Upgrade` and `Connection`
-  headers set for the upgrade, and the security-headers include, as every location; the existing
-  `/api/` location has no upgrade headers [to verify in L1].
-- **CSP:** `deploy/nginx_security_headers.conf` has `default-src 'self'` and no `connect-src`; current
-  browsers treat a same-origin `wss:` URL as `'self'` [to verify in L1]. There is no
-  `Permissions-Policy` header, so the microphone is not blocked by the server.
+  for Iheb, plus L1/L2 integration cases. L1 answers them as R1 (short Stop as written), R2 (mock
+  refused at `start`, proposed for Khalil's confirmation) and R3 (the message-order table above).
+- **nginx (done in L1):** `location = /api/live` in `deploy/nginx.conf` with `proxy_http_version 1.1`,
+  constant `Upgrade` and `Connection` headers (no request-header variable), the server's
+  `proxy_set_header` lines repeated (a location with its own drops them), so `X-Forwarded-For`,
+  `X-Real-IP` and `Forwarded` stay blanked towards the API, and the security-headers include. The
+  server's 60 s `proxy_read_timeout` stays above `live_idle_timeout_s` (`tests/deploy/test_nginx_conf.py`).
+- **CSP (unchanged):** `deploy/nginx_security_headers.conf` has `default-src 'self'` and no `connect-src`;
+  a same-origin `ws:`/`wss:` URL counts as `'self'`. `web/e2e/live.spec.ts` opens the socket from the page
+  and expects no "Content Security Policy" console message (CI e2e). There is no `Permissions-Policy`
+  header, so the microphone is not blocked by the server.
+- **Logs (done in L1):** uvicorn's own handshake lines carry the client address, so
+  `api/logging_filters.py` drops them (`configs/api_logging.yaml`). After each denial response uvicorn
+  also logs `ERROR: ASGI callable returned without completing handshake.`: upstream, harmless.
+- **Open (L1):** (1) a client that sends a few bytes just inside `live_idle_timeout_s`, again and again,
+  holds an admission slot for long: there is no wall-clock cap in L1, only stream time
+  (`live_max_session_s`). (2) A record write that hangs in the database delays the process exit: it runs
+  in a worker thread, which cancelling does not stop; the lifespan waits `database_timeout_s`, then logs
+  and cancels it. (3) `L` is counted per API process; more uvicorn processes would each admit `L`.
 - **Browser capture (L2):** an AudioWorklet module must be a same-origin file under `/assets/`, not a
   `blob:` URL (the CSP allows `blob:` for media only). The page converts float samples to s16 and sends
   about 100 ms per message (9,600 B at 48 kHz), far under the cap.
@@ -749,7 +786,7 @@ Every shape forbids unknown fields (`api/schemas.py`).
   `500 internal_error` and stores nothing.
 - **Mock and older results:** every D63 field is `null`: MockAnalyzer results, and rows stored before
   schema 0002 (section 7). Clients do not infer values from `confidence`.
-- **D63 live event (D52 WebSocket, L1 target):**
+- **D63 live event (D52 WebSocket, built in L1):**
   `LiveWindowUpdate = {type: "window_update", model_version: string, profile_version: string,
   policy_version: string, bundle_manifest_sha256: string, threshold: number, uncertain_band:
   [number, number], policy_provenance: PolicyProvenance, window: AnalysisWindow,
@@ -797,11 +834,11 @@ Every error uses one shape:
 | `internal_error` | 500 | Anything unexpected, including a failed store; also a §4.9 close reason | S5 Unexpected service error |
 | `invalid_request` | 400 | Bad query or body (**proposal beyond the agreed list**); also a §4.9 close reason | none (the app prevents these) |
 | `invalid_request` | 405 | Method not allowed on a known path | none (the app never sends these) |
-| `unsupported_audio` | — | WebSocket close 4400, no HTTP status: `sample_rate` out of range or not an integer, or `format` not `pcm_s16le` (section 4.9) | L1 target |
-| `message_too_large` | — | WebSocket close 1009, no HTTP status: a binary message above `live_max_message_bytes` (section 4.9) | L1 target |
-| `live_overloaded` | — | WebSocket close 1013, no HTTP status: more than `live_window_backlog` complete windows waiting (section 4.9) | L1 target |
-| `live_idle_timeout` | — | WebSocket close 4408, no HTTP status: no audio for `live_idle_timeout_s` (section 4.9) | L1 target |
-| `live_too_long` | — | WebSocket close 4408, no HTTP status: stream time passed `live_max_session_s` (section 4.9) | L1 target |
+| `unsupported_audio` | — | WebSocket close 4400, no HTTP status: `sample_rate` out of range or not an integer, or `format` not `pcm_s16le` (section 4.9) | L1 (Live check) |
+| `message_too_large` | — | WebSocket close 1009, no HTTP status: a binary message above `live_max_message_bytes` (section 4.9) | L1 (Live check) |
+| `live_overloaded` | — | WebSocket close 1013, no HTTP status: more than `live_window_backlog` complete windows waiting (section 4.9) | L1 (Live check) |
+| `live_idle_timeout` | — | WebSocket close 4408, no HTTP status: no audio for `live_idle_timeout_s` (section 4.9) | L1 (Live check) |
+| `live_too_long` | — | WebSocket close 4408, no HTTP status: stream time passed `live_max_session_s` (section 4.9) | L1 (Live check) |
 
 Rules:
 
@@ -822,8 +859,9 @@ Rules:
 
 ## 7. Storage
 
-Six tables (the sixth, `live_session`, an L1 target), in PostgreSQL (D53 (4);
-`api/schema/0001_initial.sql` and `0002_d63_policy_and_windows.sql`; setup: `docs/setup.md` "Database"):
+Six tables (the sixth, `live_session`, built in L1), in PostgreSQL (D53 (4);
+`api/schema/0001_initial.sql`, `0002_d63_policy_and_windows.sql` and `0003_live_session.sql`; setup:
+`docs/setup.md` "Database"; rollback: "Rolling back schema 0003", then "Rolling back schema 0002"):
 
 **Schema 0002 (D63, ADR 0016).** `api/schema/0002_d63_policy_and_windows.sql` adds ten nullable columns
 to `analysis_record`: `spoof_probability`, `threshold`, `half_width`, `target_deferral`, `deferral_on_fit`
@@ -860,7 +898,7 @@ columns rewrites no row; older rows read back with every D63 value `null`. `unce
 | `account` | `account_id` (key), `username` (unique, lower case), `password_hash` (argon2id PHC string), `disabled`, `created_at`, `password_changed_at` |
 | `session` | `session_hash` (key, SHA-256 hex of the session ID), `account_id` (refers to `account`), `created_at`, `last_seen_at`, `expires_at` (UTC) |
 | `sign_in_failure` | `username_hmac` (key, HMAC-SHA-256 hex of the lower-case username, key `VSD_SIGNIN_HMAC_KEY`), `failures`, `last_failure_at`, `locked_until` (UTC) |
-| **L1 target:** `live_session` | `session_id` (key, `live_` + 32 hex), `account_id` (refers to `account`), `started_at`, `ended_at` (UTC), `end_reason` (`stopped`, `disconnected`, `idle_timeout`, `too_long`, `overloaded`, `unavailable`, `timeout`, `session_expired`, `error`), `sample_rate`, `windows_total`, `windows_kept`, `prediction`, `spoof_probability`, `confidence`, `risk_level` (all four null below 3 kept windows), `model_version`, `profile_version`, `policy_version`, `bundle_manifest_sha256`, `latency_p50_ms`, `latency_p95_ms`, `latency_max_ms`, `is_mock` |
+| `live_session` (schema 0003, L1) | `session_id` (key, `live_` + 32 hex), `account_id` (refers to `account`), `started_at`, `ended_at` (UTC), `end_reason` (`stopped`, `disconnected`, `idle_timeout`, `too_long`, `overloaded`, `unavailable`, `timeout`, `session_expired`, `error`), `sample_rate`, `windows_total`, `windows_kept`, `prediction`, `spoof_probability`, `confidence`, `risk_level` (all four null below 3 kept windows), `model_version`, `profile_version`, `policy_version`, `bundle_manifest_sha256`, `latency_p50_ms`, `latency_p95_ms`, `latency_max_ms`, `is_mock` |
 
 - `processing_ms`: from upload received to result ready.
 - `is_mock`: true for MockAnalyzer results, so they can be told apart from real ones.
@@ -875,8 +913,13 @@ columns rewrites no row; older rows read back with every D63 value `null`. `unce
 - **`422 no_speech`** stores nothing and writes one INFO line on the `api` logger,
   `analysis rejected: request_id=req_… error=no_speech`: no audio, request body, file name or client
   address (section 4.3). The existing FR-20 service-log rules otherwise remain unchanged.
-- **L1 target:** `live_session` holds one metadata record per live session (FR-25, section 4.9). No
-  audio, no window values (UC-12), no client address. No read endpoint this semester.
+- `live_session` (schema 0003, built in L1) holds one metadata record per live session that reached
+  `ready` (FR-25, section 4.9), written once at its end on every end path, `disconnected` and server
+  shutdown included (the lifespan waits for pending writes up to `database_timeout_s`). CHECKs pin the ID
+  format, the nine end reasons, `0 ≤ windows_kept ≤ windows_total`, the result all or none and set exactly
+  when 3 or more windows were kept, the FR-07 risk mapping, no result from mock values, and the latencies
+  all or none and ordered. No audio, no window values (UC-12), no client address. No read endpoint this
+  semester. Forward-only; `docs/setup.md` "Rolling back schema 0003".
 
 ## 8. Analyzer seam
 
@@ -889,8 +932,12 @@ analyze(path) -> AnalysisOutcome   # prediction, confidence, risk_level,
                                    # deferral_on_fit, n_spoof_fit, n_bonafide_fit,
                                    # bundle_manifest_sha256, windows (all None for the mock)
                                    # or raises NoSpeech (no kept window: 422 no_speech)
+window_p(pcm, sample_rate) -> float | None
+                                   # L1: one live window (pcm_s16le, exactly one window of
+                                   # samples): its calibrated p, or None if D17 drops it
 info() -> AnalyzerInfo             # ready, versions, deferral_on_fit,
-                                   # bundle_manifest_sha256, mock
+                                   # bundle_manifest_sha256, mock; L1: threshold, half_width,
+                                   # target_deferral, n_spoof_fit, n_bonafide_fit (None for the mock)
 ```
 
 - **`analyzer: mock`** (default; dev and CI): `MockAnalyzer`, with `model_version: "mock"` and `mock: true`. It returns fixed,
@@ -919,6 +966,17 @@ info() -> AnalyzerInfo             # ready, versions, deferral_on_fit,
   selector event loop (Linux or macOS), so on Windows the API refuses to start; run it in Docker or WSL2.
 - Analyzer not ready → `503 analysis_unavailable`; `NoSpeech` → `422 no_speech` (the worker stays in the
   pool, no traceback is logged); over `analysis_timeout_s` → `504`; any other exception → `500 internal_error`.
+- **Live windows (L1).** A window job travels to a worker in memory, never on disk: `run_window()` in
+  `api/pool.py`, with the same timeout, kill and replace path as `run()`. `BundleAnalyzer.window_p()`
+  decodes the s16 samples as `soundfile` decodes a PCM_16 file and shares `_kept_logit()` with `analyze()`,
+  so a live window and the same window of an upload get the same `p`, bit for bit
+  (`tests/api/test_api_bundle_live.py`). `MockAnalyzer.window_p()` raises `AnalyzerUnavailable`. A live
+  window may wait for a worker: `slot(wait_s)` waits up to `wait_s` (`analysis_timeout_s`) for a freed one,
+  with no reservation; uploads never wait (`slot()`). `info()` carries the deployed policy's values, which a
+  live session copies once into its `LivePolicy`.
+- **The API process** never imports torch, librosa, numba or safetensors; of `src/` it may import only
+  `src.risk` (numpy only: the live aggregation, `label_windows` and `file_decision`, the functions uploads
+  use). `tests/api/test_api_bundle_analyzer.py` checks the exact module list.
 
 ## 9. Configuration
 
