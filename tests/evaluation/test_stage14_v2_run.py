@@ -5,6 +5,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from tests._torch import require_torch
+
+torch = require_torch()
+
 import src.evaluation.stage14_v2_run as run
 from src.evaluation.robustness import RobustnessError
 from src.evaluation.run_registry import RunRegistry
