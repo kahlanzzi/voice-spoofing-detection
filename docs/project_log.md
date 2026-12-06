@@ -10828,7 +10828,38 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 291 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage13-session-approval-rule`, clean base
+  `035daa6233586a23f31f49a1f97ceccda7d4e367` (PR #230). This records Donia's proposed
+  fixed/session-dependent review split; no new session, claim or scoring is authorized.
+- **Scope:** operator checklist §4.1–4.2 lists fixed source/manifest/model identities,
+  scoring procedure, durable registry rule and approved Drive target. Allowed session
+  fields are boot ID, same-session D58 report path/hash, recomputed config/invocation
+  hashes, extracted audio path, unused run ID and output path. Every other difference
+  stops for review. Full exact-byte evidence and all-four session confirmation remain.
+- **Claim boundary:** an existing/failed claim or interrupted claimed run needs a
+  separate team decision. Preserve the registry; a new ID, directory or session cannot
+  bypass it. Lost unclaimed sessions also require interruption review and fresh gates.
+- **Approval status:** all four must explicitly approve the same procedure revision;
+  procedure approval is separate from exact-session confirmation. No approvals are
+  fabricated from the pasted discussion, silence or CI. The table remains unfilled.
+- **Decision numbering:** the register at the base has no D72/D73 row, and no PR was
+  open at the numbering check. Whether to register this as D73 or a clarification of
+  existing decisions remains for the Mon 7 sync; no new D-ID or approved status added.
+- **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
+  Focused external-run/governance suite: `239 passed, 4 skipped in 8.74s` locally;
+  skipped tests are not claimed as passes and require the dependency-inclusive CI gate.
+  No full Linux suite or live/T4 run is claimed for this branch; final-head CI and
+  human review are required. Prior test results remain tied to their exact commits.
+- **AI assistance:** Codex checked source/numbering, drafted the checklist and approval
+  records, and ran the stated check. **Gate: WAITING FOR ALL-FOUR PROCEDURE APPROVAL.**
+
+---
+
 ## Open items
+
+- [ ] Stage 13 session-review procedure (Entry 291): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
@@ -11412,7 +11443,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 289)
+## Current status — updated 2026-12-06 (through Entry 291)
+
+**Stage 13 session rule (Entry 291):** proposed fixed/session-dependent review split and
+separate approval records prepared. All-four procedure approval and the D73 question remain
+open. This does not approve a session, a restart or external-data scoring.
 
 **Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
 
