@@ -44,6 +44,28 @@ and `L1-R3`, the chosen wording, and the contract/decision commit that records e
 Do not mark an item resolved merely because the review PR merges. The lower sections
 retain the earlier recommendations and their exact verification provenance.
 
+### L1/L2 integration cases for the implementation PR
+
+These are expected checks, **not executed WebSocket tests**. Use synthetic PCM and
+controlled probabilities; there is no dataset or microphone capture in this review.
+
+| Case | Required observation / question binding |
+|---|---|
+| Handshake and capture | Missing/foreign Origin and invalid cookie fail before accept. Start uses the actual mono capture rate; no binary data is sent before Ready. L2 consumes Ready's limits and mock marker. |
+| Interleaved no speech | Feed kept/no-speech/kept/kept windows: updates have indexes 0/1/2/3; index 1 has null p, the running result remains null through index 2, and index 3 enables it. Trend is still null. |
+| Trend after warm-up | At the fifth kept window the trend is that window plus the previous four kept values. A later no-speech window changes neither the mean's membership nor the kept count. The client does not calculate a trend or verdict. |
+| Precision and bounds | Values exactly at lower and upper band edges use the server labels (lower inclusive uncertain, upper inclusive synthetic). Preserve unrounded p and finite unclamped band endpoints; confidence cannot substitute for p. |
+| Long session | Index 30 and later remain valid live windows, with stream-time offsets. Do not reuse the upload array-length cap or persist the live timeline. |
+| Short Stop | Cover zero, one and two kept windows, and a trailing partial window. Display the agreed L1-R1 final state, not a fabricated score or upload result. |
+| Stop and overload races | Cover L1-R3 transitions, queued complete windows, worker failure during drain and unexpected transport close. One terminal outcome; never treat a close without Final as confirmed successful completion. A stale callback from a previous socket must not update a new session. |
+| Capture cleanup | Permission refusal, Stop, sign-out, page exit and terminal failure release microphone tracks and AudioWorklet/AudioContext resources. Confirm the listening indicator ends and no audio or window p enters storage/logs. |
+| Real proxy | Check the same-origin worklet asset, nginx upgrade and CSP/WSS path in the deployment target. Localhost is suitable for the local usability setup; mock fixtures do not establish F5 behavior or P4 latency/capacity. |
+
+Iheb's L1 PR should supply server/proxy tests; Khalil's L2 PR supplies browser lifecycle
+tests. R1 needs the decision owners' interpretation, R2/R3 need Iheb's explicit wire
+behavior, and P4 part 2 separately measures capacity. This review does not select a new
+timeout, backlog, sample-rate range, policy threshold or warm-up count.
+
 ## Scope and evidence
 
 [doc] Reviewed [API design §4.9, §5 and §10](api_design.md),
