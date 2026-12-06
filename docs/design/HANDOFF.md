@@ -39,6 +39,36 @@ not model evidence. Linux/Python/PostgreSQL checks passed (Entry 280). The real-
 suite passed all 80 tests with the mock backend (Entry 282), including its secret scan and sign-in
 budget. A manual keyboard/screen-reader pass and Malak's visual review remain acceptance gates.
 
+**D67 Overview implementation (Entry 287, pending human acceptance):** S9 follows HANDOFF-v3 §4 and the
+corrected Enterprise preview, rendering only fields `GET /api/stats` returns. Where this note and the S9
+rows below differ, this note wins.
+
+- Data: two calls. A has no dates (the API's last 7 days, its own `time_zone`); B asks for the same number
+  of days just before A, derived from A's `from` after A answers. A failed → "Statistics are unavailable" +
+  Retry; B failed → "Previous period not available." and A's figures as usual. One malformed field or
+  broken §4.7 sum fails that call (strict parser). A null figure is "Not available" for that figure only.
+- Layout as the preview: page head with "Analyze a recording"; four stat cards (Total with the previous
+  period's total; one tinted card per verdict); Analysis activity (14 days, hand-drawn SVG, data table)
+  beside Needs review; "Cannot decide" rate and Verdict distribution below. "Recent analyses" is not built
+  (decided with Malak, 5 Dec).
+- Deviations from the preview: verdict words and colours are the shipped app's; no share is computed in
+  the browser ("of N analyses", the service's `uncertain_share` only, ADR 0008 §8); today, median processing
+  time and "Figures as of" sit in one line under the heading; chart bars use `--accent` (the preview's light
+  bars are about 1.5:1, under WCAG 1.4.11); the rate card compares the two service shares with
+  `deferral_on_fit` ("Deferral rate on validation data", with `policy_version`) instead of a rolling line
+  and a 10 % target.
+- Needs review: count = `awaiting_note.total`; the six newest with request ID, time, verdict pill and a
+  Review link to S8; "View all in History" opens History with `verdict=synthetic&verdict=uncertain&
+  note=missing` and the period's dates (History's own `historySearch`).
+- States built: loading, loaded, one figure unavailable, previous period not available, statistics
+  unavailable, no analyses in period. **Not built: the stale banner** (the page loads on every visit and
+  never polls). The open time-zone decision is shown on the page.
+
+**Overview verification boundary:** unit tests on Windows with the pinned Node 26.13. `web/e2e/overview.spec.ts`
+(1440/1024/390 px, light/dark, axe A/AA on five states, keyboard path, both links) passed in a Chrome run against
+a local preview with `/api` fixtures; its real-stack run is the PR's CI `web` job. Fixtures are UI checks, not
+model evidence. A manual keyboard/screen-reader pass and Malak's visual review remain acceptance gates.
+
 ## 1. Screen inventory
 
 | # | Screen | Route (prototype) | Variants and states |

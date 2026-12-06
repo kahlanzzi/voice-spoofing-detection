@@ -10688,6 +10688,46 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 287 — S9 Overview built on the D67 layout (2026-12-06)
+
+- **Owner:** Donia Mabrouk (P5 Phase 2, Overview). Branch `feat/stage18-overview`, commits `d2e92b7` (step 1)
+  through `c43519a` (step 6), with `main` merged at `c1fff03`. Sources: HANDOFF-v3 §4, the corrected
+  Enterprise preview, api_design §4.4 and §4.7, ADR 0008 §8; decisions with Malak on 5 Dec (handoff v24).
+- **Change:** `web/src/overview/` (`period.ts` UTC day maths, `stats.ts` loader and strict §4.7 parser,
+  `figures.ts`, `activity.ts`, `rate.ts`), `web/src/pages/Overview*.tsx` and `Overview.css`, unit tests and
+  `web/e2e/overview.spec.ts`. No API, model, data or decision change.
+- **Decisions recorded (Donia, 5–6 Dec):** (1) call A = the API default period, call B = the same length just
+  before it, so the browser never picks "today"; (2) no stale banner (deviation from the HANDOFF §1 S9 state
+  list; the page loads per visit and never polls); (3) strict §4.7 sums: a broken body is "unavailable", never a
+  chart that contradicts its cards; (4) failure text "The service did not return the statistics. No results
+  were changed." (the prototype's "Analyze and History still work" cannot be checked by the page); (5) shared
+  state styles imported from `History.css` until they move to `page.css`; (6) no browser-computed share;
+  (7) today, median and as-of in one line under the heading, `awaiting_note.total` as the Needs review badge;
+  (8) the shipped verdict words and colour tokens, not the preview's; (9) chart bars `--accent`, today
+  `--accent-active` plus the word "Today" (WCAG 1.4.11); (10) the rate card compares the two service shares
+  with `deferral_on_fit`; the preview's rolling line would need browser-computed shares; (11) Verdict
+  distribution included; (12) the open time-zone decision (api_design open decision 6) shown on the page;
+  (13) "View all in History" uses History's filters from PR 225.
+- **Found and fixed by the tests:** a hidden link text read "Reviewresult req_…" (leading space dropped from
+  the accessible name); the verdict card headings stayed muted on their tint (axe `color-contrast`, serious),
+  found by the e2e scan, fixed with `.panel.stat-<verdict> h2`; the repo colour scanner flagged a hex value and
+  "#225" in comments (reworded).
+- **Process note:** a first step 2 followed the analyst prototype's layout instead of D67; it was reset before
+  any push and rebuilt from the D67 preview (the reason for Entry 279).
+- **Web [verified, Donia's Windows output]:** Node 26.13.0, `npm ci`; typecheck and ESLint clean;
+  `Test Files 55 passed (55)`, `Tests 1677 passed (1677)` at `c43519a` (tree `483d60b5…`). `Shell.limits.test.tsx`
+  timed out at 5 s twice in full runs while the PC was loaded (passes alone in 0.3 s; not changed here).
+- **Browser [Claude's sandbox, not the real stack]:** `overview.spec.ts` 4 passed in Chrome against
+  `vite preview` with `/api` fixtures, axe 0 violations in light and dark; the sandbox ran Node 22, not the
+  pinned 26.13. The real-stack run is the PR's CI `web` job (Docker Desktop did not start on Donia's PC on 6 Dec).
+- **Open:** CI on the final head; Malak's review and answers on the deviations, the dropped stale banner and
+  the time-zone note; a manual keyboard/screen-reader pass. Entry number checked against `main` and open branches.
+- **AI assistance:** Claude (claude.ai) drafted the code, tests and this entry and ran the sandbox checks;
+  Donia reviewed each step, applied and committed it, and ran the Windows tests. AI does not push, approve or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak; the reviewer merges).
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
@@ -11272,7 +11312,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 286)
+## Current status — updated 2026-12-06 (through Entry 287)
+
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); waiting for Malak's review and CI.
 
 **L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
 
