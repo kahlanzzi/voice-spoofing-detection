@@ -10783,6 +10783,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 291 — Stage 14 v2 notebook and stored-score H9 reporter drafted (2026-12-06)
+
+- **Owner:** Malak Ben Salem. **Scope [doc/code]:** D41, D50/H9 and the Stage 14 v2 procedure in Entry 272. This branch is stacked on the runner in Entry 288 and does not authorize a claim.
+- **What we did:** drafted notebook 12 with a default read-only check path, val-A-only extraction and T4 timing, plus guarded official claim, durable Drive remount, once-only score and H9 report cells. Added a read-only H9 reporter that verifies the completed v1/v2 registry records, committed v1 report, claims and stored 10 dB score hashes, then pairs clips and D14 groups for 2,000 bootstrap resamples. Added synthetic tests for the supported result, changed score bytes and mismatched groups.
+- **Evidence [verified]:** the notebook JSON and all 9 code cells parsed, and the new Python files compiled. Local pytest could not start: Windows Application Control blocked both available virtual-environment Python executables; the system Python has no pytest or numerical packages. CI and human review remain required.
+- **Pending:** observed val-A T4 timing, exact-commit review references from all four members, an approved non-overlapping registry window, and the official run. No Stage 14 v2 claim or FoR test audio read occurred.
+- **AI assistance:** Codex drafted the notebook, reporter, tests and notes. Malak and reviewers must verify the code and outputs before acceptance.
+
+---
+
 ### Entry 290 — Report folder and Part C draft: outline, C.0–C.4 (2026-12-06)
 
 - **Owner:** Donia Mabrouk (Part C, D26; Track V lead). **Scope [doc]:** Execution Plan v3.0 §12
@@ -10825,6 +10835,30 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   briefs and committed evidence. Donia checks every number against its source. AI does not approve,
   push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb). A reviewer merges.
+
+---
+
+### Entry 292 — Overview review answers recorded; manual accessibility pass still open (2026-12-06)
+
+- **Owner:** Donia Mabrouk (P5 Phase 2, Overview). Follow-up to Entry 287; that entry stays unchanged
+  ("Log entries are append-only", top of this file). Docs only: no code, config, evidence or decision change.
+  **Branch:** `docs/overview-review-followup` from `main` `035daa6` (merge of #230), rebased on
+  `c207f78` (merge of #231). Entry number: 291 is the highest on `main` (#231) and on every open
+  branch (checked 2026-12-06 17:00), so this is 292; provisional until merge (Execution Plan v3.0 §5.1).
+- **Merge [verified, git]:** PR #228 was merged by Malak at `1747c47` (2026-12-06 04:27), so the
+  reviewer merged, not the author (Execution Plan v3.0 §5.1).
+- **Malak's answers (6 Dec) to the three questions left open in Entry 287:** (1) the deviations from the
+  D67 preview and HANDOFF-v3 recorded there: accepted; (2) no stale banner (decision 2): accepted;
+  (3) the time-zone note on the page (decision 12): clear. Answer (3) is about the note only: api_design
+  open decision 6 (which time zone the day boundaries use) stays open, and the page keeps saying so.
+- **Still open:** Overview is added to Malak's 390 px and accessibility review of the D67 screens; the
+  sign-in screen stays with Iheb. The **manual keyboard and screen-reader pass** of Overview has not
+  been run: her approval of PR #228 does not close it, and the sandbox axe scans in Entry 287 do not
+  replace it (axe finds rule violations, not whether the page can be used without a mouse or eyes).
+  Added to Open items.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Entry 287, the git
+  history and Donia's record of Malak's answers. Donia checks it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak). A reviewer merges.
 
 ---
 
@@ -10895,6 +10929,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11006,7 +11041,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288): procedure merged; val-A timing command and runner prepared for review. Actual T4 timing, final-head CI, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291): procedure merged; val-A timing command, runner, notebook and H9 reporter drafted for CI and human review. Actual T4 timing, exact-commit approval, non-overlapping registry window and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11481,7 +11516,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 291)
+## Current status — updated 2026-12-06 (through Entry 293)
 
 **L1 (Entry 291):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
@@ -11489,7 +11524,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 Gate on `2501806` green (`.venv` 2510 passed, 53 skipped; `vsd-p1` 7 and 153 passed). R2 (mock refused at
 `start`) is proposed for Khalil's confirmation. **WAITING FOR REVIEW** (Khalil contract, Donia nginx).
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
+
+**Report Part C (Entry 290):** `docs/report/` and C.0–C.4 merged in PR #230; C.5–C.7 next.
 
 **Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
@@ -11517,7 +11554,7 @@ final-head CI and human review remain open.
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276, 288):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command and guarded runner are prepared for CI and human review; actual T4 timing has not run. The notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276, 288, 291):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command, guarded runner, notebook and stored-score H9 reporter are drafted for CI and human review; actual T4 timing has not run. Exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
