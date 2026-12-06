@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np
 
 import api.analyzer
+import pytest
+
 from api.analyzer import AnalysisOutcome, AnalyzerInfo, MockAnalyzer, file_sha256
 
 SHAPES = {"synthetic": "HIGH", "uncertain": "MEDIUM", "authentic": "LOW"}
@@ -60,3 +62,15 @@ def test_analyzer_module_never_imports_model_code():
     names = [alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names]
     names += [node.module or "" for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)]
     assert not [n for n in names if n.split(".")[0] in {"torch", "src"}]
+
+
+def test_new_info_fields_are_none_for_the_mock():
+    info = MockAnalyzer(0.0993).info()
+    assert (info.threshold, info.half_width, info.target_deferral, info.n_spoof_fit, info.n_bonafide_fit) == (None,) * 5
+
+
+def test_the_mock_refuses_live_windows():
+    from api.analyzer import AnalyzerUnavailable
+
+    with pytest.raises(AnalyzerUnavailable):
+        MockAnalyzer(0.0993).window_p(b"\x00\x00" * 32000, 16000)

@@ -15,6 +15,10 @@ calibration; then src.risk.aggregate labels every window and takes the file deci
 the unrounded mean p. RiskPolicy.decide() is never called on that path: it would calibrate p again. No kept window
 raises NoSpeech (422 no_speech). tests/api/test_api_bundle_analyzer.py checks the logit against both references.
 
+A live window (window_p, §4.9) takes the same per-window path (_kept_logit, shared with analyze()) on one window
+of mono pcm_s16le, decoded as soundfile decodes an upload, and is calibrated once if kept, so a live session and
+an upload of the same samples give the same p (D52 (5)).
+
 The start check refuses a max_duration_s whose recordings could have more windows than D63 stores (30).
 
 The API process imports this module to name the factory, so nothing heavy is imported at the top. The API process
@@ -96,6 +100,36 @@ class BundleAnalyzer:
             score = self._model(x).cpu()
         return float(score.numpy().astype("float64")[0])
 
+    def _kept_logit(self, samples, sample_rate: int) -> float | None:
+        """One window's raw score, or None if the D17 speech filter drops it. Shared by analyze() (uploads) and
+        window_p() (live), so both run the same per-window path (D52 (5))."""
+        from src.preprocessing.windows import is_kept
+
+        prepared = self._prepare(samples, sample_rate)
+        if not is_kept(prepared.speech_fraction, self._profile):
+            return None
+        return self._score_prepared(prepared.waveform)
+
+    def window_p(self, pcm: bytes, sample_rate: int) -> float | None:
+        """One live window (mono pcm_s16le at sample_rate, exactly one window of samples): its calibrated p,
+        calibrated once, or None if D17 drops it (§4.9). Decoded as soundfile decodes an upload (T-eq1)."""
+        import numpy as np
+        from api.live_protocol import pcm_s16le_to_float32
+        from src.preprocessing.windows import window_samples
+
+        samples = pcm_s16le_to_float32(pcm)
+        expected = window_samples(sample_rate, self._profile)
+        if samples.size != expected:
+            raise ValueError(f"a live window holds {expected} samples at {sample_rate} Hz, got {samples.size}")
+        logit = self._kept_logit(samples, sample_rate)
+        if logit is None:
+            return None
+        calibrated = np.asarray(self._policy.calibration.transform(np.asarray([logit], dtype=np.float64)),
+                                dtype=np.float64).reshape(-1)
+        if calibrated.size != 1 or not np.all(np.isfinite(calibrated)):
+            raise ValueError("calibration must return one finite probability per kept window")
+        return float(calibrated[0])
+
     def logit(self, waveform, sample_rate: int) -> float:
         """The raw score of one decoded clip, preprocessed whole: score_clips at batch 1."""
         return self._score_prepared(self._prepare(waveform, sample_rate).waveform)
@@ -103,18 +137,14 @@ class BundleAnalyzer:
     def analyze(self, path: Path) -> AnalysisOutcome:
         import numpy as np
         import soundfile as sf
-        from src.preprocessing.windows import complete_windows, is_kept
+        from src.preprocessing.windows import complete_windows
         from src.risk.aggregate import file_decision, label_windows
 
         # As src.preprocessing.validation.read_verified_audio decodes the training and evaluation clips.
         waveform, sample_rate = sf.read(path, dtype="float32", always_2d=False)
         sample_rate = int(sample_rate)
         windows = complete_windows(waveform, sample_rate, self._profile)
-        logits: list[float | None] = []  # None: dropped by D17
-        for window in windows:
-            prepared = self._prepare(window.samples, sample_rate)
-            kept = is_kept(prepared.speech_fraction, self._profile)
-            logits.append(self._score_prepared(prepared.waveform) if kept else None)
+        logits = [self._kept_logit(window.samples, sample_rate) for window in windows]  # None: dropped by D17
         kept_logits = [logit for logit in logits if logit is not None]
         if not kept_logits:
             raise NoSpeech()
@@ -137,5 +167,9 @@ class BundleAnalyzer:
                      for w, value, label in zip(windows, p, labels)])
 
     def info(self) -> AnalyzerInfo:
-        return AnalyzerInfo(ready=True, deferral_on_fit=self._policy.deferral_on_fit,
-                            bundle_manifest_sha256=self._manifest_sha256, mock=False, **self._versions)
+        policy = self._policy
+        return AnalyzerInfo(ready=True, deferral_on_fit=policy.deferral_on_fit,
+                            bundle_manifest_sha256=self._manifest_sha256, mock=False, **self._versions,
+                            threshold=float(policy.threshold), half_width=float(policy.half_width),
+                            target_deferral=float(policy.target_deferral), n_spoof_fit=int(policy.n_spoof_fit),
+                            n_bonafide_fit=int(policy.n_bonafide_fit))

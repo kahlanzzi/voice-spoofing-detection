@@ -1,8 +1,9 @@
 """The analyzer seam (docs/api_design.md §8): the only place the API calls model code.
 
-analyze(path) returns the verdict part of the §11 response; info() returns what GET /api/status
-reports. The API adds request_id and notice. MockAnalyzer is the default (dev, CI): it never imports
-torch or src.models. The frozen ModelBundle is served by api/bundle_analyzer.py (config: analyzer).
+analyze(path) returns the verdict part of the §11 response; window_p(pcm, sample_rate) returns one live
+window's calibrated p, or None if D17 drops it (§4.9); info() returns what GET /api/status reports and the
+policy values a live session needs. The API adds request_id and notice. MockAnalyzer is the default (dev,
+CI): it never imports torch or src.models. The frozen ModelBundle is served by api/bundle_analyzer.py (config: analyzer).
 """
 from __future__ import annotations
 
@@ -49,6 +50,12 @@ class AnalyzerInfo:
     deferral_on_fit: float
     bundle_manifest_sha256: str | None
     mock: bool
+    # The deployed policy's values a live session copies into LivePolicy (api/live_protocol.py); None for the mock.
+    threshold: float | None = None
+    half_width: float | None = None
+    target_deferral: float | None = None
+    n_spoof_fit: int | None = None
+    n_bonafide_fit: int | None = None
 
 
 class AnalyzerUnavailable(Exception):
@@ -61,6 +68,8 @@ class NoSpeech(Exception):
 
 class Analyzer(Protocol):
     def analyze(self, path: Path) -> AnalysisOutcome: ...
+
+    def window_p(self, pcm: bytes, sample_rate: int) -> float | None: ...
 
     def info(self) -> AnalyzerInfo: ...
 
@@ -93,6 +102,10 @@ class MockAnalyzer:
             prediction, confidence, risk_level = "authentic", round(0.73 + 0.27 * u, 2), "LOW"
         return AnalysisOutcome(prediction=prediction, confidence=confidence, risk_level=risk_level,
                                **MOCK_VERSIONS)
+
+    def window_p(self, pcm: bytes, sample_rate: int) -> float | None:
+        """No mock rule for live windows (L1-R2): the router refuses live under the mock; this is the safety net."""
+        raise AnalyzerUnavailable()
 
     def info(self) -> AnalyzerInfo:
         return AnalyzerInfo(ready=True, deferral_on_fit=self.deferral_on_fit, bundle_manifest_sha256=None,

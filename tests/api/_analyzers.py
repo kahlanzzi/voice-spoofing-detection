@@ -6,6 +6,7 @@ file. They talk to the test only through files in a control folder:
 - mode: when present, its text sets what analyze() does for every worker (app-level tests);
 - a job file whose bytes start with "cmd:" sets what analyze() does for that job (pool-level tests);
 - started_<pid>: written when a job starts; release: lets a "wait" job finish.
+A live window job (window_p) has no file: its sample rate picks the command (WINDOW_COMMANDS).
 """
 from __future__ import annotations
 
@@ -18,6 +19,10 @@ from pathlib import Path
 from api.analyzer import AnalysisOutcome, AnalyzerInfo, AnalyzerUnavailable, MockAnalyzer, NoSpeech
 
 WAIT_LIMIT_S = 60
+# Sample rate of a window job -> command; any other rate scores WINDOW_P (pool-level tests).
+WINDOW_COMMANDS = {8001: "hang", 8002: "exit", 8003: "error", 8004: "unavailable", 8005: "bad_reply", 8006: "wait",
+                   8007: "dropped"}
+WINDOW_P = 0.25
 
 
 def take_build_ordinal(control: Path) -> int:
@@ -91,6 +96,27 @@ class ScriptedAnalyzer(MockAnalyzer):
             loaded = {name: name in sys.modules for name in ("api.db", "api.repository", "psycopg", "psycopg_pool")}
             (self.control / f"modules_{os.getpid()}.json").write_text(json.dumps(loaded))
         return super().analyze(path)
+
+    def window_p(self, pcm: bytes, sample_rate: int) -> float | None:
+        command = WINDOW_COMMANDS.get(sample_rate)
+        (self.control / f"started_{os.getpid()}_{time.monotonic_ns()}").touch()
+        if command == "hang":
+            time.sleep(3600)
+        elif command == "wait":
+            deadline = time.monotonic() + WAIT_LIMIT_S
+            while not (self.control / "release").exists() and time.monotonic() < deadline:
+                time.sleep(0.01)
+        elif command == "exit":
+            os._exit(3)
+        elif command == "error":
+            raise RuntimeError("analyzer error for the test")
+        elif command == "unavailable":
+            raise AnalyzerUnavailable()
+        elif command == "bad_reply":
+            return "not a probability"  # type: ignore[return-value]
+        elif command == "dropped":
+            return None
+        return WINDOW_P
 
     def info(self) -> AnalyzerInfo:
         info = super().info()

@@ -143,6 +143,15 @@ def test_monitoring_marker_comes_from_the_analyzer(config):
         assert stats(client)["monitoring_marker"]["deferral_on_fit"] == 0.5
 
 
+def test_monitoring_marker_is_unchanged_by_the_policy_values_in_the_info(config):
+    with_policy = functools.partial(FakeAnalyzer, deferral_on_fit=0.1234, info_overrides={
+        "policy_version": "risk-test", "mock": False, "threshold": 0.57, "half_width": 0.43, "target_deferral": 0.1,
+        "n_spoof_fit": 669, "n_bonafide_fit": 660})
+    with signed_in_client(create_app(config, analyzer_factory=with_policy)) as client:
+        assert stats(client)["monitoring_marker"] == {"deferral_on_fit": 0.1234, "policy_version": "risk-test",
+                                                      "mock": False}
+
+
 def test_generated_at_and_today_use_one_real_utc_clock(client, monkeypatch):
     monkeypatch.undo()
     body = stats(client)
