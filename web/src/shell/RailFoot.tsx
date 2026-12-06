@@ -11,6 +11,7 @@
 // took away. Busy keeps the label, adds the spinner, sets disabled and aria-busy (HANDOFF line 137).
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { signOut } from '../session/session'
+import { confirmLeaveNotes } from '../notes/unsaved'
 import { useSession } from '../session/useSession'
 import { applyTheme, readTheme, writeTheme, type ThemeChoice } from '../theme'
 import RailStatus from './RailStatus'
@@ -49,6 +50,7 @@ export default function RailFoot() {
 
   async function signOutClick(): Promise<void> {
     if (inFlight.current) return
+    if (!confirmLeaveNotes()) return
     inFlight.current = true
     setBusy(true)
     const done = await signOut()

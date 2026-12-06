@@ -23,7 +23,7 @@ vi.mock('../upload/limits', () => {
 })
 
 // History's GET is pinned in pages/History.test.tsx; here the page stays on its skeleton and sends nothing.
-vi.mock('../history/history', () => ({ loadHistory: () => new Promise(() => undefined) }))
+vi.mock('../history/history', async (original) => ({ ...await original<typeof import('../history/history')>(), loadHistory: () => new Promise(() => undefined), loadHistoryPage: () => new Promise(() => undefined) }))
 
 vi.mock('../session/session', () => ({
   getSnapshot: () => SIGNED_IN,
@@ -251,7 +251,7 @@ describe('New analysis', () => {
       setFileDraft(FILE)
       const running = startAnalysis(FILE)
       await userEvent.click(button())
-      expect(getFileDraft()).toBe(FILE)
+      expect(getFileDraft()).toMatchObject({ name: 'upload.wav', size: FILE.size })
       expect(getAnalysis()).toEqual({ status: 'submitting' })
       expect(posts()).toHaveLength(1)
       expect(screen.getByRole('button', { name: 'Analyzing…' })).toBeTruthy()
@@ -438,14 +438,14 @@ describe('the status check', () => {
       </StrictMode>,
     )
     await screen.findByRole('link', { name: 'Service status: Ready for analysis (mock)' })
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(statusCalls()).toHaveLength(1)
     expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ method: 'GET', credentials: 'same-origin' })
     for (const path of ['/history', '/overview', '/status', `/history/${ID}`, '/analyze']) {
       await act(() => router.navigate(path))
     }
     await userEvent.click(screen.getByRole('link', { name: 'Service status: Ready for analysis (mock)' }))
     expect(router.state.location.pathname).toBe('/status')
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(statusCalls()).toHaveLength(1)
   })
 
   it('a new shell mount checks again', async () => {

@@ -17,7 +17,8 @@
 // A 401 here is this store's: apiFetch skips its expiry hook for this POST, and S5 offers Sign in again (HANDOFF S5).
 import { apiFetch } from '../api/client'
 import { isHttpError, isNetworkError } from '../api/errors'
-import type { AnalysisResponse, ErrorCode, RequestId, RiskLevel, Verdict } from '../api/types'
+import type { DisplayAnalysis, ErrorCode, RequestId, RiskLevel, Verdict } from '../api/types'
+import { parsePolicy } from '../api/analysisPolicy'
 import { REQUEST_ID } from '../routing/routes'
 import { getSnapshot as getSession, subscribe as subscribeSession } from '../session/session'
 import { fileExtension } from './checks'
@@ -36,11 +37,12 @@ export type AnalysisErrorKind =
   | 'size'
   | 'duration'
   | 'empty'
+  | 'no_speech'
 
 export type AnalysisState =
   | { readonly status: 'idle' }
   | { readonly status: 'submitting' }
-  | { readonly status: 'result'; readonly analysis: AnalysisResponse }
+  | { readonly status: 'result'; readonly analysis: DisplayAnalysis }
   | { readonly status: 'error'; readonly kind: AnalysisErrorKind; readonly requestId: RequestId | null }
 
 const IDLE: AnalysisState = Object.freeze({ status: 'idle' })
@@ -54,6 +56,7 @@ const KIND_OF_CODE: Partial<Record<ErrorCode, AnalysisErrorKind>> = {
   file_too_large: 'size',
   recording_too_long: 'duration',
   empty_file: 'empty',
+  no_speech: 'no_speech',
   analysis_unavailable: 'service',
   analysis_timeout: 'timeout',
 }
@@ -120,13 +123,15 @@ function isRequestId(value: unknown): value is RequestId {
 
 // The §11 body field by field (api/schemas.py); only its 8 fields are kept. No check across fields: the policy is the
 // service's (HANDOFF line 270).
-export function parseAnalysis(body: unknown): AnalysisResponse | null {
+export function parseAnalysis(body: unknown): DisplayAnalysis | null {
   if (!isRecord(body)) return null
   const { prediction, confidence, risk_level: risk, model_version: model, profile_version: profile } = body
   const { policy_version: policy, request_id: requestId, notice } = body
   if (!VERDICTS.includes(prediction) || !RISK_LEVELS.includes(risk)) return null
   if (typeof confidence !== 'number' || !(confidence >= 0 && confidence <= 1)) return null
   if (!isText(model) || !isText(profile) || !isText(policy) || !isText(notice) || !isRequestId(requestId)) return null
+  const policyFields = parsePolicy(body)
+  if (policyFields === null) return null
   return {
     prediction: prediction as Verdict,
     confidence,
@@ -136,6 +141,7 @@ export function parseAnalysis(body: unknown): AnalysisResponse | null {
     policy_version: policy,
     request_id: requestId,
     notice,
+    ...policyFields,
   }
 }
 

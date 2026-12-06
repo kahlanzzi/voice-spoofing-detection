@@ -6,11 +6,13 @@ import { useLocation, useNavigate } from 'react-router'
 import { getSnapshot as getAnalysis } from '../upload/analysis'
 import { clearFileDraft } from '../upload/fileDraft'
 import { RESTART_PAGE } from './pageNames'
+import { confirmLeaveNotes } from '../notes/unsaved'
 
 export function useNewAnalysis(): () => void {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   return () => {
+    if (!confirmLeaveNotes()) return
     // PR 11: D1 comes first, and the blocker runs inside navigate, so this clear moves behind it.
     if (getAnalysis().status !== 'submitting') clearFileDraft()
     void navigate('/analyze', pathname === '/analyze' ? { replace: true, state: RESTART_PAGE } : undefined)

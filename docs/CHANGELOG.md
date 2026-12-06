@@ -8,7 +8,11 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Fixed
+- The browser-test wrapper starts Playwright through pinned Node on Windows and Unix, preserving the secret scan and nginx sign-in budget (Entry 281).
+
 ### Added
+- D67 Enterprise Analyze, Result and History screens: filename privacy, returned D63 policy/windows, saved-result notes, URL filters and paging with Back restoration (Entry 280).
 - History API `note=missing|present` filter (D67), with note-filtered totals/counts and a matching TypeScript query type; no schema migration or new screen controls.
 
 ### Changed
