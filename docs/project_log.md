@@ -10800,8 +10800,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Approval status:** all four must explicitly approve the same procedure revision;
   procedure approval is separate from exact-session confirmation. No approvals are
   fabricated from the pasted discussion, silence or CI. The table remains unfilled.
-- **Decision numbering:** the register at the base has no D72/D73 row. PR #232 now occupies
-  Entry 292 and open PR #234 reserves Entry 293, so this unmerged entry is renumbered 294;
+- **Decision numbering:** the register at the base has no D72/D73 row. PR #232 occupies
+  Entry 292 and PR #234 occupies Entry 293 on main, so this entry is numbered 294;
   its number remains provisional until merge (§5.1). Whether to register the rule as D73 or
   clarify existing decisions remains for the Mon 7 sync; no new D-ID or approved status is added.
 - **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
@@ -10890,6 +10890,42 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Entry 287, the git
   history and Donia's record of Malak's answers. Donia checks it. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Malak). A reviewer merges.
+
+---
+
+### Entry 293 — Part C draft completed: C.5 Stage 11, C.6 Stage 12, C.7 discussion (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Part C, D26). **Scope [doc]:** Execution Plan v3.0 §12 Stage 19; the
+  writing rules in `docs/report/README.md`. Docs only: no code, config, evidence, decision or data
+  access. **Branch:** `docs/report-part-c-2` from `main` `035daa6` (merge of #230), rebased on
+  `a68a618` (merge of #232). Entry number: 292 is the highest on `main` (#232) and on every open
+  branch (checked 2026-12-06 17:20), so this is 293; provisional until merge (Execution Plan v3.0 §5.1).
+- **What we did:** `docs/report/part-c.md` **C.5** (Stage 11 brief §1–6: the guards, the D58 dry-run
+  finding, the run and its two incidents, score-level, forced-binary and three-way test tables, H1 and
+  H5, limitations), **C.6** (Stage 12 brief: why one frozen unit, format and D59 layout, the F4 tool,
+  build and D60, component table, hand-over, what happened to F4 next, limitations) and **C.7**
+  (discussion across Stages 7–12 from §6 of each brief: the guards, the in-domain ceiling, the open
+  shortcut question, the asymmetric band, processor-bound reproduction, what Part C does not claim).
+  Status lines in `part-c.md` and `docs/report/README.md`: C.0–C.7 drafted.
+- **Evidence [verified]:** every Stage 11 number re-read on `035daa6` from
+  `stage11_run/metrics_report.json` (84 checks; EER and CIs per model; forced binary 0 FP / 5 FN
+  baseline, 3 FP / 0 FN bundle CNN; three-way 1,314 / 0 / 6 and 0 / 1,071 / 267; deferral 273 / 2,658,
+  by subgroup 225 / 1,139 and 42 / 199; H1 d 0.000737, CI [−0.00222, 0.00225]; H5 d 0, collapsed;
+  seeds mean 0.001256, SD 0.000432), `run_report.json` (commit `8219562`, run `d5306a55…`, counts,
+  CPU, batch 256, 2 passes), `environment.json` (Python 3.13.16, torch 2.11.0+cu130, AVX-512) and
+  `rehearsal/rehearsal_report.json` (MFCC max |Δ| 7.63e-6, atol 1e-6, rtol 1e-5; baseline score
+  |Δ| 4.69e-7 and 4.43e-7; 0 and 1 near-threshold clips); the registry's first 834 bytes re-hashed to
+  `b0133fc8…` (the file now holds 8 lines after later runs); times, incidents and the 69-clip
+  re-derivation from Entry 161, the dry-run hashes from Entry 159. Stage 12: `bundle_manifest.json`
+  re-hashed to `edf4a205…40efc` (1,027 B), component hashes read from it; `f4_record.json` 29 checks,
+  all ok, baseline `42cc4d53…`; hand-over from Entry 174, tests from Entry 167, P1 from Entry 217,
+  the F5 swap from Entry 261.
+- **Separation:** no Stage 13 or Stage 14 result appears (README rule 4); H2, H6, H7 and loudness are
+  named as later tests only.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the sections and this entry from the
+  briefs and the committed evidence, and re-read each number. Donia checks every number against its
+  source. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb). A reviewer merges.
 
 ---
 
@@ -11487,7 +11523,7 @@ open. This does not approve a session, a restart or external-data scoring.
 
 **Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
 
-**Report Part C (Entry 290):** `docs/report/` and C.0–C.4 merged in PR #230; C.5–C.7 next.
+**Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) drafted, waiting for review. `track-v.md` next.
 
 **Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
