@@ -11,7 +11,7 @@
 [D63](decisions/0016-calibrated-spoof-probability.md) is implemented for uploads: a result carries the
 unrounded calibrated spoof probability, the policy values it was decided with and its ordered 2 s windows
 (sections 4.3–4.5, 5, 7), and a recording with no kept window is `422 no_speech`. The live WebSocket
-(section 4.9), with the D63 fields of section 5 "D63 live event", is built in L1 (project log Entry 291).
+(section 4.9), with the D63 fields of section 5 "D63 live event", is built in L1 (project log Entry 293).
 
 ## 1. Principles
 
@@ -536,7 +536,7 @@ session) and `403 access_denied` (signed in, not allowed; reserved earlier and k
 
 ### 4.9 `GET /live` (WebSocket)
 
-**Built in L1 (project log Entry 291; D51 (b), D52, D53 (2), (6), D63; FR-22–FR-25, UC-12, UC-13).**
+**Built in L1 (project log Entry 293; D51 (b), D52, D53 (2), (6), D63; FR-22–FR-25, UC-12, UC-13).**
 `api/routers/live.py` (socket, timers, pool, record) and `api/live_protocol.py` (messages, windows,
 values). This is the contract the Live check screen (D67) is built against; review by Khalil. Where SDD v2.0 §3.2 and §4.2 speak of the streaming endpoint, this section is its
 contract (SDD v2.1 points here). The browser opens `wss://<host>/api/live`; on the dev stack
