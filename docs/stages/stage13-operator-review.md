@@ -122,6 +122,28 @@ do not delete, replace, resume or bypass the claim under this procedure. A lost 
 session also stops the attempt: review the interruption first, then obtain fresh D58,
 preflight and all-four session confirmation. Earlier session approvals do not carry over.
 
+### 4.2 Keep procedure and session approvals separate
+
+Use explicit comment/review permalinks rather than silence, a CI result or a generic
+"approved" that does not identify its scope. Fill these records only with actual evidence.
+
+| Reviewer | Procedure approval: PR revision + permalink | Actual-session confirmation: packet + permalink |
+| --- | --- | --- |
+| Khalil | Not recorded here | Not recorded here |
+| Donia | Not recorded here | Not recorded here |
+| Iheb | Not recorded here | Not recorded here |
+| Malak | Not recorded here | Not recorded here |
+
+The actual-session packet retains the source SHA, fixed-input identities and registry/Drive
+target, session start observation and boot ID, report path/hash and runtime lines, complete
+config/invocation contents and hashes, run ID, resolved audio/output paths, allowed-field diff
+and full read-only preflight output. Record the registry inspection and its time. Verify the
+same session is still present immediately before claiming; if it changed, stop.
+
+After all four procedure approvals, the Monday decision-number question must be recorded as
+either a register entry or a documented clarification under the existing decisions, as the
+team decides. Do not infer a new approved D-ID from this checklist or change frozen artifacts.
+
 The reviewed invocation should map to the existing runner in this order:
 
 1. From `src.evaluation.external_run`, call `load_external_config(config_path)` and confirm the
