@@ -17,3 +17,4 @@ scipy==1.18.1
 soundfile==0.14.0
 starlette==1.10.0
 uvicorn==0.54.0
+websockets==17.4

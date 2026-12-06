@@ -10584,6 +10584,42 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 283 — L1 commit 1: websockets pinned and the seven `live_*` config keys (2026-12-06)
+
+- **Owner:** Iheb Zemzemi (L1, Track L). Branch `feat/stage17-live-l1` from `main` `0430625`, rebased onto `ec64271` (PR #225).
+  **Scope:** `requirements.txt`, `requirements-api.txt`, `api/config.py`, `configs/api.yaml`,
+  `configs/api.bundle.yaml`, `tests/api/test_api_config.py`; no endpoint, route, nginx or deploy change yet.
+- **Keys [doc]:** the seven `live_*` keys of `docs/api_design.md` §9 (`live_sessions_max`,
+  `live_max_message_bytes`, `live_window_backlog`, `live_idle_timeout_s`, `live_max_session_s`,
+  `live_sample_rate_min`, `live_sample_rate_max`; values 1, 65,536, 2, 30, 600, 8,000, 192,000) are
+  required positive ints in `ApiConfig` and in both shipped configs. Entry 236's "six `live_*` keys in §9"
+  counts table rows: `live_sample_rate_min` / `live_sample_rate_max` share one row. `live_sessions_max` is a
+  mock, not measured; the other six are proposals; all are set by the P4 decision (D53 (3), NFR-15).
+- **Checks in the loader:** `live_sample_rate_min` must not exceed `live_sample_rate_max`;
+  `live_max_message_bytes` must be even and at least 2, because §4.9 (line 575) says "Each message holds
+  whole samples (even byte count) and at most `live_max_message_bytes`."
+- **Dependency:** `websockets==17.4` in both requirement files (uvicorn 0.54.0's `standard` extra
+  allows `websockets>=13.0`); installed in `.venv` and the P1 venv.
+- **Smoke test [verified, local, Python 3.14.6, outside the repo]:** a Starlette echo route on uvicorn
+  0.54.0 + websockets 17.4, client `websockets.sync.client`: `ping` → `ping` PASS with `--ws websockets`,
+  `--ws auto` and `--ws websockets-sansio`. `--ws websockets` raised 3 deprecation warnings (websockets'
+  legacy module; uvicorn's `UvicornDeprecationWarning` for the `websockets` implementation; "remove second
+  argument of ws_handler"); `auto` and `websockets-sansio` raised 0.
+- **Checks [verified]:** `.venv/bin/python -m pytest -q tests/api/test_api_config.py tests/deploy`:
+  `230 passed in 3.48s`. Full suite before the PR: see the PR report.
+- **Open for the deploy step:** run uvicorn with `--ws websockets-sansio`, set explicitly (`auto` depends
+  on the installed packages); keep uvicorn's `--ws-max-size` at or above `live_max_message_bytes`, so an
+  oversized message reaches the API's own `message_too_large` (close 1009, §4.9) instead of being refused
+  by the protocol layer. Default [verified, uvicorn 0.54.0 `uvicorn --help`: "WebSocket max size message in
+  bytes [default: 16777216]"; `uvicorn/config.py:207` `ws_max_size: int = 16 * 1024 * 1024`], above 65,536.
+  The uvicorn docs site could not be reached (DNS failure) and Context7 refused the key, so the installed
+  package is the source.
+- **AI assistance:** Claude Code (Claude Opus 5.5) wrote the change, the tests, the smoke script and this
+  entry, from Iheb's step-by-step brief; Iheb reviewed each step. AI does not open, approve or merge PRs.
+- **Gate:** **WAITING FOR REVIEW** (Khalil, L1 consumer; D26).
+
+---
+
 ### Entry 284 — L1 consumer-review findings handed off for owner responses (2026-12-06)
 
 - **Owner:** Khalil Dridi. Branch `docs/stage18-live-contract-findings`, clean base
@@ -10635,6 +10671,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 286 — PR #227 updated after the L1 groundwork merge (2026-12-06)
+
+- **Owner:** Khalil Dridi. Merge `main` `c9c452ddb709a190c88cb20f1d8320637890cdb1`
+  (PR #226) into `docs/stage18-live-contract-findings`; only the shared project log
+  required manual conflict resolution. Both changelog additions merged automatically.
+- **Preservation [verified]:** main's historical Entries 0–283 remain byte-for-byte
+  unchanged, followed by this branch's Entries 284–285. Iheb's two deployment reminders
+  (`--ws websockets-sansio`, `--ws-max-size`) and the L1-R1/R2/R3 review item remain.
+  All incoming runtime/config/requirement/test files are identical to main.
+- **Checks [verified]:** governance `4 passed in 0.86s`; `git diff --check` passed.
+  The full Linux result in Entry 285 remains tied to `da0203f`; it was not rerun on
+  this merge. Final-head CI and human review remain required before PR acceptance.
+- **AI assistance:** Codex resolved the documentation conflict and checked both sides'
+  preservation. No API contract, policy or Stage 13 execution changed.
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
@@ -10677,6 +10730,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **`/api/live` contract (Entry 236, PR #181)**
 - [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open.
+- [ ] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283).
+- [ ] L1 deploy: keep uvicorn's `--ws-max-size` (default 16,777,216) at or above `live_max_message_bytes`, so the API's own `message_too_large` check runs (Entry 283).
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused.
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response.
 
@@ -11217,7 +11272,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 285)
+## Current status — updated 2026-12-06 (through Entry 286)
+
+**L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
