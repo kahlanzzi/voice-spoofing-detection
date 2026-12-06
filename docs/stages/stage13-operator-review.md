@@ -73,6 +73,55 @@ IDs and probe evidence, the actual session D58 evidence and the exact official i
 | D58 and preflight evidence | Report location, SHA-256, actual T4 runtime details and printed preflight JSON. |
 | Team review | Explicit approval reference for each of Khalil, Donia, Iheb and Malak. |
 
+### 4.1 Session rule — proposed, awaiting all-four approval
+
+This section records the team's proposed review procedure. **It approves neither a
+session nor a run.** It takes effect only after explicit approval from Khalil, Donia,
+Iheb and Malak is recorded against the same PR revision. Until then, retain the
+existing exact-session approval gate above. Decision numbering (including the proposed
+name D73) remains a question for the team; this section assigns no decision number.
+
+The team may pre-approve the following fixed parts of one review packet:
+
+| Fixed part | Evidence reviewers retain |
+| --- | --- |
+| Source | Full clean-checkout Git SHA; do not substitute a newer main commit. |
+| Frozen inputs | Metadata manifest and exact-byte digest; the frozen model set; F4/F5 bundle manifest identities, baseline identity and their verification records. |
+| Scoring procedure | Exact runner entry points, preprocessing/decision/reporting rules and scoring settings, including the reviewed bootstrap settings. |
+| Single-run guard | Dataset-wide durable claim rule and the approved registry directory; no alternate registry or model-set key. |
+| Durable destination | Approved Drive folder ID, directory names/paths and visibility/persistence evidence from the approved target audit. |
+
+Only these session-dependent fields may differ, and every difference must be listed
+explicitly in the new session packet before the claim:
+
+- runtime boot ID;
+- passing **same-session** D58 report path and exact-byte SHA-256;
+- config and invocation hashes, recomputed from their full exact contents after the
+  allowed fields are filled; a new hash does not excuse an unlisted content change;
+- extracted audio root, checked with the permitted metadata-only operations;
+- unused run ID and unused output path under the approved durable output directory.
+
+Any other change, including the source, frozen inputs, scoring settings, approved
+target or registry rule, means **stop and re-review**. A passing D58/preflight does
+not itself approve a change outside that list. Retain the approved D58 runtime
+requirements; an environment change still needs the recheck and review in section 2.
+Hash the newly produced report: identical bytes across sessions are possible, not assumed.
+
+In an agreed synchronous window, Khalil runs D58 and the read-only preflight in the
+actual run session, then posts the boot ID, report path/hash, complete preflight JSON
+and the freshly hashed exact config/invocation packet with its allowed-field diff.
+Each of the four confirms that exact packet before `prepare_guarded_run` creates
+the claim. The proposed roughly 15-minute confirmation window is a scheduling aim,
+not a substitute for any missing approval. Keep the tab attended and in the foreground
+through claim and scoring. No scoring duration is established by the D58 rehearsal.
+
+**Before-claim boundary:** verify the durable registry first. An unused run ID or output
+path is not evidence that the dataset is unused. An existing claim, failed claim or
+interrupted claimed run requires a separate team decision; preserve all evidence and
+do not delete, replace, resume or bypass the claim under this procedure. A lost unclaimed
+session also stops the attempt: review the interruption first, then obtain fresh D58,
+preflight and all-four session confirmation. Earlier session approvals do not carry over.
+
 The reviewed invocation should map to the existing runner in this order:
 
 1. From `src.evaluation.external_run`, call `load_external_config(config_path)` and confirm the
