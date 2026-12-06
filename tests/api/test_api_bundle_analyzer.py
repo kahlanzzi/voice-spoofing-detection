@@ -273,12 +273,21 @@ print([m for m in bad if m in sys.modules])
     assert done.stdout.strip() == "[]"
 
 
+# The API process may import src.risk (numpy only, shared with uploads for D52 (5)); torch, librosa, numba,
+# safetensors and the rest of src load in workers only.
+PARENT_SRC_MODULES = ["src", "src.risk", "src.risk.aggregate", "src.risk.calibration", "src.risk.decisions",
+                      "src.risk.policy"]
+
+
 def test_parent_process_never_imports_torch():
-    code = ("import sys, api.main, api.bundle_analyzer; "
-            "print([m for m in ('torch', 'librosa', 'numba', 'safetensors', 'src') if m in sys.modules])")
+    code = ("import json, sys, api.main, api.bundle_analyzer; "
+            "print(json.dumps([[m for m in ('torch', 'librosa', 'numba', 'safetensors') if m in sys.modules], "
+            "sorted(m for m in sys.modules if m == 'src' or m.startswith('src.'))]))")
     done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
-    assert done.stdout.strip() == "[]"
+    heavy, src_modules = json.loads(done.stdout)
+    assert heavy == []
+    assert src_modules == PARENT_SRC_MODULES
 
 
 # --- through the config ---------------------------------------------------------------------------

@@ -17,8 +17,9 @@ raises NoSpeech (422 no_speech). tests/api/test_api_bundle_analyzer.py checks th
 
 The start check refuses a max_duration_s whose recordings could have more windows than D63 stores (30).
 
-The API process imports this module to name the factory, so nothing heavy is imported at the top: torch, librosa
-and src load inside the worker only.
+The API process imports this module to name the factory, so nothing heavy is imported at the top. The API process
+may import src.risk (numpy only, shared with uploads for D52 (5)); torch, librosa, numba, safetensors and the rest
+of src load in workers only.
 """
 from __future__ import annotations
 
