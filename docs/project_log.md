@@ -10964,7 +10964,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   V.1. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb; Malak for V.1). A reviewer merges.
 
-### Entry 294 — L1: `/api/live` built end to end (2026-12-06)
+### Entry 296 — L1: `/api/live` built end to end (2026-12-06)
 
 - **Owner:** Iheb Zemzemi (Part E, track L, D26). **Scope [doc]:** `docs/api_design.md` §4.9 (D51 (b),
   D52, D53 (2), (6), D63; FR-22–FR-25, UC-12, UC-13). **Branch:** `feat/stage17-live-l1-endpoint`; the
@@ -10996,7 +10996,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
     docs/CHANGELOG.md, resolved keeping both sides.
   - `19134ff` the entry renumbered from 291 to 293.
   - `8960c79` third merge of `main` (`14f32f4`).
-  - This commit: the entry renumbered from 293 to 294.
+  - `052771d` the entry renumbered from 293 to 294.
+  - `4b2745e` fourth merge of `main` (`5aa1ab0`): conflicts only in docs/project_log.md and
+    docs/CHANGELOG.md, resolved keeping both sides.
+  - This commit: the entry renumbered from 294 to 296.
 - **Decisions and why:**
   - **R1** `final.running_result` is null below 3 kept windows, as written (D52 (6)); section 10
     question B stays open.
@@ -11025,15 +11028,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
     skip guard); `vsd-p1` those three files 7 passed, and the bundle and API torch tests 153 passed.
     PostgreSQL 18.7.
   - `tests/deploy` 105 passed; `nginx -t` passed in the pinned `nginx:1.30.6-alpine` image.
-  - The e2e test is not run locally (it restarts the running stack); CI's `e2e` job proves it after
-    the push.
+  - The e2e test is not run locally (it restarts the running stack); CI's `e2e` job passed on
+    `052771d` (run 47677491626), with `checks` and `web`.
   - After the second merge: governance and the changed Stage 11 report tests in `.venv` 337 passed,
     13 skipped; `tests/evaluation/test_stage14_v2_report.py` in `vsd-p1` 4 passed.
 - **AI assistance:** Claude Code (Claude Opus 5.5) wrote the code, tests and docs and ran the checks;
   Claude in chat reviewed the designs before each commit. Iheb approved every design and commit; AI
   does not approve, push or merge.
 - **Departures:** none.
-- **Gate:** **WAITING FOR REVIEW** (Khalil for the contract and R2; Donia for nginx). A reviewer merges.
+- **Gate:** **APPROVED** on `052771d` (Khalil, Donia, Malak); R2 still awaits Khalil's written
+  confirmation. A reviewer merges.
 
 ---
 
@@ -11080,14 +11084,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open. (built in L1, Entry 294; in review: Khalil for the contract, Donia for nginx)
-- [ ] L1 open: a client that sends a few bytes just inside `live_idle_timeout_s` holds an admission slot for long; no wall-clock cap in L1, stream time only (Entry 294, Q2).
-- [ ] L1 open: a live record write that hangs in the database delays the API process exit (worker thread; the lifespan logs and cancels it after `database_timeout_s`) (Entry 294).
-- [ ] L1 open: `live_sessions_max` (L) is counted per API process; the stack runs one uvicorn process. More processes would each admit L (Entry 294).
-- [ ] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283). (built in L1, Entry 294; in review: Khalil for the contract, Donia for nginx)
+- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [ ] L1 open: a client that sends a few bytes just inside `live_idle_timeout_s` holds an admission slot for long; no wall-clock cap in L1, stream time only (Entry 296, Q2).
+- [ ] L1 open: a live record write that hangs in the database delays the API process exit (worker thread; the lifespan logs and cancels it after `database_timeout_s`) (Entry 296).
+- [ ] L1 open: `live_sessions_max` (L) is counted per API process; the stack runs one uvicorn process. More processes would each admit L (Entry 296).
+- [ ] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283). (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
 - [ ] L1 deploy: keep uvicorn's `--ws-max-size` (default 16,777,216) at or above `live_max_message_bytes`, so the API's own `message_too_large` check runs (Entry 283).
-- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 294; in review: Khalil for the contract, Donia for nginx)
-- [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response. (L1, Entry 294: nginx upgrade headers and the 401 denial response verified; CSP and same-origin wss: proven when CI e2e passes on the L1 PR; the AudioWorklet same-origin file stays with L2)
+- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response. (L1, Entry 296: nginx upgrade headers and the 401 denial response verified; CSP and same-origin wss: proven: CI `e2e` passed on `052771d`; the AudioWorklet same-origin file stays with L2)
 - [ ] Stage 14 v2 tests (tests/evaluation/test_stage14_v2_check.py, _run.py, _timing.py, _report.py) import torch with no skip guard, so a no-torch run fails at collection; owner Malak (asked 6 Dec)
 
 - [x] Entry 230: export reviewed and merged in #177; first val-B execution and evidence preservation recorded in Entry 231.
@@ -11627,13 +11631,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 295)
+## Current status — updated 2026-12-06 (through Entry 296)
 
-**L1 (Entry 294):** `/api/live` is built end to end on
+**L1 (Entry 296):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
 `live_session`, the router, record writes kept through shutdown, the nginx location and an e2e test.
 Gate on `2501806` green (`.venv` 2510 passed, 53 skipped; `vsd-p1` 7 and 153 passed). R2 (mock refused at
-`start`) is proposed for Khalil's confirmation. **WAITING FOR REVIEW** (Khalil contract, Donia nginx).
+`start`) is proposed for Khalil's confirmation. Approved on `052771d` (Khalil, Donia, Malak);
+a reviewer merges.
 
 **Stage 13 session rule (Entry 294):** proposed fixed/session-dependent review split and
 separate approval records prepared. All-four procedure approval and the D73 question remain
