@@ -10728,6 +10728,106 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 288 — Stage 14 v2 guarded runner drafted (2026-12-06)
+
+- **Numbering:** Entry 287 is the merged Overview PR #228; this entry
+  follows Entry 287 without rewriting another owner's record.
+- **Owner:** Malak Ben Salem. Branch `feat/stage14-v2-runner`. The runner checks
+  the frozen F5 bundle and Stage 11 v2 clean scores, requires an exact-commit
+  four-person approval record, makes one registry claim, then uses a durable scoring
+  marker before any FoR test waveform read. It scores all nine frozen conditions
+  twice on CPU, re-reads stored per-clip scores and writes a run report before
+  registry completion. The read-only v2 check still refuses prior claims.
+- **Checks:** Python compilation and `git diff --check` passed. Focused pytest could not
+  start locally: `C:\Python314\python.exe: No module named pytest`; Windows Application
+  Control blocked the existing virtual environment. Initial CI: `2998 passed, 1 skipped,
+  2 failed` in 985.37 s; failures exposed the missing v2 role in the paired comparison
+  guard and an incomplete synthetic model stub. Both were corrected; final-head CI is required.
+- **Open:** CI and human review of the claim and interruption sequence; the official
+  notebook, stored-score H9 reporter, observed T4 timing, exact-commit approvals
+  and attended official session. No Stage 14 v2 claim or test audio access occurred.
+- **AI assistance:** Codex drafted the runner, synthetic tests and this record from
+  the reviewed procedure and existing Stage 14 v1/v2 code. Human review is required.
+- **Gate:** **WAITING FOR REVIEW**. An official v2 run is not authorized.
+
+---
+
+### Entry 289 — Track V brief (V1–V5) for the Stage 19 report (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Scope [doc]:** D32 brief format
+  (`docs/stages/TEMPLATE.md`); `docs/stages/README.md` "Process" step 4 (the final report is
+  assembled from the briefs); Execution Plan v3.0 §9, §12 Stage 19 ("each owner writes their
+  stages"). Docs only: no code, config, evidence, decision or data access. **Branch:**
+  `docs/trackV-brief` from `main` `1747c47` (merge of #228). Entry number: 287 is on `main` and 288
+  on `feat/stage14-v2-runner` (checked 2026-12-06), so this is 289; provisional until merge
+  (Execution Plan v3.0 §5.1).
+- **Why [verified]:** the brief index had rows for Stages 0–19 but none for V1–V5; Track V was
+  closed in Entry 254 with a brief only for the v2 FoR test run (Stage 11 §9). The report section
+  for Track V needs a reviewed source like every other stage.
+- **What we did:** `docs/stages/trackV-model-v2.md` in the template's eight sections: V1–V5 in order
+  (V1 credited to Malak), decisions D48–D50, D56, D61, D64, D45, D66, D40 and D58 (1), evidence
+  from the committed files only (per-candidate val-A EER per S condition, seeds, risk-v2, F5),
+  limitations, eight questions, and a verification snippet; the v2 test run is linked to Stage 11
+  §9, not repeated. Index row added (draft).
+- **Evidence [verified]:** the snippet, run on a clone of `main` at `1747c47` (Linux, Python 3),
+  printed `True` on all 12 lines: the 8 `evidence_sha256` of `v2_bundle/f5_record.json` (the
+  registry by its first 4 lines, because Stage 14 v1 appended 4 more, Entry 265), 54/54 F5 checks
+  `ok`, the manifest hash, the winner and the bundle seed recomputed from the search reports. The
+  per-condition EERs average to each candidate's `best_selection_m` exactly.
+- **Not decided here:** whether the team wants a D32 teach-back for this brief (Track V is already
+  closed, Entry 254); to raise at the Mon 7 sync.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the brief, the index row and this
+  entry from the committed evidence and log, and ran the snippet. Donia checks every number against
+  its source. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Malak for step V1). A reviewer merges.
+
+---
+
+### Entry 290 — Report folder and Part C draft: outline, C.0–C.4 (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Part C, D26; Track V lead). **Scope [doc]:** Execution Plan v3.0 §12
+  Stage 19 ("each owner writes their stages"); `docs/stages/README.md` "Process" step 4. Docs only:
+  no code, config, evidence, decision or data access. **Branch:** `docs/report-part-c`, opened from `main`
+  `80341f1` (merge of #229) and rebased on `345be1d` (merge of #224). Entry number: 289 was the
+  highest on `main` and on every open branch when this branch was pushed (12:52); Malak's
+  `feat/stage14-v2-notebook-report` (pushed 12:57) also uses 290 and renumbers on its next update
+  (Execution Plan v3.0 §5.1).
+- **Why:** the plan names no report format or folder. Donia chose Markdown in the repo (6 Dec): the
+  sections are reviewed by PR like the briefs, every number stays linked to its committed source,
+  and the files are converted to the final format at Stage 19.
+- **What we did:** `docs/report/README.md` (file table, six writing rules: sources for every number,
+  reasons with decision numbers, validation / test / hypothesis labels, no Stage 13 or 14 results in
+  Part C or Track V, brief §1–6 → text, §7 stays for the defence, §8 → appendix; English);
+  `docs/report/part-c.md` with the full C.0–C.7 outline, **C.0** (data roles, metrics, rules before
+  results), **C.1** (Stage 7: harness, baseline design, run, the 16-configuration val-A table,
+  threshold, artifact, subgroups, limitations), **C.2** (Stage 8: D42 design, the failed first
+  attempt and its repo fix, the official run, limitations) and **C.3** (Stage 9: rules, the 4-run
+  search table, seeds, bundle seed by tie-break, limitations) and **C.4** (Stage 10: the three parts
+  of `risk-v1` with the reasons for smoothed targets and `a > 0`, D44, D45, the CPU-vs-T4 cache
+  finding, the policy and three-way tables on val-B, limitations). `docs/README.md` row added.
+- **Evidence [verified]:** every Stage 7 number re-read from the committed files on `80341f1`:
+  `stage7_baseline/selection_report.json` (16 rows; selected C 10, γ 0.1, val-A EER 0.0014925, tied
+  with C 100, γ 0.1; five rows between 0.149% and 0.152%), `threshold_report.json` (0.13285804202427817;
+  val-B EER 0.0; 660 / 669), `run_report.json` (artifact `42cc4d53…`, commit `297c352`, Python 3.13.16,
+  scikit-learn 1.9.1), `subgroup_report.json`; split sizes from `stage4_split/for2sec_split_report.md`
+  via the Stage 4 brief §5; Stage 8–9 numbers from `stage8_cnn/search_report.json` (4 rows: 0.152%,
+  0.597%, 0.0, 0.152%; best epochs 27, 26, 10, 17), `selection_report.json` (b4 / 1e-3,
+  `tie_rule_decided` false; seeds 0–2 EER 0.0 at epochs 10, 13, 9, stopped 15, 18, 14; bundle seed
+  0), `run_report.json` (`9be2f25`, Python 3.13.16, torch 2.11.0+cu130, Tesla T4, peak GPU
+  1,893,388,288–1,894,575,616 bytes), `stage8_export_manifest.json` (717 passed); Stage 10 from
+  `stage10_risk/risk_policy.json` (SHA-256 `a74f1f51…` recomputed; a, b, threshold, half-width,
+  deferral 132 / 1,329), `diagnostics_report.json` (657 / 3 / 0 and 1 / 129 / 539; 0 FP, 1 FN; not
+  separable, −7.17 vs −4.89), `run_report.json` (`11c07fe`, checkpoint `c33eb820…`, val-A EER 0.0),
+  `stage10_export_manifest.json` (760 passed). Band edges derived as threshold ± half-width.
+- **Not decided here:** the final report format and the overall structure across all owners (Mon 7
+  sync); `track-v.md` comes in a later PR.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the files and this entry from the
+  briefs and committed evidence. Donia checks every number against its source. AI does not approve,
+  push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
@@ -10837,7 +10937,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276): procedure merged; val-A timing command prepared for review. Actual T4 timing, runner, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288): procedure merged; val-A timing command and runner prepared for review. Actual T4 timing, final-head CI, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11312,9 +11412,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 287)
+## Current status — updated 2026-12-06 (through Entry 289)
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); waiting for Malak's review and CI.
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
+
+**Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
 **L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
 
@@ -11340,7 +11442,7 @@ final-head CI and human review remain open.
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command is prepared for CI and human review; its actual T4 timing has not run. Runner, notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276, 288):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command and guarded runner are prepared for CI and human review; actual T4 timing has not run. The notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
