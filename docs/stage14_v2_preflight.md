@@ -94,3 +94,26 @@ that val-A timing gate. It runs the read-only F5/Stage 11 check first, selects o
 `val-A` rows, times one `low_pass_3400hz` condition and two CPU score passes, and prints
 an estimate without writing a claim or score file. Its actual Colab output remains to
 be reviewed before an official session is scheduled.
+
+## Notebook and H9 reporting preparation
+
+`notebooks/12_stage14_v2_for_test.ipynb` defaults to `MODE = 'check'`. Its check path
+clones an exact reviewed commit, asserts the 2026.10 T4 runtime, verifies F5 and the
+Stage 11 v2 stored clean scores, extracts only FoR val-A, and prints the one-condition
+timing estimate. The official cells are guarded by `MODE == 'official'`. They require
+the merged four-person approval record for the exact commit, create one v2 claim in
+`processed/metadata/stage14/v2/run/bundle-v2/`, flush and remount Drive to verify the
+claim and registry bytes, score once, then check the completed record. The official
+notebook and command sequence require human review before they are used.
+
+`python -m src.evaluation.stage14_v2_report` is a read-only stored-score H9 reporter.
+It verifies the Drive v1 run report against the committed v1 report, both completed
+registry records and claim hashes, the nine-condition report identities, and the
+10 dB CSV/sidecar hashes before pairing rows. It reports the v1 and v2 degraded EERs,
+the paired group-bootstrap gain and interval, invalid resamples, and the H9 outcome.
+It has no audio-root argument and never scores a model. Its output is a small record
+for the results evidence PR; per-clip scores remain on Drive.
+
+The observed T4 timing, exact-commit approval references, non-overlapping registry
+window, and official run are still pending. Do not create a placeholder approval JSON
+or run the official cells while those gates remain open.
