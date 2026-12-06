@@ -11059,11 +11059,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 298 — Stage 14 v2 test collection guard (2026-12-06)
+
+- **Owner:** Malak Ben Salem (Stage 14). Entry 297 belongs to the merged Flagged reviews PR #237; this entry remains provisional until merge. Iheb reported that three Stage 14 v2 test modules fail at collection when Torch is absent because their imports reach the model loader before a module-level guard.
+- **Change:** `test_stage14_v2_check.py`, `test_stage14_v2_run.py` and `test_stage14_v2_timing.py` now call the repository's `require_torch()` before importing Stage 14 v2 code. The guard skips locally without Torch and fails when `REQUIRE_TORCH_TESTS=1` requires it.
+- **Verification [verified]:** Python AST parsing confirmed the guard precedes the `src.evaluation` import in all three files; `git diff --check` was clean. Local pytest could not run: the available system Python lacks pytest and NumPy, and the existing Windows virtual environment could not launch. Final-head CI and human review remain required.
+- **Boundary:** Tests only; no runner, notebook, dataset, score, claim or registry change.
+- **AI assistance:** Codex added the import guards and checked their placement. Malak and a teammate review the PR; AI does not approve or merge it.
+- **Gate:** **WAITING FOR REVIEW** and final-head CI.
+
+---
+
 ## Open items
 
+- [ ] Stage 14 v2 no-Torch test collection fix (Entry 298): review the focused PR and require final-head CI before merging.
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
 - [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
-- [ ] Flagged reviews acceptance (Entry 297): CI, Malak's 390 px and manual keyboard/screen-reader review, and teammate approval remain before merge.
+- [ ] Flagged reviews acceptance (Entry 297): merged in PR #237; Malak's 390 px and manual keyboard/screen-reader review remain.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11650,11 +11662,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 297)
+## Current status — updated 2026-12-06 (through Entry 298)
 
 **Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
-paging and request-ID detail return path are implemented on a separate branch. CI and human
-acceptance remain; the screen is not merged.
+paging and request-ID detail return path merged in PR #237. Manual 390 px and keyboard/screen-reader
+acceptance remain.
 
 **L1 (Entry 296):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
@@ -11697,7 +11709,7 @@ final-head CI and human review remain open.
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276, 288, 291):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command, guarded runner, notebook and stored-score H9 reporter are drafted for CI and human review; actual T4 timing has not run. Exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276, 288, 291, 298):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215; the val-A-only timing command, guarded runner, check-mode notebook and stored-score H9 reporter merged in PR #231. A follow-up fixes no-Torch test collection and awaits review and CI (Entry 298). Actual T4 timing, exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
