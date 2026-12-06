@@ -10612,6 +10612,29 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 284 — L1 review full Linux verification passed; PR #225 integrated (2026-12-06)
+
+- **Owner:** Khalil Dridi. Follow-up to Entry 283 on `docs/stage18-live-contract-findings`.
+- **Checks [verified from Khalil's output and retained XML]:** exact tested source
+  `da0203faf85a6e9f312a314c05f2282b09c0d45c`; Linux/Python 3.13, PostgreSQL 18.7,
+  required Torch/database tests enabled; `3005 passed, 1 skipped, 6 warnings in
+  944.87s (0:15:44)`. `pip check` reported no broken requirements. Skip: optional
+  external AASIST reference parity. Warnings: multiprocessing/fork in training tests.
+- **Evidence:** external directory `live-contract-followup-check/vsd-live-review-ba7858d86f/`;
+  XML has 3,006 tests, zero failures/errors and one skip. SHA-256:
+  `7b3e9611c0c3ea91f939d5895e91238bc46384e51475a45915c1fa6ff9bc4406`.
+- **Integration:** PR #225 merged to `main` `ec64271` during verification. Merge commit
+  `75b7322` preserves its Entries 280–282 before Entry 283 and both changelog updates.
+  The review's diff against current main remains five Markdown files; runtime code
+  is identical to main. Final-head CI must check the combined tree; the full local
+  result is not relabelled as a run of the merge commit.
+- **Open:** Iheb/decision-owner responses to L1-R1/R2/R3 and human review. No live
+  endpoint, microphone session, production acceptance or Stage 13 run was executed.
+- **AI assistance:** Codex inspected retained evidence, resolved documentation conflicts
+  without deleting either side and recorded provenance. **Gate: WAITING FOR HUMAN REVIEW.**
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
@@ -11194,7 +11217,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 283)
+## Current status — updated 2026-12-06 (through Entry 284)
 
 **UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
 
@@ -11209,7 +11232,8 @@ None of this authorizes or completes Stage 13.
 **L1 consumer review (Entries 273, 283):** source-pinned consumer findings and integration cases
 are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
 need explicit owner responses. This records the inspection, not L1 implementation acceptance or
-Stage 13 approval; full branch verification and human review remain open.
+Stage 13 approval. Full Linux verification passed at the exact pre-merge source (Entry 284);
+final-head CI and human review remain open.
 
 **Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
 

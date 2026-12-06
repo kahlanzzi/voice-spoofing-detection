@@ -142,3 +142,22 @@ The local result directory is `live-contract-check-566f4f44f4` under the externa
 `243 passed in 33.44s` (`REQUIRE_TORCH_TESTS=1`). The upstream runner fix is unchanged.
 `git diff --check` is clean. The full Linux result above belongs to its exact tested
 commit; it is not a full-suite claim for the rebased branch. PR CI must check the final head.
+
+### Follow-up verification — 6 December 2026
+
+[verified] Khalil's isolated Linux/Python 3.13/PostgreSQL 18.7 harness passed at
+`da0203faf85a6e9f312a314c05f2282b09c0d45c`: `3005 passed, 1 skipped, 6 warnings in
+944.87s (0:15:44)`. Required Torch and PostgreSQL tests were enabled; `pip check`
+reported no broken requirements. The skip is the optional external AASIST reference
+parity test; warnings concern multiprocessing/fork in training tests.
+
+Codex independently inspected the saved XML: 3,006 tests, zero failures, zero errors,
+one skip. XML SHA-256: `7b3e9611c0c3ea91f939d5895e91238bc46384e51475a45915c1fa6ff9bc4406`.
+Evidence remains outside the repository in
+`live-contract-followup-check/vsd-live-review-ba7858d86f/`.
+
+PR #225 merged while verification ran. The branch subsequently merged `main`
+`ec64271`, preserving its Entries 280–282 before Entry 283 and keeping both changelog
+updates. The only new changes beyond that main are the five review documents.
+The full result belongs to the exact commit above; final-head CI is still required.
+No WebSocket implementation, live microphone or production acceptance was tested here.
