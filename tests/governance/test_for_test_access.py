@@ -72,6 +72,7 @@ ALLOWED: tuple[str, ...] = (
     "src/evaluation/stage11_v2_run.py",  # D48 (7), PR V4b; one file, not a folder
     "src/evaluation/stage14_run.py",  # D41; one file, not a folder
     "notebooks/11_stage14_v1_for_test.ipynb",  # D41; official-only extraction, Entry 216
+    "notebooks/12_stage14_v2_for_test.ipynb",  # D41/D50; guarded official extraction, Entry 291
 )
 # (file, exact stripped line text, rule, reason): one rule on one line that is not data access;
 # any other rule on that line is still reported.
@@ -310,6 +311,7 @@ def test_allow_list_is_pinned():
         "src/evaluation/stage11_v2_run.py",
         "src/evaluation/stage14_run.py",
         "notebooks/11_stage14_v1_for_test.ipynb",
+        "notebooks/12_stage14_v2_for_test.ipynb",
     )
 
 

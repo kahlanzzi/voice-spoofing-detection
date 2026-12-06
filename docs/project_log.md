@@ -10793,6 +10793,51 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 290 — Report folder and Part C draft: outline, C.0–C.4 (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Part C, D26; Track V lead). **Scope [doc]:** Execution Plan v3.0 §12
+  Stage 19 ("each owner writes their stages"); `docs/stages/README.md` "Process" step 4. Docs only:
+  no code, config, evidence, decision or data access. **Branch:** `docs/report-part-c`, opened from `main`
+  `80341f1` (merge of #229) and rebased on `345be1d` (merge of #224). Entry number: 289 was the
+  highest on `main` and on every open branch when this branch was pushed (12:52); Malak's
+  `feat/stage14-v2-notebook-report` (pushed 12:57) also uses 290 and renumbers on its next update
+  (Execution Plan v3.0 §5.1).
+- **Why:** the plan names no report format or folder. Donia chose Markdown in the repo (6 Dec): the
+  sections are reviewed by PR like the briefs, every number stays linked to its committed source,
+  and the files are converted to the final format at Stage 19.
+- **What we did:** `docs/report/README.md` (file table, six writing rules: sources for every number,
+  reasons with decision numbers, validation / test / hypothesis labels, no Stage 13 or 14 results in
+  Part C or Track V, brief §1–6 → text, §7 stays for the defence, §8 → appendix; English);
+  `docs/report/part-c.md` with the full C.0–C.7 outline, **C.0** (data roles, metrics, rules before
+  results), **C.1** (Stage 7: harness, baseline design, run, the 16-configuration val-A table,
+  threshold, artifact, subgroups, limitations), **C.2** (Stage 8: D42 design, the failed first
+  attempt and its repo fix, the official run, limitations) and **C.3** (Stage 9: rules, the 4-run
+  search table, seeds, bundle seed by tie-break, limitations) and **C.4** (Stage 10: the three parts
+  of `risk-v1` with the reasons for smoothed targets and `a > 0`, D44, D45, the CPU-vs-T4 cache
+  finding, the policy and three-way tables on val-B, limitations). `docs/README.md` row added.
+- **Evidence [verified]:** every Stage 7 number re-read from the committed files on `80341f1`:
+  `stage7_baseline/selection_report.json` (16 rows; selected C 10, γ 0.1, val-A EER 0.0014925, tied
+  with C 100, γ 0.1; five rows between 0.149% and 0.152%), `threshold_report.json` (0.13285804202427817;
+  val-B EER 0.0; 660 / 669), `run_report.json` (artifact `42cc4d53…`, commit `297c352`, Python 3.13.16,
+  scikit-learn 1.9.1), `subgroup_report.json`; split sizes from `stage4_split/for2sec_split_report.md`
+  via the Stage 4 brief §5; Stage 8–9 numbers from `stage8_cnn/search_report.json` (4 rows: 0.152%,
+  0.597%, 0.0, 0.152%; best epochs 27, 26, 10, 17), `selection_report.json` (b4 / 1e-3,
+  `tie_rule_decided` false; seeds 0–2 EER 0.0 at epochs 10, 13, 9, stopped 15, 18, 14; bundle seed
+  0), `run_report.json` (`9be2f25`, Python 3.13.16, torch 2.11.0+cu130, Tesla T4, peak GPU
+  1,893,388,288–1,894,575,616 bytes), `stage8_export_manifest.json` (717 passed); Stage 10 from
+  `stage10_risk/risk_policy.json` (SHA-256 `a74f1f51…` recomputed; a, b, threshold, half-width,
+  deferral 132 / 1,329), `diagnostics_report.json` (657 / 3 / 0 and 1 / 129 / 539; 0 FP, 1 FN; not
+  separable, −7.17 vs −4.89), `run_report.json` (`11c07fe`, checkpoint `c33eb820…`, val-A EER 0.0),
+  `stage10_export_manifest.json` (760 passed). Band edges derived as threshold ± half-width.
+- **Not decided here:** the final report format and the overall structure across all owners (Mon 7
+  sync); `track-v.md` comes in a later PR.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the files and this entry from the
+  briefs and committed evidence. Donia checks every number against its source. AI does not approve,
+  push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
