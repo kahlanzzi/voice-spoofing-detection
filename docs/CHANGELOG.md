@@ -11,9 +11,11 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ### Added
 - WebSocket `/api/live` (L1): handshake checks before accept (Origin, session), live protocol core, windows scored one at a time in the analysis pool, every §4.9 error and close code, idle and stream-time limits, `final`, and one `live_session` record per session (schema 0003, rollback in `docs/setup.md`) (Entry 294).
 - nginx `location = /api/live` with HTTP/1.1, constant upgrade headers and the forwarded headers still blanked; e2e test of the live socket from the page under the CSP (Entry 294).
+- Track V report section `docs/report/track-v.md`: V.0 introduction, V.1 augmentation and set S, V.2 candidates, V.3 training and selection, V.4 risk-v2 and the v2 FoR test, V.5 F5, V.6 discussion (Entry 295).
 - Part C draft completed: C.5 Stage 11 FoR test run, C.6 Stage 12 F4 freeze and hand-over, C.7 discussion and limitations (Entry 293).
 - Overview review answers recorded (deviations, stale banner, time-zone note accepted); manual keyboard/screen-reader pass still open (Entry 292).
 - Stage 14 v2 check-mode Colab notebook and read-only stored-score H9 comparison; observed T4 timing and exact-commit approvals remain pending.
+- Proposed Stage 13 session-review rule and separate procedure/session approval records; all-four approval and decision numbering remain open, with no execution authorization (Entry 294).
 - Report folder `docs/report/` (writing rules) and Part C draft `part-c.md`: outline, C.0 introduction, C.1 Stage 7, C.2 Stage 8, C.3 Stage 9, C.4 Stage 10 (Entry 290).
 - Track V brief `docs/stages/trackV-model-v2.md` (V1–V5: augmentation, candidates, selection, risk-v2, F5) for the Stage 19 report; index row added (Entry 289).
 - S9 Overview on the D67 layout: two `GET /api/stats` periods, stat cards, 14-day activity chart, Needs review linked to filtered History, "Cannot decide" rate against the deferral rate on validation data, verdict distribution, and the open time-zone decision; unit and e2e tests with axe (Entry 287).

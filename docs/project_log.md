@@ -10783,6 +10783,37 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 294 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage13-session-approval-rule`, originally based on
+  `035daa6233586a23f31f49a1f97ceccda7d4e367` (PR #230), integrated with main at
+  `a68a618b8615f07842d5c8805c5cf2e2d571e7f9`. This records Donia's proposed
+  fixed/session-dependent review split; no new session, claim or scoring is authorized.
+- **Scope:** operator checklist §4.1–4.2 lists fixed source/manifest/model identities,
+  scoring procedure, durable registry rule and approved Drive target. Allowed session
+  fields are boot ID, same-session D58 report path/hash, recomputed config/invocation
+  hashes, extracted audio path, unused run ID and output path. Every other difference
+  stops for review. Full exact-byte evidence and all-four session confirmation remain.
+- **Claim boundary:** an existing/failed claim or interrupted claimed run needs a
+  separate team decision. Preserve the registry; a new ID, directory or session cannot
+  bypass it. Lost unclaimed sessions also require interruption review and fresh gates.
+- **Approval status:** all four must explicitly approve the same procedure revision;
+  procedure approval is separate from exact-session confirmation. No approvals are
+  fabricated from the pasted discussion, silence or CI. The table remains unfilled.
+- **Decision numbering:** the register at the base has no D72/D73 row. PR #232 occupies
+  Entry 292 and PR #234 occupies Entry 293 on main, so this entry is numbered 294;
+  its number remains provisional until merge (§5.1). Whether to register the rule as D73 or
+  clarify existing decisions remains for the Mon 7 sync; no new D-ID or approved status is added.
+- **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
+  Focused external-run/governance suite: `239 passed, 4 skipped in 8.74s` locally;
+  skipped tests are not claimed as passes and require the dependency-inclusive CI gate.
+  No full Linux suite or live/T4 run is claimed for this branch; final-head CI and
+  human review are required. Prior test results remain tied to their exact commits.
+- **AI assistance:** Codex checked source/numbering, drafted the checklist and approval
+  records, and ran the stated check. **Gate: WAITING FOR ALL-FOUR PROCEDURE APPROVAL.**
+
+---
+
 ### Entry 291 — Stage 14 v2 notebook and stored-score H9 reporter drafted (2026-12-06)
 
 - **Owner:** Malak Ben Salem. **Scope [doc/code]:** D41, D50/H9 and the Stage 14 v2 procedure in Entry 272. This branch is stacked on the runner in Entry 288 and does not authorize a claim.
@@ -10898,6 +10929,41 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 295 — Track V report section: V.0–V.6 (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Track V lead); step V1 credited to Malak Ben Salem. **Scope [doc]:**
+  Execution Plan v3.0 §12 Stage 19; the writing rules in `docs/report/README.md`. Docs only: no code,
+  config, evidence, decision or data access. **Branch:** `docs/report-track-v` from `main` `14f32f4`
+  (merge of #234), rebased on `237b8cf` (merge of #233). Entry number: 294 is the highest on `main`
+  (#233) and on every open branch (checked 2026-12-06 18:35), so this is 295; provisional until merge
+  (Execution Plan v3.0 §5.1).
+- **What we did:** `docs/report/track-v.md` from the Track V brief §1–6 and Stage 11 brief §9:
+  **V.0** (why v2, the three changes, rules fixed first), **V.1** (augmentation D50/D56, pinned corpora,
+  S and D64; Malak), **V.2** (the three candidates and tools), **V.3** (rehearsal and cut line, the
+  four-account search, per-condition table, selection and bundle seed), **V.4** (`risk-v2`, the v2 test
+  run's guards, order and in-domain results; option A, no hypothesis), **V.5** (F5, D66, component
+  table, hand-over, API swap) and **V.6** (discussion: what M shows, the ceiling, the uneven band,
+  process). `docs/report/README.md` row: link and status.
+- **Evidence [verified]:** every number re-read on `14f32f4`: `v2_search/search_report.json`
+  (per-condition val-A EER at each best epoch; M recomputed as their mean, equal; parameters; epoch-1
+  family counts 2,522 clean and 1,925–2,018 per family), `selection_report.json` (`crnn`, tie rule not
+  needed, seeds' M and best epochs, median = seed 1), `rehearsal_report.json` (epoch ≈ 690 / 690 /
+  719 s, worst case 29.5 h vs 95.0 h), `trackV_v1b/corpus_and_tool_pins.json` (930 → 465 / 465;
+  60,325 → 30,162 / 30,163; FFmpeg `6.1.1-3ubuntu5`), `v2_risk/risk_policy.json` (re-hashed to
+  `acd9ed07…`), `diagnostics_report.json`, `run_report.json` (M on CPU), `stage11_v2_run/`
+  (`metrics_report.json` 83 checks, bundle-seed EER, CIs, forced binary, three-way, subgroups, seeds;
+  `run_report.json`, `environment.json`; log-Mel equal to v1), the registry's first 4 lines re-hashed
+  to `7fde1fae…`, `v2_bundle/bundle_manifest.json` re-hashed to `64d7464e…8ba484` and
+  `f5_record.json` 54 checks. Candidate inputs from `docs/v2_candidates.md` (log-Mel for `cnn-aug` and
+  `crnn`, waveform for `aasist`); dates and events from Entries 169, 180, 205, 208, 215, 240, 245,
+  248–250, 261.
+- **Separation:** no Stage 13 or Stage 14 result (README rule 4); H8 and H9 are named as later tests
+  only. No v1–v2 comparison on FoR is reported as a finding (option A, Entry 197).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the section and this entry from the
+  briefs and the committed evidence, and re-read each number. Donia checks every number; Malak checks
+  V.1. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb; Malak for V.1). A reviewer merges.
+
 ### Entry 294 — L1: `/api/live` built end to end (2026-12-06)
 
 - **Owner:** Iheb Zemzemi (Part E, track L, D26). **Scope [doc]:** `docs/api_design.md` §4.9 (D51 (b),
@@ -10974,6 +11040,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 ## Open items
 
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
+- [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11560,7 +11627,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 294)
+## Current status — updated 2026-12-06 (through Entry 295)
 
 **L1 (Entry 294):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
@@ -11568,9 +11635,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 Gate on `2501806` green (`.venv` 2510 passed, 53 skipped; `vsd-p1` 7 and 153 passed). R2 (mock refused at
 `start`) is proposed for Khalil's confirmation. **WAITING FOR REVIEW** (Khalil contract, Donia nginx).
 
+**Stage 13 session rule (Entry 294):** proposed fixed/session-dependent review split and
+separate approval records prepared. All-four procedure approval and the D73 question remain
+open. This does not approve a session, a restart or external-data scoring.
+
 **Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
 
-**Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) drafted, waiting for review. `track-v.md` next.
+**Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) merged in PR #234 (Entry 293). Track V section `track-v.md` (V.0–V.6) drafted, waiting for review (Entry 295).
 
 **Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 

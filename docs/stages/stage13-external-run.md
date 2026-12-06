@@ -301,3 +301,7 @@ PR. Follow [setup](../setup.md) for Torch and PostgreSQL requirements; skipped g
 Use the [operator review checklist](stage13-operator-review.md) to prepare the exact invocation,
 config, paths and run-session evidence for the four reviewers. Subsequent verification uses stored
 outputs. A failure after the claim goes to the team for review.
+
+The checklist's [proposed session rule](stage13-operator-review.md#41-session-rule--proposed-awaiting-all-four-approval)
+separates fixed inputs from explicitly listed session-dependent fields. It is awaiting all-four
+procedure approval and never substitutes for actual-session approval or permits a retry of a claim.
