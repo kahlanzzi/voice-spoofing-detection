@@ -10783,6 +10783,47 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 292 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage13-session-approval-rule`, originally based on
+  `035daa6233586a23f31f49a1f97ceccda7d4e367` (PR #230), integrated with main at
+  `c207f787d000ea0a549454d2813ae133ff9cbae5`. This records Donia's proposed
+  fixed/session-dependent review split; no new session, claim or scoring is authorized.
+- **Scope:** operator checklist §4.1–4.2 lists fixed source/manifest/model identities,
+  scoring procedure, durable registry rule and approved Drive target. Allowed session
+  fields are boot ID, same-session D58 report path/hash, recomputed config/invocation
+  hashes, extracted audio path, unused run ID and output path. Every other difference
+  stops for review. Full exact-byte evidence and all-four session confirmation remain.
+- **Claim boundary:** an existing/failed claim or interrupted claimed run needs a
+  separate team decision. Preserve the registry; a new ID, directory or session cannot
+  bypass it. Lost unclaimed sessions also require interruption review and fresh gates.
+- **Approval status:** all four must explicitly approve the same procedure revision;
+  procedure approval is separate from exact-session confirmation. No approvals are
+  fabricated from the pasted discussion, silence or CI. The table remains unfilled.
+- **Decision numbering:** the register at the base has no D72/D73 row. After main advanced,
+  PR #231 occupies Entry 291, so this unmerged log entry is renumbered 292; its final number
+  remains provisional until merge (§5.1). Whether to register the rule as D73 or clarify
+  existing decisions remains for the Mon 7 sync; no new D-ID or approved status is added.
+- **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
+  Focused external-run/governance suite: `239 passed, 4 skipped in 8.74s` locally;
+  skipped tests are not claimed as passes and require the dependency-inclusive CI gate.
+  No full Linux suite or live/T4 run is claimed for this branch; final-head CI and
+  human review are required. Prior test results remain tied to their exact commits.
+- **AI assistance:** Codex checked source/numbering, drafted the checklist and approval
+  records, and ran the stated check. **Gate: WAITING FOR ALL-FOUR PROCEDURE APPROVAL.**
+
+---
+
+### Entry 291 — Stage 14 v2 notebook and stored-score H9 reporter drafted (2026-12-06)
+
+- **Owner:** Malak Ben Salem. **Scope [doc/code]:** D41, D50/H9 and the Stage 14 v2 procedure in Entry 272. This branch is stacked on the runner in Entry 288 and does not authorize a claim.
+- **What we did:** drafted notebook 12 with a default read-only check path, val-A-only extraction and T4 timing, plus guarded official claim, durable Drive remount, once-only score and H9 report cells. Added a read-only H9 reporter that verifies the completed v1/v2 registry records, committed v1 report, claims and stored 10 dB score hashes, then pairs clips and D14 groups for 2,000 bootstrap resamples. Added synthetic tests for the supported result, changed score bytes and mismatched groups.
+- **Evidence [verified]:** the notebook JSON and all 9 code cells parsed, and the new Python files compiled. Local pytest could not start: Windows Application Control blocked both available virtual-environment Python executables; the system Python has no pytest or numerical packages. CI and human review remain required.
+- **Pending:** observed val-A T4 timing, exact-commit review references from all four members, an approved non-overlapping registry window, and the official run. No Stage 14 v2 claim or FoR test audio read occurred.
+- **AI assistance:** Codex drafted the notebook, reporter, tests and notes. Malak and reviewers must verify the code and outputs before acceptance.
+
+---
+
 ### Entry 290 — Report folder and Part C draft: outline, C.0–C.4 (2026-12-06)
 
 - **Owner:** Donia Mabrouk (Part C, D26; Track V lead). **Scope [doc]:** Execution Plan v3.0 §12
@@ -10828,38 +10869,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 291 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
-
-- **Owner:** Khalil Dridi. Branch `docs/stage13-session-approval-rule`, clean base
-  `035daa6233586a23f31f49a1f97ceccda7d4e367` (PR #230). This records Donia's proposed
-  fixed/session-dependent review split; no new session, claim or scoring is authorized.
-- **Scope:** operator checklist §4.1–4.2 lists fixed source/manifest/model identities,
-  scoring procedure, durable registry rule and approved Drive target. Allowed session
-  fields are boot ID, same-session D58 report path/hash, recomputed config/invocation
-  hashes, extracted audio path, unused run ID and output path. Every other difference
-  stops for review. Full exact-byte evidence and all-four session confirmation remain.
-- **Claim boundary:** an existing/failed claim or interrupted claimed run needs a
-  separate team decision. Preserve the registry; a new ID, directory or session cannot
-  bypass it. Lost unclaimed sessions also require interruption review and fresh gates.
-- **Approval status:** all four must explicitly approve the same procedure revision;
-  procedure approval is separate from exact-session confirmation. No approvals are
-  fabricated from the pasted discussion, silence or CI. The table remains unfilled.
-- **Decision numbering:** the register at the base has no D72/D73 row, and no PR was
-  open at the numbering check. Whether to register this as D73 or a clarification of
-  existing decisions remains for the Mon 7 sync; no new D-ID or approved status added.
-- **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
-  Focused external-run/governance suite: `239 passed, 4 skipped in 8.74s` locally;
-  skipped tests are not claimed as passes and require the dependency-inclusive CI gate.
-  No full Linux suite or live/T4 run is claimed for this branch; final-head CI and
-  human review are required. Prior test results remain tied to their exact commits.
-- **AI assistance:** Codex checked source/numbering, drafted the checklist and approval
-  records, and ran the stated check. **Gate: WAITING FOR ALL-FOUR PROCEDURE APPROVAL.**
 
 ---
 
 ## Open items
 
-- [ ] Stage 13 session-review procedure (Entry 291): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
+- [ ] Stage 13 session-review procedure (Entry 292): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
 
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
@@ -10968,7 +10983,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288): procedure merged; val-A timing command and runner prepared for review. Actual T4 timing, final-head CI, notebook, H9 reporter, exact-commit approval and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291): procedure merged; val-A timing command, runner, notebook and H9 reporter drafted for CI and human review. Actual T4 timing, exact-commit approval, non-overlapping registry window and official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11443,9 +11458,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 291)
+## Current status — updated 2026-12-06 (through Entry 292)
 
-**Stage 13 session rule (Entry 291):** proposed fixed/session-dependent review split and
+**Stage 13 session rule (Entry 292):** proposed fixed/session-dependent review split and
 separate approval records prepared. All-four procedure approval and the D73 question remain
 open. This does not approve a session, a restart or external-data scoring.
 
@@ -11477,7 +11492,7 @@ final-head CI and human review remain open.
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276, 288):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command and guarded runner are prepared for CI and human review; actual T4 timing has not run. The notebook, H9 reporter and exact-commit approval remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276, 288, 291):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215. A val-A-only timing command, guarded runner, notebook and stored-score H9 reporter are drafted for CI and human review; actual T4 timing has not run. Exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 
