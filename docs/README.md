@@ -58,7 +58,7 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | File | What goes here | Update when… |
 |---|---|---|
 | [api_design.md](api_design.md) | API contract between the backend (`api/`) and the web app (`web/`), Stage 17 (approved in PR #65; implementation partial) | an endpoint, error code or stored field changes |
-| [live_contract_review.md](live_contract_review.md) | Khalil's L1 consumer-review draft: answers to questions A–C, mock-event gap and implementation checks; pending human review | the API owner and decision owners settle the open questions |
+| [live_contract_review.md](live_contract_review.md) | Khalil's L1 consumer review: PR #218 recommendations plus the 6 Dec source-pinned findings and L1/L2 integration cases | Iheb and the decision owners answer L1-R1/R2/R3; implementation acceptance remains separate |
 | [design/](design/) | D67 Enterprise design and [HANDOFF-v3](design/HANDOFF-v3.md), with historical prototypes; not a production React app | approved design or integration decisions change |
 | [uml/](uml/) | Canonical midterm UML package: the SRS use-case model and SDD component, class and sequence figures, with editable sources and SVG exports | an approved requirement, decision or source-report figure changes |
 
