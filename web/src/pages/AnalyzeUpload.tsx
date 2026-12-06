@@ -8,7 +8,7 @@ import type { LimitsState } from '../upload/limits'
 import AnalyzeLimits from './AnalyzeLimits'
 
 export const PRIVACY_TEXT =
-  'The audio is used only for this analysis. The file name is shown on this screen only; History and stored records never keep it.'
+  'The audio is used only for this analysis. Original filenames are not displayed, sent or stored. Results are identified by request ID.'
 
 interface AnalyzeUploadProps {
   state: LimitsState
@@ -26,7 +26,7 @@ export default function AnalyzeUpload({ state, chooseRef, onChoose }: AnalyzeUpl
       <h2 id="upload-h" tabIndex={-1} ref={heading}>
         Choose the recorded segment
       </h2>
-      <p className="muted small">Browse for it on your computer.</p>
+      <p className="muted small">Select the segment you want to review. The service checks the recording before returning a result.</p>
       <Button
         ref={chooseRef}
         variant="primary"

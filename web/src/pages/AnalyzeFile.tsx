@@ -1,6 +1,6 @@
 // S3 and S4 (Stage 18 PR A and B; HANDOFF §1 and lines 177-178, prototype lines 918-941): the selected file, its checks
 // and the wait. Each check is a list item with a hidden "Passed:" / "Failed:" prefix; a check that is neither has none.
-// The failure text is the one alert (Q22). The file name is shown here only.
+// The failure text is the one alert (Q22). D67 uses “Recording selected”; no original filename is displayed.
 //
 // Analyze recording (prototype lines 911, 938): enabled when no check failed and none is waiting, so a duration the
 // browser could not read does not block it (the service will check, line 909), and a status of Unavailable only warns
@@ -75,9 +75,9 @@ export default function AnalyzeFile({ file, limits, headingRef, submitting, onAn
       <div className="file">
         <div className="file-info">
           <h2 id="file-h" className="file-title muted" tabIndex={-1} ref={headingRef}>
-            Selected recording <span className="tag">shown on this screen only, not stored</span>
+            Selected recording <span className="tag">Ready for review</span>
           </h2>
-          <div className="file-name">{file.name}</div>
+          <div className="file-name">Recording selected</div>
           <div className="small muted">{`${formatSize(file.size)} · ${durationLine(duration)}`}</div>
         </div>
         {!submitting && (

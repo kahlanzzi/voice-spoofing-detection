@@ -1,6 +1,6 @@
 # Analyst console: design handoff (prototype v4)
 
-**Describes the shipped UI until the D55 build PRs replace it; target design: [HANDOFF-v2.md](HANDOFF-v2.md).** Design reference for the Stage 18 React build (D38 / [ADR 0008](../decisions/0008-web-frontend-react.md)).
+**Describes the shipped UI screen by screen until the D67 build PRs replace it. Target design (D67, [ADR 0018](../decisions/0018-ui-direction-enterprise.md)): [HANDOFF-v3.md](HANDOFF-v3.md) and the [corrected Enterprise preview](voicecheck-enterprise-d67.html). Use this file for the behaviour of screens already shipped, never for the layout of new work; [HANDOFF-v2.md](HANDOFF-v2.md) (Direction D) is history.** Design reference for the Stage 18 React build (D38 / [ADR 0008](../decisions/0008-web-frontend-react.md)).
 The prototype is [`analyst-console-prototype.html`](analyst-console-prototype.html); open it in a
 browser, click **Enter demo without credentials**, and use **Prototype controls** for the other
 states. The **Design system** button in the yellow banner opens the component reference page.
@@ -16,11 +16,28 @@ Contents: 1 Screen inventory · 2 Navigation and user flows · 3 Layout and resp
 
 ---
 
-**D67 API handover:** `GET /api/analyses` accepts `note=missing|present` alongside verdict/date/ID
-filters. Filtering precedes paging; totals and verdict counts follow note presence (counts ignore
-only verdict). The TypeScript `HistoryQuery` includes the optional parameter. This API addition
-does not add a control to the shipped History screen; the Enterprise History and Flagged reviews
-builds use it as specified in [HANDOFF-v3](HANDOFF-v3.md) and [API §4.4](../api_design.md#44-get-analyses).
+**D67 screen implementation (Entry 280, pending human acceptance):** Analyze, Result and History
+now use [HANDOFF-v3](HANDOFF-v3.md) and the corrected Enterprise preview. The prototype sections
+below remain historical where this implementation note supersedes them.
+
+- Analyze keeps S2–S5 validation, progress and retry. Selected recordings receive neutral names
+  before entering app state; the original name is neither displayed nor sent. Limits remain API-owned.
+- New and saved Results show the API's verdict/risk/notice, returned D63 score and nonlinear board,
+  and ordered windows. No-speech cells remain visible without a score. Mock/legacy records show
+  unavailable evidence rather than invented values. Confidence stays in collapsed Technical details.
+- History sends verdict/date/ID and `note=missing|present` filters, page and page size to the existing
+  API. Totals/counts come from the response. IDs open saved detail; Back restores URL filters/page
+  and scroll. Timestamps use each record's local offset, including across DST.
+- New and saved Results save/remove the existing single analyst note. Failed saves keep the draft;
+  leaving with changes asks for confirmation. No new note endpoint, role model or local persistence.
+- Donia's `parseStored` export and `.reminder/.skel/.state/.num` selectors remain available to Overview.
+  Overview, Flagged reviews and Live check are separate owners or work units.
+
+**Verification boundary:** isolated browser fixtures passed at 1440, 1024 and 390 px, light/dark,
+including axe WCAG A/AA checks, note saving and Back restoration. Fixture outputs are UI checks,
+not model evidence. Linux/Python/PostgreSQL checks passed (Entry 280). The real-stack Chromium
+suite passed all 80 tests with the mock backend (Entry 282), including its secret scan and sign-in
+budget. A manual keyboard/screen-reader pass and Malak's visual review remain acceptance gates.
 
 ## 1. Screen inventory
 

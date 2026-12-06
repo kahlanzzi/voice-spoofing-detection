@@ -9,6 +9,7 @@
 // the same one keeps it (Entry 141 Q4). An expiry during the DELETE wins in session.ts, so markSignedOut never runs
 // and the File stays until the next sign-in (Entry 143 Q14).
 import { getSnapshot as getSession, subscribe as subscribeSession } from '../session/session'
+import { fileExtension } from './checks'
 
 interface FileDraft {
   readonly file: File
@@ -17,6 +18,8 @@ interface FileDraft {
 
 let draft: FileDraft | null = null
 const listeners = new Set<() => void>()
+// Weak keys do not retain the original File. App state holds only the neutral name.
+const neutralFiles = new WeakMap<File, File>()
 
 export function getSnapshot(): File | null {
   return draft === null ? null : draft.file
@@ -55,8 +58,14 @@ function notify(): void {
 export function setFileDraft(file: File): void {
   const session = getSession()
   if (session.status !== 'signedIn') return
-  if (draft !== null && draft.file === file && draft.owner === session.username) return
-  draft = { file, owner: session.username }
+  let neutral = neutralFiles.get(file)
+  if (neutral === undefined) {
+    const ext = fileExtension(file.name)
+    neutral = new File([file], ext ? `upload.${ext}` : 'upload', { type: file.type, lastModified: file.lastModified })
+    neutralFiles.set(file, neutral)
+  }
+  if (draft !== null && draft.file === neutral && draft.owner === session.username) return
+  draft = { file: neutral, owner: session.username }
   notify()
 }
 

@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { readdirSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
-import { playwrightArgs } from './e2e/support/args.ts'
+import { playwrightArgs, playwrightLaunch } from './e2e/support/args.ts'
 import { applyExclusions, axeFindings, WCAG_TAGS } from './e2e/support/axe.ts'
 import { budgetProblem, countLoggedSignIns, PLAN, SEGMENTS, ZONE_CAPACITY } from './e2e/support/budget.ts'
 import { SECURITY_HEADERS_CONF, securityHeaders } from './e2e/support/nginx-headers.ts'
@@ -76,6 +77,21 @@ describe('playwrightArgs', () => {
 
   it('refuses any other browser', () => {
     expect(() => playwrightArgs('webkit')).toThrow('Unknown browser webkit')
+  })
+})
+
+describe('cross-platform Playwright launch', () => {
+  it.each(['chromium', 'firefox'])('runs %s through Node with separate CLI arguments', (browser) => {
+    const launch = playwrightLaunch(browser)
+    expect(launch.command).toBe(process.execPath)
+    expect(launch.args.slice(1)).toEqual(playwrightArgs(browser))
+    expect(launch.args[0]).toMatch(/cli\.js$/)
+    expect(readFileSync(launch.args[0]!, 'utf8')).toContain('playwright')
+  })
+  it('starts the actual installed CLI without a platform-specific shell shim', () => {
+    const launch = playwrightLaunch('chromium')
+    const output = execFileSync(launch.command, [launch.args[0]!, '--version'], { encoding: 'utf8', timeout: 10000 })
+    expect(output.trim()).toMatch(/^Version \d+\.\d+\.\d+$/)
   })
 })
 

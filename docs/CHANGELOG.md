@@ -9,7 +9,18 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
+
+### Fixed
+- The browser-test wrapper starts Playwright through pinned Node on Windows and Unix, preserving the secret scan and nginx sign-in budget (Entry 281).
+
+### Added
+- L1 consumer-review follow-up: source-pinned short-Stop, mock-envelope and message-ordering findings for Iheb, with L1/L2 integration checks (Entry 284; owner responses pending).
+- D67 Enterprise Analyze, Result and History screens: filename privacy, returned D63 policy/windows, saved-result notes, URL filters and paging with Back restoration (Entry 280).
 - History API `note=missing|present` filter (D67), with note-filtered totals/counts and a matching TypeScript query type; no schema migration or new screen controls.
+
+### Changed
+- Design docs and `AGENTS.md` name the D67 Enterprise preview and HANDOFF-v3 as the UI build source; the analyst prototype and HANDOFF-v2 are marked as history (Entry 279).
 
 ### Changed
 - P4 load-test README: part 1 on F5 only (check the header's bundle), export only until a backup and restore is tested (Entry 275).
@@ -30,7 +41,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief and config template now reflect the merged D48 guard and required F5 inputs; actual-run gates remain open (Entry 259).
 
 ### Added
-- Stage 14 v2 guarded claim/score runner draft: exact-commit approval, once-only registry claim, two CPU passes and nine-condition evidence; no official run performed (Entry 277).
+- Stage 14 v2 guarded claim/score runner draft: exact-commit approval, once-only registry claim, two CPU passes and nine-condition evidence; no official run performed (Entry 288; Entry 287 reserved in Overview PR #228).
 - L1 consumer-review draft with answers to API design questions A–C, short-Stop/mock-event clarifications and implementation checks (Entry 273; pending human review).
 - Donia's in-person Stage 14 v1 results review is recorded; the D32 teach-back remains the closure gate (Entry 269).
 - Stage 14 v2 read-only preflight binds F5 and the completed v2 Stage 11 bundle-seed clean scores before any v2 claim or test-audio access (Entry 267).

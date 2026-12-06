@@ -11,7 +11,7 @@
 // upload/limits.ts): null, and the page keeps what it shows.
 import { apiFetch } from '../api/client'
 import { isHttpError } from '../api/errors'
-import type { HistoryResponse, Note, StoredAnalysis } from '../api/types'
+import type { HistoryQuery, HistoryResponse, Note, StoredAnalysis } from '../api/types'
 import { getSnapshot as getSession, subscribe as subscribeSession } from '../session/session'
 import { parseAnalysis } from '../upload/analysis'
 
@@ -38,7 +38,7 @@ function isUtcTime(value: unknown): value is string {
   return typeof value === 'string' && UTC_SECOND.test(value) && !Number.isNaN(Date.parse(value))
 }
 
-function parseNote(value: unknown): Note | null | undefined {
+export function parseNote(value: unknown): Note | null | undefined {
   if (value === null) return null
   if (!isRecord(value)) return undefined
   const { text, updated_at: updatedAt, updated_by: updatedBy } = value
@@ -47,7 +47,7 @@ function parseNote(value: unknown): Note | null | undefined {
   return { text, updated_at: updatedAt, updated_by: updatedBy }
 }
 
-function parseStored(value: unknown): StoredAnalysis | null {
+export function parseStored(value: unknown): StoredAnalysis | null {
   if (!isRecord(value)) return null
   const analysis = parseAnalysis(value.analysis)
   const note = parseNote(value.note)
@@ -93,5 +93,58 @@ subscribeSession(() => {
   if (getSession().status !== 'signedIn') {
     generation += 1
     inFlight = null
+    pageRequests.clear()
+    detailRequests.clear()
   }
 })
+
+// Enterprise pages use the complete §4.4 response. Keep the existing parser/export for Overview.
+export function parseHistoryPage(body: unknown): HistoryResponse | null {
+  if (!isRecord(body) || !Array.isArray(body.items) || !isRecord(body.counts)) return null
+  const { total, page, page_size: pageSize } = body
+  const integer = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0
+  if (!integer(total) || !integer(page) || page < 1 || !integer(pageSize) || pageSize < 1) return null
+  if (!['synthetic', 'uncertain', 'authentic'].every((v) => integer((body.counts as Record<string, unknown>)[v]))) return null
+  const items = body.items.map(parseStored)
+  if (items.includes(null) || items.length > pageSize || items.length > total) return null
+  return { items: items as StoredAnalysis[], total, page, page_size: pageSize, counts: body.counts as unknown as HistoryResponse['counts'] }
+}
+
+export function historySearch(query: HistoryQuery): string {
+  const params = new URLSearchParams()
+  for (const verdict of query.verdict ?? []) params.append('verdict', verdict)
+  for (const key of ['from', 'to', 'q', 'note', 'page', 'page_size'] as const) {
+    const value = query[key]
+    if (value !== undefined && value !== '') params.set(key, String(value))
+  }
+  return params.toString()
+}
+
+const pageRequests = new Map<string, Promise<HistoryResponse | 'failed' | null>>()
+export function loadHistoryPage(query: HistoryQuery): Promise<HistoryResponse | 'failed' | null> {
+  const search = historySearch(query)
+  const pending = pageRequests.get(search)
+  if (pending) return pending
+  const started = generation
+  const request = apiFetch<unknown>(`/api/analyses${search ? `?${search}` : ''}`)
+    .then((body) => generation === started ? parseHistoryPage(body) ?? 'failed' : null)
+    .catch((error: unknown) => generation !== started || (isHttpError(error) && error.status === 401) ? null : 'failed')
+    .finally(() => { if (pageRequests.get(search) === request) pageRequests.delete(search) })
+  pageRequests.set(search, request)
+  return request
+}
+
+const detailRequests = new Map<string, Promise<StoredAnalysis | 'failed' | 'missing' | null>>()
+export function loadStoredResult(requestId: string): Promise<StoredAnalysis | 'failed' | 'missing' | null> {
+  const pending = detailRequests.get(requestId)
+  if (pending) return pending
+  const started = generation
+  const request = apiFetch<unknown>(`/api/analyses/${requestId}`).then((response) => {
+    const stored = parseStored(response)
+    return generation !== started ? null : stored?.analysis.request_id === requestId ? stored : 'failed'
+  }).catch((error: unknown) => generation !== started || (isHttpError(error) && error.status === 401) ? null
+    : isHttpError(error) && error.status === 404 ? 'missing' : 'failed')
+    .finally(() => { if (detailRequests.get(requestId) === request) detailRequests.delete(requestId) })
+  detailRequests.set(requestId, request)
+  return request
+}

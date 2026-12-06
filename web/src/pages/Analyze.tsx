@@ -96,10 +96,10 @@ export default function Analyze() {
     announce('File removed.')
   }
 
-  function settled(name: string, allPassed: boolean) {
+  function settled(allPassed: boolean) {
     if (!armed.current) return
     armed.current = false
-    announce(`File selected: ${name}.${allPassed ? ' All checks passed.' : ''}`)
+    announce(`Recording selected.${allPassed ? ' All checks passed.' : ''}`)
   }
 
   const openPicker = () => input.current?.click()
@@ -147,13 +147,14 @@ export default function Analyze() {
           onChange={pick}
         />
       )}
+      <div className="upload-workspace"><div className="upload-main">
       {file === null ? (
         <AnalyzeUpload state={state} chooseRef={choose} onChoose={openPicker} />
       ) : analysis.status === 'error' ? (
         <AnalyzeError
           kind={analysis.kind}
           requestId={analysis.requestId}
-          fileName={file.name}
+          fileName="Recording selected"
           headingRef={errorHeading}
           onRetry={() => analyze(file)}
           onReplace={openPicker}
@@ -168,13 +169,24 @@ export default function Analyze() {
           onAnalyze={() => analyze(file)}
           onReplace={openPicker}
           onRemove={remove}
-          onSettled={(allPassed) => settled(file.name, allPassed)}
+          onSettled={settled}
         />
       ) : (
         <div className="panel panel-pad" tabIndex={-1} ref={limitsPanel}>
           <AnalyzeLimits state={state} retryFocus={limitsPanel} />
         </div>
       )}
+      </div>
+      <aside className="panel panel-pad upload-guide" aria-labelledby="upload-guide-h">
+        <p className="kicker muted">Recording review</p>
+        <h2 id="upload-guide-h">Before you act</h2>
+        <ol>
+          <li><strong>Choose the relevant segment</strong><p>Use a recording with clear speech, within the service limits shown here.</p></li>
+          <li><strong>Review the evidence</strong><p>Read the verdict, decision policy and individual audio windows when available.</p></li>
+          <li><strong>Verify through a trusted channel</strong><p>Use the result alongside your normal checks, then record your action in an analyst note.</p></li>
+        </ol>
+        <p className="small muted">A familiar voice alone does not establish identity.</p>
+      </aside></div>
       {regions}
     </>
   )
