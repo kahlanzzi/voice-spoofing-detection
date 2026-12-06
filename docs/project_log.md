@@ -10838,8 +10838,33 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 292 — Overview review answers recorded; manual accessibility pass still open (2026-12-06)
+
+- **Owner:** Donia Mabrouk (P5 Phase 2, Overview). Follow-up to Entry 287; that entry stays unchanged
+  ("Log entries are append-only", top of this file). Docs only: no code, config, evidence or decision change.
+  **Branch:** `docs/overview-review-followup` from `main` `035daa6` (merge of #230), rebased on
+  `c207f78` (merge of #231). Entry number: 291 is the highest on `main` (#231) and on every open
+  branch (checked 2026-12-06 17:00), so this is 292; provisional until merge (Execution Plan v3.0 §5.1).
+- **Merge [verified, git]:** PR #228 was merged by Malak at `1747c47` (2026-12-06 04:27), so the
+  reviewer merged, not the author (Execution Plan v3.0 §5.1).
+- **Malak's answers (6 Dec) to the three questions left open in Entry 287:** (1) the deviations from the
+  D67 preview and HANDOFF-v3 recorded there: accepted; (2) no stale banner (decision 2): accepted;
+  (3) the time-zone note on the page (decision 12): clear. Answer (3) is about the note only: api_design
+  open decision 6 (which time zone the day boundaries use) stays open, and the page keeps saying so.
+- **Still open:** Overview is added to Malak's 390 px and accessibility review of the D67 screens; the
+  sign-in screen stays with Iheb. The **manual keyboard and screen-reader pass** of Overview has not
+  been run: her approval of PR #228 does not close it, and the sandbox axe scans in Entry 287 do not
+  replace it (axe finds rule violations, not whether the page can be used without a mouse or eyes).
+  Added to Open items.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Entry 287, the git
+  history and Donia's record of Malak's answers. Donia checks it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Malak). A reviewer merges.
+
+---
+
 ## Open items
 
+- [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11422,9 +11447,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 291)
+## Current status — updated 2026-12-06 (through Entry 292)
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228; manual keyboard/screen-reader acceptance remains.
+**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
+
+**Report Part C (Entry 290):** `docs/report/` and C.0–C.4 merged in PR #230; C.5–C.7 next.
 
 **Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 
