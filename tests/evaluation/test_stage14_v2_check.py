@@ -9,6 +9,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from tests._torch import require_torch
+
+torch = require_torch()
+
 import src.evaluation.stage14_v2_check as v2
 from src.evaluation.clip_scores import ClipScores
 from src.evaluation.robustness import RobustnessError
