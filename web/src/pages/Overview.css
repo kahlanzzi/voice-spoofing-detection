@@ -37,7 +37,7 @@
 @media (max-width: 540px) { .stat { padding: var(--sp-4); } .stats { gap: 10px; } .stat-value { font-size: var(--fs-xl); } }
 
 /* Step 3: the D67 Needs review card (preview CSS .cardhead, .badge.neutral, .queue, .queueitem, .fileicon, .filename,
-   .filemeta), on the app's tokens. The Review and Open History links are the shared .btn-link (44 px on phones). */
+   .filemeta), on the app's tokens. The Review and View all in History links are the shared .btn-link (44 px on phones). */
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) 0; }
 .card-sub { color: var(--muted); font-size: var(--fs-xs); margin-top: var(--sp-1); }
 .count-badge {

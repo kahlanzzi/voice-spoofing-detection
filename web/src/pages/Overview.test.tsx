@@ -452,21 +452,34 @@ describe('step 3: Needs review (awaiting_note)', () => {
     expect(within(await needs()).queryByText(/^Showing/)).toBeNull()
   })
 
-  it('none awaiting: count 0, the sentence, no list; Open History stays', async () => {
+  it('none awaiting: count 0, the sentence, no list; View all in History stays', async () => {
     renderAt('/overview')
     const card = await needs()
     expect(screen.getByTestId('needs-count').textContent).toBe('Results awaiting a note: 0')
     expect(within(card).getByText('Every Likely synthetic or Cannot decide result in the period has a note.')).toBeTruthy()
     expect(within(card).queryByRole('list')).toBeNull()
-    expect(within(card).getByRole('link', { name: 'Open History' })).toBeTruthy()
+    expect(within(card).getByRole('link', { name: 'View all in History' })).toBeTruthy()
   })
 
-  it('Open History goes to /history with no filter', async () => {
+  it('View all in History opens exactly this set on History: both verdicts, no note, the same 7 days', async () => {
     answerA = withAwaiting(9, RECENT)
     const router = renderAt('/overview')
-    await userEvent.click(within(await needs()).getByRole('link', { name: 'Open History' }))
+    const link = within(await needs()).getByRole('link', { name: 'View all in History' })
+    const target = '/history?verdict=synthetic&verdict=uncertain&from=2026-11-29&to=2026-12-05&note=missing' // historySearch's order
+    expect(link.getAttribute('href')).toBe(target)
+    await userEvent.click(link)
     expect(router.state.location.pathname).toBe('/history')
-    expect(router.state.location.search).toBe('')
+    expect(router.state.location.search).toBe(target.slice('/history'.length))
+  })
+
+  it('History reads that link back as the same filter (one format on both pages)', async () => {
+    const { readHistoryQuery } = await import('../history/query')
+    expect(readHistoryQuery('?verdict=synthetic&verdict=uncertain&note=missing&from=2026-11-29&to=2026-12-05')).toEqual({
+      verdict: ['synthetic', 'uncertain'],
+      note: 'missing',
+      from: '2026-11-29',
+      to: '2026-12-05',
+    })
   })
 
   it('no analyses in the period: no Needs review card', async () => {

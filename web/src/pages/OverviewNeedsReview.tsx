@@ -8,7 +8,9 @@
 //     link to the stored result `/history/:requestId` (S8; HANDOFF §2 flow "Overview → open request ID");
 //     (the space before the hidden part sits outside the span: a leading space inside it is dropped from the
 //     accessible name, which would read "Reviewresult");
-//   - "Open History" for the full list: History has no note filter on screen yet, so the link is plain /history.
+//   - "View all in History" opens exactly this set on S7: `verdict=synthetic&verdict=uncertain&note=missing` and the
+//     period's `from`/`to` (api_design §4.4 "Pending"; History reads the days as UTC days while stats_time_zone is
+//     UTC, the same days as §4.7), built with History's own historySearch so both pages read one format (PR 225).
 // The preview's "All flagged recordings have been reviewed." claims a review; the empty text says only what the
 // figure means (prototype line 1167). "Not a count of unresolved cases" keeps HANDOFF v4's definition.
 import { Link } from 'react-router'
@@ -16,6 +18,7 @@ import type { StatsResponse } from '../api/types'
 import Icon from '../components/Icon'
 import VerdictPill from '../components/VerdictPill'
 import { formatCount, periodName } from '../overview/figures'
+import { historySearch } from '../history/history'
 import { formatCheckedAt } from '../status/checkedAt'
 
 export const NONE_AWAITING = 'Every Likely synthetic or Cannot decide result in the period has a note.'
@@ -23,6 +26,7 @@ export const NONE_AWAITING = 'Every Likely synthetic or Cannot decide result in 
 export default function OverviewNeedsReview({ stats }: { stats: StatsResponse }) {
   const { total, recent } = stats.awaiting_note
   const period = periodName(stats, 'Last').toLowerCase()
+  const all = `/history?${historySearch({ verdict: ['synthetic', 'uncertain'], note: 'missing', from: stats.from, to: stats.to })}`
   return (
     <section className="panel needs" aria-labelledby="needs-h">
       <div className="card-head">
@@ -58,8 +62,8 @@ export default function OverviewNeedsReview({ stats }: { stats: StatsResponse })
       )}
       <div className="card-foot">
         {total > recent.length && <p className="muted small num">{`Showing the ${recent.length} most recent of ${formatCount(total)}.`}</p>}
-        <Link className="btn-link" to="/history">
-          Open History
+        <Link className="btn-link" to={all}>
+          View all in History
         </Link>
       </div>
     </section>
