@@ -10783,6 +10783,37 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 294 — Stage 13 session-review rule proposed for all-four approval (2026-12-06)
+
+- **Owner:** Khalil Dridi. Branch `docs/stage13-session-approval-rule`, originally based on
+  `035daa6233586a23f31f49a1f97ceccda7d4e367` (PR #230), integrated with main at
+  `a68a618b8615f07842d5c8805c5cf2e2d571e7f9`. This records Donia's proposed
+  fixed/session-dependent review split; no new session, claim or scoring is authorized.
+- **Scope:** operator checklist §4.1–4.2 lists fixed source/manifest/model identities,
+  scoring procedure, durable registry rule and approved Drive target. Allowed session
+  fields are boot ID, same-session D58 report path/hash, recomputed config/invocation
+  hashes, extracted audio path, unused run ID and output path. Every other difference
+  stops for review. Full exact-byte evidence and all-four session confirmation remain.
+- **Claim boundary:** an existing/failed claim or interrupted claimed run needs a
+  separate team decision. Preserve the registry; a new ID, directory or session cannot
+  bypass it. Lost unclaimed sessions also require interruption review and fresh gates.
+- **Approval status:** all four must explicitly approve the same procedure revision;
+  procedure approval is separate from exact-session confirmation. No approvals are
+  fabricated from the pasted discussion, silence or CI. The table remains unfilled.
+- **Decision numbering:** the register at the base has no D72/D73 row. PR #232 occupies
+  Entry 292 and PR #234 occupies Entry 293 on main, so this entry is numbered 294;
+  its number remains provisional until merge (§5.1). Whether to register the rule as D73 or
+  clarify existing decisions remains for the Mon 7 sync; no new D-ID or approved status is added.
+- **Checks [verified]:** governance `4 passed in 0.77s`; `git diff --check` passed.
+  Focused external-run/governance suite: `239 passed, 4 skipped in 8.74s` locally;
+  skipped tests are not claimed as passes and require the dependency-inclusive CI gate.
+  No full Linux suite or live/T4 run is claimed for this branch; final-head CI and
+  human review are required. Prior test results remain tied to their exact commits.
+- **AI assistance:** Codex checked source/numbering, drafted the checklist and approval
+  records, and ran the stated check. **Gate: WAITING FOR ALL-FOUR PROCEDURE APPROVAL.**
+
+---
+
 ### Entry 291 — Stage 14 v2 notebook and stored-score H9 reporter drafted (2026-12-06)
 
 - **Owner:** Malak Ben Salem. **Scope [doc/code]:** D41, D50/H9 and the Stage 14 v2 procedure in Entry 272. This branch is stacked on the runner in Entry 288 and does not authorize a claim.
@@ -10901,6 +10932,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 ## Open items
 
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
+- [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11483,7 +11515,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 293)
+## Current status — updated 2026-12-06 (through Entry 294)
+
+**Stage 13 session rule (Entry 294):** proposed fixed/session-dependent review split and
+separate approval records prepared. All-four procedure approval and the D73 question remain
+open. This does not approve a session, a restart or external-data scoring.
 
 **Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
 
