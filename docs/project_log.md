@@ -10929,6 +10929,43 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 295 — Track V report section: V.0–V.6 (2026-12-06)
+
+- **Owner:** Donia Mabrouk (Track V lead); step V1 credited to Malak Ben Salem. **Scope [doc]:**
+  Execution Plan v3.0 §12 Stage 19; the writing rules in `docs/report/README.md`. Docs only: no code,
+  config, evidence, decision or data access. **Branch:** `docs/report-track-v` from `main` `14f32f4`
+  (merge of #234), rebased on `237b8cf` (merge of #233). Entry number: 294 is the highest on `main`
+  (#233) and on every open branch (checked 2026-12-06 18:35), so this is 295; provisional until merge
+  (Execution Plan v3.0 §5.1).
+- **What we did:** `docs/report/track-v.md` from the Track V brief §1–6 and Stage 11 brief §9:
+  **V.0** (why v2, the three changes, rules fixed first), **V.1** (augmentation D50/D56, pinned corpora,
+  S and D64; Malak), **V.2** (the three candidates and tools), **V.3** (rehearsal and cut line, the
+  four-account search, per-condition table, selection and bundle seed), **V.4** (`risk-v2`, the v2 test
+  run's guards, order and in-domain results; option A, no hypothesis), **V.5** (F5, D66, component
+  table, hand-over, API swap) and **V.6** (discussion: what M shows, the ceiling, the uneven band,
+  process). `docs/report/README.md` row: link and status.
+- **Evidence [verified]:** every number re-read on `14f32f4`: `v2_search/search_report.json`
+  (per-condition val-A EER at each best epoch; M recomputed as their mean, equal; parameters; epoch-1
+  family counts 2,522 clean and 1,925–2,018 per family), `selection_report.json` (`crnn`, tie rule not
+  needed, seeds' M and best epochs, median = seed 1), `rehearsal_report.json` (epoch ≈ 690 / 690 /
+  719 s, worst case 29.5 h vs 95.0 h), `trackV_v1b/corpus_and_tool_pins.json` (930 → 465 / 465;
+  60,325 → 30,162 / 30,163; FFmpeg `6.1.1-3ubuntu5`), `v2_risk/risk_policy.json` (re-hashed to
+  `acd9ed07…`), `diagnostics_report.json`, `run_report.json` (M on CPU), `stage11_v2_run/`
+  (`metrics_report.json` 83 checks, bundle-seed EER, CIs, forced binary, three-way, subgroups, seeds;
+  `run_report.json`, `environment.json`; log-Mel equal to v1), the registry's first 4 lines re-hashed
+  to `7fde1fae…`, `v2_bundle/bundle_manifest.json` re-hashed to `64d7464e…8ba484` and
+  `f5_record.json` 54 checks. Candidate inputs from `docs/v2_candidates.md` (log-Mel for `cnn-aug` and
+  `crnn`, waveform for `aasist`); dates and events from Entries 169, 180, 205, 208, 215, 240, 245,
+  248–250, 261.
+- **Separation:** no Stage 13 or Stage 14 result (README rule 4); H8 and H9 are named as later tests
+  only. No v1–v2 comparison on FoR is reported as a finding (option A, Entry 197).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the section and this entry from the
+  briefs and the committed evidence, and re-read each number. Donia checks every number; Malak checks
+  V.1. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil required; Iheb; Malak for V.1). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
@@ -11515,7 +11552,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 294)
+## Current status — updated 2026-12-06 (through Entry 295)
 
 **Stage 13 session rule (Entry 294):** proposed fixed/session-dependent review split and
 separate approval records prepared. All-four procedure approval and the D73 question remain
@@ -11523,7 +11560,7 @@ open. This does not approve a session, a restart or external-data scoring.
 
 **Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
 
-**Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) drafted, waiting for review. `track-v.md` next.
+**Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) merged in PR #234 (Entry 293). Track V section `track-v.md` (V.0–V.6) drafted, waiting for review (Entry 295).
 
 **Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
 

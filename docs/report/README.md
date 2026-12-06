@@ -8,7 +8,7 @@ converted to the final format at Stage 19.
 | File | Sections | Owner | Source briefs | Status |
 |---|---|---|---|---|
 | [part-c.md](part-c.md) | Part C — v1 model pipeline (Stages 7–12, F4) | Donia | [stage07](../stages/stage07-baseline.md) … [stage12](../stages/stage12-bundle-freeze.md) | C.0–C.7 drafted |
-| `track-v.md` | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | to write |
+| [track-v.md](track-v.md) | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | V.0–V.6 drafted |
 
 ## Writing rules
 
