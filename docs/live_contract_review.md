@@ -6,6 +6,44 @@ Updated onto `009d3b9` after PR #217, preserving its deterministic Stage 13 conf
 AI assistance: Codex read the contract and decision records and drafted this review.
 Status: recommendations for human review, not team approval or proof of implementation.
 
+## Follow-up findings — 6 December 2026
+
+[verified: source inspection] Re-reviewed against clean `main`
+`0430625742b5db4b48e670dd74c73de2bd2899c4`. The first review merged in
+[PR #218](https://github.com/kahlanzzi/voice-spoofing-detection/pull/218); its merge
+record does not answer the contract questions below. Only PR #225 was open when
+this follow-up checked for overlapping work; its scope excludes Live check.
+This is a consumer review for Iheb, not an amendment of the API or decisions.
+
+### Findings requiring an owner response
+
+Line references below are to `docs/api_design.md` at the source commit above.
+
+| ID | Evidence and integration risk | Requested response |
+|---|---|---|
+| L1-R1 · short Stop | §4.9 lines 606–612 returns a null running/final result below three kept windows; §10 B explicitly records the tension with D52 (5)'s Stop/upload equality. Uploads with one or two kept windows have a result under D63. A consumer must not turn a short live session into an upload verdict. | Iheb and the D52 decision owners: confirm the existing null-final interpretation for 0/1/2 kept windows and qualify the equality statement through the decision process. Keep the three-kept-window rule meanwhile. This is the same unresolved issue raised in PR #218. |
+| L1-R2 · mock wire shape | §4.9 line 585 permits `ready.is_mock: true`, but §5 lines 747–760 requires real policy identity/provenance and a scored kept-window probability in every live update. No mock live envelope is defined. A fixture must not invent calibrated evidence. | Iheb: specify whether mock live Start is refused, or supply an explicitly agreed mock schema. Keep any UI-only fixture clearly separate from the server contract. Do not silently relax D63's real-result schema. |
+| L1-R3 · Stop/message ordering | §4.9 lines 574–588 specifies one Start, audio after Ready, one Stop, then a draining Final. The invalid-request list at lines 634–637 does not explicitly settle Stop before Ready, a duplicate Stop, or audio received after Stop while work drains. L1 and L2 could otherwise implement incompatible transitions. | Iheb: state the accepted transitions, rejection/close behavior and whether terminal paths emit Final or Error. Include the case where processing a queued window fails during Stop; do not report successful completion after an error. Preserve the existing normal drain and disconnect rules. |
+
+### Consumer conclusions already supported by the contract
+
+- **A:** recommend the existing bounded worker wait, explicit timeout/overload and no
+  silently dropped complete window. This is not evidence that a concurrency setting is safe.
+- **C:** use `last5_mean_p: null` through four kept windows, then the server's exact last-five
+  mean. No-speech windows remain visible and do not advance either warm-up or trend counts.
+- §5 returns the policy band without clamping it to `[0, 1]`. L2 must distinguish a
+  probability from finite band endpoints; an out-of-range endpoint alone is not malformed.
+- The upload persistence limit of 30 windows is not a live timeline limit. A live session
+  uses its stream indexes and the limits returned by Ready; per-window values stay in memory.
+
+### Response and completion record
+
+The consumer inspection is recorded here. Iheb's implementation and the open decisions are
+not accepted by this document. Please answer on this follow-up PR with `L1-R1`, `L1-R2`
+and `L1-R3`, the chosen wording, and the contract/decision commit that records each answer.
+Do not mark an item resolved merely because the review PR merges. The lower sections
+retain the earlier recommendations and their exact verification provenance.
+
 ## Scope and evidence
 
 [doc] Reviewed [API design §4.9, §5 and §10](api_design.md),
