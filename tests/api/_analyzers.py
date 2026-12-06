@@ -141,3 +141,43 @@ class FakeAnalyzer(MockAnalyzer):
 
     def info(self) -> AnalyzerInfo:
         return AnalyzerInfo(**{**super().info().__dict__, "ready": self.ready, **self.info_overrides})
+
+
+# LiveFakeAnalyzer: the first int16 sample of a window picks what window_p does, so one session can mix
+# results and failures window by window. 1..1000 -> p = s / 1000; 0 -> WINDOW_P; negative -> a command.
+LIVE_COMMANDS = {-1: "hang", -2: "exit", -3: "error", -4: "unavailable", -5: "dropped", -6: "wait"}
+LIVE_POLICY = {"threshold": 0.5, "half_width": 0.1, "target_deferral": 0.1, "n_spoof_fit": 100,
+               "n_bonafide_fit": 120}
+LIVE_SHA = "ab" * 32
+LIVE_MODEL_VERSION = "live-fake-v1"
+
+
+class LiveFakeAnalyzer(ScriptedAnalyzer):
+    """A real (not mock) analyzer for /api/live tests: a bundle hash and policy values in info(), and window_p
+    scripted by each window's first sample (LIVE_COMMANDS). A wait command blocks until control/release."""
+
+    def window_p(self, pcm: bytes, sample_rate: int) -> float | None:
+        first = int.from_bytes(pcm[:2], "little", signed=True)
+        command = LIVE_COMMANDS.get(first)
+        (self.control / f"started_{os.getpid()}_{time.monotonic_ns()}").touch()
+        if command == "hang":
+            time.sleep(3600)
+        elif command == "wait":
+            deadline = time.monotonic() + WAIT_LIMIT_S
+            while not (self.control / "release").exists() and time.monotonic() < deadline:
+                time.sleep(0.01)
+            return WINDOW_P
+        elif command == "exit":
+            os._exit(3)
+        elif command == "error":
+            raise RuntimeError("analyzer error for the test")
+        elif command == "unavailable":
+            raise AnalyzerUnavailable()
+        elif command == "dropped":
+            return None
+        return min(first, 1000) / 1000 if first > 0 else WINDOW_P
+
+    def info(self) -> AnalyzerInfo:
+        info = super().info()
+        return AnalyzerInfo(**{**info.__dict__, "mock": False, "bundle_manifest_sha256": LIVE_SHA,
+                               "model_version": LIVE_MODEL_VERSION, **LIVE_POLICY})

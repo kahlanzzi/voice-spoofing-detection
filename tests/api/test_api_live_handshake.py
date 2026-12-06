@@ -9,7 +9,7 @@ from starlette.websockets import WebSocketDisconnect
 
 from api.db import StoreError
 from api.repository import AccountRepository
-from api.routers.live import CLOSE_INTERNAL_ERROR, PLACEHOLDER_MESSAGE
+from api.live_protocol import LIVE_ERRORS
 from api.session_guard import COOKIE
 from tests.api.conftest import ANALYST
 
@@ -75,12 +75,15 @@ def test_a_store_error_in_the_session_check_is_500(client, monkeypatch):
     assert response.json() == {"error": INTERNAL}
 
 
-def test_an_allowed_origin_and_a_valid_session_is_accepted_then_closed_1011(client):
+def test_an_allowed_origin_and_a_valid_session_is_accepted_and_waits_for_start(client, config):
+    # Accepted: the server now waits for start. Under the MockAnalyzer (this client), start is refused (L1-R2).
     with client.websocket_connect(LIVE) as websocket:
+        websocket.send_json({"type": "start", "sample_rate": 16000, "format": "pcm_s16le"})
         message = websocket.receive_json()
         with pytest.raises(WebSocketDisconnect) as info:
             websocket.receive_json()
     assert message == {"type": "error",
-                       "error": {"code": "internal_error", "message": PLACEHOLDER_MESSAGE, "request_id": None},
-                       "session_id": None}
-    assert info.value.code == CLOSE_INTERNAL_ERROR
+                       "error": {"code": "analysis_unavailable", "message": LIVE_ERRORS["analysis_unavailable"][1],
+                                 "request_id": None},
+                       "session_id": None, "retry_after_s": config.analysis_retry_after_s}
+    assert info.value.code == 1013

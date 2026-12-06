@@ -27,8 +27,9 @@ from api.errors import install_error_handlers
 from api.intake import ContentLengthGuard, body_limit, note_body_limit
 from api.middleware import RequestIdMiddleware
 from api.pool import AnalysisPool, AnalyzerFactory
-from api.repository import AccountRepository, AnalysisRepository
+from api.repository import AccountRepository, AnalysisRepository, LiveSessionRepository
 from api.routers import analyses, health, limits, live, notes, session, stats, status
+from api.routers.live import LiveAdmission
 from api.session_guard import SessionGuard
 
 API_PREFIX = "/api"
@@ -87,6 +88,11 @@ def create_app(config: ApiConfig | None = None, analyzer_factory: AnalyzerFactor
     app.state.database = Database.from_config(config)  # opened by the lifespan; building never connects
     app.state.repository = AnalysisRepository(app.state.database)
     app.state.accounts = AccountRepository(app.state.database)
+    # /api/live (§4.9): the live_session records, at most L open sessions in this process, and the record
+    # writes still running (each in its own task, so a cancelled session still stores its record).
+    app.state.live_repository = LiveSessionRepository(app.state.database)
+    app.state.live_admission = LiveAdmission(config.live_sessions_max)
+    app.state.live_writes = set()
     app.state.hasher = hasher if hasher is not None else password_hasher()
     # Added inner first: RequestId -> SessionGuard -> ContentLengthGuard -> RequestBodyLimit -> routes
     # (intake.py, session_guard.py).
