@@ -109,6 +109,64 @@ def test_counts_ignore_the_verdict_filter_but_follow_days_and_q(client, five):
     assert body["counts"] == {"synthetic": 1, "uncertain": 0, "authentic": 0}
 
 
+@pytest.fixture
+def noted_five(client, five):
+    for row in (five[0], five[2]):
+        response = client.put(f"{URL}/{row.request_id}/note", json={"text": "Reviewed."})
+        assert response.status_code == 200
+    return five
+
+
+@pytest.mark.parametrize("note,indices,counts", [
+    ("missing", [4, 3, 1], {"synthetic": 1, "uncertain": 1, "authentic": 1}),
+    ("present", [2, 0], {"synthetic": 1, "uncertain": 0, "authentic": 1}),
+])
+def test_note_filter_partitions_history_before_pagination(client, noted_five, note, indices, counts):
+    expected = [noted_five[i].request_id for i in indices]
+    for page in range(1, len(expected) + 2):
+        response = client.get(URL, params={"note": note, "page_size": 1, "page": page})
+        assert response.status_code == 200
+        body = response.json()
+        assert ids(response) == expected[page - 1:page]
+        assert body["total"] == len(expected)
+        assert body["counts"] == counts
+        assert all((item["note"] is not None) == (note == "present") for item in body["items"])
+    # Omitting the new parameter preserves the existing unfiltered response.
+    assert client.get(URL).json()["total"] == 5
+
+
+def test_note_filter_composes_with_verdict_dates_and_request_search(client, noted_five):
+    params = {"note": "missing", "verdict": "uncertain", "from": "2026-10-29", "to": "2026-10-30"}
+    response = client.get(URL, params=params)
+    assert ids(response) == [noted_five[1].request_id]
+    # Counts ignore only verdict, so chips remain within the same note/date filter.
+    assert response.json()["counts"] == {"synthetic": 1, "uncertain": 1, "authentic": 0}
+    params["q"] = noted_five[3].request_id.upper()
+    response = client.get(URL, params=params)
+    assert ids(response) == [] and response.json()["total"] == 0
+    assert response.json()["counts"] == {"synthetic": 1, "uncertain": 0, "authentic": 0}
+
+
+def test_note_filter_tracks_save_replace_and_removal_without_changing_analysis(client, five):
+    request_id = five[4].request_id
+    original = client.get(f"{URL}/{request_id}").json()["analysis"]
+    for text in ("Reviewed.", "Reviewed again."):
+        assert client.put(f"{URL}/{request_id}/note", json={"text": text}).status_code == 200
+        assert ids(client.get(URL, params={"note": "present"})) == [request_id]
+        assert request_id not in ids(client.get(URL, params={"note": "missing"}))
+    assert client.put(f"{URL}/{request_id}/note", json={"text": " \n "}).status_code == 200
+    assert client.get(URL, params={"note": "present"}).json()["total"] == 0
+    assert ids(client.get(URL, params={"note": "missing"})) == [r.request_id for r in reversed(five)]
+    assert client.get(f"{URL}/{request_id}").json()["analysis"] == original
+
+
+@pytest.mark.parametrize("note", ["missing", "present"])
+def test_note_filter_on_empty_history(client, note):
+    response = client.get(URL, params={"note": note})
+    assert response.status_code == 200
+    assert response.json() == {"items": [], "total": 0, "page": 1, "page_size": 10, "counts": ZERO_COUNTS}
+
+
 def test_day_range_is_inclusive_utc_days(client, five):
     assert ids(client.get(URL, params={"from": "2026-10-29", "to": "2026-10-30"})) == \
         [five[3].request_id, five[2].request_id, five[1].request_id]
@@ -134,6 +192,7 @@ def test_q_wildcards_are_plain_characters(client, five, q):
     {"page": 0}, {"page": -1}, {"page": "abc"},
     {"page_size": 0}, {"page_size": 51}, {"page_size": "abc"},
     {"verdict": "spoof"}, {"verdict": "Synthetic"},
+    {"note": ""}, {"note": "all"}, {"note": "Missing"}, {"note": "present OR 1=1"},
     {"from": "20261030"}, {"from": "2026-02-30"}, {"to": "2026-1-5"}, {"to": "٢٠٢٦-١٠-٣٠"},
     {"from": "2026-11-02", "to": "2026-11-01"},
 ], ids=str)
