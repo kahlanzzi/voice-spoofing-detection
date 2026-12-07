@@ -11140,6 +11140,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 300 — Stage 14 v2 approval record follow-up (2026-12-07)
+
+- **Owner:** Malak Ben Salem (Stage 14 v2). PR #239 merged on 7 Dec without `docs/audit_evidence/stage14_v2_approval.json` (Iheb as merger per Donia); the check-mode timing and approval procedure are in Entry 299.
+- **Approval evidence [verified]:** Donia, Iheb (`kahlanzzi`), Khalil and Malak each commented on PR #239 approving `56e041e021dc894ae6647b7b335e852ad8de837f` and `paired_white_gaussian_noise_10db_eer_v1_minus_v2`. This PR adds `docs/audit_evidence/stage14_v2_approval.json` with exactly those four comment links and the five keys required by `validate_official_approval`. The commit stays `56e041e` although main advanced when #239 merged; that is the notebook's reviewed run commit.
+- **Gate:** official mode remains blocked until a reviewer opens all four links and merges this follow-up PR, and Donia confirms no other registry writer is active immediately before the attended session. No official claim or FoR test scoring occurred in this follow-up.
+- **AI assistance:** Codex checked the PR discussion and prepared this log entry; Malak and a teammate review the record and PR. AI does not approve or merge.
+
+---
+
 ## Open items
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11257,7 +11266,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). The all-four approval record, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299–300): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). PR #239 merged without the approval record; this follow-up adds it with four verified links (Entry 300). Reviewer verification and merge, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11732,12 +11741,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-07 (through Entry 299)
+## Current status — updated 2026-12-07 (through Entry 300)
 
-**Stage 14 v2 (Entry 299):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
+**Stage 14 v2 (Entries 299–300):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
 conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per model claim →
-completed). Official run, at least 2.5 h attended, once the all-four approval record is merged and
-no other registry writer is active.
+completed). PR #239 merged without the approval record; the follow-up adds four verified comment links.
+Official run, at least 2.5 h attended, once the approval record is reviewed and merged and no other
+registry writer is active.
 
 **Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. Manual 390 px and keyboard/screen-reader

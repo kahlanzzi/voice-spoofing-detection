@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "scope": "stage14_v2_official",
+  "approved_commit": "56e041e021dc894ae6647b7b335e852ad8de837f",
+  "h9_definition": "paired_white_gaussian_noise_10db_eer_v1_minus_v2",
+  "approvals": {
+    "Donia": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/239#issuecomment-7483784293",
+    "Iheb": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/239#issuecomment-7483828196",
+    "Khalil": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/239#issuecomment-7484109634",
+    "Malak": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/239#issuecomment-7483887634"
+  }
+}
