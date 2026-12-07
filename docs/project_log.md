@@ -11149,6 +11149,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 301 — UML delivery alignment for D48, D69, D70 and built L1 (2026-12-07)
+
+- **Owner:** Malak Ben Salem, editable UML package. Four PlantUML sources and their matching SVGs are updated: `deployment-runtime` removes staging and labels the D71 Khalil-PC host as proposed; `sequence-extension-relay` is marked not built/future work (D69 (1)); `sequence-live-analysis` follows the built `/api/live` contract in `docs/api_design.md` §4.9 (Entry 296, #227); `class-analysis` adds `CrnnDetector` under the D48 one-deployed-model rule (D49, D60, D66; PC-08). The UML README separates delivered figures from the cut extension and lists the decision basis.
+- **Evidence [verified]:** PlantUML `-checkonly` accepted the four sources, matching SVGs were regenerated, and PNG previews were visually inspected. This docs-only change makes no deployment or model claim. The D71 host decision is still labelled proposed in the source register.
+- **Review gate:** Iheb validates deployment and live-analysis against Part E; Donia reviews detector and policy boundaries. Human review and green CI before merge. The optional UC-01 update remains a separate choice.
+- **AI assistance:** Codex compared the approved decisions, §4.9 and implementation with the UML package, edited the sources and README, and rendered the exports. Malak and teammates review the final figures.
+
+---
+
 ## Open items
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11218,7 +11227,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **D70 (Entry 223)**
 - [x] D70 approval commit before merge (approved 26 Nov, PR #171); reviewer merges.
-- [ ] SRS v4.2 / SDD v2.x and deployment UML incorporate D70.
+- [ ] SRS v4.2 / SDD v2.x incorporate D70; deployment UML updated for review in Entry 301.
 
 **Stage 13 draft brief (Entry 225; corrected Entry 238)**
 - [ ] Review the Stage 13 brief and `docs/stages/stage13-operator-review.md` (Entry 264).
@@ -11741,13 +11750,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-07 (through Entry 300)
+## Current status — updated 2026-12-07 (through Entry 301)
+
+**UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
+D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
 
 **Stage 14 v2 (Entries 299–300):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
 conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per model claim →
-completed). PR #239 merged without the approval record; the follow-up adds four verified comment links.
-Official run, at least 2.5 h attended, once the approval record is reviewed and merged and no other
-registry writer is active.
+completed). PR #240 merged the approval record with four verified comment links after #239.
+Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
+writer is active immediately before the session.
 
 **Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. Manual 390 px and keyboard/screen-reader

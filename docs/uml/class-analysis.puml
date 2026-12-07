@@ -97,6 +97,14 @@ class CnnDetector {
   + isDeployable(): Boolean
 }
 
+class CrnnDetector {
+  - weightsRef: String
+  - inputShape: String
+  + score(features: FeatureTensor): Score
+  + modelVersion(): String
+  + isDeployable(): Boolean
+}
+
 class MfccBaselineDetector {
   - classifierKind: String
   - mfccCount: Integer
@@ -115,6 +123,7 @@ ModelBundle "1" *-- "1" PreprocessingProfile
 ModelBundle "1" *-- "1" RiskPolicy
 ModelBundle "1" *-- "1" Detector
 Detector <|.. CnnDetector
+Detector <|.. CrnnDetector
 Detector <|.. MfccBaselineDetector
 
 legend bottom
@@ -122,6 +131,8 @@ legend bottom
   Hollow triangle + dashed line = realization
   Dashed open arrow = dependency
   Solid line = association
-  PC-08: only CnnDetector is deployable; records never contain submitted audio
+  PC-08 (D48): MfccBaselineDetector is evaluation-only; one detector is deployed at a time
+  The frozen ModelBundle holds F4 CnnDetector (D60), then F5 CrnnDetector (D66)
+  Analysis records never contain submitted audio
 endlegend
 @enduml
