@@ -11070,9 +11070,79 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 299 — Stage 14 v2: check-mode timing at `56e041e` and the all-four approval procedure (2026-12-07)
+
+- **Owner:** Donia Mabrouk (Stage 14 reviewer) for this record; Malak Ben Salem ran notebook 12.
+  **Scope [doc/gate]:** no FoR test audio, no registry claim, no code change.
+- **Check mode at `56e041e021dc894ae6647b7b335e852ad8de837f`** (merge of #238, Entry 298), raw cell
+  output relayed by Malak on 7 Dec: section 3 `Reviewed runtime and tests passed: Tesla T4` (the
+  pytest count line is not visible in the notebook output; the cell runs pytest with `check=True` and
+  `REQUIRE_TORCH_TESTS=1`, so a failure stops it before that line); section 4
+  `Extracted: ['val-A'] 1330`; section 5 the read-only check, the timing JSON below and "Check mode
+  complete. Stop here; no registry claim or test audio read." Section 6 then stopped at
+  `AssertionError: check mode: stop before the first claim`. The mode was not changed and no official
+  cell ran.
+- **Timing** (`stage14_v2_timing`, `crnn-v2-seed1`, `low_pass_3400hz`, 1,330 val-A clips, CPU, two
+  passes; JSON `code_commit` = the commit above):
+
+  | Part | Seconds |
+  |---|---:|
+  | Features | 43.540 |
+  | Two score passes | 20.145 |
+  | One condition | 63.684 |
+  | × 9 conditions (`estimated_nine_condition_seconds`) | 573.160 (≈ 9 min 33 s) |
+
+  Sums recomputed from the JSON [verified]. `feature_record`: `array_sha256`
+  `86f6754e9b159a872058b917dc873c7722093f955278a0960e15af69c79b9a59`, `degraded_waveforms_sha256`
+  `00ee948ac1bee1134d991b281beee0aac7268209d1cb0963427beba691f65923`, `features_sha256`
+  `2b87e6bb146d512bd616bb2ed68fb03e9a441f7373883f3e79f2709208457bfc`, `n_clips` 1330.
+- **573 s is not the session length.** The estimate is val-A × 9; the test split has 2,658 clips, twice
+  val-A (F2 manifest) [verified]. For v1, Entry 263 estimated 384.148 s (F4 CNN) and 211.376 s
+  (baseline); claim → completed took 47 min 44 s (00:38:08 → 01:25:52 UTC) and 41 min 57 s
+  (23:54:35 → 00:36:32 UTC) (`docs/audit_evidence/run_registry.jsonl`) [verified]. On val-A the v2 CRNN
+  takes 1.49× the v1 CNN per condition (63.684 / 42.683 s); scaled from v1, about 70 min claim →
+  completed, plus setup [hypothesis]. Malak reserves at least 2.5 h, attended, laptop kept awake
+  (interrupted sessions: Entry 161, Stage 13).
+- **Review at `56e041e` [verified]:** in check mode notebook 12 extracts val-A only and asserts that no
+  test file exists; in official mode it requires the merged approval record with `approved_commit` =
+  `COMMIT`, the scope, the H9 definition and the four names before checkout. Extracting test audio
+  before the claim is as in notebook 11 (approved for v1); `scoring_started.json` precedes the first
+  decode (`docs/stage14_v2_preflight.md`). H9 (`src/evaluation/stage14_v2_report.py`): EER v1 − EER v2
+  at `white_gaussian_noise_10db` on paired stored scores (clip IDs, labels, D14 groups and F2 manifest
+  must match, else it raises), 2,000 D14-group resamples, seed 2026, 95% percentile interval, invalid
+  resamples counted; `h9_supported` = estimate ≥ 0.05 and lower bound > 0, as in the register row
+  (`docs/decisions/README.md` l. 116). v1 is never scored again.
+- **Found [verified, Claude's sandbox: pinned `requirements.txt` without torch]:** #238 guarded three of
+  the four Stage 14 v2 test modules. `test_stage14_v2_report.py` still fails at collection without
+  torch (`stage14_v2_report` → `stage14_run` → `bundle/model_loader` → `models/cnn_checkpoint` →
+  `import torch`); the other three skip, and fail with `REQUIRE_TORCH_TESTS=1`, as intended. The v1
+  modules `tests/evaluation/test_robustness.py` and `test_stage14_run.py` fail the same way (same result
+  on `main`). Colab and CI install torch, so the official run is not affected. Proposed: approve `56e041e` unchanged and fix
+  the fourth module in a tests-only PR after the official run (a fix merged first means a new commit, a
+  new check-mode run and new approvals). Team decides.
+- **Approval record** (`docs/audit_evidence/stage14_v2_approval.json`), keys exactly as
+  `validate_official_approval` (`src/evaluation/stage14_v2_run.py` l. 48–67): `schema_version` 1,
+  `scope` `stage14_v2_official`, `approved_commit` `56e041e021dc894ae6647b7b335e852ad8de837f`,
+  `h9_definition` `paired_white_gaussian_noise_10db_eer_v1_minus_v2`, `approvals` with exactly Donia,
+  Iheb, Khalil and Malak. Each approves this exact commit and the H9 definition in a comment on this PR;
+  the record is then added in a second commit with the four comment links. **No placeholder is ever
+  committed:** the validator rejects only `todo`, `pending`, `placeholder` and `tbd`, so any other text
+  opens the gate. The reviewer opens each link before merging.
+- **Registry window:** Stage 13 has no approved session or operator (Entry 294). Malak starts only after
+  Donia confirms, immediately before, that no other registry writer is active
+  (`docs/stage14_v2_preflight.md` l. 35, 77). Once-only; no retry without a new team decision
+  (D46 (8)).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) checked the notebook, runner, H9 reporter and
+  timing against the code and the v1 registry, ran the no-torch collection check and drafted this
+  entry; Donia reviewed it. AI does not approve, push or merge.
+- **Gate:** official Stage 14 v2 stays blocked until this PR, with the record, is merged by a reviewer,
+  not by Donia, the author (EP §5.1, l. 402). Entry number provisional (EP §5.1).
+
+---
+
 ## Open items
 
-- [ ] Stage 14 v2 no-Torch test collection fix (Entry 298): review the focused PR and require final-head CI before merging.
+- [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
 - [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
 - [ ] Flagged reviews acceptance (Entry 297): merged in PR #237; Malak's 390 px and manual keyboard/screen-reader review remain.
@@ -11123,7 +11193,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] L1 deploy: keep uvicorn's `--ws-max-size` (default 16,777,216) at or above `live_max_message_bytes`, so the API's own `message_too_large` check runs (Entry 283).
 - [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response. (L1, Entry 296: nginx upgrade headers and the 401 denial response verified; CSP and same-origin wss: proven: CI `e2e` passed on `052771d`; the AudioWorklet same-origin file stays with L2)
-- [ ] Stage 14 v2 tests (tests/evaluation/test_stage14_v2_check.py, _run.py, _timing.py, _report.py) import torch with no skip guard, so a no-torch run fails at collection; owner Malak (asked 6 Dec)
+- [ ] Stage 14 v2 tests (tests/evaluation/test_stage14_v2_check.py, _run.py, _timing.py, _report.py) import torch with no skip guard, so a no-torch run fails at collection; owner Malak (asked 6 Dec). PR #238 guarded _check, _run and _timing; _report.py, and the v1 test_robustness.py and test_stage14_run.py, still fail at collection without torch (Entry 299); proposed fix after the official v2 run.
 
 - [x] Entry 230: export reviewed and merged in #177; first val-B execution and evidence preservation recorded in Entry 231.
 - [x] Entry 231: Donia independently verified the D52 evidence, hashes, runtime, denominators and limitations on her own Drive access; accepted as descriptive val-B evidence with limitations (Entry 260).
@@ -11187,7 +11257,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291): procedure merged; val-A timing command, runner, notebook and H9 reporter drafted for CI and human review. Actual T4 timing, exact-commit approval, non-overlapping registry window and official session remain. No official v2 test access is authorized.
+- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). The all-four approval record, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -11662,7 +11732,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-06 (through Entry 298)
+## Current status — updated 2026-12-07 (through Entry 299)
+
+**Stage 14 v2 (Entry 299):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
+conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per model claim →
+completed). Official run, at least 2.5 h attended, once the all-four approval record is merged and
+no other registry writer is active.
 
 **Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. Manual 390 px and keyboard/screen-reader
@@ -11709,7 +11784,7 @@ final-head CI and human review remain open.
 
 **Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
 
-**Stage 14 v2 (Entries 267, 272, 276, 288, 291, 298):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215; the val-A-only timing command, guarded runner, check-mode notebook and stored-score H9 reporter merged in PR #231. A follow-up fixes no-Torch test collection and awaits review and CI (Entry 298). Actual T4 timing, exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
+**Stage 14 v2 (Entries 267, 272, 276, 288, 291, 298):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215; the val-A-only timing command, guarded runner, check-mode notebook and stored-score H9 reporter merged in PR #231. The no-Torch collection guard merged in PR #238 for three of the four test modules (Entries 298, 299). T4 check-mode timing observed at `56e041e` (Entry 299); the exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
 
 **F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
 

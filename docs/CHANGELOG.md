@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Stage 14 v2 check-mode timing at `56e041e` (val-A, 573.2 s for nine conditions; not the session length) and the all-four approval procedure for the official run (Entry 299).
 - WebSocket `/api/live` (L1): handshake checks before accept (Origin, session), live protocol core, windows scored one at a time in the analysis pool, every §4.9 error and close code, idle and stream-time limits, `final`, and one `live_session` record per session (schema 0003, rollback in `docs/setup.md`) (Entry 296).
 - nginx `location = /api/live` with HTTP/1.1, constant upgrade headers and the forwarded headers still blanked; e2e test of the live socket from the page under the CSP (Entry 296).
 - Track V report section `docs/report/track-v.md`: V.0 introduction, V.1 augmentation and set S, V.2 candidates, V.3 training and selection, V.4 risk-v2 and the v2 FoR test, V.5 F5, V.6 discussion (Entry 295).
