@@ -20,58 +20,69 @@ actor "Fraud Prevention\nAnalyst" as Analyst
 boundary "React Live Screen" as Web
 participant "API Gateway" as Gateway
 participant "Live Session\nService" as Live
-participant "Inference\nCoordinator" as Coordinator
+participant "Bounded Inference\nPool" as Pool
 participant "Worker\nProcess" as Worker
-database "Live Metadata\nRepository" as Repository
+database "live_session\nRepository" as Repository
 
-Analyst -> Web: startLiveAnalysis()
+Analyst -> Web: press Start (consent; visible listening indicator)
 activate Web
-Web -> Web: requestMicrophonePermission()
-Web -> Gateway: WSS /api/live (D47 session cookie)
+Web -> Gateway: GET /api/session (preflight)
+Gateway --> Web: valid session
+Web -> Web: getUserMedia; mono PCM s16le
+Web -> Gateway: WSS /api/live (Origin + D47 cookie)
 activate Gateway
-Gateway -> Live: authorizeAndStart()
-activate Live
-Live -> Coordinator: admitSession(L)
-activate Coordinator
-Coordinator --> Live: admitted | refused(503, Retry-After)
-deactivate Coordinator
+Gateway -> Gateway: check Origin, then session before accept
 
-alt admitted
-  loop mono PCM chunks until Stop
-    Web -> Live: audioChunk(bytes, sampleRate)
-    Live -> Live: validate cap and form non-overlapping 2 s windows
-    opt complete window
-      Live -> Coordinator: analyze(window, deadline)
-      activate Coordinator
-      Coordinator -> Worker: F3 + verified bundle + frozen policy
-      activate Worker
-      Worker --> Coordinator: score | no-speech | unavailable
-      deactivate Worker
-      Coordinator --> Live: window outcome
-      deactivate Coordinator
-      Live -> Live: D52 running aggregation
-      Live --> Web: window evidence + running verdict
+alt invalid Origin or session
+  Gateway --> Web: refuse handshake (403 or 401; no upgrade)
+else valid handshake
+  Gateway -> Live: accept socket; admit against L
+  activate Live
+  alt capacity full
+    Live --> Web: error analysis_unavailable; close 1013
+  else slot available
+    Web -> Live: start(sample_rate, pcm_s16le)
+    Live -> Pool: check deployed analyzer (mock refused)
+    alt mock or unavailable analyzer
+      Live --> Web: error analysis_unavailable; close 1013
+    else real analyzer and valid start
+      Live --> Web: ready(session_id, config limits, warmup=3)
+      loop mono PCM binary chunks until Stop
+        Web -> Live: audio bytes (bounded, even length)
+        Live -> Live: form non-overlapping 2 s windows
+        opt complete window
+          Live -> Pool: one window at a time; bounded wait/deadline
+          Pool -> Worker: F3 + frozen F4/F5 bundle + policy
+          Worker --> Pool: calibrated p or no_speech
+          Pool --> Live: window result in order
+          Live -> Live: keep speech window; mean all kept p
+          Live --> Web: window_update (no_speech p=null; verdict null before 3 kept)
+          Live --> Web: trend (last 5 kept mean, null before 5)
+        end
+      end
+      Analyst -> Web: press Stop
+      Web -> Live: stop
+      Live -> Live: drop remainder under 2 s; drain complete windows
+      Live --> Web: final(last running_result or null); close 1000
     end
   end
-  Analyst -> Web: stop()
-  Web -> Live: Stop
-  Live -> Live: discard remainder shorter than 2 s
-  Live -> Repository: persist one session metadata record (no audio)
-  activate Repository
-  Repository --> Live: stored
-  deactivate Repository
-  Live --> Web: final verdict + session summary
-else capacity refused
-  Live --> Web: explicit unavailable response
+  opt session reached ready (any end path, including disconnect)
+    Live -> Repository: write one metadata row; no audio/window values
+    Repository --> Live: stored
+  end
+  deactivate Live
 end
-deactivate Live
 deactivate Gateway
-Web --> Analyst: show final state and notice
+Web --> Analyst: show result or explicit error and close state
 deactivate Web
 
+note over Live,Repository
+  Errors use section 4.9 codes and close values; a disconnect sends no final.
+  The result uses the frozen policy; no live threshold is fitted.
+end note
+
 legend bottom
-  Solid arrow = synchronous call; dashed arrow = return
-  loop = repeated chunk intake; opt = complete-window processing only
-  No raw live audio is persisted; no live-specific threshold is fitted
+  Built L1 /api/live flow (Entry 296, #227), D51, D52 and D63
+  No raw live audio or per-window values are persisted
 endlegend
 @enduml

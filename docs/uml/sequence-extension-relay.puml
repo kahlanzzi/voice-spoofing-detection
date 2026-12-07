@@ -1,5 +1,5 @@
 @startuml
-title SDD v2 — Proposed same-origin extension authentication relay (D51 review)
+title Future work — Chrome extension relay (not built for delivery, D69 (1))
 hide footbox
 autonumber
 
@@ -62,12 +62,13 @@ deactivate Popup
 deactivate Page
 
 note over Popup,Live
-  The extension receives no cookie, bearer token or reusable API credential.
-  An unpaired extension, non-app origin or replayed nonce is refused.
+  Historical proposal only. D69 (1) cut the extension from delivery.
+  The delivered live mode uses the web microphone and /api/live.
+  Any future extension needs its own security and scope review.
 end note
 
 legend bottom
-  Proposed design: team SDD/security approval is required before implementation
-  The same-origin page owns the authenticated WebSocket; the extension only relays captured audio
+  NOT BUILT / FUTURE WORK — excluded from the delivered UML set (D69 (1))
+  This sequence records a proposal, not implemented behavior
 endlegend
 @enduml

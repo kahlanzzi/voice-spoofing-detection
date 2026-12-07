@@ -1,6 +1,7 @@
 # Canonical UML package
 
-**Snapshot:** 2026-10-31, prepared from `main` at `023bfa4` (PR #69).
+**Snapshot:** 2026-10-31, prepared from `main` at `023bfa4` (PR #69); the four
+post-report alignment updates below follow D48, D69, D70, D71 and built L1.
 
 This folder is the single editable UML package for the midterm submission. It reconstructs the
 approved figures already published in the SRS and SDD; it does not define a second model and does
@@ -24,16 +25,20 @@ logical data model and sequence-message lists remain in the source reports under
 
 ## SDD v2 additions
 
-SDD v2.0 reuses all six canonical SDD figures above. Four new views document only the approved or
+SDD v2.0 reuses all six canonical SDD figures above. Three added views document the approved or
 proposed v2 scope that did not exist in SDD v1.0; they do not replace or redefine the original
 component, class or sequence models.
 
 | Repository diagram | SDD v2 purpose | Editable source | SVG export |
 |---|---|---|---|
-| Live-analysis sequence | authenticated live admission, two-second windows and D52 aggregation | [`sequence-live-analysis.puml`](sequence-live-analysis.puml) | [`sequence-live-analysis.svg`](sequence-live-analysis.svg) |
-| Extension relay sequence | proposed same-origin relay, one-use nonce and channel closure | [`sequence-extension-relay.puml`](sequence-extension-relay.puml) | [`sequence-extension-relay.svg`](sequence-extension-relay.svg) |
+| Live-analysis sequence | built L1 `/api/live` admission, two-second windows and D52 aggregation | [`sequence-live-analysis.puml`](sequence-live-analysis.puml) | [`sequence-live-analysis.svg`](sequence-live-analysis.svg) |
 | Operational data classes | account/session, immutable analysis, note and metadata-only live records | [`class-operational-data.puml`](class-operational-data.puml) | [`class-operational-data.svg`](class-operational-data.svg) |
-| Runtime deployment | local/staging/production isolation and exact-SHA promotion | [`deployment-runtime.puml`](deployment-runtime.puml) | [`deployment-runtime.svg`](deployment-runtime.svg) |
+| Runtime deployment | dev and production (no staging, D70), exact-SHA release; proposed D71 host | [`deployment-runtime.puml`](deployment-runtime.puml) | [`deployment-runtime.svg`](deployment-runtime.svg) |
+
+The Chrome extension was cut from delivery by D69 (1). Its earlier proposed relay remains in the
+package **only as future work**, outside the delivered figure set:
+[`sequence-extension-relay.puml`](sequence-extension-relay.puml) and
+[`sequence-extension-relay.svg`](sequence-extension-relay.svg). It describes no built feature.
 
 These additions use the same white background, blue grouping, pale-blue UML elements, explicit
 multiplicities, labelled messages and legend conventions as the canonical package.
@@ -51,9 +56,22 @@ participants and message order. Only these approved later decisions are reflecte
 3. **D41 / ADR 0010:** the evaluation class diagram keeps the SDD's specification-level
    `RunRegistry` relationship and records the later purpose-key refinement in a note. It does not
    create a second registry class.
+4. **D48 / D49 / D60 / D66 (PC-08):** `class-analysis` adds `CrnnDetector` realizing `Detector`.
+   `MfccBaselineDetector` remains evaluation-only; exactly one detector is deployed at a time, in
+   the frozen bundle: F4 `CnnDetector`, then F5 `CrnnDetector` by the D48 rule.
+5. **D69 (1):** the extension relay is explicitly marked *not built / future work* and moved out of
+   the delivered figure list.
+6. **D70 / D71:** `deployment-runtime` removes staging. It shows the reviewed release gate and one
+   production Compose project; Khalil's PC is labelled as the proposed D71 host, not an approved
+   decision. The dev `vsd-real` stack checks the real model before the release tag.
+7. **D51 / D52 / D63 and built L1 (#227):** `sequence-live-analysis` follows
+   `docs/api_design.md` §4.9: Origin and session checks before upgrade; `start` and `ready`;
+   ordered `window_update` and `trend`; `final` after Stop; one metadata record after `ready`.
+   The mock analyzer is refused at start (L1-R2).
 
-Implementation status is deliberately not mixed into these specification-level UML figures. The
-current implementation status belongs in `docs/midterm/backlog.md` and `docs/project_log.md`.
+The original SDD v1 figures remain specification-level. These controlled updates identify only the
+delivery boundary needed to keep readers from treating the cut extension, removed staging or old
+live protocol as built. Detailed implementation status remains in `docs/project_log.md`.
 
 ## Consistency rules
 
@@ -63,7 +81,8 @@ current implementation status belongs in `docs/midterm/backlog.md` and `docs/pro
 - The dashboard/web app and API client reach detector logic only through the API Gateway.
 - The online and research tiers reuse the same preprocessing, detector, risk and model-registry
   boundaries.
-- The baseline detector is evaluation-only; only the CNN is deployable.
+- The baseline detector is evaluation-only; one detector is deployed at a time in the frozen
+  ModelBundle: F4 CNN, then F5 CRNN by D48 (PC-08 as amended by D48).
 - No online component reads DEEP-VOICE. UC-08 is controlled by the External Test Guard and
   RunRegistry/Experiment Tracker.
 - Audio is temporary; `AnalysisRecord` stores result metadata and annotations, never raw audio.
@@ -128,9 +147,9 @@ approved requirement or decision; layout-only corrections do not.
 
 ![SDD v2 live-analysis sequence](sequence-live-analysis.svg)
 
-## SDD v2 extension-relay sequence
+## Future work — extension-relay sequence (not built, D69 (1))
 
-![SDD v2 proposed extension-relay sequence](sequence-extension-relay.svg)
+![Future-work extension-relay sequence, not built](sequence-extension-relay.svg)
 
 ## SDD v2 operational data classes
 
