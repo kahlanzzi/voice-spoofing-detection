@@ -1,5 +1,6 @@
 import dataclasses
 import functools
+import io
 import logging
 import os
 import re
@@ -8,7 +9,9 @@ import threading
 import time
 from pathlib import Path
 
+import numpy as np
 import pytest
+import soundfile as sf
 from fastapi.testclient import TestClient
 
 from api.analyzer import AnalysisOutcome, AnalyzerUnavailable
@@ -31,6 +34,13 @@ SECRET_NAME = "caller-secret-name-7731"
 
 def upload(client, content, name="call.wav"):
     return client.post(URL, files={"file": (name, content, "audio/wav")})
+
+
+def stereo_wav(frames: int, rate: int = 16000) -> bytes:
+    """A stereo 16-bit WAV of low noise: channels x frames = 2 * frames decoded samples."""
+    buffer = io.BytesIO()
+    sf.write(buffer, np.random.default_rng(0).uniform(-0.1, 0.1, (frames, 2)), rate, format="WAV", subtype="PCM_16")
+    return buffer.getvalue()
 
 
 def records(client):
@@ -171,6 +181,22 @@ def test_random_bytes_named_wav_is_422_corrupt_audio(client, config):
 def test_too_long_recording_is_422(app_with):
     client, cfg = app_with(max_duration_s=1)
     assert_upload_error(client, cfg, upload(client, audio_bytes(seconds=1.01)), 422, "recording_too_long")
+
+
+def test_over_decoded_size_recording_is_422_recording_too_large(app_with):
+    client, cfg = app_with(max_decoded_samples=1001)
+    assert_upload_error(client, cfg, upload(client, stereo_wav(501)), 422, "recording_too_large")  # 1002 samples
+
+
+def test_decoded_size_at_the_bound_is_accepted(app_with):
+    client, _ = app_with(max_decoded_samples=1000)
+    assert upload(client, stereo_wav(500)).status_code == 201  # exactly 1000 samples
+
+
+def test_too_long_and_over_decoded_size_is_recording_too_long(app_with):
+    # ADR 0020 point 8: the duration check runs first, so every file refused today keeps its code.
+    client, cfg = app_with(max_duration_s=1, max_decoded_samples=1000)
+    assert_upload_error(client, cfg, upload(client, stereo_wav(16160)), 422, "recording_too_long")
 
 
 @pytest.mark.parametrize("kwargs", [

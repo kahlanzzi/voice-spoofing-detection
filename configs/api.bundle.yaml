@@ -3,6 +3,7 @@
 formats: [wav, flac, mp3]
 max_size_bytes: 20971520
 max_duration_s: 60
+max_decoded_samples: 10485760
 audio_deletion: Deleted when processing finishes
 analysis_timeout_s: 30
 analysis_workers: 2

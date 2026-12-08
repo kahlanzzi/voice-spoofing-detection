@@ -181,6 +181,7 @@ export const ERROR_CODES = [
   'unsupported_format',
   'file_too_large',
   'recording_too_long',
+  'recording_too_large',
   'empty_file',
   'corrupt_audio',
   'no_speech',

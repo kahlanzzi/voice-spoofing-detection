@@ -1,4 +1,4 @@
-"""Upload intake for POST /api/analyses: docs/api_design.md §4.3 steps 1-5.
+"""Upload intake for POST /api/analyses: docs/api_design.md §4.3 steps 1-5b.
 
 Size protection in three layers:
 1. ContentLengthGuard rejects a Content-Length above the limit before the body is read.
@@ -56,6 +56,7 @@ ERRORS = {
     "empty_file": (422, "The recording is empty."),
     "corrupt_audio": (422, "The recording could not be decoded."),
     "recording_too_long": (422, "The recording is longer than the duration limit."),
+    "recording_too_large": (422, "The recording is larger than the decoded-size limit."),
 }
 
 
@@ -117,22 +118,23 @@ class _Undecodable(Exception):
     pass
 
 
-def decoded_length(path: Path) -> tuple[int, int]:
-    """(frames, sample rate) after decoding the whole file with soundfile, in bounded memory."""
+def decoded_length(path: Path) -> tuple[int, int, int]:
+    """(frames, sample rate, channels) after decoding the whole file with soundfile, in bounded memory."""
     try:
         with sf.SoundFile(path) as f:
             rate = f.samplerate
+            channels = f.channels
             frames = sum(len(block) for block in f.blocks(blocksize=DECODE_BLOCK_FRAMES))
     except (sf.SoundFileError, RuntimeError) as exc:
         raise _Undecodable from exc
     if rate <= 0:
         raise _Undecodable
-    return frames, rate
+    return frames, rate, channels
 
 
 @asynccontextmanager
 async def received_upload(request: Request, config: ApiConfig, request_id: str | None) -> AsyncIterator[Path]:
-    """Run §4.3 steps 1-5 and yield the path of a temp file holding a valid recording.
+    """Run §4.3 steps 1-5b and yield the path of a temp file holding a valid recording.
 
     Raises ApiError with the §6 code on the first failed check. The temp file is deleted on exit.
     """
@@ -164,13 +166,15 @@ async def received_upload(request: Request, config: ApiConfig, request_id: str |
             raise upload_error("empty_file", request_id)
 
         try:
-            frames, rate = await run_in_threadpool(decoded_length, temp_path)
+            frames, rate, channels = await run_in_threadpool(decoded_length, temp_path)
         except _Undecodable:
             raise upload_error("corrupt_audio", request_id) from None
         if frames == 0:
             raise upload_error("empty_file", request_id)
         if frames / rate > config.max_duration_s:
             raise upload_error("recording_too_long", request_id)
+        if channels * frames > config.max_decoded_samples:
+            raise upload_error("recording_too_large", request_id)
         yield temp_path
     finally:
         if form is not None:

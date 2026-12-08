@@ -114,16 +114,21 @@ Response `200`:
   "formats": ["wav", "flac", "mp3"],
   "max_size_bytes": 20971520,
   "max_duration_s": 60,
+  "max_decoded_samples": 10485760,
   "audio_deletion": "Deleted when processing finishes"
 }
 ```
 
-- All four values come from config. **Open decision 2:** the real limits; the values above are the
+- All five values come from config. **Open decision 2:** the real limits; the values above are the
   prototype mock.
+- `max_decoded_samples` (D71 (8), proposed): channels × frames after decoding, checked by the API only. The
+  browser does not check it: its decoder resamples to the audio context's rate, so it cannot count the file's
+  own frames.
 - Size is in bytes so the browser compares it with `File.size` directly (the prototype mock used
   `max_size_mb`).
-- The browser runs the same checks before upload, using these values only (NFR-08). If this call
-  fails, the app keeps analysis off (S2 "limits unavailable").
+- The browser runs the same checks before upload, using these values only (NFR-08), except
+  `max_decoded_samples` (API only, bullet above). If this call fails, the app keeps analysis off (S2
+  "limits unavailable").
 - Needs a session (section 4.8).
 
 Status codes: `200`; `401`; `500 internal_error`.
@@ -181,6 +186,7 @@ queue. The worker is released when the request ends, on success and on every err
 | 3 | File is not empty (more than 0 bytes) | `422 empty_file` |
 | 4 | Decodes with `soundfile`; a file that decodes to 0 frames counts as empty | `422 corrupt_audio`; `422 empty_file` for 0 frames |
 | 5 | Duration (frames ÷ sample rate) ≤ `max_duration_s` | `422 recording_too_long` |
+| 5b | Decoded size (channels × frames) ≤ `max_decoded_samples`, after the duration check (D71 (8)) | `422 recording_too_large` |
 | 6 | `analyzer.analyze(path)` in the request's worker process, within `analysis_timeout_s` | `422 no_speech` (no kept window, below), `503 analysis_unavailable`, `504 analysis_timeout`, `500 internal_error` |
 | 7 | Store the analysis record (section 7) | `500 internal_error` |
 
@@ -818,6 +824,7 @@ Every error uses one shape:
 | `unsupported_format` | 415 | Extension not in `formats` | S3 check (browser), repeated by the API |
 | `file_too_large` | 413 | Body passes `max_size_bytes` | S3 check, repeated by the API |
 | `recording_too_long` | 422 | Duration passes `max_duration_s` | S3 check, repeated by the API |
+| `recording_too_large` | 422 | Channels × frames pass `max_decoded_samples` | API only; shown as S5 File too large (input) |
 | `empty_file` | 422 | 0 bytes, or decodes to 0 frames | S3 check, repeated by the API |
 | `corrupt_audio` | 422 | `soundfile` cannot decode it | S5 Corrupt audio (input) |
 | `no_speech` | 422 | No complete window survives D17 (D63), including recordings shorter than 2 s; nothing is stored | New S5 no-speech error kind (11th; UI work open, until then Unexpected service error) |
@@ -987,6 +994,7 @@ All values come from config (`configs/api.yaml`, written in Stage 17), never fro
 | `formats` | Accepted extensions | `wav`, `flac`, `mp3` | Mock; **open decision 2** |
 | `max_size_bytes` | Upload size cap | 20,971,520 (20 MB) | Mock; **open decision 2** |
 | `max_duration_s` | Recording duration cap | 60 | Mock; **open decision 2**. Above 61 the API refuses to start (D63: at most 30 stored windows, section 7) |
+| `max_decoded_samples` | Decoded-size cap (channels × frames) | 10,485,760 | = `max_size_bytes` / 2 at 20 MB; set by the Q1 decision (P4); D71 (8), proposed |
 | `audio_deletion` | Deletion statement shown on S2 | "Deleted when processing finishes" | Depends on **open decision 4** |
 | `analysis_timeout_s` | How long the API waits for the analyzer | 30 | Proposal |
 | `analysis_workers` | K: analysis worker processes per API process | 2 | Mock, not measured; replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3)) |

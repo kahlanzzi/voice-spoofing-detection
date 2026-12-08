@@ -1,6 +1,8 @@
 import asyncio
 
+import numpy as np
 import pytest
+import soundfile as sf
 
 from api.intake import (MULTIPART_OVERHEAD_BYTES, ContentLengthGuard, _Undecodable, body_limit, decoded_length,
                         note_body_limit)
@@ -20,7 +22,13 @@ def test_note_body_limit_fits_the_longest_note_fully_escaped(config):
 def test_decoded_length_counts_decoded_frames(tmp_path, fmt, ext):
     path = tmp_path / f"a.{ext}"
     path.write_bytes(audio_bytes(seconds=1.5, rate=16000, fmt=fmt))
-    assert decoded_length(path) == (24000, 16000)
+    assert decoded_length(path) == (24000, 16000, 1)
+
+
+def test_decoded_length_returns_channels(tmp_path):
+    path = tmp_path / "stereo.wav"
+    sf.write(path, np.zeros((8000, 2)), 16000, format="WAV", subtype="PCM_16")
+    assert decoded_length(path) == (8000, 16000, 2)
 
 
 def test_decoded_length_rejects_random_bytes(tmp_path):
