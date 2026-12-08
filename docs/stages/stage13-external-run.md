@@ -5,7 +5,7 @@
 | **Stage** | 13 — DEEP-VOICE external evaluation |
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewers** | All four team members |
-| **Status** | Draft preparation brief; stage open, official execution not authorized |
+| **Status** | Scoring session recorded 2026-12-08; governance review and stage closure pending |
 | **Date** | 2026-12-02 |
 | **Related PRs** | #133, #138, #147, #149, #197, #200, #205, #206, #207 |
 
@@ -17,8 +17,7 @@ under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run
 `baseline-v1`; the fallback is not applicable. Stored scores support the primary speech-filtered
 results, unfiltered sensitivity results, speaker summaries and secondary file-level results without
 further inference.
-This draft explains preparation; it contains no external performance results and does not close
-the stage. See [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
+This brief now records one scoring session and preliminary external results in §5.1. The session's approval-state discrepancy and the remaining review/analysis gates mean the stage is not accepted or closed. See [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
 
@@ -109,20 +108,45 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   `3fb7482a130a19c99730655001ec73aeefbc545f631aacfed47024d03c52430b`.
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
-- [doc] Remaining before the one-time run: recheck D58 in the actual run session, use the reviewed
-  invocation/configuration, and obtain all-four review. Iheb's F5 API swap merged in #207. Stage 13
-  loads the frozen artifacts through its own runner. D52's val-B warm-up evidence was independently
-  reviewed and accepted as descriptive
-  val-B evidence by Donia (Entry 260); the 3.13.18 runtime is the 2026.10 CPU runtime (Entry 159).
-  After execution, add score/report/claim hashes, results PR and D32
-  teach-back evidence before accepting this brief.
+- [verified, Drive bytes] A scoring session and its claim/report/score digests are summarized in §5.1 and `docs/audit_evidence/stage13/20261208-run-incident.md`. The saved invocation records `official_run_approved: false`; exact-session approvals are not linked in the operator checklist. Treat this as a governance incident, not retroactive authorization. The claim is preserved; no rerun or additional audio access is allowed.
+- [doc] Remaining: the team must decide how to treat this run; then review pooled D4 and H2 against the Stage 11 FoR reference using the saved scores, conduct the results review and D32 teach-back, and accept or amend this brief. Do not commit raw audio, score CSVs or model files.
 - [verified from merged records] PR #197 merged the D48 model-set guard: `prepare_guarded_run`
   refuses a v1-only setup because F5 froze before the cutoff, and its regression test confirms
   refusal occurs before D58 checks or claim creation. The full dependency-inclusive Linux suite
   passed in the CI run recorded by PR #200 (2,788 passed, 1 skipped, 6 warnings; CI source PR #198).
   This resolves the earlier Linux-CI gap for the two log-Mel scorer checks that Windows Application
-  Control could not run locally. The actual-session D58 T4 gate and all other run-authorization
-  gates remain open; this CI result does not authorize or perform the external run.
+  Control could not run locally. The same-session D58 report and preflight are recorded for the 8 Dec run in §5.1. The approval-state discrepancy remains unresolved; this CI result does not authorize treating the scoring session as accepted.
+
+### 5.1 Scoring session record and approval-state discrepancy (2026-12-08)
+
+- Source commit: `507f87a485926f4dbfb7cf539e1de4e4b88f1766`.
+- Runtime boot ID: `dd819a32-236a-4e63-89ae-8842a72bac49`; runtime observed active at `2026-12-08T19:20:55.219487Z`.
+- D58 report: `processed/metadata/stage11/dry_run/20261208T192337Z/rehearsal/rehearsal_report.json`; SHA-256 `9bb92e23aed8d50fa2ef9973544082813cf5945b9188d6ab6b4694f8cab2844e`. Runtime reported Python 3.13.16, torch 2.11.0+cu130, Tesla T4.
+- Read-only preflight stdout (Drive file ID `1ajdAkyQQV06tkNtMkyhhIxaI-bl6qTKQ`, 1,415 bytes, SHA-256 `f376563703a8cf841037939183e341d579e6fc0dcccb36a638ba720f47b65b93`) and empty stderr were preserved in the session folder. It recorded F4 `edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc`, F5 `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484` (`crnn`), baseline `42cc4d53a7cd881f56e4fa54fcf4797de8885b404d0a2b31c293555c868df10a`, and manifest `7c7a3e52ef254841f53bc08018bd3f9fe7ad83d6cd84531832513c616695355f` (64 files).
+- Config: `external_run.yaml` (Drive file ID `1Tq9YElvaWExWg9FJgYF9VJYFfL0eUdJ2`, 991 bytes), SHA-256 `5ba5796d07fe9370b40d18e6e3ac8091ed140675ca21f2cd158bd4554e3b4cb9`.
+- Invocation: `invocation.json` (Drive file ID `1i6U2s0oSG51KiPMgdwEikBuV0fPRSwnc`, 808 bytes). **SHA-256 `e90ff4ae51ed4a9bc9542a4f4b01d029a6a1f20763e8d78ec801fe9fd247917b`; its recorded field is `official_run_approved: false`.** It records only the preflight command, not the later Terminal code that created the claim and scored; no exact scoring invocation file or digest was retained. The checklist's actual-session approval table has no session confirmations. Khalil reported that the team approved in person before the run; that report is not linked to exact-session approvals in GitHub.
+- The recorded approval flag conflicts with the later claim and score writes. This record does not retroactively authorize them. Team review must determine how to treat this run; do not infer approval from the successful process exit.
+
+#### Durable claim and outputs
+
+- Approved target: Drive folder ID `17BxyuWYp2DUTnHbyUEUuyDA0Gv8HJuJD`; registry and output remain in its approved subfolders.
+- Run ID: `00e15c3e29cd499fa1bf38371039bb20`.
+- Claim: `registry/claim-c0663eeb14fbe2f86900ed1bc36c60062f040139753d200aa224b01c0137ae57.json`; SHA-256 `7d099700653fd990d0945bed3155fad7c8efea00d2367541249b62904752bb7c`; 705 bytes, 15 lines. It records `status: succeeded`, claimed `19:39:06.653440Z`, finished `19:51:39.261412Z`.
+- Report: `output/00e15c3e29cd499fa1bf38371039bb20/report.json` (Drive file ID `1EkVJ3tRaBGTmnrqm8jZDMitEOIkNh5Q7`, 218,179 bytes); SHA-256 `f497a15d78e2d884380c2ba0a0f9b6e692c33e975ef286ddab40647932d1be1a`.
+- Score CSVs and sidecars remain in Drive, not Git. Each CSV has 14,960 rows and matches its report/sidecar digest:
+  - `baseline-v1.csv`: `69a3e5fcf47c65012b46df3ed20b3e155c90cf316a14675a40a407e1a94c228a`
+  - `bundle-v1.csv`: `660fa25a4f7b68efed49e47c9ec06deb6578a0e9e7e78ae21445461eba4f9062`
+  - `bundle-v2.csv`: `a7ef27230409cabc5c1ebf49ee4aa88b62c28ec2513f50be534639a5dbb87991`
+- Report counts: 14,960 complete windows; 1,275 filter-dropped windows; 1,303,255 dropped samples. All 64 expected files (56 FAKE, 8 REAL) and all eight speakers were evaluable.
+
+
+### Preliminary result [team review pending]
+
+The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
+
+Pooled D4 reporting, comparison with the Stage 11 FoR reference (H2), independent team review, the Stage 13 brief, and the D32 teach-back remain open. Any further analysis must use only these preserved score files; no audio access or rescore.
+
+
 
 ## 6. Limitations
 
@@ -262,7 +286,7 @@ Stage 13 remains open and gated.
 
 ### External-run limitations
 
-- No official external run or claim was made for this draft. No external performance is established.
+- One claim/run is recorded in §5.1; its approval-state discrepancy is under team review. The results are preliminary, not accepted evidence, and no rerun is permitted.
 - Synthetic checks exercise behavior, not generalization or real Drive durability.
 - The text-based governance allowlist is not a security sandbox; review actual I/O ordering too.
 - Eight source speakers and one RVC dataset do not establish performance on all speakers, codecs,
