@@ -29,4 +29,3 @@
 The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
 
 Pooled D4 reporting, comparison with the Stage 11 FoR reference (H2), independent team review, the Stage 13 brief, and the D32 teach-back remain open. Any further analysis must use only these preserved score files; no audio access or rescore.
-
