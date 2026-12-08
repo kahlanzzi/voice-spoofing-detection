@@ -11262,6 +11262,18 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry ?? — D71 and D72 approved; approvals recorded after merge (2026-12-08)
+
+- **Owner:** Iheb Zemzemi. **Branch:** `docs/decisions-d71-d72-approved`. Docs only. Entry number "??" until the final merge of `main`; the author sets it then. Recorded after merge, as #112 recorded #67 (Execution Plan v3.0 :142, :403).
+- **D71** (production host, ADR 0020; #188, merged 2026-11-30 as Proposed): Donia and Khalil approved #188's head `f4fd625` by review (2026-11-30); Malak and Iheb (author) approved by comment on #188 (2026-12-08). The D71 row and ADR 0020 on `main` are unchanged since `f4fd625` (checked 2026-12-08: empty ADR diff, no changed D71 row line).
+- **D72** (usability test without the live task; #242, Entry 302; record #245, Entry 303): Donia and Khalil approved #245's head `30ca3be` by review; Malak and Iheb (author) approved by comment on #245. Text on `main` as merged in #245.
+- **What we did:** both rows drop "Proposed:" and get their approval records; ADR 0020's status line; the D71 acceptance Open item ticked; the D72 Open item keeps only the test-day record; Current status; CHANGELOG.
+- **Departures:** #245 was merged by its author (`kahlanzzi`) at 2026-12-08T16:27:11Z, before Malak's approval and before this approval commit, as #236 and #242 were. From now on a reviewer merges the author's PRs.
+- **AI assistance:** Claude (chat) drafted the edits and this entry from the GitHub data; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
@@ -11283,7 +11295,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] A tag ruleset: only the repository admin creates, moves or deletes `v*` tags.
 - [ ] Windows after 13 Dec (Sun 20 rehearsals, Wed 23 final checks and the professor's access) to agree with Khalil (Entry 244).
 - [ ] On the host: fill `vsd-prod-config` (production `api.yaml`, `allowed_origins` = the sidecar origin) and `vsd-ts-config` (`deploy/tailscale/serve.json`) before the first start; write the host runbook.
-- [ ] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`).
+- [x] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`). Done: approved by all four, recorded in Entry ??.
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
@@ -11856,7 +11868,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Stage 6: re-run the shortcut screen *after* preprocessing (silence, bandwidth).
 - [ ] Stage 6: decide the silence / voice-activity detector explicitly (energy-based vs `silero-vad`) and record it as a decision; D17 depends on it.
 - [ ] Phase 0 leftovers: confirm ML lead (0.9), W&B project (0.6). `requirements.txt` pinned (Entry 17); confirm the 3.13 install on the first CI run of the PR.
-- [ ] D72: all-four approval on one head and the approval commit before merge; at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303).
+- [ ] D72: at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303); approved by all four, recorded in Entry ??.
 
 ---
 
@@ -11880,11 +11892,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
 - **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
 
-## Current status — updated 2026-12-08 (through Entry 308)
+## Current status — updated 2026-12-08 (through Entry ??)
+
+**D71 and D72 (Entry ??):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
 **Stage 13 (Entries 294, 306–307):** the 8 Dec claim/report are preserved on Drive and the claim is marked succeeded. The saved invocation records `official_run_approved: false`, while the checklist has no linked actual-session confirmations. Khalil reports in-person approval, but the exact-session record is missing. Treat this as a governance incident for team review; successful scoring does not retroactively satisfy the gate. Do not rerun or access the audio again. D73 numbering and the same-revision procedure question remain separate open items.
-
-**D72 (Entries 302, 303):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. #242 was merged by its author before its approvals; the record PR amends (2) as Donia asked (fallback outside the P4 part 2 windows). Waiting for all four approvals on the record PR's head, then the approval commit.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
