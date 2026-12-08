@@ -11156,6 +11156,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review gate:** Iheb validates deployment and live-analysis against Part E; Donia reviews detector and policy boundaries. Human review and green CI before merge. The optional UC-01 update remains a separate choice.
 - **AI assistance:** Codex compared the approved decisions, §4.9 and implementation with the UML package, edited the sources and README, and rendered the exports. Malak and teammates review the final figures.
 
+---
+
 ### Entry ?? — D72 proposed: usability test without the live task (2026-12-08)
 
 - **Owner:** Iheb Zemzemi (Part E, D26); the usability test is all four (D55 (4)). **Scope [doc]:** `docs/decisions/README.md` D72, with back-references on D55 and D69. Docs only. **Branch:** `docs/decision-d72-usability-without-live`. Entry number "??" until the final merge of `main`; the author sets it then.
