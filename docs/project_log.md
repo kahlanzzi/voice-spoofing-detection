@@ -10814,6 +10814,32 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 306 — Stage 13 procedure-approval evidence recorded (2026-12-08)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** record the approval evidence for the procedure
+  proposed in Entry 294 / PR #233. No code, model, configuration, runtime or dataset was changed.
+- **Approval evidence [verified, GitHub]:** PR #233 merged at head
+  `7a16db53af4462a2109aab247443731747b3d5d6`. Donia's and Malak's `APPROVED` reviews point to
+  commit `dd2bbbb14bfd65d38466960fb74a1384abede7cb`; Iheb's and Khalil's explicit procedure-only
+  comments name head `7a16db53af4462a2109aab247443731747b3d5d6`. The §4.1–4.2 file blob is identical
+  at both commits (`9f7a7aca8bcd8cc213a509e1de8bbd024ddee155`). Permalinks are recorded in the
+  operator checklist.
+- **Gate interpretation:** the four approvals cover identical procedure text, but the recorded
+  full commit IDs differ. The original checklist requires approval against the same PR revision;
+  the team must confirm whether identical checklist content satisfies that condition. Until then,
+  do not treat the procedure gate as cleared for execution.
+- **Still required:** resolve whether to assign D73 or document the rule under existing decisions;
+  prepare a new attended T4 session packet with same-session D58 and read-only preflight; obtain all
+  four confirmations of that exact session packet before any claim. This does not authorize a run.
+- **Run status:** no official claim or scoring is recorded; no DEEP-VOICE audio was opened or scored.
+- **Checks [verified]:** approval states, comment text, approval commit IDs, final PR head, and the
+  checklist blob IDs were read from GitHub/Git. `git diff --check` is required for this docs-only PR;
+  no test suite or external run was performed.
+- **AI assistance:** Codex transcribed GitHub approval evidence into the checklist and project log.
+  Human review is required; a reviewer merges.
+
+---
+
 ### Entry 291 — Stage 14 v2 notebook and stored-score H9 reporter drafted (2026-12-06)
 
 - **Owner:** Malak Ben Salem. **Scope [doc/code]:** D41, D50/H9 and the Stage 14 v2 procedure in Entry 272. This branch is stacked on the runner in Entry 288 and does not authorize a claim.
@@ -11242,7 +11268,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
-- [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
+- [x] Stage 13 procedure approvals are recorded in Entry 306 and the operator checklist; the same-revision interpretation remains for team confirmation.
+- [ ] Stage 13 decision-number disposition (Entry 306): decide D73 or document the rule under existing decisions.
+- [ ] Stage 13 official session (Entries 264, 268, 294, 306): fresh same-session T4 D58 and read-only preflight, then all-four approval of the exact packet before any claim; no session approval carries over.
 - [ ] Flagged reviews acceptance (Entry 297): merged in PR #237; Malak's 390 px and manual keyboard/screen-reader review remain.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
@@ -11831,7 +11859,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-08 (through Entry 303)
+## Current status — updated 2026-12-08 (through Entry 306)
+
+**Stage 13 procedure (Entries 294, 306):** GitHub records approvals from all four for identical §4.1–4.2 file content; Donia/Malak's review commit is `dd2bbbb`, while Iheb/Khalil's comments name `7a16db5`. The file blob is identical. Confirm whether that satisfies the checklist's same-PR-revision condition, and settle D73 numbering. No session or run is approved. Next execution gate: a fresh attended T4 session, same-session D58 and read-only preflight, followed by all-four approval of the exact packet before any claim. No claim/scoring or DEEP-VOICE access is recorded.
 
 **D72 (Entries 302, 303):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. #242 was merged by its author before its approvals; the record PR amends (2) as Donia asked (fallback outside the P4 part 2 windows). Waiting for all four approvals on the record PR's head, then the approval commit.
 
