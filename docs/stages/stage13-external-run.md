@@ -127,6 +127,7 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 - Invocation: `invocation.json` (Drive file ID `1i6U2s0oSG51KiPMgdwEikBuV0fPRSwnc`, 808 bytes). **SHA-256 `e90ff4ae51ed4a9bc9542a4f4b01d029a6a1f20763e8d78ec801fe9fd247917b`; its recorded field is `official_run_approved: false`.** It records only the preflight command, not the later Terminal code that created the claim and scored; no exact scoring invocation file or digest was retained. The checklist's actual-session approval table has no session confirmations. Khalil reported that the team approved in person before the run; that report is not linked to exact-session approvals in GitHub.
 - The recorded approval flag conflicts with the later claim and score writes. This record does not retroactively authorize them. Team review must determine how to treat this run; do not infer approval from the successful process exit.
 
+#### Durable claim and outputs
 
 - Approved target: Drive folder ID `17BxyuWYp2DUTnHbyUEUuyDA0Gv8HJuJD`; registry and output remain in its approved subfolders.
 - Run ID: `00e15c3e29cd499fa1bf38371039bb20`.
