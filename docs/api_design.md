@@ -735,9 +735,11 @@ later); 4400, 4401 and 4408 are in the application range 4000–4999. If the cli
   `X-Real-IP` and `Forwarded` stay blanked towards the API, and the security-headers include. The
   server's 60 s `proxy_read_timeout` stays above `live_idle_timeout_s` (`tests/deploy/test_nginx_conf.py`).
 - **CSP (unchanged):** `deploy/nginx_security_headers.conf` has `default-src 'self'` and no `connect-src`;
-  a same-origin `ws:`/`wss:` URL counts as `'self'`. `web/e2e/live.spec.ts` opens the socket from the page
-  and expects no "Content Security Policy" console message (CI e2e). There is no `Permissions-Policy`
-  header, so the microphone is not blocked by the server.
+  CSP Level 3 makes `'self'` match the `ws:`/`wss:` variants of the page's origin. Verified: Chromium on the
+  CI stack (http → ws:), by `web/e2e/live.spec.ts`, which opens the socket from the page and expects no
+  "Content Security Policy" console message (CI e2e); https → wss: through Funnel is checked at the L1
+  deploy (production runbook Part E, step E11). Not verified in Safari; the demo uses Chrome (Donia's review
+  of #236). There is no `Permissions-Policy` header, so the microphone is not blocked by the server.
 - **Logs (done in L1):** uvicorn's own handshake lines carry the client address, so
   `api/logging_filters.py` drops them (`configs/api_logging.yaml`). After each denial response uvicorn
   also logs `ERROR: ASGI callable returned without completing handshake.`: upstream, harmless.
