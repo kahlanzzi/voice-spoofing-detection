@@ -11158,6 +11158,18 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry ?? — D72 proposed: usability test without the live task (2026-12-08)
+
+- **Owner:** Iheb Zemzemi (Part E, D26); the usability test is all four (D55 (4)). **Scope [doc]:** `docs/decisions/README.md` D72, with back-references on D55 and D69. Docs only. **Branch:** `docs/decision-d72-usability-without-live`. Entry number "??" until the final merge of `main`; the author sets it then.
+- **Why:** L1 (#236, Entry 296) reaches the production host only with `v0.3.0`, Fri 11 Dec at the earliest, so D69 (3)'s Thu 10 condition cannot be met. Keeping Fri 11 – Sun 13 keeps the Mon 14 – Tue 15 fallback and leaves P4 part 2 and its decision before the Fri 18 feature freeze (D69 (4)).
+- **Review so far:** Donia approved the draft with two edits, both in the row: the recorded stack, image tag or commit and bundle hash; the R2 wording of option (b) [stated by Donia, 6 Dec]. Khalil does not confirm L1-R2 [stated by Donia, 7 Dec], so the row does not say the mock is refused.
+- **Approval:** all four on one head, then the approval commit (status and this Gate) before merge (Execution Plan v3.0 :142).
+- **AI assistance:** Claude (chat) drafted the row and this entry; Claude Code made the edits. AI does not approve, push or merge.
+- **Departures:** none.
+- **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
+
+---
+
 ## Open items
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11747,10 +11759,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Stage 6: re-run the shortcut screen *after* preprocessing (silence, bandwidth).
 - [ ] Stage 6: decide the silence / voice-activity detector explicitly (energy-based vs `silero-vad`) and record it as a decision; D17 depends on it.
 - [ ] Phase 0 leftovers: confirm ML lead (0.9), W&B project (0.6). `requirements.txt` pinned (Entry 17); confirm the 3.13 install on the first CI run of the PR.
+- [ ] D72: all-four approval on one head and the approval commit before merge; at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entry ??).
 
 ---
 
-## Current status — updated 2026-12-07 (through Entry 301)
+## Current status — updated 2026-12-08 (through Entry ??)
+
+**D72 (Entry ??):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. Waiting for all four approvals on one head, then the approval commit.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
