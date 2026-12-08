@@ -22,13 +22,21 @@ def test_note_body_limit_fits_the_longest_note_fully_escaped(config):
 def test_decoded_length_counts_decoded_frames(tmp_path, fmt, ext):
     path = tmp_path / f"a.{ext}"
     path.write_bytes(audio_bytes(seconds=1.5, rate=16000, fmt=fmt))
-    assert decoded_length(path) == (24000, 16000, 1)
+    assert decoded_length(path) == (24000, 16000, 1, True)
 
 
 def test_decoded_length_returns_channels(tmp_path):
     path = tmp_path / "stereo.wav"
     sf.write(path, np.zeros((8000, 2)), 16000, format="WAV", subtype="PCM_16")
-    assert decoded_length(path) == (8000, 16000, 2)
+    assert decoded_length(path) == (8000, 16000, 2, True)
+
+
+def test_decoded_length_flags_non_finite_samples(tmp_path):
+    samples = np.zeros(8000, dtype=np.float32)
+    samples[4000] = np.nan
+    path = tmp_path / "nan.wav"
+    sf.write(path, samples, 16000, format="WAV", subtype="FLOAT")
+    assert decoded_length(path) == (8000, 16000, 1, False)
 
 
 def test_decoded_length_rejects_random_bytes(tmp_path):

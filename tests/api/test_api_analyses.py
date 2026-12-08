@@ -43,6 +43,15 @@ def stereo_wav(frames: int, rate: int = 16000) -> bytes:
     return buffer.getvalue()
 
 
+def float_wav(frames: int, bad_index: int, bad_value: float, rate: int = 16000) -> bytes:
+    """A mono 32-bit float WAV of low noise with one non-finite sample at bad_index."""
+    samples = np.random.default_rng(0).uniform(-0.1, 0.1, frames).astype(np.float32)
+    samples[bad_index] = bad_value
+    buffer = io.BytesIO()
+    sf.write(buffer, samples, rate, format="WAV", subtype="FLOAT")
+    return buffer.getvalue()
+
+
 def records(client):
     return client.app.state.repository.count()
 
@@ -197,6 +206,28 @@ def test_too_long_and_over_decoded_size_is_recording_too_long(app_with):
     # ADR 0020 point 8: the duration check runs first, so every file refused today keeps its code.
     client, cfg = app_with(max_duration_s=1, max_decoded_samples=1000)
     assert_upload_error(client, cfg, upload(client, stereo_wav(16160)), 422, "recording_too_long")
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")], ids=["nan", "inf", "-inf"])
+def test_non_finite_float_wav_is_422_corrupt_audio(client, config, bad):
+    assert_upload_error(client, config, upload(client, float_wav(32000, 16000, bad)), 422, "corrupt_audio")
+
+
+def test_non_finite_in_the_last_partial_window_is_422_corrupt_audio(client, config):
+    # 2.5 s: one complete 2 s window and a partial one, which the bundle analyzer never reads.
+    content = float_wav(40000, 39999, float("nan"))
+    assert_upload_error(client, config, upload(client, content), 422, "corrupt_audio")
+
+
+def test_non_finite_and_too_long_is_recording_too_long(app_with):
+    # ADR 0020 point 8: the finite check runs last, so every file refused today keeps its code.
+    client, cfg = app_with(max_duration_s=1)
+    assert_upload_error(client, cfg, upload(client, float_wav(16160, 0, float("nan"))), 422, "recording_too_long")
+
+
+def test_non_finite_and_over_decoded_size_is_recording_too_large(app_with):
+    client, cfg = app_with(max_decoded_samples=1000)
+    assert_upload_error(client, cfg, upload(client, float_wav(1001, 0, float("nan"))), 422, "recording_too_large")
 
 
 @pytest.mark.parametrize("kwargs", [

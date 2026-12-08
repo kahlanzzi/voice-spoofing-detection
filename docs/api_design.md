@@ -187,6 +187,7 @@ queue. The worker is released when the request ends, on success and on every err
 | 4 | Decodes with `soundfile`; a file that decodes to 0 frames counts as empty | `422 corrupt_audio`; `422 empty_file` for 0 frames |
 | 5 | Duration (frames ÷ sample rate) ≤ `max_duration_s` | `422 recording_too_long` |
 | 5b | Decoded size (channels × frames) ≤ `max_decoded_samples`, after the duration check (D71 (8)) | `422 recording_too_large` |
+| 5c | Every decoded sample is finite (no NaN or infinity), after the bound check | `422 corrupt_audio` |
 | 6 | `analyzer.analyze(path)` in the request's worker process, within `analysis_timeout_s` | `422 no_speech` (no kept window, below), `503 analysis_unavailable`, `504 analysis_timeout`, `500 internal_error` |
 | 7 | Store the analysis record (section 7) | `500 internal_error` |
 
@@ -826,7 +827,7 @@ Every error uses one shape:
 | `recording_too_long` | 422 | Duration passes `max_duration_s` | S3 check, repeated by the API |
 | `recording_too_large` | 422 | Channels × frames pass `max_decoded_samples` | API only; shown as S5 File too large (input) |
 | `empty_file` | 422 | 0 bytes, or decodes to 0 frames | S3 check, repeated by the API |
-| `corrupt_audio` | 422 | `soundfile` cannot decode it | S5 Corrupt audio (input) |
+| `corrupt_audio` | 422 | `soundfile` cannot decode it, or a decoded sample is NaN or infinite | S5 Corrupt audio (input) |
 | `no_speech` | 422 | No complete window survives D17 (D63), including recordings shorter than 2 s; nothing is stored | New S5 no-speech error kind (11th; UI work open, until then Unexpected service error) |
 | `analysis_unavailable` | 503 | Analyzer not loaded or refusing work; or all K analysis workers busy, then with `Retry-After` (section 4.3); also a §4.9 close reason | S5 Analysis service unavailable |
 | `analysis_timeout` | 504 | Analyzer did not finish in `analysis_timeout_s`; also a §4.9 close reason | S5 Request timeout |
