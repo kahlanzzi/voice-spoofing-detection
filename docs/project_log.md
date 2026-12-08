@@ -11243,6 +11243,25 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+
+### Entry 305 — P4 report section: the method (P4.0–P4.6) (2026-12-08)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** new `docs/report/p4.md` and its row in
+  `docs/report/README.md`, as Iheb proposed on 6 Dec (P4 in its own file owned by Donia, linked from
+  Part E). Docs only; no run, no value.
+- **What:** the P4 method written before any measurement: what P4 decides (D53 (3), D71 (8)), host and
+  model, workload, measurements U1–U7, how results are read, run safety, known limitations; P4.7 records
+  that part 1 did not run on Tue 8 Dec (Entry 304); P4.8 results and P4.9 decision are empty.
+- **Checked [verified, `main`]:** every workload figure against `tools/loadtest/README.md` "Audio"; the
+  stop rules against `tools/loadtest/runs.py` l. 31 and l. 129 and `tools/loadtest/host.py` l. 32 (the
+  part 1 run sheet cited l. 116–122 for the `no_speech` stop; the current line is 129); the host facts
+  against D71 (1), (9) and ADR 0020; the Q1 arithmetic (`max_flac` 92,160,000 samples > 10,485,760).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) converted Donia's method draft and checked each
+  figure against `main`; Donia reviewed it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). D72 is recorded in Entries 302–303 and P4's not-run status in Entry 304 on `main`. A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).

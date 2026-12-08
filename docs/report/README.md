@@ -9,6 +9,7 @@ converted to the final format at Stage 19.
 |---|---|---|---|---|
 | [part-c.md](part-c.md) | Part C — v1 model pipeline (Stages 7–12, F4) | Donia | [stage07](../stages/stage07-baseline.md) … [stage12](../stages/stage12-bundle-freeze.md) | C.0–C.7 drafted |
 | [track-v.md](track-v.md) | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | V.0–V.6 drafted |
+| [p4.md](p4.md) | P4 — load test and limits (D53 (3)) | Donia | Execution Plan v3.0 §12 P4; [`tools/loadtest/README.md`](../../tools/loadtest/README.md) | P4.0–P4.6 (method) drafted; runs, results and decision to come |
 
 ## Writing rules
 
