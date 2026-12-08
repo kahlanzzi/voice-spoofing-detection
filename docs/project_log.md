@@ -11158,9 +11158,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — D72 proposed: usability test without the live task (2026-12-08)
+### Entry 302 — D72 proposed: usability test without the live task (2026-12-08)
 
-- **Owner:** Iheb Zemzemi (Part E, D26); the usability test is all four (D55 (4)). **Scope [doc]:** `docs/decisions/README.md` D72, with back-references on D55 and D69. Docs only. **Branch:** `docs/decision-d72-usability-without-live`. Entry number "??" until the final merge of `main`; the author sets it then.
+- **Owner:** Iheb Zemzemi (Part E, D26); the usability test is all four (D55 (4)). **Scope [doc]:** `docs/decisions/README.md` D72, with back-references on D55 and D69. Docs only. **Branch:** `docs/decision-d72-usability-without-live`. Entry 302 is now fixed on `main`.
 - **Why:** L1 (#236, Entry 296) reaches the production host only with `v0.3.0`, Fri 11 Dec at the earliest, so D69 (3)'s Thu 10 condition cannot be met. Keeping Fri 11 – Sun 13 keeps the Mon 14 – Tue 15 fallback and leaves P4 part 2 and its decision before the Fri 18 feature freeze (D69 (4)).
 - **Review so far:** Donia approved the draft with two edits, both in the row: the recorded stack, image tag or commit and bundle hash; the R2 wording of option (b) [stated by Donia, 6 Dec]. Khalil does not confirm L1-R2 [stated by Donia, 7 Dec], so the row does not say the mock is refused.
 - **Approval:** all four on one head, then the approval commit (status and this Gate) before merge (Execution Plan v3.0 :142).
@@ -11169,6 +11169,54 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
 
 ---
+
+### Entry 303 — D72 record PR: #242 merged before its approvals; (2) amended (2026-12-08)
+
+- **Owner:** Iheb Zemzemi. **Branch:** `docs/decision-d72-record`. Docs only. Entry 303 is now fixed on `main` (Execution Plan v3.0 :143).
+- **What happened:** #242 (D72, Entry 302) was merged by its author (`kahlanzzi`) on 2026-12-08 at 15:52:23Z as `7e62bdd`, head `8b2e480`, before the four approvals and the approval commit (Execution Plan v3.0 :142, :402). Reviews at that time: malakbensalemm APPROVED on `19e5119` (13:52:57Z, the earlier head); Doniaa00 APPROVED on `8b2e480` (15:35:22Z), then at 15:47:38Z asked for one change to (2) before approving; no review from dridi-khalil; no approval comment from the author. D72 therefore stayed Proposed.
+- **What we did:** (2) of the D72 row now reads as Donia asked: "Mon 14 – Tue 15 Dec stays the fallback, outside the P4 part 2 windows on the production host (Mon 14 – Wed 16, 09:00–13:00; Khalil offered Mon 14, 13:00–15:00), or on a team laptop with the vsd-real stack (D69 (3))." Reason (Donia, #242): Khalil gave Mon 14 – Wed 16, 09:00–13:00 for P4 part 2 on the same production host (7 Dec) [stated by Donia]; a usability session during the load test would distort both (participants see the load; their uploads enter the P4 measurements). Entry 302 keeps its merged text apart from its number (the log is append-only for entries), so this entry carries the change. The Open item, Current status and the CHANGELOG line cite 302 and 303.
+- **Approval:** all four approve this PR's head; then the approval commit sets D72 to Approved and updates this Gate; a reviewer merges.
+- **AI assistance:** Claude (chat) drafted the edits and this entry from the GitHub data; AI does not approve, push or merge.
+- **Departures:** #242 merged by its author before its approvals and while a change was requested (above); recorded here, as #112 recorded #67 (Execution Plan v3.0 :403).
+- **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
+
+---
+
+### Entry 304 — P4 part 1 not run on Tue 8 Dec; the `v0.2.0` deploy did not start on Mon 7 Dec (2026-12-08)
+
+- **Owner:** Donia Mabrouk (P4 owner, Execution Plan v3.0 P4). **Scope [doc]:** log only. No run, no result
+  file, no value changed. D72 Entries 302–303 are now on `main`; D72 remains proposed.
+- **Planned [stated by Donia, Iheb and Khalil, 7 Dec]:** `v0.2.0` deploy on Khalil's PC from Mon 7 Dec 20:00
+  Tunis (19:00 UTC), runbook Part D, D1–D12, outside the Entry 244 windows by agreement of the three; then
+  P4 part 1 on F5, Tue 8 Dec 09:00–13:00 Tunis (part 1 run sheet; part 1 needs `v0.2.0` on the host,
+  Entry 261).
+- **What happened [stated by Iheb and by Khalil, 8 Dec]:** the deploy did not start: D1–D12 were not run;
+  no D4 hash check; no `/api/status` after a `v0.2.0` deploy. P4 part 1 did not run: no client result
+  file on Iheb's laptop and no P4 result file in the accessible Drive. Iheb's shell history shows
+  `pytest -q tests/loadtest` (A3; time and output not recorded) and no client start.
+- **Not recorded:** why the deploy did not start; whether a go/no-go was called on Tue 8; any agreement
+  made during the window; the G1–G7 values. Nothing is reconstructed here.
+- **Host state [stated by Khalil, 8 Dec, after 17:00 Tunis]:** `~/vsd-prod` at `a5a99b7` (`v0.1.0`; the
+  tag's commit, verified); all four services up, API and database healthy; Tailscale reports Funnel on at
+  `https://vsd.tailb4958c.ts.net`. Production therefore still serves `v0.1.0`.
+- **Host reachability [stated by Iheb]:** at 14:38 Tunis (13:38 UTC) on 8 Dec, `vsd.tailb4958c.ts.net`
+  did not resolve from his laptop (public DNS: NXDOMAIN), so production was not reachable from outside
+  then.
+- **Consequences:** no measurement exists and no value is decided (D53 (3)); K stays 2 (D71 (9)).
+  P4 part 1 needs a new date. Of the two options sent on 8 Dec, option A was agreed the same day
+  [stated by Khalil and by Iheb, 8 Dec]: `v0.2.0` deployed on Thu 10 Dec (Khalil available), P4 part 1 on
+  the following morning; option B (part 1 on `v0.3.0` after Fri 11) stays the fallback. The exact times,
+  and the separation from the `v0.3.0` deploy and the usability sessions, go in the next P4 entry. The
+  Execution Plan's P3 and P4 dates move (plan status PR, Fri 11).
+- **Agreed for the next deploy and run [proposed by Donia; agreed by Iheb, 8 Dec]:** the operator posts "started" at the agreed start time
+  and the result at the end; if nothing is posted 30 minutes after the start, the P4 owner asks at once.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Iheb's and Khalil's
+  written answers and checked the `v0.1.0` tag; Donia reviewed it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). A reviewer merges.
+
+
+---
+
 
 ### Entry 305 — P4 report section: the method (P4.0–P4.6) (2026-12-08)
 
@@ -11184,12 +11232,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   against D71 (1), (9) and ADR 0020; the Q1 arithmetic (`max_flac` 92,160,000 samples > 10,485,760).
 - **AI assistance:** Claude (claude.ai, Claude Opus 5.5) converted Donia's method draft and checked each
   figure against `main`; Donia reviewed it. AI does not approve, push or merge.
-- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). Entry number provisional (Entry 304 is in an open PR;
-  D72's entry on `main` is still "??"). A reviewer merges.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). D72 is recorded in Entries 302–303 and P4's not-run status in Entry 304 on `main`. A reviewer merges.
 
 ---
 
 ## Open items
+
+- [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
@@ -11778,13 +11827,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Stage 6: re-run the shortcut screen *after* preprocessing (silence, bandwidth).
 - [ ] Stage 6: decide the silence / voice-activity detector explicitly (energy-based vs `silero-vad`) and record it as a decision; D17 depends on it.
 - [ ] Phase 0 leftovers: confirm ML lead (0.9), W&B project (0.6). `requirements.txt` pinned (Entry 17); confirm the 3.13 install on the first CI run of the PR.
-- [ ] D72: all-four approval on one head and the approval commit before merge; at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entry ??).
+- [ ] D72: all-four approval on one head and the approval commit before merge; at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303).
 
 ---
 
-## Current status — updated 2026-12-08 (through Entry ??)
+## Current status — updated 2026-12-08 (through Entry 303)
 
-**D72 (Entry ??):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. Waiting for all four approvals on one head, then the approval commit.
+**D72 (Entries 302, 303):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. #242 was merged by its author before its approvals; the record PR amends (2) as Donia asked (fallback outside the P4 part 2 windows). Waiting for all four approvals on the record PR's head, then the approval commit.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
@@ -11826,7 +11875,7 @@ The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and 
 UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
 None of this authorizes or completes Stage 13.
 
-**P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
+**P4 part 1 (Entries 275, 304):** did not run on Tue 8 Dec: the Mon 7 `v0.2.0` deploy did not start (reason not recorded). Option A agreed: `v0.2.0` on Thu 10 Dec, part 1 the following morning; F5 only; export only until a backup and restore is tested.
 
 **L1 consumer review (Entries 273, 284):** source-pinned consumer findings and integration cases
 are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
