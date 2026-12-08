@@ -11158,7 +11158,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — D72 proposed: usability test without the live task (2026-12-08)
+### Entry 302 — D72 proposed: usability test without the live task (2026-12-08)
 
 - **Owner:** Iheb Zemzemi (Part E, D26); the usability test is all four (D55 (4)). **Scope [doc]:** `docs/decisions/README.md` D72, with back-references on D55 and D69. Docs only. **Branch:** `docs/decision-d72-usability-without-live`. Entry number "??" until the final merge of `main`; the author sets it then.
 - **Why:** L1 (#236, Entry 296) reaches the production host only with `v0.3.0`, Fri 11 Dec at the earliest, so D69 (3)'s Thu 10 condition cannot be met. Keeping Fri 11 – Sun 13 keeps the Mon 14 – Tue 15 fallback and leaves P4 part 2 and its decision before the Fri 18 feature freeze (D69 (4)).
@@ -11166,6 +11166,18 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Approval:** all four on one head, then the approval commit (status and this Gate) before merge (Execution Plan v3.0 :142).
 - **AI assistance:** Claude (chat) drafted the row and this entry; Claude Code made the edits. AI does not approve, push or merge.
 - **Departures:** none.
+- **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
+
+---
+
+### Entry 303 — D72 record PR: #242 merged before its approvals; (2) amended (2026-12-08)
+
+- **Owner:** Iheb Zemzemi. **Branch:** `docs/decision-d72-record`. Docs only. Number provisional until merge (Execution Plan v3.0 :143).
+- **What happened:** #242 (D72, Entry 302) was merged by its author (`kahlanzzi`) on 2026-12-08 at 15:52:23Z as `7e62bdd`, head `8b2e480`, before the four approvals and the approval commit (Execution Plan v3.0 :142, :402). Reviews at that time: malakbensalemm APPROVED on `19e5119` (13:52:57Z, the earlier head); Doniaa00 APPROVED on `8b2e480` (15:35:22Z), then at 15:47:38Z asked for one change to (2) before approving; no review from dridi-khalil; no approval comment from the author. D72 therefore stayed Proposed.
+- **What we did:** (2) of the D72 row now reads as Donia asked: "Mon 14 – Tue 15 Dec stays the fallback, outside the P4 part 2 windows on the production host (Mon 14 – Wed 16, 09:00–13:00; Khalil offered Mon 14, 13:00–15:00), or on a team laptop with the vsd-real stack (D69 (3))." Reason (Donia, #242): Khalil gave Mon 14 – Wed 16, 09:00–13:00 for P4 part 2 on the same production host (7 Dec) [stated by Donia]; a usability session during the load test would distort both (participants see the load; their uploads enter the P4 measurements). Entry 302 keeps its merged text apart from its number (the log is append-only for entries), so this entry carries the change. The Open item, Current status and the CHANGELOG line cite 302 and 303.
+- **Approval:** all four approve this PR's head; then the approval commit sets D72 to Approved and updates this Gate; a reviewer merges.
+- **AI assistance:** Claude (chat) drafted the edits and this entry from the GitHub data; AI does not approve, push or merge.
+- **Departures:** #242 merged by its author before its approvals and while a change was requested (above); recorded here, as #112 recorded #67 (Execution Plan v3.0 :403).
 - **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
 
 ---
@@ -11759,13 +11771,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Stage 6: re-run the shortcut screen *after* preprocessing (silence, bandwidth).
 - [ ] Stage 6: decide the silence / voice-activity detector explicitly (energy-based vs `silero-vad`) and record it as a decision; D17 depends on it.
 - [ ] Phase 0 leftovers: confirm ML lead (0.9), W&B project (0.6). `requirements.txt` pinned (Entry 17); confirm the 3.13 install on the first CI run of the PR.
-- [ ] D72: all-four approval on one head and the approval commit before merge; at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entry ??).
+- [ ] D72: all-four approval on one head and the approval commit before merge; at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303).
 
 ---
 
-## Current status — updated 2026-12-08 (through Entry ??)
+## Current status — updated 2026-12-08 (through Entry 303)
 
-**D72 (Entry ??):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. Waiting for all four approvals on one head, then the approval commit.
+**D72 (Entries 302, 303):** proposed: the usability test runs Fri 11 – Sun 13 Dec without the live task; the live screen gets no usability evidence this semester. #242 was merged by its author before its approvals; the record PR amends (2) as Donia asked (fallback outside the P4 part 2 windows). Waiting for all four approvals on the record PR's head, then the approval commit.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
