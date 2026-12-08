@@ -11170,7 +11170,41 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 304 — P4 part 1 not run on Tue 8 Dec; the `v0.2.0` deploy did not start on Mon 7 Dec (2026-12-08)
+
+- **Owner:** Donia Mabrouk (P4 owner, Execution Plan v3.0 P4). **Scope [doc]:** log only. No run, no result
+  file, no value changed. Entry number provisional: the D72 entry on `main` is still "Entry ??" (proposed
+  303) and Malak's open branch holds 302.
+- **Planned [stated by Donia, Iheb and Khalil, 7 Dec]:** `v0.2.0` deploy on Khalil's PC from Mon 7 Dec 20:00
+  Tunis (19:00 UTC), runbook Part D, D1–D12, outside the Entry 244 windows by agreement of the three; then
+  P4 part 1 on F5, Tue 8 Dec 09:00–13:00 Tunis (part 1 run sheet; part 1 needs `v0.2.0` on the host,
+  Entry 261).
+- **What happened [stated by Iheb and by Khalil, 8 Dec]:** the deploy did not start: D1–D12 were not run;
+  no D4 hash check; no `/api/status` after a `v0.2.0` deploy. P4 part 1 did not run: no client result
+  file on Iheb's laptop and no P4 result file in the accessible Drive. Iheb's shell history shows
+  `pytest -q tests/loadtest` (A3; time and output not recorded) and no client start.
+- **Not recorded:** why the deploy did not start; whether a go/no-go was called on Tue 8; any agreement
+  made during the window; the G1–G7 values. Nothing is reconstructed here.
+- **Not verified:** the production commit on the host. `git -C ~/vsd-prod rev-parse --short HEAD` should
+  show `a5a99b7` (`v0.1.0`, verified as the tag's commit) if nothing ran; Khalil checks.
+- **Host reachability [stated by Iheb]:** at 14:38 Tunis (13:38 UTC) on 8 Dec, `vsd.tailb4958c.ts.net`
+  did not resolve from his laptop (public DNS: NXDOMAIN), so production was not reachable from outside
+  then.
+- **Consequences:** no measurement exists and no value is decided (D53 (3)); K stays 2 (D71 (9)).
+  Production serves `v0.1.0` (mock) unless Khalil's check shows otherwise. P4 part 1 needs a new date;
+  the options went to Iheb and Khalil on 8 Dec, and the agreed date goes in the next P4 entry. The
+  Execution Plan's P3 and P4 dates move (plan status PR, Fri 11).
+- **Proposed for the next deploy and run [Donia]:** the operator posts "started" at the agreed start time
+  and the result at the end; if nothing is posted 30 minutes after the start, the P4 owner asks at once.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Iheb's and Khalil's
+  written answers and checked the `v0.1.0` tag; Donia reviewed it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). A reviewer merges.
+
+---
+
 ## Open items
+
+- [ ] P4 part 1: new date after the `v0.2.0` deploy (or on `v0.3.0`), agreed in writing by Donia, Iheb and Khalil; Khalil checks the production commit on the host (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
 - [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
@@ -11807,7 +11841,7 @@ The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and 
 UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
 None of this authorizes or completes Stage 13.
 
-**P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
+**P4 part 1 (Entries 275, 304):** did not run on Tue 8 Dec: the Mon 7 `v0.2.0` deploy did not start (reason not recorded). New date to agree; F5 only; export only until a backup and restore is tested.
 
 **L1 consumer review (Entries 273, 284):** source-pinned consumer findings and integration cases
 are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
