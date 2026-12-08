@@ -10,9 +10,15 @@ import { loadHistoryPage } from '../history/history'
 import { FLAGGED_VERDICTS, readReviewLocation, reviewHref, type ReviewFilters, type ReviewStatus } from '../reviews/query'
 import './FlaggedReviews.css'
 
-function ReviewFilterForm({ status, filters, onApply }: { status: ReviewStatus; filters: ReviewFilters; onApply: (filters: ReviewFilters) => void }) {
-  const [draft, setDraft] = useState(filters)
-  const [filterError, setFilterError] = useState('')
+function ReviewFilterForm({ status, filters, locationKey, onApply }: { status: ReviewStatus; filters: ReviewFilters; locationKey: string; onApply: (filters: ReviewFilters) => void }) {
+  // Keep the form mounted when its URL changes, so Apply and Clear retain keyboard focus.
+  // Derive fresh fields from the URL after navigation, including Back and Forward.
+  const [draftState, setDraftState] = useState({ key: locationKey, filters })
+  const draft = draftState.key === locationKey ? draftState.filters : filters
+  const setDraft = (next: ReviewFilters) => setDraftState({ key: locationKey, filters: next })
+  const [errorState, setErrorState] = useState({ key: locationKey, message: '' })
+  const filterError = errorState.key === locationKey ? errorState.message : ''
+  const setFilterError = (message: string) => setErrorState({ key: locationKey, message })
 
   function applyFilters(event: FormEvent) {
     event.preventDefault()
@@ -61,7 +67,7 @@ export default function FlaggedReviews() {
       <Link to={reviewHref('pending', { ...filters, page: undefined })} aria-current={status === 'pending' ? 'page' : undefined}>Pending review</Link>
       <Link to={reviewHref('reviewed', { ...filters, page: undefined })} aria-current={status === 'reviewed' ? 'page' : undefined}>Reviewed</Link>
     </nav>
-    <ReviewFilterForm key={location.search} status={status} filters={filters} onApply={(next) => { void navigate(reviewHref(status, next)) }} />
+    <ReviewFilterForm locationKey={location.key} status={status} filters={filters} onApply={(next) => { void navigate(reviewHref(status, next)) }} />
     {body === null && <div className="panel state" aria-busy="true"><p role="status">Loading reviews…</p></div>}
     {body === 'failed' && <div className="panel state"><div role="alert"><h2>Reviews could not be loaded</h2><p className="muted small">No results or notes were changed.</p></div><Button variant="primary" onClick={() => { heading.current?.focus(); setAttempt((n) => n + 1) }}>Retry</Button></div>}
     {ready && <>

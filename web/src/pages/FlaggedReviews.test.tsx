@@ -57,4 +57,26 @@ describe('Flagged reviews', () => {
     expect(screen.getByRole('alert').textContent).toBe('From must be on or before To.')
     expect(loadHistoryPage).toHaveBeenCalledTimes(1)
   })
+
+  it('keeps keyboard focus through Apply and Clear, and restores fields on Back', async () => {
+    const user = userEvent.setup()
+    const router = show()
+    await screen.findByRole('heading', { name: id })
+    await user.type(screen.getByRole('textbox', { name: 'Search request ID' }), 'req_a')
+    const apply = screen.getByRole('button', { name: 'Apply filters' })
+    await user.click(apply)
+    await waitFor(() => expect(router.state.location.search).toBe('?q=req_a'))
+    expect(document.activeElement).toBe(apply)
+    expect((screen.getByRole('textbox', { name: 'Search request ID' }) as HTMLInputElement).value).toBe('req_a')
+
+    const clear = screen.getByRole('link', { name: 'Clear filters' })
+    await user.click(clear)
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+    expect(document.activeElement).toBe(clear)
+    await waitFor(() => expect((screen.getByRole('textbox', { name: 'Search request ID' }) as HTMLInputElement).value).toBe(''))
+
+    await router.navigate(-1)
+    await waitFor(() => expect(router.state.location.search).toBe('?q=req_a'))
+    await waitFor(() => expect((screen.getByRole('textbox', { name: 'Search request ID' }) as HTMLInputElement).value).toBe('req_a'))
+  })
 })

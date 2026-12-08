@@ -11267,12 +11267,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
-- [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
+- [ ] Overview acceptance (Entries 287, 292, 308): 390 px light/dark and keyboard review passed with local fixtures; browser accessibility-tree labels/order inspected. A spoken screen-reader pass and Malak/team acceptance remain.
 - [x] Stage 13 procedure approvals are recorded in Entry 306 and the operator checklist; the same-revision interpretation remains for team confirmation.
 - [ ] Stage 13 decision-number disposition (Entry 306): decide D73 or document the rule under existing decisions.
 - [ ] Stage 13 run review (Entry 307): the claim for run `00e15c3e29cd499fa1bf38371039bb20` is marked succeeded, but its saved invocation says `official_run_approved: false` and the exact-session approvals are not linked. Preserve the claim and outputs; obtain the team's incident decision. No rerun, restart or further DEEP-VOICE access.
 - [ ] Stage 13 closeout (Entry 307): after the team resolves the run-status issue, complete pooled D4 and H2 using stored scores, obtain independent results review and D32 teach-back, and update the brief. Stage 13 is not accepted or closed.
-- [ ] Flagged reviews acceptance (Entry 297): merged in PR #237; Malak's 390 px and manual keyboard/screen-reader review remain.
+- [ ] Flagged reviews acceptance (Entries 297, 308): 390 px light/dark and keyboard review found and fixed a filter focus loss; a spoken screen-reader pass, focus-fix PR review/CI and Malak/team acceptance remain.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11871,7 +11871,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** Codex inspected the preserved Drive claim, invocation, config, preflight, report and sidecars; drafted this record. Team review is required.
 - **Gate:** team incident review first; then results review and D32 closeout. **STAGE 13 NOT ACCEPTED OR CLOSED.**
 
-## Current status — updated 2026-12-08 (through Entry 307)
+---
+
+### Entry 308 — Overview and Flagged reviews mobile/keyboard review (2026-12-08)
+
+- **Scope [verified]:** the current Overview and Flagged reviews sources were opened at a 390 px viewport with isolated API fixtures, in light and dark themes. Both pages fit without document-level horizontal overflow. Overview's chart, data table, Needs review links and rate text were inspected; the pending and reviewed review lists, status tabs, filters and result links were inspected.
+- **Keyboard and accessibility-tree evidence [verified]:** Tab reached the skip link, mobile menu, page actions, chart's 14 individually named days, data-table toggle and review links. The browser accessibility tree exposed headings, labelled regions, tables, form fields, status tabs and live load announcements in reading order. On Flagged reviews, applying or clearing URL filters originally replaced the form and dropped focus to `body`. The form now stays mounted and derives fields from the navigation entry; Apply and Clear retain focus, including after Back navigation.
+- **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
+- **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
+
+## Current status — updated 2026-12-08 (through Entry 308)
 
 **Stage 13 (Entries 294, 306–307):** the 8 Dec claim/report are preserved on Drive and the claim is marked succeeded. The saved invocation records `official_run_approved: false`, while the checklist has no linked actual-session confirmations. Khalil reports in-person approval, but the exact-session record is missing. Treat this as a governance incident for team review; successful scoring does not retroactively satisfy the gate. Do not rerun or access the audio again. D73 numbering and the same-revision procedure question remain separate open items.
 
@@ -11886,9 +11895,10 @@ completed). PR #240 merged the approval record with four verified comment links 
 Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
 writer is active immediately before the session.
 
-**Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
-paging and request-ID detail return path merged in PR #237. Manual 390 px and keyboard/screen-reader
-acceptance remain.
+**Flagged reviews (Entries 297, 308):** the synthetic/uncertain pending and reviewed queues, URL filters,
+paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
+found a filter focus loss, fixed on `fix/stage18-review-filter-focus` with a regression test. Spoken
+screen-reader review and human/CI acceptance remain.
 
 **L1 (Entry 296):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
@@ -11901,7 +11911,7 @@ a reviewer merges.
 separate approval records prepared. All-four procedure approval and the D73 question remain
 open. This does not approve a session, a restart or external-data scoring.
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
+**Overview (Entries 287, 308):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292). The 390 px light/dark, keyboard and accessibility-tree review passed with local fixtures; a spoken screen-reader pass and human acceptance remain. Time-zone open decision 6 is still open.
 
 **Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) merged in PR #234 (Entry 293). Track V section `track-v.md` (V.0–V.6) drafted, waiting for review (Entry 295).
 
