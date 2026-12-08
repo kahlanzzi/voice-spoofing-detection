@@ -21,7 +21,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Part C draft completed: C.5 Stage 11 FoR test run, C.6 Stage 12 F4 freeze and hand-over, C.7 discussion and limitations (Entry 293).
 - Overview review answers recorded (deviations, stale banner, time-zone note accepted); manual keyboard/screen-reader pass still open (Entry 292).
 - Stage 14 v2 check-mode Colab notebook and read-only stored-score H9 comparison; observed T4 timing and exact-commit approvals remain pending.
-- Proposed Stage 13 session-review rule and separate procedure/session approval records; all-four approval and decision numbering remain open, with no execution authorization (Entry 294).
+- Stage 13 procedure approvals for identical checklist content are recorded on PR #233; the same-revision interpretation and D73 numbering remain unresolved. No session or run is authorized (Entry 306).
 - Report folder `docs/report/` (writing rules) and Part C draft `part-c.md`: outline, C.0 introduction, C.1 Stage 7, C.2 Stage 8, C.3 Stage 9, C.4 Stage 10 (Entry 290).
 - Track V brief `docs/stages/trackV-model-v2.md` (V1–V5: augmentation, candidates, selection, risk-v2, F5) for the Stage 19 report; index row added (Entry 289).
 - S9 Overview on the D67 layout: two `GET /api/stats` periods, stat cards, 14-day activity chart, Needs review linked to filtered History, "Cannot decide" rate against the deferral rate on validation data, verdict distribution, and the open time-zone decision; unit and e2e tests with axe (Entry 287).
