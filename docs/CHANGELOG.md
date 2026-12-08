@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry ??).
 - UML alignment: no staging (D70), extension marked future work (D69), built live protocol (L1), and F5 CRNN detector (D48); four PlantUML sources and SVGs updated (Entry 301).
 - Stage 14 v2 exact-commit approval record with four verified PR #239 comment links (Entry 300); official run still requires an open registry window.
 - Stage 14 v2 check-mode timing at `56e041e` (val-A, 573.2 s for nine conditions; not the session length) and the all-four approval procedure for the official run (Entry 299).
@@ -26,6 +27,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
 
 ### Fixed
+- An upload with NaN or infinite samples gets `422 corrupt_audio` at intake instead of reaching the analyzer (Entry ??).
 - Stage 14 v2 test modules now use the existing Torch import guard, so local suites without Torch skip those modules while required CI tests fail if Torch is missing (Entry 298).
 - The browser-test wrapper starts Playwright through pinned Node on Windows and Unix, preserving the secret scan and nginx sign-in budget (Entry 281).
 

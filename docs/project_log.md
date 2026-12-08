@@ -11158,6 +11158,18 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry ?? — Fix PR after L1: decoded-size bound, non-finite samples, CI actions, README, CSP note (2026-12-08)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/stage17-intake-bounds-and-ci`. Entry number "??" until the final merge of `main`; the author sets it then.
+- **What we did:** (1) Q1 decoded-size bound (D71 (8), ADR 0020 point 8): `max_decoded_samples` 10,485,760 in config and `GET /api/limits`; intake refuses channels × frames above it with `422 recording_too_large`, after the duration check, so every file refused today keeps its code; the web shows it as the size error. (2) Decoded NaN or infinite samples get `422 corrupt_audio` at intake, after the bound (before: 201 on the mock analyzer, 500 `internal_error` on the bundle analyzer). (3) `actions/checkout`, `setup-python`, `setup-node` and `upload-artifact` on their Node 24 majors (v7); the publish checkout pinned to v7.0.1. (4) README gets the `vsd-pg` volume name without `docker compose config`. (5) The CSP note in `api_design.md` §4.9 states what is verified (Donia's review of #236).
+- **Evidence [verified]:** commit 1: `.venv` `tests/api tests/deploy tests/loadtest tests/governance` 1270 passed, 3 skipped; torch set 153 passed; web `tsc` and `eslint` clean; `vitest`: the first full run had one timeout, `playwright.config.test.ts` "starts the actual installed CLI without a platform-specific shell shim" (6354 ms against 5000 ms; it started about a minute after the 11-minute torch set ended, load not measured), a test the change does not touch; the re-run at load 0.77 passed 1688 of 1688; after the docstring edit, limits and governance 207 passed. Commit 2: `tests/api tests/governance` 1134 passed, 3 skipped; torch set 153 passed. Commit 3: `tests/deploy tests/web` 127 passed; CI on the PR shows whether the Node 20 annotations are gone. PostgreSQL 18.7, throwaway database.
+- **Depends on:** D71 approval (point (1) implements D71 (8), still proposed). The value stays a proposal until the P4 decision.
+- **AI assistance:** Claude (chat) designed the changes and reviewed each commit's diff; Claude Code made the edits and ran the checks. AI does not approve, push or merge.
+- **Departures:** none.
+- **Gate:** **WAITING FOR REVIEW**. Merges only after D71 is approved. A reviewer merges.
+
+---
+
 ## Open items
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11638,9 +11650,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] P4: nothing bounds how many request bodies nginx buffers (`/var/cache/nginx` is sized for 2K bodies as an assumption); decide whether to add `limit_conn` on `POST /api/analyses` (Entry 214).
 - [ ] P4 on the production host before acceptance: observe a full pool behind nginx (the API's own `503` with request ID after the drain, not nginx's) (Entry 214).
 - [ ] Move the test environment from Python 3.14.6 to 3.13, the image's 3.13.15 (D15), after P1: logits differ by at most 3.81e-06, every `risk_level` equal (Entry 217).
-- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217).
-- [ ] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217).
-- [ ] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217).
+- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217). Built in the fix PR (Entry ??) with 10,485,760, proposed; the value is set by the P4 decision; D71 approval open.
+- [x] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217). Done in the fix PR (Entry ??).
+- [x] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217). Done in the fix PR (Entry ??).
 - [ ] Pin librosa's transitive dependencies (numba, soxr and the others): today they match `vsd-p1` by resolution, not by pin; only `filelock` differs (Entry 217).
 - [ ] P4: test concurrency by script (a manual two-tab test did not produce overlapping uploads; no `/tmp` sample showed two at once) and measure the replacement worker under load (Entry 217).
 - [x] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file). Done: §7 describes schema 0002 in PostgreSQL; `migrate_sqlite` reads the schema-1 columns only (`a98d62c`, Entry 256).
@@ -11750,7 +11762,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-## Current status — updated 2026-12-07 (through Entry 301)
+## Current status — updated 2026-12-08 (through Entry ??)
+
+**Fix PR (Entry ??):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; merges only after D71 is approved.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
