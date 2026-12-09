@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- P4 report: the rule for each value the P4 decision sets, from Iheb's brief, recorded in P4.4 before part 1, with six readings dated 9 Dec (Entry ??).
 - Decisions D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four; approvals recorded after merge (Entry ??).
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
 - P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).

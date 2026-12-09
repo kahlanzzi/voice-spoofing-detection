@@ -11892,6 +11892,35 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
 - **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
 
+### Entry ?? — P4 report: the rule for each value, recorded before part 1 (2026-12-09)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** D53 (1)–(3), D48 (6), D71 (8), (9); Iheb's P4 brief
+  of 30 Nov, "The decision after part 2"; `docs/report/p4.md` P4.4. Report text only: no run, no decision.
+  **Branch:** `docs/report-p4-decision-rules`. Entry number taken at merge (Execution Plan v3.0 §5.1).
+- **What changed:** P4.4 gets a subsection with the brief's rule for each value the P4 decision sets (K, L,
+  `L_MAX`, `analysis_timeout_s`, `analysis_retry_after_s`, the worker start timeout, the tmpfs sizes, the Q1
+  bound, the `live_*` values), until now only in the brief (a claude.ai doc), and the GPU rule kept outside
+  P4 (D53 (1)). The P4.0–P4.9 index row for P4.4 names the brief as a source.
+- **Why now:** part 1 runs Fri 11 Dec. Recording the rules in the repo first means the numbers cannot choose
+  their own rule (the same reason as P4.0–P4.6, Entry 305). They stay proposals: the decision (all four)
+  adopts or changes them, and a change after the results says so (D48 (6)).
+- **Readings added on 9 Dec, before any run [stated by Donia], marked (9 Dec) in the table:** (1) K: part 1
+  runs at K = 2, so U2's levels are concurrent clients; it can confirm K = 2 or show that it does not fit;
+  a K above 2 needs a run at that K on `v0.3.0`, none is planned. (2) L at most 3 (V2 tests 1–3); if level 1
+  fails, the decision says live analysis does not fit. (3) `L_MAX`: the 2 s ceiling picks L, then the
+  measured p95 rounded up to 0.5 s. (4) `analysis_timeout_s` and `analysis_retry_after_s` from the server's
+  `processing_ms`, not the client's `latency_s`, which includes the upload; 60 s or more needs nginx changed
+  in the same PR. (5) Q1: idle stack plus K times the largest U7 worker `VmHWM` at the bound, under 3.0 GiB;
+  `max_flac` reported, not used. (6) `live_idle_timeout_s` stays below nginx's 60 s.
+- **Checks [verified]:** every value, file and line cited was read on `main` `7d74251`: `api/config.py`
+  (the analysis deadline is the longest an analysis holds a worker; `analysis_retry_after_s` <=
+  `analysis_timeout_s`), `configs/api.yaml`, `docker-compose.yml` l. 5–9 (tmpfs follows K, 2K bodies),
+  `deploy/nginx.conf` (60 s), `tests/deploy/test_nginx_conf.py` (both timeouts above the API's).
+- **Decisions:** none.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) copied the brief's rules, drafted the (9 Dec)
+  readings for Donia's review and wrote this entry. AI does not approve, push or merge.
+- **Gate:** review by Iheb (brief author) and Khalil; a reviewer merges. Opened before the Fri 11 window.
+
 ## Current status — updated 2026-12-08 (through Entry ??)
 
 **D71 and D72 (Entry ??):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
