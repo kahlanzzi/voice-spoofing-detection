@@ -11309,7 +11309,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 **Track P P4 tools (Entry 255)**
 - [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
 - [ ] Before the run: the account `loadtest` (Khalil, start of the window); the host commands' first real `docker` run (`config`, `sample`) on the host.
-- [ ] Part 2 PR (V1–V6) after L1 merges, with L1's WebSocket library.
+- [ ] Part 2 PR (V1–V6) after L1 merges, with L1's WebSocket library. (built on `feat/p4-loadtest-part2`, Entry ??; review by Iheb; merge after the Fri 11 part 1 window)
 
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
@@ -11892,7 +11892,72 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
 - **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
 
+### Entry ?? — Track P P4: `tools/loadtest/` part 2 (live sessions V1–V6), code only (2026-12-09)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** D53 (1)–(3), (6), D69 (5), D70 (3), (4); Execution Plan
+  v3.0 P4; Iheb's P4 brief of 30 Nov, part 2 table (V1–V6) and decision rules; `docs/api_design.md` §4.9 and
+  `api/live_protocol.py`, `api/routers/live.py` as built in L1 (Entry 296). Code and tests only: no run on the
+  production host, no decision. **Branch:** `feat/p4-loadtest-part2`. Entry number taken at merge (Execution
+  Plan v3.0 §5.1). **Merge after the Fri 11 Dec part 1 window:** part 1 runs on Thursday's A2 SHA.
+- **What changed:**
+  - `tools/loadtest/live.py` (new): `v1`–`v6` over `wss://<host>/api/live` with `websockets==17.4` (L1's pin;
+    no new dependency). It reuses part 1's `Run`: one sign-in, preflight, host config, header, stop flag and
+    summary. The session cookie and the Origin of `--base-url` go in the handshake; the audio is part 1's
+    27-tone signal at 48 kHz mono (`pcm_s16le`), a 60 s block looped, in 100 ms messages (9,600 B) at
+    real-time pace. Window latency = from the message holding a window's last sample to its `window_update`.
+    Records: `live_setup`, `session`, `window` (index, label, latency; never p or a result), and part 1's
+    `request` records for V2's mixed uploads.
+  - `tools/loadtest/runs.py`: `USES` has V1–V6 (only V2 uploads), and a measurement with no upload file no
+    longer falls back to `args.files` (the old `or` did, for an empty tuple). Part 1 behaviour is unchanged.
+  - `tools/loadtest/__main__.py`: `v1`–`v6`; the live module is imported only for them; a host config without
+    the `live_*` values stops the command before the password prompt; `summarize` adds a `live` part.
+  - `tools/loadtest/host.py`: `config` records the seven `live_*` values, read with a default, so the same
+    script still works on `v0.2.0` (values `null`); `export-live` exports the run's `live_session` rows
+    (end reason, window counts, latency p50/p95/max) after validating every ID as `live_[0-9a-f]{32}`.
+    Export only: nothing is deleted.
+  - `tests/loadtest/test_loadtest_live.py` (new, 18 tests) against a scripted `/api/live` on 127.0.0.1;
+    `tests/loadtest/test_loadtest_host.py` +4 tests; `tools/loadtest/README.md` part 2 section.
+- **Choices beyond the brief [stated by Donia]:**
+  (1) **Two setups.** L is 1 in the deployed config (`configs/api.bundle.yaml` l. 11), so V2's 2 and 3
+  sessions need L = 3: setup A (L = 1: V1, V3, V4, V5, V6) and setup B (L = 3: V2), each with its own host
+  config, never mixed; L is changed on the `vsd-prod-config` volume and the api restarted, then restored to 1.
+  Proposed to Iheb and Khalil on 9 Dec, waiting for their written answer. (2) **No demo speech:** D17 is an
+  energy rule, so the synthetic signal keeps every window, as the brief's 1 Dec correction says for uploads; the
+  brief's open question about demo audio no longer applies. (3) **Stop rules added:** a session that ends
+  without a close frame or with 1011 or 1012 stops the run (the API failed or restarted, as after the host
+  sampler's 3.3 GiB stop), and so does a `ready` whose limits differ from the host config. The expected 1009,
+  1013 and 4408 refusals are measurements. (4) V5 runs at real time (about 10 min): a faster stream would fill
+  `live_window_backlog` and measure `live_overloaded` instead.
+- **Checks [verified, Claude, Linux sandbox, Python 3.13.18, PostgreSQL 16.15]:**
+  - `pytest -q tests/loadtest`: 60 passed (38 part 1, 18 live, 4 host). `pytest -q tests/governance
+    tests/deploy tests/loadtest`: 367 passed. Full suite without torch (the three modules of Entry 299
+    ignored): 2,531 passed, 56 skipped, 1 failed: `test_database_uses_the_c_collation`, which fails the same
+    way on `main` `7d74251` because the sandbox server's collation is `C.UTF-8` (CI's is `C`).
+  - **End to end against the real L1 code:** the real app (`create_app`, real pool with two workers, real
+    PostgreSQL) under uvicorn 0.54 `--ws websockets-sansio`, with the repo's non-mock `LiveFakeAnalyzer`
+    (`tests/api/_analyzers.py`), driven through `python -m tools.loadtest` with `--allow-mock --allow-dirty`
+    (the fake analyzer's hash is not F4 or F5). Setup A (L = 1, idle 5 s, session limit 20 s): V1 10 s,
+    5 windows, `final`, 1000; V3 extra session `analysis_unavailable`, `retry_after_s` 30, 1013 (3 of 3
+    runs); V4 `message_too_large`, 1009; V5 `live_too_long`, 4408, after 10 windows; V6 `live_idle_timeout`,
+    4408, 5.0 s after the last audio. Setup B (L = 3): V2 levels 1–3 alone and mixed, every session 1000 with
+    every window, 188 maximum-WAV uploads all `201` from the API. `host.py export-live` read 12 of 12 V2
+    sessions from the real `live_session` table. These latencies come from a fake analyzer in a sandbox:
+    protocol evidence, not measurements.
+  - **Found and fixed by the end-to-end run:** V3's extra session recorded close 1013 without its
+    `analysis_unavailable`: L1 sends the error right after accept and closes, so `start` can meet a closed
+    socket and the buffered error was never read. Fixed; regression test
+    `test_v3_reads_the_refusal_even_when_the_server_closed_before_start` fails on the old code and passes now.
+- **Not done:** no run on the production host (needs `v0.3.0` with L1 there, Fri 11 at the earliest); the
+  host commands that call `docker` were tested with fakes and, for `export-live`, with local `psql`.
+- **Decisions:** none. L, `L_MAX` and the `live_*` values are set by the P4 decision after part 2 (D53 (3)).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read the brief and the L1 code, wrote the tool, the
+  tests, the README and this entry, and ran the checks above. Donia and Iheb (reviewer) review every line; AI
+  does not approve, push or merge.
+- **Gate:** review by Iheb (D69 (5)); a reviewer merges, after the Fri 11 part 1 window.
+
 ## Current status — updated 2026-12-08 (through Entry ??)
+
+**P4 part 2 tools (Entry ??):** V1–V6 and `host.py export-live` built and checked end to end against the real L1 code with a non-mock fake analyzer; review by Iheb, merge after Friday's part 1. Setups A (L = 1) and B (L = 3) proposed to Iheb and Khalil.
 
 **D71 and D72 (Entry ??):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
