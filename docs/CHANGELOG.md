@@ -9,8 +9,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
-- Stage 13 incident vote status: three written invalid/no-rerun dispositions, Khalil's report of Iheb's verbal answer, and a proposed invalid disposition pending the all-four decision (Entry 310).
+- Decision D73 proposed: score the existing Stage 14 v2 claim (8 Dec, `ddd491a5…`, never scored) once, in a second session at `56e041e`, with three replacement cells; evidence in `docs/audit_evidence/stage14_v2_resume/` (Entry 310).
 - Decisions D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four; approvals recorded after merge (Entry 309).
+- Stage 13 incident vote status: three written invalid/no-rerun dispositions, Khalil's report of Iheb's verbal answer, and a proposed invalid disposition pending the all-four decision (Entry 311).
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
 - P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).
 - Decision D72 proposed: usability test Fri 11 – Sun 13 Dec without the live task (amends D55 (4) and D69 (3)) (Entry 302); #242 merged before its approvals, (2) amended in the record PR (Entry 303).
