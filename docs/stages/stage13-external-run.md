@@ -5,7 +5,7 @@
 | **Stage** | 13 — DEEP-VOICE external evaluation |
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewers** | All four team members |
-| **Status** | Scoring session recorded 2026-12-08; governance review and stage closure pending |
+| **Status** | 2026-12-08 scoring session disputed; incident disposition and stage closure pending |
 | **Date** | 2026-12-02 |
 | **Related PRs** | #133, #138, #147, #149, #197, #200, #205, #206, #207 |
 
@@ -17,7 +17,7 @@ under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run
 `baseline-v1`; the fallback is not applicable. Stored scores support the primary speech-filtered
 results, unfiltered sensitivity results, speaker summaries and secondary file-level results without
 further inference.
-This brief now records one scoring session and preliminary external results in §5.1. The session's approval-state discrepancy and the remaining review/analysis gates mean the stage is not accepted or closed. See [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
+This brief records one disputed scoring session and preliminary, unaccepted results in §5.1. The saved invocation says `official_run_approved: false`, and the exact scoring command was not preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports that Iheb gave the same answer in person, but his written disposition and the required all-four decision PR/approval commit remain outstanding. Stage 13 is not accepted or closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md) and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
 
@@ -109,7 +109,7 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
 - [verified, Drive bytes] A scoring session and its claim/report/score digests are summarized in §5.1 and `docs/audit_evidence/stage13/20261208-run-incident.md`. The saved invocation records `official_run_approved: false`; exact-session approvals are not linked in the operator checklist. Treat this as a governance incident, not retroactive authorization. The claim is preserved; no rerun or additional audio access is allowed.
-- [doc] Remaining: the team must decide how to treat this run; then review pooled D4 and H2 against the Stage 11 FoR reference using the saved scores, conduct the results review and D32 teach-back, and accept or amend this brief. Do not commit raw audio, score CSVs or model files.
+- [doc] Three written incident dispositions on PR #249 reject accepting or further analyzing the saved scores; Khalil reports that Iheb gave the same answer in person, but his written disposition and the all-four decision PR/approval commit remain outstanding. The proposed handling is to mark the session invalid, report no accepted external result and H2/H8 as not established, and preserve all incident evidence unchanged. No rerun, further audio access, score analysis or closeout is authorized while the formal decision is pending. Do not commit raw audio, score CSVs or model files.
 - [verified from merged records] PR #197 merged the D48 model-set guard: `prepare_guarded_run`
   refuses a v1-only setup because F5 froze before the cutoff, and its regression test confirms
   refusal occurs before D58 checks or claim creation. The full dependency-inclusive Linux suite
