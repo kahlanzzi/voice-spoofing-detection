@@ -11396,6 +11396,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
+- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 proposed, Entry ??): all-four approval, approval commit, then one attended scoring session with R1/R5/R6; no registry write before it.
 - [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299–300): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). PR #239 merged without the approval record; this follow-up adds it with four verified links (Entry 300). Reviewer verification and merge, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
@@ -11891,6 +11892,35 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Keyboard and accessibility-tree evidence [verified]:** Tab reached the skip link, mobile menu, page actions, chart's 14 individually named days, data-table toggle and review links. The browser accessibility tree exposed headings, labelled regions, tables, form fields, status tabs and live load announcements in reading order. On Flagged reviews, applying or clearing URL filters originally replaced the form and dropped focus to `body`. The form now stays mounted and derives fields from the navigation entry; Apply and Clear retain focus, including after Back navigation.
 - **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
 - **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
+
+### Entry ?? — D73 proposed: score the existing Stage 14 v2 claim once (2026-12-09)
+
+- **Owner:** Donia Mabrouk (Stage 14 reviewer; Execution Plan v3.0 §10, owner Malak). **Scope [doc]:** D41,
+  D48 (8), notebook 12 at `56e041e` ("a failed or interrupted official claim is not retried without a new
+  team decision"). Decision proposal only: no session, no Drive or registry access by this PR. **Branch:**
+  `docs/decision-stage14-v2-resume`. Decision and entry numbers provisional (Execution Plan v3.0 §5.1).
+- **What happened [stated by Malak, 9 Dec]:** official session at `56e041e` on Tue 8 Dec around 23:49 Tunis;
+  section 6 ran more than once; an earlier attempt's error was not kept; the later attempt stopped at
+  `assert not STAGE14_V2.exists()`; no other registry writer seen (not independently verifiable); sections 7–8
+  not run, nothing changed since.
+- **Evidence [verified from Malak's read-only cell output, 9 Dec]:** claim `ddd491a56944400e9f102ba029dd8a35`
+  at `56e041e`, `crnn-v2-seed1`; registry 9 lines, line 9 the only Stage 14 v2 record (`started`,
+  2026-12-08T22:49:23Z); registry SHA-256 `1e1492bb…` = the claim's `registry_sha256`; no scoring marker, no
+  `conditions/`; T4, Python 3.13.16. **[verified, Donia's review]** the claim's `official_approval_sha256`
+  `c7906036…` is the approval record merged in #240 (`dfb0192`), the only version on `main`. The read-only
+  cell's runtime-history line only matched itself (Claude's error, corrected in the review): it is not evidence.
+- **What changed:** the D73 row (Proposed) in `docs/decisions/README.md`;
+  `docs/audit_evidence/stage14_v2_resume/README.md` with the evidence, why `score` can consume the claim in a
+  second session (read at `56e041e`: `stage14_v2_run.score`, `stage14_run._read_claim`), and the exact cells
+  R1, R5, R6 that replace notebook 12's sections 1, 5 and 6.
+- **Checks [verified, Claude, Linux sandbox]:** R1, R5 and R6 run against a fake Drive tree with stubbed
+  `google.colab` and approval validator, the recorded hashes swapped for the fake files': all pass on an
+  intact claim and stop on a scoring marker (R1), a changed registry (R6), a changed environment file (R6)
+  and a second Stage 14 v2 record (R6). The cells were not run on Colab or against the real Drive.
+- **Decisions:** D73 proposed; approval by all four on its PR, then the approval commit, then a reviewer merges.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read the code at `56e041e`, drafted the row, the
+  evidence file, the cells and this entry, and ran the simulation. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR ALL-FOUR APPROVAL.** No session before the approval commit is on `main`.
 
 ## Current status — updated 2026-12-08 (through Entry ??)
 
