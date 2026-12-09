@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Decisions D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four; approvals recorded after merge (Entry ??).
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
 - P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).
 - Decision D72 proposed: usability test Fri 11 – Sun 13 Dec without the live task (amends D55 (4) and D69 (3)) (Entry 302); #242 merged before its approvals, (2) amended in the record PR (Entry 303).
