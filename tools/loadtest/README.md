@@ -1,16 +1,17 @@
-# P4 load test, part 1 (uploads)
+# P4 load test: part 1 (uploads) and part 2 (live sessions)
 
-The tools for P4 part 1, built from Iheb's brief of 30 Nov 2026 (the spec: every measurement with its inputs and
-outputs; D69 (5)). Part 1 is **measurements only**: no value is decided here. One decision after part 2 records
-K, `analysis_timeout_s`, `analysis_retry_after_s`, `analysis_worker_start_timeout_s`, the tmpfs sizes and the
-Q1 bound (D53 (3), Execution Plan v3.0 P4). Part 2 (live sessions, V1–V6) comes in a later PR, after L1.
+The tools for P4, built from Iheb's brief of 30 Nov 2026 (the spec: every measurement with its inputs and
+outputs; D69 (5)). Both parts are **measurements only**: no value is decided here. One decision after part 2
+records K, L, `analysis_timeout_s`, `L_MAX`, `analysis_retry_after_s`, `analysis_worker_start_timeout_s`, the
+tmpfs sizes and the Q1 bound (D53 (3), Execution Plan v3.0 P4). Part 2 (V1–V6) is in
+[Part 2](#part-2-live-sessions-v1v6) below; it needs L1 (`/api/live`) on the stack, so `v0.3.0` on the host.
 
 Two programs, because the load and the memory are measured on different machines:
 
 | Program | Runs on | Needs | Does |
 |---|---|---|---|
-| `python -m tools.loadtest` | the client machine (Iheb's laptop), from the repo root | `requirements.txt` | sign-in once, `/status` and `/limits` checks, uploads, result files |
-| `python3 tools/loadtest/host.py` | the production host (Khalil's PC), WSL Ubuntu, from the repo folder | Python 3 standard library, `docker` | container memory, CPU and tmpfs; api restarts (U5); worker memory (U7); `processing_ms` export and purge |
+| `python -m tools.loadtest` | the client machine (Iheb's laptop), from the repo root | `requirements.txt` (part 2 also uses its `websockets` pin, L1's) | sign-in once, `/status` and `/limits` checks, uploads, live sessions, result files |
+| `python3 tools/loadtest/host.py` | the production host (Khalil's PC), WSL Ubuntu, from the repo folder | Python 3 standard library, `docker` | container memory, CPU and tmpfs; api restarts (U5); worker memory (U7); `processing_ms` export and purge; `live_session` export (part 2) |
 
 ## Safety rules (enforced by the tools)
 
@@ -103,8 +104,58 @@ writes its own files (`*_host_sample.jsonl`, `*_host_u5.jsonl`, `*_host_u7.jsonl
 with the same UTC timestamps, so samples line up with requests. The decision PR commits them under
 `docs/audit_evidence/p4/<run>/` after a secret and token check.
 
+## Part 2: live sessions (V1–V6)
+
+From the brief's part 2 table, against `/api/live` as built in L1 (`docs/api_design.md` §4.9,
+`api/live_protocol.py`). The client signs in once, passes the session cookie and the Origin of `--base-url` in the
+WebSocket handshake, and streams part 1's signal at 48 kHz mono (`pcm_s16le`) in 100 ms messages (9,600 B) at
+real-time pace, so D17's energy filter keeps every window, as for uploads. Window latency is measured on the client:
+from the message holding a window's last sample to that window's `window_update`. The server's own per-session
+p50/p95/max are exported on the host with `host.py export-live`, for comparison.
+
+| Command | Brief | What it does | Expected |
+|---|---|---|---|
+| `v1 --seconds 60` | V1 | one session | `final`, close 1000, every window kept |
+| `v2 --levels 1 2 3 --level-seconds 120` | V2 | each level alone, then each level again with K threads of maximum WAV uploads | close 1000 per session (a `1013`, e.g. `live_overloaded`, is a result, not a failure) |
+| `v3 --seconds 30` | V3 | L sessions, then one more | the extra one: `analysis_unavailable`, `retry_after_s`, close 1013 |
+| `v4` | V4 | one message of exactly `max_message_bytes`, then one byte more | `message_too_large`, close 1009 |
+| `v5` | V5 | one session past `max_session_s` of stream time (about 10 min) | `live_too_long`, close 4408 |
+| `v6 --audio-seconds 4` | V6 | a little audio, then silence | `live_idle_timeout`, close 4408, about `idle_timeout_s` after the last audio |
+
+**Setups.** L (`live_sessions_max`) is 1 in the deployed config, so V2's 2 and 3 sessions need L = 3. Two setups,
+each with its own `host_config.json` written by `host.py config` after the change, never mixed:
+- **A, L = 1:** V1, V3, V4, V5, V6.
+- **B, L = 3:** V2 (`v2` refuses to start if L is below its top level).
+L is changed in the production `api.yaml` on the `vsd-prod-config` volume, then the api is restarted; the image
+and the tag do not change. Restore L = 1 after the window. The part 2 run sheet gives the exact steps.
+
+**Live stop rules** (on top of part 1's):
+- a `window_update` labelled `no_speech`;
+- a refused handshake, or a session ending without a close frame or with 1011 or 1012 (the API failed or
+  restarted, as after the host sampler's 3.3 GiB stop);
+- a `ready` whose `max_message_bytes`, `idle_timeout_s` or `max_session_s` differs from the host config
+  (stale host config, or a config change during the window), or `ready.is_mock` not `false`.
+The expected refusals above (1009, 1013, 4408) are measurements.
+
+The host config must have the `live_*` values: `host.py config` writes them on a stack with L1 (`null` on
+`v0.2.0`, which part 1 used), and every `v*` command stops before the password prompt without them.
+
+**Host, during and after the runs:** `host.py sample --label V<n>` alongside each run, as in part 1; after the
+window, `python3 tools/loadtest/host.py export-live --project vsd --out ~/p4 <client V files>` writes
+`*_host_live_session.jsonl` (end reason, window counts, latency p50/p95/max in ms per session). Export only: no
+row is deleted.
+
+**Result files:** after the `header`, a `live_setup` record (rate, message size, live config, the audio's
+SHA-256), one `session` record per session (session ID, `ready` values, error code, close code,
+`retry_after_s`, windows received), one `window` record per `window_update` (index, label and latency; never a
+probability or a result), V2's upload `request` records (with `live_sessions` and `phase: mixed`), and the
+`summary` with a `live` part. `summarize` adds the same `live` part for part 2 files.
+
 ## Development
 
-The tests need no network: `python -m pytest -q tests/loadtest`. To try the client against a local stack, run
-the API and use `--base-url http://localhost:<port>` with `--allow-mock` (the mock analyzer) and
+The tests need no outside network: `python -m pytest -q tests/loadtest` (the live tests run a scripted
+`/api/live` on 127.0.0.1). To try the client against a local stack, run the API and use
+`--base-url http://localhost:<port>` with `--allow-mock` (the mock analyzer, or an unknown bundle) and
 `--allow-dirty` (uncommitted changes); both are recorded in the header, and no official run uses them.
+`/api/live` refuses the mock analyzer at `start` (L1-R2), so the `v*` commands need a stack with a real bundle
+(`vsd-real`) or another non-mock analyzer.
