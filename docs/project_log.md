@@ -11262,9 +11262,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — D71 and D72 approved; approvals recorded after merge (2026-12-08)
+### Entry 309 — D71 and D72 approved; approvals recorded after merge (2026-12-08)
 
-- **Owner:** Iheb Zemzemi. **Branch:** `docs/decisions-d71-d72-approved`. Docs only. Entry number "??" until the final merge of `main`; the author sets it then. Recorded after merge, as #112 recorded #67 (Execution Plan v3.0 :142, :403).
+- **Owner:** Iheb Zemzemi. **Branch:** `docs/decisions-d71-d72-approved`. Docs only. Assigned after merge of #250 on 2026-12-09, as #112 recorded #67 (Execution Plan v3.0 :142, :403).
 - **D71** (production host, ADR 0020; #188, merged 2026-11-30 as Proposed): Donia and Khalil approved #188's head `f4fd625` by review (2026-11-30); Malak and Iheb (author) approved by comment on #188 (2026-12-08). The D71 row and ADR 0020 on `main` are unchanged since `f4fd625` (checked 2026-12-08: empty ADR diff, no changed D71 row line).
 - **D72** (usability test without the live task; #242, Entry 302; record #245, Entry 303): Donia and Khalil approved #245's head `30ca3be` by review; Malak and Iheb (author) approved by comment on #245. Text on `main` as merged in #245.
 - **What we did:** both rows drop "Proposed:" and get their approval records; ADR 0020's status line; the D71 acceptance Open item ticked; the D72 Open item keeps only the test-day record; Current status; CHANGELOG.
@@ -11295,7 +11295,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] A tag ruleset: only the repository admin creates, moves or deletes `v*` tags.
 - [ ] Windows after 13 Dec (Sun 20 rehearsals, Wed 23 final checks and the professor's access) to agree with Khalil (Entry 244).
 - [ ] On the host: fill `vsd-prod-config` (production `api.yaml`, `allowed_origins` = the sidecar origin) and `vsd-ts-config` (`deploy/tailscale/serve.json`) before the first start; write the host runbook.
-- [x] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`). Done: approved by all four, recorded in Entry ??.
+- [x] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`). Done: approved by all four, recorded in Entry 309.
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
@@ -11396,7 +11396,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 proposed, Entry ??): all-four approval, approval commit, then one attended scoring session with R1/R5/R6; no registry write before it.
+- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 proposed, Entry 310): all-four approval, approval commit, then one attended scoring session with R1/R5/R6; no registry write before it.
 - [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299–300): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). PR #239 merged without the approval record; this follow-up adds it with four verified links (Entry 300). Reviewer verification and merge, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
@@ -11869,7 +11869,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Stage 6: re-run the shortcut screen *after* preprocessing (silence, bandwidth).
 - [ ] Stage 6: decide the silence / voice-activity detector explicitly (energy-based vs `silero-vad`) and record it as a decision; D17 depends on it.
 - [ ] Phase 0 leftovers: confirm ML lead (0.9), W&B project (0.6). `requirements.txt` pinned (Entry 17); confirm the 3.13 install on the first CI run of the PR.
-- [ ] D72: at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303); approved by all four, recorded in Entry ??.
+- [ ] D72: at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303); approved by all four, recorded in Entry 309.
 
 ---
 
@@ -11893,7 +11893,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
 - **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
 
-### Entry ?? — D73 proposed: score the existing Stage 14 v2 claim once (2026-12-09)
+### Entry 310 — D73 proposed: score the existing Stage 14 v2 claim once (2026-12-09)
 
 - **Owner:** Donia Mabrouk (Stage 14 reviewer; Execution Plan v3.0 §10, owner Malak). **Scope [doc]:** D41,
   D48 (8), notebook 12 at `56e041e` ("a failed or interrupted official claim is not retried without a new
@@ -11922,11 +11922,19 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   evidence file, the cells and this entry, and ran the simulation. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR ALL-FOUR APPROVAL.** No session before the approval commit is on `main`.
 
-## Current status — updated 2026-12-08 (through Entry ??)
+### Entry 311 — Stage 13 incident dispositions recorded; formal decision pending (2026-12-09)
 
-**D71 and D72 (Entry ??):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
+- **Scope:** record the incident votes visible on PR #249 and the next governance gate. This entry does not accept the 8 December scoring session or close Stage 13.
+- **Written positions [verified from PR #249]:** Khalil, Donia and Malak each state that the run is invalid because the exact scoring command cannot be verified; they agree to no rerun or further DEEP-VOICE audio access; and they reject an exception to accept or further analyze the preserved scores. Links and the evidence boundary are in [`20261209-incident-vote-status.md`](audit_evidence/stage13/20261209-incident-vote-status.md).
+- **Iheb [reported, not independently verified]:** Khalil reports that Iheb gave the same answers face to face. No written incident disposition from Iheb was present on PR #249 when checked; do not represent the verbal report as Iheb's own written approval.
+- **Proposed handling:** mark the run invalid, state that Stage 13 has no accepted external result and H2/H8 are not established, prohibit reruns/additional audio access/further score analysis, and preserve all incident artifacts unchanged. The required all-four decision PR and approval commit remain outstanding. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
+- **Gate:** Stage 13 remains open and not accepted. No further score analysis or closeout until the formal all-four decision is approved and merged. AI assistance: Codex checked PR #249 comments and drafted the evidence summary; team review is required.
 
-**Stage 13 (Entries 294, 306–307):** the 8 Dec claim/report are preserved on Drive and the claim is marked succeeded. The saved invocation records `official_run_approved: false`, while the checklist has no linked actual-session confirmations. Khalil reports in-person approval, but the exact-session record is missing. Treat this as a governance incident for team review; successful scoring does not retroactively satisfy the gate. Do not rerun or access the audio again. D73 numbering and the same-revision procedure question remain separate open items.
+## Current status — updated 2026-12-09 (through Entry 311)
+
+**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
+
+**Stage 13 (Entries 294, 306–307, 311):** the 8 Dec claim/report and incident artifacts remain preserved; the claim is marked succeeded, but the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. On #249, Khalil, Donia and Malak each posted that the run is invalid, no rerun or further DEEP-VOICE access is allowed, and the saved scores must not be accepted or further analyzed. Khalil reports that Iheb gave the same answers face to face; his direct written disposition and the all-four decision PR/approval commit are still outstanding. The proposed handling is to record no accepted external result and H2/H8 not established. No rerun, audio access, score analysis or closeout. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
