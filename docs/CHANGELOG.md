@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Stage 14 v1 report draft: guarded FoR robustness method, H6 result and limits; v2 reserved until accepted scoring (Entry 315).
 - Part B report draft (Stages 4–6): leakage-aware FoR split, F2 dataset freeze, F3 preprocessing, hand-over and limitations (Entry 314).
 - Stage 18 200% zoom and isolated live-stack review evidence for Overview and Flagged reviews, with generated mock-result limits (Entry 313).
 - P4 report: the rule for each value the P4 decision sets, from Iheb's brief, recorded in P4.4 before part 1, with six readings dated 9 Dec (Entry ??).

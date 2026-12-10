@@ -11276,6 +11276,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
 - [ ] Part B report draft (Entry 314): Donia checks the Stage 4–6 wording and cited figures against the accepted briefs and evidence before Stage 19 acceptance; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
@@ -11980,7 +11981,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review gate:** Donia, the Part B consumer, checks the wording and figures before acceptance. Stage 14 v2 and Stage 13 results are not included. This branch is stacked on the Stage 18 corrective main PR because Entry 313 is not yet on main. The report index, Open items and CHANGELOG are updated.
 - **AI assistance:** Codex compared the accepted briefs and evidence, drafted B.0–B.4, and checked the links and figures for review. **Gate: WAITING FOR REVIEW.**
 
-## Current status — updated 2026-12-10 (through Entry 314)
+### Entry 315 — Stage 14 v1 report drafted from accepted FoR results (2026-12-10)
+
+- **Owner:** Malak Ben Salem (Stage 14, D26). **Scope [doc]:** `docs/report/stage14.md` drafts the v1 guarded method, the two separate D41 claims, the nine frozen FoR degradations, the exact H6 forced-binary REAL endpoint and observed result, descriptive EER and three-way rates, and limitations. Every figure cites the accepted v1 brief or committed metrics. The v2/H9 result is reserved until its existing claim is scored and reviewed; no external Stage 13 result is included.
+- **Review gate:** Donia checks the wording and source figures before Stage 19 acceptance. The report index, Open items and CHANGELOG are updated. This branch is stacked on the Part B report branch to keep separate report sections in separate review units.
+- **AI assistance:** Codex compared the v1 brief, result page and evidence, drafted the section, and checked its relative links. **Gate: WAITING FOR REVIEW.**
+
+## Current status — updated 2026-12-10 (through Entry 315)
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
@@ -11996,6 +12003,8 @@ Official run, at least 2.5 h attended, when a T4 is available and Donia confirms
 writer is active immediately before the session.
 
 **Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
+
+**Stage 14 report (Entry 315):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia's report review is pending. V2/H9 remains unreported until its existing claim is scored and the result accepted.
 
 **Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
