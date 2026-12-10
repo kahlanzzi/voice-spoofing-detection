@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Proposed D74 / ADR 0021: Stage 13 invalid-run disposition, explicit four-person approval record and administrative closure checklist; no external result accepted (provisional log entry).
 - Stage 18 200% zoom and isolated live-stack review evidence for Overview and Flagged reviews, with generated mock-result limits (Entry 313).
 - P4 report: the rule for each value the P4 decision sets, from Iheb's brief, recorded in P4.4 before part 1, with six readings dated 9 Dec (Entry ??).
 - Decision D73 proposed: score the existing Stage 14 v2 claim (8 Dec, `ddd491a5…`, never scored) once, in a second session at `56e041e`, with three replacement cells; evidence in `docs/audit_evidence/stage14_v2_resume/` (Entry 310).

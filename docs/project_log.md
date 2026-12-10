@@ -11973,7 +11973,27 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Limit:** live-stack data was generated locally; one synthetic mock result and note were exercised, not the uncertain verdict or production model. The populated 200% sample view served its fonts locally but did not exercise nginx; the corrected live build's empty states were reviewed at 200% afterward. No production system, real speech recording or external dataset was used. Team review and wider HANDOFF-v3 acceptance remain open.
 - **AI assistance:** Codex ran the isolated stack and browser checks, fixed the nginx route and added its regression check, and drafted this evidence. **Gate: WAITING FOR REVIEW.**
 
+### Entry ?? — Stage 13 invalid-run decision and closure checklist proposed (2026-12-10)
+
+- **Owner:** Khalil Dridi. **Branch:** `docs/stage13-final-disposition`. Entry number taken at merge.
+- **Scope:** proposed D74 / ADR 0021 records invalidity, no accepted external result, H2/H8 not
+  established, no rerun/audio access/further score analysis, and unchanged incident preservation.
+  It separates the decision approval from the later disposition brief review and D32 teach-back.
+- **Evidence checked:** PR #249 has direct written dispositions from Khalil, Donia and Malak.
+  Iheb's same answer remains Khalil-reported; no direct written disposition was present when checked.
+  The four approvals of this new decision remain pending. No approval is invented or backdated.
+- **Changes:** decision row and ADR; Stage 13 brief closure checklist; changelog. No experiment,
+  Drive access, score processing, dataset access or deployment change.
+- **AI assistance:** Codex read current main and PR #249, drafted the proposal and checked its diff
+  and relative document links. Governance: 4 passed in 0.83s using the existing vsd-test venv;
+  document links and diff whitespace checks passed. No full-suite result or new model result claimed.
+- **Gate:** WAITING FOR ALL-FOUR DECISION APPROVAL. Stage 13 remains open and not accepted.
+
 ## Current status — updated 2026-12-10 (through Entry 313)
+
+**Stage 13 disposition proposal:** D74 / ADR 0021 and the brief closure checklist are prepared;
+all four direct approvals, the approval commit and D32 closure evidence remain pending. No accepted
+external result, rerun or further score analysis is authorized by the proposal.
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
