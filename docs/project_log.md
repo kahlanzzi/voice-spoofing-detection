@@ -11279,12 +11279,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
-- [ ] Overview acceptance (Entries 287, 292, 308): 390 px light/dark and keyboard review passed with local fixtures; browser accessibility-tree labels/order inspected. A spoken screen-reader pass and Malak/team acceptance remain.
+- [ ] Overview acceptance (Entries 287, 292, 308, 312): 390 px light/dark and keyboard review passed with local fixtures; browser accessibility-tree labels/order inspected. Malak reported a spoken Narrator pass on 9 Dec. Team acceptance, 200% zoom and live-stack checks remain.
 - [x] Stage 13 procedure approvals are recorded in Entry 306 and the operator checklist; the same-revision interpretation remains for team confirmation.
 - [ ] Stage 13 decision-number disposition (Entry 306): decide D73 or document the rule under existing decisions.
 - [ ] Stage 13 run review (Entry 307): the claim for run `00e15c3e29cd499fa1bf38371039bb20` is marked succeeded, but its saved invocation says `official_run_approved: false` and the exact-session approvals are not linked. Preserve the claim and outputs; obtain the team's incident decision. No rerun, restart or further DEEP-VOICE access.
 - [ ] Stage 13 closeout (Entry 307): after the team resolves the run-status issue, complete pooled D4 and H2 using stored scores, obtain independent results review and D32 teach-back, and update the brief. Stage 13 is not accepted or closed.
-- [ ] Flagged reviews acceptance (Entries 297, 308): 390 px light/dark and keyboard review found and fixed a filter focus loss; a spoken screen-reader pass, focus-fix PR review/CI and Malak/team acceptance remain.
+- [ ] Flagged reviews acceptance (Entries 297, 308, 312): 390 px light/dark and keyboard review found and fixed a filter focus loss (PR #243 merged). Malak reported a spoken Narrator pass on 9 Dec. Team acceptance, 200% zoom and live-stack checks remain.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11959,7 +11959,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   readings for Donia's review and wrote this entry. AI does not approve, push or merge.
 - **Gate:** review by Iheb (brief author) and Khalil; a reviewer merges. Opened before the Fri 11 window.
 
-## Current status — updated 2026-12-09 (through Entry 311)
+### Entry 312 — Spoken Narrator review reported for Overview and Flagged reviews (2026-12-09)
+
+- **Scope [stated by Malak]:** in response to the 390 px spoken Narrator checklist for Overview and Flagged reviews, Malak reported "all sounded correct". The checklist named the page headings, chart summary and data table, Needs review link, Pending/Reviewed tabs, filter labels, result link and status changes. The report is recorded in [`stage18_narrator/README.md`](audit_evidence/stage18_narrator/README.md). No spoken issue was reported.
+- **Context [verified]:** the built interface at `633b621` was shown at 390 CSS px with local sample API data; the relevant Overview and Flagged reviews source files match `main` at `694bf42`. PR #243 merged the filter-focus fix. This was not the live nginx/API stack, and no model, production analysis or note was used.
+- **Limit:** the audio was heard by Malak, not captured by Codex. This is her reported spoken pass, not an independently verified announcement transcript. Browser zoom at 200% and live-stack checks remain separate HANDOFF-v3 gates. Team review of this evidence and wider screen acceptance remain open.
+- **AI assistance:** Codex prepared the sample-data view and checklist, compared the source files, and drafted this entry from Malak's report. A teammate reviews it before acceptance. **Gate: WAITING FOR REVIEW.**
+
+## Current status — updated 2026-12-09 (through Entry 312)
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
@@ -11974,10 +11981,10 @@ completed). PR #240 merged the approval record with four verified comment links 
 Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
 writer is active immediately before the session.
 
-**Flagged reviews (Entries 297, 308):** the synthetic/uncertain pending and reviewed queues, URL filters,
+**Flagged reviews (Entries 297, 308, 312):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
-found a filter focus loss, fixed on `fix/stage18-review-filter-focus` with a regression test. Spoken
-screen-reader review and human/CI acceptance remain.
+found a filter focus loss, fixed in PR #243 with a regression test. Malak reported that the spoken Narrator
+check sounded correct on the sample-data view; team acceptance, 200% zoom and live-stack checks remain.
 
 **L1 (Entry 296):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
@@ -11990,7 +11997,7 @@ a reviewer merges.
 separate approval records prepared. All-four procedure approval and the D73 question remain
 open. This does not approve a session, a restart or external-data scoring.
 
-**Overview (Entries 287, 308):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292). The 390 px light/dark, keyboard and accessibility-tree review passed with local fixtures; a spoken screen-reader pass and human acceptance remain. Time-zone open decision 6 is still open.
+**Overview (Entries 287, 308, 312):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292). The 390 px light/dark, keyboard and accessibility-tree review passed with local fixtures; Malak reported that the spoken Narrator check sounded correct on the sample-data view. Team acceptance, 200% zoom and live-stack checks remain. Time-zone open decision 6 is still open.
 
 **Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) merged in PR #234 (Entry 293). Track V section `track-v.md` (V.0–V.6) drafted, waiting for review (Entry 295).
 
