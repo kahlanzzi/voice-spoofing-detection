@@ -351,6 +351,19 @@ def test_assets_are_files_only_and_cached_as_immutable():
     assert cached == {APP_ROUTE, "^~ /assets/"}
 
 
+def test_bundled_fonts_are_files_only_with_security_headers():
+    for name in ("public-sans-400", "public-sans-600", "ibm-plex-mono-400", "ibm-plex-mono-600"):
+        path = f"/fonts/{name}.woff2"
+        assert (REPO / "web" / "public" / path.lstrip("/")).is_file(), path
+        assert resolve(path) == "^~ /fonts/"
+    fonts = LOCATIONS["^~ /fonts/"]
+    assert fonts.find("root")[0].args == [WEB_ROOT]
+    assert fonts.find("try_files")[0].args == ["$uri", "=404"]
+    assert not fonts.find("index") and not fonts.find("autoindex")
+    assert "Cache-Control" not in headers(fonts)  # names are not content-hashed
+    assert all(headers(fonts)[name] == [value, "always"] for name, value in SECURITY_HEADERS.items())
+
+
 # Security headers (A13)
 
 def test_every_location_sends_the_three_security_headers_always():

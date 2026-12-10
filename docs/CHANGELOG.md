@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Stage 18 200% zoom and isolated live-stack review evidence for Overview and Flagged reviews, with generated mock-result limits (Entry 313).
 - P4 report: the rule for each value the P4 decision sets, from Iheb's brief, recorded in P4.4 before part 1, with six readings dated 9 Dec (Entry ??).
 - Decision D73 proposed: score the existing Stage 14 v2 claim (8 Dec, `ddd491a5…`, never scored) once, in a second session at `56e041e`, with three replacement cells; evidence in `docs/audit_evidence/stage14_v2_resume/` (Entry 310).
 - Decisions D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four; approvals recorded after merge (Entry 309).
@@ -33,6 +34,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
 
 ### Fixed
+- nginx now serves the four bundled web fonts from `/fonts/` with security headers; missing font paths remain 404 (Entry 313).
 - Flagged reviews filters keep keyboard focus on Apply and Clear through URL navigation; 390 px and keyboard review recorded for Overview and Flagged reviews, with spoken screen-reader review still open (Entry 308).
 - Stage 14 v2 test modules now use the existing Torch import guard, so local suites without Torch skip those modules while required CI tests fail if Torch is missing (Entry 298).
 - The browser-test wrapper starts Playwright through pinned Node on Windows and Unix, preserving the secret scan and nginx sign-in budget (Entry 281).
