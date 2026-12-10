@@ -11276,6 +11276,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Part B report draft (Entry 314): Donia checks the Stage 4–6 wording and cited figures against the accepted briefs and evidence before Stage 19 acceptance; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11973,7 +11974,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Limit:** live-stack data was generated locally; one synthetic mock result and note were exercised, not the uncertain verdict or production model. The populated 200% sample view served its fonts locally but did not exercise nginx; the corrected live build's empty states were reviewed at 200% afterward. No production system, real speech recording or external dataset was used. Team review and wider HANDOFF-v3 acceptance remain open.
 - **AI assistance:** Codex ran the isolated stack and browser checks, fixed the nginx route and added its regression check, and drafted this evidence. **Gate: WAITING FOR REVIEW.**
 
-## Current status — updated 2026-12-10 (through Entry 313)
+### Entry 314 — Part B report drafted from accepted Stage 4–6 evidence (2026-12-10)
+
+- **Owner:** Malak Ben Salem (Part B, D26). **Scope [doc]:** `docs/report/part-b.md` now drafts B.0–B.4 from the accepted Stage 4 split, Stage 5 F2 freeze and Stage 6 F3 profile briefs. It cites their committed split, freeze, profile, invariance, shortcut and benchmark evidence for each measured figure. It describes the near-duplicate leakage proxy, separate val-A/val-B purposes, metadata-only external manifest and preprocessing limits without claiming model or external performance.
+- **Review gate:** Donia, the Part B consumer, checks the wording and figures before acceptance. Stage 14 v2 and Stage 13 results are not included. This branch is stacked on the Stage 18 corrective main PR because Entry 313 is not yet on main. The report index, Open items and CHANGELOG are updated.
+- **AI assistance:** Codex compared the accepted briefs and evidence, drafted B.0–B.4, and checked the links and figures for review. **Gate: WAITING FOR REVIEW.**
+
+## Current status — updated 2026-12-10 (through Entry 314)
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
@@ -11987,6 +11994,8 @@ conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per
 completed). PR #240 merged the approval record with four verified comment links after #239.
 Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
 writer is active immediately before the session.
+
+**Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
 
 **Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
