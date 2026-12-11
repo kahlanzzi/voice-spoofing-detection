@@ -330,3 +330,31 @@ The checklist's [session rule](stage13-operator-review.md#41-session-rule--proce
 separates fixed inputs from explicitly listed session-dependent fields. Procedure approvals are
 recorded, but the same-revision condition and decision numbering remain open; it never substitutes
 for actual-session approval or permits a retry of a claim.
+
+## 7. Proposed invalid-run disposition and administrative closure
+
+[doc] [Proposed D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
+records the disposition for review. It is not yet an approved decision or a stage closeout.
+
+| Reporting item | Proposed disposition after decision approval |
+|---|---|
+| Accepted external result | None |
+| H2 and H8 | Not established; no supported/refuted claim from this session |
+| External CNN/baseline, shift and file-level comparisons | Unavailable as accepted evidence |
+| Original claim and outputs | Preserved unchanged as incident evidence |
+| Rerun, audio access, further score analysis | Prohibited |
+| F5 deployment and accepted FoR evidence | Continue under their existing decisions |
+
+The original scoring procedure in sections 1–4 documents the intended experiment, and section
+5.1 retains the incident record. Neither supplies an accepted external result.
+
+Closure checklist (record actual evidence; never fill by inference):
+- [ ] All four approve the exact disposition revision on its decision PR.
+- [ ] Approval/status commit is merged by a reviewer; record PR and commit here.
+- [ ] All-four disposition brief review is recorded with any corrections.
+- [ ] D32 teach-back is completed and its date, participants and acceptance are recorded.
+- [ ] Final closeout updates the roadmap, current plan status and report to closed without an
+      accepted external result, citing the decision and review evidence.
+
+No inference or score processing is needed for this checklist. Until it is complete, Stage 13
+remains open and not accepted.
