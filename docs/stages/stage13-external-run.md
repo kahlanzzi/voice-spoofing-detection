@@ -21,9 +21,8 @@ The saved invocation says `official_run_approved: false`, and the exact scoring 
 preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports
 that Iheb gave the same answer in person. The required disposition approval/status record remains
 outstanding. The proposed D74 disposition prohibits further analysis of preserved scores. Stage 13
-has no accepted external result and is not closed. See the [incident vote status](../audit_evidence/
-stage13/20261209-incident-vote-status.md) and [Execution Plan v3.0 §10](../reference/
-Execution_Plan_v3.0.md).
+has no accepted external result and is not closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
+and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
 
@@ -34,7 +33,7 @@ Execution_Plan_v3.0.md).
 | In | Hash-pinned metadata manifest | [Frozen manifest](../../data/manifests/deepvoice_frozen_manifest.csv) |
 | In | Passing, hash-pinned D58 evidence matching the run runtime | [Config template](../../configs/external_run.yaml) and runner verification |
 | In | Reviewed paths, approved durable registry/output target and execution readiness | Team → Khalil |
-| Out | One CSV and integrity sidecar per model, with common row columns | Stage 13 reporting; Khalil's Stage 15/16 analysis |
+| Out | One CSV and integrity sidecar per model, with common row columns | Intended procedure only; D74 proposes no further analysis of the disputed run's files. |
 | Out | Report and finalized dataset-wide claim, with hashes and line count | All-four review; project log and closing evidence PR |
 
 [doc] Paths come from the reviewed configuration. The placeholders in the config template are
@@ -340,7 +339,7 @@ separates fixed inputs from explicitly listed session-dependent fields. Procedur
 recorded, but the same-revision condition and decision numbering remain open; it never substitutes
 for actual-session approval or permits a retry of a claim.
 
-## 7. Proposed invalid-run disposition and administrative closure
+## 9. Proposed invalid-run disposition and administrative closure
 
 [doc] [Proposed D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
 records the disposition for review. It is not yet an approved decision or a stage closeout.
@@ -353,6 +352,11 @@ records the disposition for review. It is not yet an approved decision or a stag
 | Original claim and outputs | Preserved unchanged as incident evidence |
 | Rerun, audio access, further score analysis | Prohibited |
 | F5 deployment and accepted FoR evidence | Continue under their existing decisions |
+
+Scope note: sections 1–5.1 preserve the intended method and incident record. If D74 is
+approved, older references to external reporting, pooled D4/H2 or Stage 15/16 use of these
+scores do not authorize that work; follow the disposition in this section. The disputed run
+has no accepted external outputs.
 
 The original scoring procedure in sections 1–4 documents the intended experiment, and section
 5.1 retains the incident record. Neither supplies an accepted external result.
