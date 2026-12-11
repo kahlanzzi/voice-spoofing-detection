@@ -11987,31 +11987,51 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review gate:** Donia checks the wording and source figures before Stage 19 acceptance. The report index, Open items and CHANGELOG are updated. This branch is stacked on the Part B report branch to keep separate report sections in separate review units.
 - **AI assistance:** Codex compared the v1 brief, result page and evidence, drafted the section, and checked its relative links. **Gate: WAITING FOR REVIEW.**
 
-### Entry ?? — Stage 13 invalid-run decision and closure checklist proposed (2026-12-10)
+### Entry 316 — Stage 13 invalid-run decision and closure checklist proposed (2026-12-10)
 
-- **Owner:** Khalil Dridi. **Branch:** `docs/stage13-final-disposition`. Entry number taken at merge.
+- **Owner:** Khalil Dridi. **Branch:** `docs/stage13-final-disposition`; merged in PR #259 on 2026-12-11 (`ac9c4fc`).
 - **Scope:** proposed D74 / ADR 0021 records invalidity, no accepted external result, H2/H8 not
   established, no rerun/audio access/further score analysis, and unchanged incident preservation.
   It separates the decision approval from the later disposition brief review and D32 teach-back.
-- **Evidence checked:** PR #249 has direct written dispositions from Khalil, Donia and Malak.
-  Iheb's same answer remains Khalil-reported; no direct written disposition was present when checked.
-  The four approvals of this new decision remain pending. No approval is invented or backdated.
+- **Evidence checked:** PR #249 has direct written invalid-run positions from Khalil, Donia and Malak.
+  Iheb's same answer remains Khalil-reported. On #259, Donia and Malak approved by review and Khalil
+  explicitly approved in an author comment; no direct Iheb approval is recorded. Since D74 requires all
+  four, #259's merge did not approve the decision. No approval is inferred or backdated.
 - **Changes:** decision row and ADR; Stage 13 brief closure checklist; changelog. No experiment,
   Drive access, score processing, dataset access or deployment change.
 - **AI assistance:** Codex read current main and PR #249, drafted the proposal and checked its diff
   and relative document links. Governance: 4 passed in 0.83s using the existing vsd-test venv;
   document links and diff whitespace checks passed. No full-suite result or new model result claimed.
-- **Gate:** WAITING FOR ALL-FOUR DECISION APPROVAL. Stage 13 remains open and not accepted.
+- **Gate:** D74 remains Proposed; approval/status follow-up and D32 evidence remain outstanding.
+  Stage 13 remains open and not accepted.
 
-## Current status — updated 2026-12-10 (through Entry 315)
+### Entry 317 — Stage 13 post-merge status and brief consistency review (2026-12-11)
 
-**Stage 13 disposition proposal:** D74 / ADR 0021 and the brief closure checklist are prepared;
-all four direct approvals, the approval commit and D32 closure evidence remain pending. No accepted
-external result, rerun or further score analysis is authorized by the proposal.
+- **Owner:** Khalil Dridi. **Scope [doc]:** record that #259 merged as a proposal, reconcile D74's
+  approval/status record, and clarify that the brief describes the intended method and incident facts
+  without authorizing analysis of the preserved scores.
+- **Evidence:** #259 merged at `ac9c4fc`; its approval record contains reviews from Donia and Malak and
+  Khalil's explicit author comment. No direct Iheb approval is recorded. D74 still requires all four
+  and remains Proposed. The D32 teach-back has not been completed.
+- **Changes:** assign Entry 316 at merge; update the current status and changelog; clarify the D32 answer
+  and section scope in the Stage 13 brief. No score analysis, audio access, rerun, claim/registry change,
+  or model work was performed.
+- **AI assistance:** Codex reviewed the decision register, ADR, brief, and merged approval record; ran
+  `git diff --check`. This is a documentation review only, not approval or closure.
+- **Gate:** WAITING FOR THE ALL-FOUR D74 STATUS TO BE RESOLVED AND D32 TEACH-BACK EVIDENCE.
+  No accepted external result is recorded.
+
+## Current status — updated 2026-12-11 (through Entry 317)
+
+**Stage 13 disposition:** D74 / ADR 0021 remains Proposed after #259 merged as a proposal. The PR has
+Donia's and Malak's approving reviews and Khalil's explicit author comment; no direct Iheb approval is
+recorded, so the all-four condition and status follow-up remain unresolved. The disposition brief review
+and D32 teach-back are outstanding. No accepted external result is recorded; no rerun, audio access or
+further saved-score analysis is permitted.
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
 
-**Stage 13 (Entries 294, 306–307, 311):** the 8 Dec claim/report and incident artifacts remain preserved; the claim is marked succeeded, but the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. On #249, Khalil, Donia and Malak each posted that the run is invalid, no rerun or further DEEP-VOICE access is allowed, and the saved scores must not be accepted or further analyzed. Khalil reports that Iheb gave the same answers face to face; his direct written disposition and the all-four decision PR/approval commit are still outstanding. The proposed handling is to record no accepted external result and H2/H8 not established. No rerun, audio access, score analysis or closeout. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
+**Stage 13 (Entries 294, 306–307, 311, 316–317):** the 8 Dec claim/report and incident artifacts remain preserved; the claim is marked succeeded, but the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. On #249, Khalil, Donia and Malak each posted that the run is invalid, no rerun or further DEEP-VOICE access is allowed, and the saved scores must not be accepted or further analyzed. Khalil reports that Iheb gave the same answers face to face; no direct written approval is recorded. D74 was proposed in #259, which merged on 11 Dec, but remains Proposed because the all-four condition is not recorded as satisfied. The brief review and D32 teach-back remain outstanding. No accepted external result, rerun, audio access, score analysis or closeout. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
