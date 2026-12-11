@@ -1,8 +1,8 @@
 # 0021. Stage 13 invalid-run disposition
 
-- **Status:** Proposed; no approval or closure is asserted
+- **Status:** Proposed; Donia and Malak approved by review and Khalil explicitly approved by author comment on #259; no direct approval from Iheb is recorded. The original all-four condition remains unresolved; no closure is asserted.
 - **Date:** 2026-12-10
-- **Register:** D74 (provisional until merge; check open PRs again before assigning)
+- **Register:** D74 (assigned when #259 merged on 2026-12-11; status remains Proposed)
 - **Deciders:** Donia Mabrouk, Iheb Zemzemi, Malak Ben Salem, Khalil Dridi
 
 ## Context
@@ -42,21 +42,29 @@ is not Iheb's direct written approval. These facts do not justify reconstructing
 
 ## Approval record
 
-Approve this exact proposed disposition on its PR. A past session approval, approval of #249,
-or the three incident answers alone does not approve this new decision.
+Approval positions on #259 were submitted on the PR. Any status change after its merge must be
+recorded in a follow-up PR. A past session approval or approval of #249 alone does not change
+D74's status.
 
-| Decider | Direct approval of this decision revision | Link / revision |
+| Decider | Direct approval position on #259 | Link / revision |
 |---|---|---|
-| Donia Mabrouk | Pending | Pending |
-| Iheb Zemzemi | Pending; direct incident disposition also outstanding | Pending |
-| Malak Ben Salem | Pending | Pending |
-| Khalil Dridi | Pending | Pending |
+| Donia Mabrouk | Approved by review | [Review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6289556700) (1eea703) |
+| Iheb Zemzemi | No direct approval recorded | — |
+| Malak Ben Salem | Approved by review | [Review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6288296575) (1eea703) |
+| Khalil Dridi | Explicit approval comment (PR author) | [Comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6288232209) (1eea703) |
+
+The decision text was unchanged by the conflict-resolution merge. Since the proposal requires
+all four and no direct Iheb approval is recorded, D74 remains Proposed; merging #259 alone did
+not approve the decision.
 
 ## Consequences and closure evidence
 
-- Keep this ADR Proposed until the required approvals are recorded. Recheck D74/0021 numbering
-  against main and other open PRs before merge.
-- After decision merge: cite its PR, approval commit and four direct approvals in the brief.
+- D74/ADR 0021 numbering was assigned when #259 merged; D74 remains Proposed and the required
+  approval/status record is still absent.
+- Resolve the unsatisfied approval condition through a team-recorded follow-up before changing
+  status. Do not infer approval from the merge.
+- Once the decision status is validly recorded, cite the follow-up PR, approval commit and
+  direct approval links in the brief.
 - Record the brief review and actual D32 teach-back (date, participants, corrections and acceptance).
 - Update the roadmap, current plan status and report to "closed without accepted external result"
   only after those gates pass. Preserve historical entries and frozen hypothesis wording.

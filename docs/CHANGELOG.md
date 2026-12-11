@@ -9,7 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
-- Proposed D74 / ADR 0021: Stage 13 invalid-run disposition, explicit four-person approval record and administrative closure checklist; no external result accepted (provisional log entry).
+- D74 / ADR 0021 remains Proposed after #259 merged; the approval record and Stage 13 brief distinguish the proposal from an approved disposition. No external result accepted (Entries 316–317).
 - Stage 14 v1 report draft: guarded FoR robustness method, H6 result and limits; v2 reserved until accepted scoring (Entry 315).
 - Part B report draft (Stages 4–6): leakage-aware FoR split, F2 dataset freeze, F3 preprocessing, hand-over and limitations (Entry 314).
 - Stage 18 200% zoom and isolated live-stack review evidence for Overview and Flagged reviews, with generated mock-result limits (Entry 313).
@@ -18,6 +18,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Decisions D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four; approvals recorded after merge (Entry 309).
 - Stage 13 incident vote status: three written invalid/no-rerun dispositions, Khalil's report of Iheb's verbal answer, and a proposed invalid disposition pending the all-four decision (Entry 311).
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
+
+### Fixed
+- Stage 13 brief separates intended procedure and incident facts from authorization to analyze preserved scores; its D32 answer reflects the proposed no-analysis disposition (Entry 317).
 - P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).
 - Decision D72 proposed: usability test Fri 11 – Sun 13 Dec without the live task (amends D55 (4) and D69 (3)) (Entry 302); #242 merged before its approvals, (2) amended in the record PR (Entry 303).
 - UML alignment: no staging (D70), extension marked future work (D69), built live protocol (L1), and F5 CRNN detector (D48); four PlantUML sources and SVGs updated (Entry 301).

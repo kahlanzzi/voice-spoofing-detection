@@ -14,10 +14,15 @@
 [doc] Stage 13 measures how frozen models trained on FoR TTS speech generalize to RVC voice
 conversion in DEEP-VOICE. Khalil runs the frozen v1 bundle, frozen v2 bundle and baseline together
 under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run uses v1, v2 and
-`baseline-v1`; the fallback is not applicable. Stored scores support the primary speech-filtered
-results, unfiltered sensitivity results, speaker summaries and secondary file-level results without
-further inference.
-This brief records one disputed scoring session and preliminary, unaccepted results in §5.1. The saved invocation says `official_run_approved: false`, and the exact scoring command was not preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports that Iheb gave the same answer in person, but his written disposition and the required all-four decision PR/approval commit remain outstanding. Stage 13 is not accepted or closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md) and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
+`baseline-v1`; the fallback is not applicable. Under the original procedure, stored scores would
+support primary filtered and unfiltered reports, speaker summaries and secondary file-level results.
+This brief also records one disputed scoring session and preliminary, unaccepted content in §5.1.
+The saved invocation says `official_run_approved: false`, and the exact scoring command was not
+preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports
+that Iheb gave the same answer in person. The required disposition approval/status record remains
+outstanding. The proposed D74 disposition calls for no further analysis of preserved scores. Stage 13
+has no accepted external result and is not closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
+and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
 
@@ -28,7 +33,7 @@ This brief records one disputed scoring session and preliminary, unaccepted resu
 | In | Hash-pinned metadata manifest | [Frozen manifest](../../data/manifests/deepvoice_frozen_manifest.csv) |
 | In | Passing, hash-pinned D58 evidence matching the run runtime | [Config template](../../configs/external_run.yaml) and runner verification |
 | In | Reviewed paths, approved durable registry/output target and execution readiness | Team → Khalil |
-| Out | One CSV and integrity sidecar per model, with common row columns | Stage 13 reporting; Khalil's Stage 15/16 analysis |
+| Out | One CSV and integrity sidecar per model, with common row columns | Intended procedure only; D74 proposes no further analysis of the disputed run's files. |
 | Out | Report and finalized dataset-wide claim, with hashes and line count | All-four review; project log and closing evidence PR |
 
 [doc] Paths come from the reviewed configuration. The placeholders in the config template are
@@ -144,13 +149,16 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 
 The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
 
-Pooled D4 reporting, comparison with the Stage 11 FoR reference (H2), independent team review, the Stage 13 brief, and the D32 teach-back remain open. Any further analysis must use only these preserved score files; no audio access or rescore.
+The score files and preliminary numerical comparisons above remain part of the incident record, not
+accepted research results. D74 proposes no further analysis of those files. While its status remains
+unresolved, this brief review does not perform pooled D4 reporting or the H2 comparison. Disposition
+review and the D32 teach-back remain pending. No audio access or rescore is part of this review.
 
 
 
-## 6. Limitations
+## 6. Proposed disposition
 
-### D52 preparation scope
+### Stage 13 disposition status
 
 `src/evaluation/live_warmup.py` consumes fifteen ordered 2-second slots for one simulated
 30-second call. Each slot is a calibrated probability or `None` for a D17-rejected window.
@@ -306,8 +314,9 @@ Stage 13 remains open and gated.
 5. **What happens after a disconnect?** Preserve the claim and evidence and stop for review;
    changing the output folder or model set does not authorize another attempt.
 6. **Can results choose the deployed model?** No. D48 fixes deployment independently of test results.
-7. **What does Stage 15 receive?** Integrity-checked per-model scores and provenance from the
-   reviewed run. Its FoR-only preparation can proceed separately under its own rules.
+7. **What may Stage 15 use from this incident?** Under proposed D74, no DEEP-VOICE scores from
+   this disputed run may be analyzed. Stage 15/16 may use only independently accepted FoR
+   evidence; this run establishes no external hypothesis.
 
 ## 8. How to verify
 
@@ -331,7 +340,7 @@ separates fixed inputs from explicitly listed session-dependent fields. Procedur
 recorded, but the same-revision condition and decision numbering remain open; it never substitutes
 for actual-session approval or permits a retry of a claim.
 
-## 7. Proposed invalid-run disposition and administrative closure
+## 9. Proposed invalid-run disposition and administrative closure
 
 [doc] [Proposed D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
 records the disposition for review. It is not yet an approved decision or a stage closeout.
@@ -342,8 +351,13 @@ records the disposition for review. It is not yet an approved decision or a stag
 | H2 and H8 | Not established; no supported/refuted claim from this session |
 | External CNN/baseline, shift and file-level comparisons | Unavailable as accepted evidence |
 | Original claim and outputs | Preserved unchanged as incident evidence |
-| Rerun, audio access, further score analysis | Prohibited |
+| Rerun, audio access, further score analysis | Excluded by proposed D74; do not perform while its status is unresolved |
 | F5 deployment and accepted FoR evidence | Continue under their existing decisions |
+
+Scope note: sections 1–5.1 preserve the intended method and incident record. If D74 is
+approved, older references to external reporting, pooled D4/H2 or Stage 15/16 use of these
+scores do not authorize that work; follow the disposition in this section. The disputed run
+has no accepted external outputs.
 
 The original scoring procedure in sections 1–4 documents the intended experiment, and section
 5.1 retains the incident record. Neither supplies an accepted external result.
