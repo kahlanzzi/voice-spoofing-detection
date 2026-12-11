@@ -20,7 +20,7 @@ This brief also records one disputed scoring session and preliminary, unaccepted
 The saved invocation says `official_run_approved: false`, and the exact scoring command was not
 preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports
 that Iheb gave the same answer in person. The required disposition approval/status record remains
-outstanding. The proposed D74 disposition prohibits further analysis of preserved scores. Stage 13
+outstanding. The proposed D74 disposition calls for no further analysis of preserved scores. Stage 13
 has no accepted external result and is not closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
 and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
@@ -150,15 +150,15 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
 
 The score files and preliminary numerical comparisons above remain part of the incident record, not
-accepted research results. The project log and proposed D74 disposition prohibit further analysis
-of those files; do not perform pooled D4 reporting or the H2 comparison. Disposition review and
-the D32 teach-back remain pending. No audio access or rescore is allowed.
+accepted research results. D74 proposes no further analysis of those files. While its status remains
+unresolved, this brief review does not perform pooled D4 reporting or the H2 comparison. Disposition
+review and the D32 teach-back remain pending. No audio access or rescore is part of this review.
 
 
 
-## 6. Limitations
+## 6. Proposed disposition
 
-### D52 preparation scope
+### Stage 13 disposition status
 
 `src/evaluation/live_warmup.py` consumes fifteen ordered 2-second slots for one simulated
 30-second call. Each slot is a calibrated probability or `None` for a D17-rejected window.
@@ -351,7 +351,7 @@ records the disposition for review. It is not yet an approved decision or a stag
 | H2 and H8 | Not established; no supported/refuted claim from this session |
 | External CNN/baseline, shift and file-level comparisons | Unavailable as accepted evidence |
 | Original claim and outputs | Preserved unchanged as incident evidence |
-| Rerun, audio access, further score analysis | Prohibited |
+| Rerun, audio access, further score analysis | Excluded by proposed D74; do not perform while its status is unresolved |
 | F5 deployment and accepted FoR evidence | Continue under their existing decisions |
 
 Scope note: sections 1–5.1 preserve the intended method and incident record. If D74 is
