@@ -314,8 +314,9 @@ Stage 13 remains open and gated.
 5. **What happens after a disconnect?** Preserve the claim and evidence and stop for review;
    changing the output folder or model set does not authorize another attempt.
 6. **Can results choose the deployed model?** No. D48 fixes deployment independently of test results.
-7. **What does Stage 15 receive?** Integrity-checked per-model scores and provenance from the
-   reviewed run. Its FoR-only preparation can proceed separately under its own rules.
+7. **What may Stage 15 use from this incident?** Under proposed D74, no DEEP-VOICE scores from
+   this disputed run may be analyzed. Stage 15/16 may use only independently accepted FoR
+   evidence; this run establishes no external hypothesis.
 
 ## 8. How to verify
 
