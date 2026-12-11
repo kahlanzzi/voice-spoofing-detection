@@ -14,10 +14,16 @@
 [doc] Stage 13 measures how frozen models trained on FoR TTS speech generalize to RVC voice
 conversion in DEEP-VOICE. Khalil runs the frozen v1 bundle, frozen v2 bundle and baseline together
 under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run uses v1, v2 and
-`baseline-v1`; the fallback is not applicable. Stored scores support the primary speech-filtered
-results, unfiltered sensitivity results, speaker summaries and secondary file-level results without
-further inference.
-This brief records one disputed scoring session and preliminary, unaccepted results in §5.1. The saved invocation says `official_run_approved: false`, and the exact scoring command was not preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports that Iheb gave the same answer in person, but his written disposition and the required all-four decision PR/approval commit remain outstanding. Stage 13 is not accepted or closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md) and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
+`baseline-v1`; the fallback is not applicable. Under the original procedure, stored scores would
+support primary filtered and unfiltered reports, speaker summaries and secondary file-level results.
+This brief also records one disputed scoring session and preliminary, unaccepted content in §5.1.
+The saved invocation says `official_run_approved: false`, and the exact scoring command was not
+preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports
+that Iheb gave the same answer in person. The required disposition approval/status record remains
+outstanding. The proposed D74 disposition prohibits further analysis of preserved scores. Stage 13
+has no accepted external result and is not closed. See the [incident vote status](../audit_evidence/
+stage13/20261209-incident-vote-status.md) and [Execution Plan v3.0 §10](../reference/
+Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
 
@@ -144,7 +150,10 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 
 The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
 
-Pooled D4 reporting, comparison with the Stage 11 FoR reference (H2), independent team review, the Stage 13 brief, and the D32 teach-back remain open. Any further analysis must use only these preserved score files; no audio access or rescore.
+The score files and preliminary numerical comparisons above remain part of the incident record, not
+accepted research results. The project log and proposed D74 disposition prohibit further analysis
+of those files; do not perform pooled D4 reporting or the H2 comparison. Disposition review and
+the D32 teach-back remain pending. No audio access or rescore is allowed.
 
 
 
