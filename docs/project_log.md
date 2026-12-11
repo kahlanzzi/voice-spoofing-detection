@@ -11276,6 +11276,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
+- [ ] Part B report draft (Entry 314): Donia checks the Stage 4–6 wording and cited figures against the accepted briefs and evidence before Stage 19 acceptance; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11973,6 +11975,18 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Limit:** live-stack data was generated locally; one synthetic mock result and note were exercised, not the uncertain verdict or production model. The populated 200% sample view served its fonts locally but did not exercise nginx; the corrected live build's empty states were reviewed at 200% afterward. No production system, real speech recording or external dataset was used. Team review and wider HANDOFF-v3 acceptance remain open.
 - **AI assistance:** Codex ran the isolated stack and browser checks, fixed the nginx route and added its regression check, and drafted this evidence. **Gate: WAITING FOR REVIEW.**
 
+### Entry 314 — Part B report drafted from accepted Stage 4–6 evidence (2026-12-10)
+
+- **Owner:** Malak Ben Salem (Part B, D26). **Scope [doc]:** `docs/report/part-b.md` now drafts B.0–B.4 from the accepted Stage 4 split, Stage 5 F2 freeze and Stage 6 F3 profile briefs. It cites their committed split, freeze, profile, invariance, shortcut and benchmark evidence for each measured figure. It describes the near-duplicate leakage proxy, separate val-A/val-B purposes, metadata-only external manifest and preprocessing limits without claiming model or external performance.
+- **Review gate:** Donia, the Part B consumer, checks the wording and figures before acceptance. Stage 14 v2 and Stage 13 results are not included. This branch is stacked on the Stage 18 corrective main PR because Entry 313 is not yet on main. The report index, Open items and CHANGELOG are updated.
+- **AI assistance:** Codex compared the accepted briefs and evidence, drafted B.0–B.4, and checked the links and figures for review. **Gate: WAITING FOR REVIEW.**
+
+### Entry 315 — Stage 14 v1 report drafted from accepted FoR results (2026-12-10)
+
+- **Owner:** Malak Ben Salem (Stage 14, D26). **Scope [doc]:** `docs/report/stage14.md` drafts the v1 guarded method, the two separate D41 claims, the nine frozen FoR degradations, the exact H6 forced-binary REAL endpoint and observed result, descriptive EER and three-way rates, and limitations. Every figure cites the accepted v1 brief or committed metrics. The v2/H9 result is reserved until its existing claim is scored and reviewed; no external Stage 13 result is included.
+- **Review gate:** Donia checks the wording and source figures before Stage 19 acceptance. The report index, Open items and CHANGELOG are updated. This branch is stacked on the Part B report branch to keep separate report sections in separate review units.
+- **AI assistance:** Codex compared the v1 brief, result page and evidence, drafted the section, and checked its relative links. **Gate: WAITING FOR REVIEW.**
+
 ### Entry ?? — Stage 13 invalid-run decision and closure checklist proposed (2026-12-10)
 
 - **Owner:** Khalil Dridi. **Branch:** `docs/stage13-final-disposition`. Entry number taken at merge.
@@ -11989,7 +12003,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   document links and diff whitespace checks passed. No full-suite result or new model result claimed.
 - **Gate:** WAITING FOR ALL-FOUR DECISION APPROVAL. Stage 13 remains open and not accepted.
 
-## Current status — updated 2026-12-10 (through Entry 313)
+## Current status — updated 2026-12-10 (through Entry 315)
 
 **Stage 13 disposition proposal:** D74 / ADR 0021 and the brief closure checklist are prepared;
 all four direct approvals, the approval commit and D32 closure evidence remain pending. No accepted
@@ -12007,6 +12021,10 @@ conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per
 completed). PR #240 merged the approval record with four verified comment links after #239.
 Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
 writer is active immediately before the session.
+
+**Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
+
+**Stage 14 report (Entry 315):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia's report review is pending. V2/H9 remains unreported until its existing claim is scored and the result accepted.
 
 **Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
