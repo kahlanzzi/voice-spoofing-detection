@@ -29,6 +29,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief and status now record approved D74 and Khalil's confirmed D32 responses with the assistant-drafted wording disclosed; no external result is accepted (Entry ??; number assigned at merge).
 
 ### Fixed
+- Part B distinguishes 90 converted FoR clips from 180 feature comparisons and cites the Stage 1 audit for class totals (Entry 325).
 - Stage 13 brief separates intended procedure and incident facts from authorization to analyze preserved scores; its D32 answer reflects the proposed no-analysis disposition (Entry 317).
 - P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).
 - Decision D72 proposed: usability test Fri 11 – Sun 13 Dec without the live task (amends D55 (4) and D69 (3)) (Entry 302); #242 merged before its approvals, (2) amended in the record PR (Entry 303).

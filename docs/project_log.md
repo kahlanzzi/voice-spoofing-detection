@@ -11335,7 +11335,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 ## Open items
 
 - [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
-- [ ] Part B report draft (Entry 314): Donia checks the Stage 4–6 wording and cited figures against the accepted briefs and evidence before Stage 19 acceptance; report sections due Thu 17 Dec.
+- [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -12105,7 +12105,6 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW**. A reviewer other than Donia checks the four links and merges.
 
 ### Entry 321 — Execution Plan status, week 6 (2026-12-12)
-
 - **Owner:** Donia Mabrouk (plan status by PR on Fridays; Execution Plan v3.0 §14 item 1). **Branch:**
   `docs/plan-status-w6`. Plan text only: no decision. Late by one day: on Fri 11 the P4 dates were still moving.
 - **What changed in `docs/reference/Execution_Plan_v3.0.md`:** the header (status 12 Dec, `main` `b1164e3`,
@@ -12143,7 +12142,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - Final verification on pinned Node 26.13.0: 61 files / 1,712 tests passed; typecheck, lint and build passed. Isolated Docker Chromium: 86 passed (2.1m); secret scan: 0 matches in 14 files. The original test web container was restored. Latest main confirmed at f65897c. Real-model microphone streaming acceptance remains open.
 - Open: browser/host checks and team review before acceptance. No production deployment performed.
 
-## Current status — updated 2026-12-12 (D32 response recorded; entry number assigned at merge)
+### Entry 325 — Part B consumer-review correction (2026-12-12)
+
+- **What changed:** Donia reviewed Part B as its Part C consumer (D26), verified the figures and wording against the sources, and found one count description to correct. B.3.2 now distinguishes 90 converted FoR clips from 180 log-Mel/MFCC comparisons. B.0 cites the Stage 1 audit directly for the class totals and codec subgroup counts. No evidence values or frozen settings changed.
+- **Evidence:** `docs/audit_evidence/stage6_preprocessing/invariance.csv` has 180 feature rows (90 converted clip/rate cases × two features); `docs/dataset_audit.md` §2 and §3 give the class and codec subgroup totals. Donia stated that Part B is accepted as the Part C consumer once the B.3.2 wording is fixed; this PR records the fix for review.
+- **AI assistance:** OpenAI Codex checked the sources and drafted the wording and documentation update. Human review remains required before acceptance.
+- **Gate:** **WAITING FOR REVIEW** of this correction.
+
+## Current status — updated 2026-12-12 (through Entry 325; Stage 13 D32 entry number pending)
+
+**Part B (Entries 314, 325):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
 
@@ -12167,7 +12175,7 @@ The official session did not complete on Tue 8 Dec: claim `ddd491a5…` was crea
 (Entry 310). Under D73 (approved, Entry 319) Malak scored that claim on Sat 12 Dec (completed 12:48 UTC); the evidence
 review passed; the small-evidence PR, results review and D32 teach-back follow.
 
-**Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
+**Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
 
 **Stage 14 report (Entry 315):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia's report review is pending. V2/H9 remains unreported until its existing claim is scored and the result accepted.
 
