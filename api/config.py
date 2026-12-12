@@ -32,6 +32,7 @@ TYPES = {
     "formats": list,
     "max_size_bytes": int,
     "max_duration_s": int,
+    "max_decoded_samples": int,
     "audio_deletion": str,
     "analysis_timeout_s": int,
     "analysis_workers": int,
@@ -67,7 +68,8 @@ TYPES = {
     "password_max_chars": int,
     "allowed_origins": list,
 }
-POSITIVE = ("max_size_bytes", "max_duration_s", "analysis_timeout_s", "analysis_workers", "analysis_retry_after_s",
+POSITIVE = ("max_size_bytes", "max_duration_s", "max_decoded_samples", "analysis_timeout_s", "analysis_workers",
+            "analysis_retry_after_s",
             "analysis_worker_start_timeout_s", "live_sessions_max", "live_max_message_bytes", "live_window_backlog",
             "live_idle_timeout_s", "live_max_session_s", "live_sample_rate_min", "live_sample_rate_max",
             "page_size_max", "note_max_chars",
@@ -87,6 +89,7 @@ class ApiConfig:
     formats: tuple[str, ...]
     max_size_bytes: int
     max_duration_s: int
+    max_decoded_samples: int
     audio_deletion: str
     analysis_timeout_s: int
     analysis_workers: int

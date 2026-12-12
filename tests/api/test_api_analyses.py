@@ -1,5 +1,6 @@
 import dataclasses
 import functools
+import io
 import logging
 import os
 import re
@@ -8,7 +9,9 @@ import threading
 import time
 from pathlib import Path
 
+import numpy as np
 import pytest
+import soundfile as sf
 from fastapi.testclient import TestClient
 
 from api.analyzer import AnalysisOutcome, AnalyzerUnavailable
@@ -31,6 +34,22 @@ SECRET_NAME = "caller-secret-name-7731"
 
 def upload(client, content, name="call.wav"):
     return client.post(URL, files={"file": (name, content, "audio/wav")})
+
+
+def stereo_wav(frames: int, rate: int = 16000) -> bytes:
+    """A stereo 16-bit WAV of low noise: channels x frames = 2 * frames decoded samples."""
+    buffer = io.BytesIO()
+    sf.write(buffer, np.random.default_rng(0).uniform(-0.1, 0.1, (frames, 2)), rate, format="WAV", subtype="PCM_16")
+    return buffer.getvalue()
+
+
+def float_wav(frames: int, bad_index: int, bad_value: float, rate: int = 16000) -> bytes:
+    """A mono 32-bit float WAV of low noise with one non-finite sample at bad_index."""
+    samples = np.random.default_rng(0).uniform(-0.1, 0.1, frames).astype(np.float32)
+    samples[bad_index] = bad_value
+    buffer = io.BytesIO()
+    sf.write(buffer, samples, rate, format="WAV", subtype="FLOAT")
+    return buffer.getvalue()
 
 
 def records(client):
@@ -171,6 +190,44 @@ def test_random_bytes_named_wav_is_422_corrupt_audio(client, config):
 def test_too_long_recording_is_422(app_with):
     client, cfg = app_with(max_duration_s=1)
     assert_upload_error(client, cfg, upload(client, audio_bytes(seconds=1.01)), 422, "recording_too_long")
+
+
+def test_over_decoded_size_recording_is_422_recording_too_large(app_with):
+    client, cfg = app_with(max_decoded_samples=1001)
+    assert_upload_error(client, cfg, upload(client, stereo_wav(501)), 422, "recording_too_large")  # 1002 samples
+
+
+def test_decoded_size_at_the_bound_is_accepted(app_with):
+    client, _ = app_with(max_decoded_samples=1000)
+    assert upload(client, stereo_wav(500)).status_code == 201  # exactly 1000 samples
+
+
+def test_too_long_and_over_decoded_size_is_recording_too_long(app_with):
+    # ADR 0020 point 8: the duration check runs first, so every file refused today keeps its code.
+    client, cfg = app_with(max_duration_s=1, max_decoded_samples=1000)
+    assert_upload_error(client, cfg, upload(client, stereo_wav(16160)), 422, "recording_too_long")
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")], ids=["nan", "inf", "-inf"])
+def test_non_finite_float_wav_is_422_corrupt_audio(client, config, bad):
+    assert_upload_error(client, config, upload(client, float_wav(32000, 16000, bad)), 422, "corrupt_audio")
+
+
+def test_non_finite_in_the_last_partial_window_is_422_corrupt_audio(client, config):
+    # 2.5 s: one complete 2 s window and a partial one, which the bundle analyzer never reads.
+    content = float_wav(40000, 39999, float("nan"))
+    assert_upload_error(client, config, upload(client, content), 422, "corrupt_audio")
+
+
+def test_non_finite_and_too_long_is_recording_too_long(app_with):
+    # ADR 0020 point 8: the finite check runs last, so every file refused today keeps its code.
+    client, cfg = app_with(max_duration_s=1)
+    assert_upload_error(client, cfg, upload(client, float_wav(16160, 0, float("nan"))), 422, "recording_too_long")
+
+
+def test_non_finite_and_over_decoded_size_is_recording_too_large(app_with):
+    client, cfg = app_with(max_decoded_samples=1000)
+    assert_upload_error(client, cfg, upload(client, float_wav(1001, 0, float("nan"))), 422, "recording_too_large")
 
 
 @pytest.mark.parametrize("kwargs", [

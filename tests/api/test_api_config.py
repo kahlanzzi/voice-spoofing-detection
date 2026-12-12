@@ -11,6 +11,7 @@ SECTION_9 = {
     "formats": ("wav", "flac", "mp3"),
     "max_size_bytes": 20_971_520,
     "max_duration_s": 60,
+    "max_decoded_samples": 10_485_760,
     "audio_deletion": "Deleted when processing finishes",
     "analysis_timeout_s": 30,
     "analysis_workers": 2,
@@ -80,6 +81,8 @@ def test_default_path_without_env_var(monkeypatch):
 
 @pytest.mark.parametrize("changes", [
     {"page_size_max": ...},               # missing key
+    {"max_decoded_samples": ...},         # missing key (D71 (8))
+    {"max_decoded_samples": 0},           # must be positive
     {"extra_key": 1},                     # unknown key
     {"max_size_bytes": "20MB"},           # wrong type
     {"max_duration_s": True},             # bool is not an int here

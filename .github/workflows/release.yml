@@ -30,7 +30,7 @@ jobs:
       prefix: ${{ steps.commit.outputs.prefix }}
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0   # all branches, so the commit can be checked against origin/main
 

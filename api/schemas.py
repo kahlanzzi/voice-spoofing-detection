@@ -201,6 +201,7 @@ class LimitsResponse(_Strict):
     formats: list[str]
     max_size_bytes: int
     max_duration_s: int
+    max_decoded_samples: int
     audio_deletion: str
 
 

@@ -11274,10 +11274,60 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 320 — Fix PR after L1: decoded-size bound, non-finite samples, CI actions, README, CSP note (2026-12-08)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/stage17-intake-bounds-and-ci`. Entry number set at the final merge of `main` (12 Dec).
+- **What we did:** (1) Q1 decoded-size bound (D71 (8), ADR 0020 point 8): `max_decoded_samples` 10,485,760 in config and `GET /api/limits`; intake refuses channels × frames above it with `422 recording_too_large`, after the duration check, so every file refused today keeps its code; the web shows it as the size error. (2) Decoded NaN or infinite samples get `422 corrupt_audio` at intake, after the bound (before: 201 on the mock analyzer, 500 `internal_error` on the bundle analyzer). (3) `actions/checkout`, `setup-python`, `setup-node` and `upload-artifact` on their Node 24 majors (v7); the publish checkout pinned to v7.0.1. (4) README gets the `vsd-pg` volume name without `docker compose config`. (5) The CSP note in `api_design.md` §4.9 states what is verified (Donia's review of #236).
+- **Evidence [verified]:** commit 1: `.venv` `tests/api tests/deploy tests/loadtest tests/governance` 1270 passed, 3 skipped; torch set 153 passed; web `tsc` and `eslint` clean; `vitest`: the first full run had one timeout, `playwright.config.test.ts` "starts the actual installed CLI without a platform-specific shell shim" (6354 ms against 5000 ms; it started about a minute after the 11-minute torch set ended, load not measured), a test the change does not touch; the re-run at load 0.77 passed 1688 of 1688; after the docstring edit, limits and governance 207 passed. Commit 2: `tests/api tests/governance` 1134 passed, 3 skipped; torch set 153 passed. Commit 3: `tests/deploy tests/web` 127 passed; CI on the PR shows whether the Node 20 annotations are gone. PostgreSQL 18.7, throwaway database.
+- **Depends on:** D71, approved by all four (Entry 309); point (1) implements D71 (8). The value stays a proposal until the P4 decision.
+- **AI assistance:** Claude (chat) designed the changes and reviewed each commit's diff; Claude Code made the edits and ran the checks. AI does not approve, push or merge.
+- **Departures:** none.
+- **Gate:** **WAITING FOR REVIEW**. D71 is approved (Entry 309). A reviewer merges.
+
+---
+
+### Entry 323 — Part E report skeleton (2026-12-12)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/report-part-e-skeleton`. **Scope [doc]:** one new
+  report file with headings, writers and sources only: no report text, number or result.
+- **What we did:** `docs/report/part-e.md` with E.0–E.6 (API, dashboard, usability test, production, security
+  and data handling, limitations) and the writer of each subsection; the screen subsections follow the screen
+  owners in `docs/design/HANDOFF-v3.md` §1 (Overview Donia, Analyse/Result, History and Live check Khalil,
+  Flagged reviews Malak, Administration Iheb); E.2.8 Sign-in and E.3 Usability test say "writer to confirm".
+  P4 stays in its own file, `p4.md` (Donia), and is cited, not repeated. A row in `docs/report/README.md` and a
+  CHANGELOG line. Sections due Thu 17 Dec (Execution Plan v3.0).
+- **Sources checked [verified, `a5d53dd`]:** every path the file cites exists. Stages 17 and 18 have no stage
+  brief in `docs/stages/`, so the file names `docs/api_design.md`, `docs/design/HANDOFF-v3.md` and
+  `docs/threat_model.md` as its sources; the production runbook is a shared document outside the repository.
+- **Departures:** promised for Wed 9 Dec; pushed Sat 12 Dec. The files prepared on 9 Dec were lost, so the
+  skeleton was rebuilt on `main` (`a5d53dd`) with the same structure.
+- **AI assistance:** Claude (chat) drafted the file and this entry and checked the cited paths on a clone of
+  `main`; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
+---
+
+### Entry ?? — Entry 323 numbered after merge; PR #267 merged by its author (2026-12-12)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/number-entry-323`. **Scope [doc]:** two
+  number fixes and this record; no other text changed.
+- **What happened [verified, `021295a`]:** PR #267 (Part E skeleton) was merged at `021295a` by its author,
+  Iheb, without a review and without the final merge that numbers the entry, so `main` carried an unnumbered entry in
+  this log and in `docs/CHANGELOG.md`. The 8 Dec rule is that a reviewer merges.
+- **What we did:** numbered the Part E skeleton entry 323 in this log and in `docs/CHANGELOG.md`. The text of
+  Entry 323 is unchanged; its Gate line still says "WAITING FOR REVIEW", and this entry is the record that it
+  was merged without one. A review after merge is asked of Donia and Khalil on PR #267; any finding is fixed in
+  a new PR.
+- **AI assistance:** Claude (chat) drafted this fix and entry on a clone of `main`; AI does not approve, push
+  or merge.
+- **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
-- [ ] Part B report (Entries 314, 320): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
+- [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -11762,9 +11812,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] P4: nothing bounds how many request bodies nginx buffers (`/var/cache/nginx` is sized for 2K bodies as an assumption); decide whether to add `limit_conn` on `POST /api/analyses` (Entry 214).
 - [ ] P4 on the production host before acceptance: observe a full pool behind nginx (the API's own `503` with request ID after the drain, not nginx's) (Entry 214).
 - [ ] Move the test environment from Python 3.14.6 to 3.13, the image's 3.13.15 (D15), after P1: logits differ by at most 3.81e-06, every `risk_level` equal (Entry 217).
-- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217).
-- [ ] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217).
-- [ ] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217).
+- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217). Built in the fix PR (Entry 320) with 10,485,760, proposed; the value is set by the P4 decision; D71 approval open.
+- [x] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217). Done in the fix PR (Entry 320).
+- [x] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217). Done in the fix PR (Entry 320).
 - [ ] Pin librosa's transitive dependencies (numba, soxr and the others): today they match `vsd-p1` by resolution, not by pin; only `filelock` differs (Entry 217).
 - [ ] P4: test concurrency by script (a manual two-tab test did not produce overlapping uploads; no `/tmp` sample showed two at once) and measure the replacement worker under load (Entry 217).
 - [x] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file). Done: §7 describes schema 0002 in PostgreSQL; `migrate_sqlite` reads the schema-1 columns only (`a98d62c`, Entry 256).
@@ -12046,18 +12096,52 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer other than Donia checks the four links and merges.
 
-### Entry 320 — Part B consumer-review correction (2026-12-12)
+### Entry 321 — Execution Plan status, week 6 (2026-12-12)
+- **Owner:** Donia Mabrouk (plan status by PR on Fridays; Execution Plan v3.0 §14 item 1). **Branch:**
+  `docs/plan-status-w6`. Plan text only: no decision. Late by one day: on Fri 11 the P4 dates were still moving.
+- **What changed in `docs/reference/Execution_Plan_v3.0.md`:** the header (status 12 Dec, `main` `b1164e3`,
+  register D1–D74 with D74 proposed); every row of "Where we are today"; the Stage 13, Stage 14, P3, P4, L1 and
+  P5 cards and their dated notes; §14 Open items rewritten for week 6. Appendix C is unchanged.
+- **Sources [verified on `main` `b1164e3`]:** Entries 304–320; #244 (merged, Entry 320), #251 (open), #252, #253, #257–#262;
+  `docs/decisions/README.md` (D71–D74). **[stated]** the Sat 12 `v0.2.0` deploy (Iheb, 12 Dec), the host windows
+  (Khalil, 9 and 12 Dec), the schedule agreed on 9 and 12 Dec (Donia, Iheb, Khalil).
+- **Left as `[to fill]`:** the Thu 10 deploy's reason, A1's time, the P4 part 1 result and the D73 session result,
+  filled in the next status update or by their own entries; the `part-e.md` PR number.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the edits from the log and the merged PRs, and this
+  entry. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
+### Entry 322 — P4 report: part 2 measurements, recorded before part 2 (2026-12-12)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Branch:** `docs/report-p4-part2-method`. Report text only: no run,
+  no decision. Opened before part 2 (Mon 14 Dec, 09:00 Tunis), for the same reason as P4.0–P4.6 (Entry 305) and
+  the rule for each value (Entry 318): what is measured is on `main` before any number exists.
+- **What changed:** `docs/report/p4.md` P4.3 gets a part 2 subsection: the two setups (A, L = 1; B, L = 3, agreed
+  9 Dec), the live workload and latency definition, and one row each for U7 on `v0.3.0` and V1–V6, with the GPU
+  question kept outside P4 (D53 (1)); the index row names README "Part 2" and the brief.
+- **Sources [verified]:** Iheb's P4 brief (30 Nov), part 2 table; `tools/loadtest/README.md` "Part 2" and
+  `live.py` on #251 (head `964ea8c`, not yet merged; the subsection describes what #251 measures, and #251
+  merges before part 2); `docs/api_design.md` §4.9.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the subsection from the brief and #251, and this
+  entry. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges, before Mon 14, 09:00 Tunis.
+
+### Entry 325 — Part B consumer-review correction (2026-12-12)
 
 - **What changed:** Donia reviewed Part B as its Part C consumer (D26), verified the figures and wording against the sources, and found one count description to correct. B.3.2 now distinguishes 90 converted FoR clips from 180 log-Mel/MFCC comparisons. B.0 cites the Stage 1 audit directly for the class totals and codec subgroup counts. No evidence values or frozen settings changed.
 - **Evidence:** `docs/audit_evidence/stage6_preprocessing/invariance.csv` has 180 feature rows (90 converted clip/rate cases × two features); `docs/dataset_audit.md` §2 and §3 give the class and codec subgroup totals. Donia stated that Part B is accepted as the Part C consumer once the B.3.2 wording is fixed; this PR records the fix for review.
 - **AI assistance:** OpenAI Codex checked the sources and drafted the wording and documentation update. Human review remains required before acceptance.
 - **Gate:** **WAITING FOR REVIEW** of this correction.
 
-## Current status — updated 2026-12-12 (through Entry 320)
+## Current status — updated 2026-12-12 (through Entry 325)
 
-**Part B (Entries 314, 320):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
+**Part B (Entries 314, 325):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
 
-**D73 approved (Entry 319):** all four approvals are on #253; the Stage 14 v2 scoring session follows this record, attended, with Donia's registry-writer confirmation immediately before R1.
+**Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
+
+**D73 approved (Entries 310, 319):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. H9 is computed, not accepted, until the evidence PR, the results review and the D32 teach-back.
+
+**Production and P4 (Entries 304, 318, 321):** `v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis (runbook Part D passed; F5, not mock) [stated by Iheb]; the Thu 10 deploy did not run. P4 part 1 was a no-go on Sat 12 and runs Sun 13, 09:00–13:00 (run sheet v2.3); `v0.3.0` follows Sun 13, 14:00–16:00; part 2 Mon 14 – Wed 16, 09:00–13:00. The rule for each value is on `main` before any run (#252, Entry 318).
 
 **Stage 13 disposition:** D74 / ADR 0021 remains Proposed after #259 merged as a proposal. The PR has
 Donia's and Malak's approving reviews and Khalil's explicit author comment; no direct Iheb approval is
@@ -12065,7 +12149,7 @@ recorded, so the all-four condition and status follow-up remain unresolved. The 
 and D32 teach-back are outstanding. No accepted external result is recorded; no rerun, audio access or
 further saved-score analysis is permitted.
 
-**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
+**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs without the live task; with the deploys and P4 part 1 on Sat 12 and Sun 13, it uses the fallback slot Mon 14, 13:00–15:00, outside the P4 part 2 window (Entries 302, 303, 321).
 
 **Stage 13 (Entries 294, 306–307, 311, 316–317):** the 8 Dec claim/report and incident artifacts remain preserved; the claim is marked succeeded, but the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. On #249, Khalil, Donia and Malak each posted that the run is invalid, no rerun or further DEEP-VOICE access is allowed, and the saved scores must not be accepted or further analyzed. Khalil reports that Iheb gave the same answers face to face; no direct written approval is recorded. D74 was proposed in #259, which merged on 11 Dec, but remains Proposed because the all-four condition is not recorded as satisfied. The brief review and D32 teach-back remain outstanding. No accepted external result, rerun, audio access, score analysis or closeout. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
 
@@ -12075,10 +12159,11 @@ D71 and built L1. Iheb's deployment/live and Donia's detector review remain befo
 **Stage 14 v2 (Entries 299–300):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
 conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per model claim →
 completed). PR #240 merged the approval record with four verified comment links after #239.
-Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
-writer is active immediately before the session.
+The official session did not complete on Tue 8 Dec: claim `ddd491a5…` was created and never scored
+(Entry 310). Under D73 (approved, Entry 319) Malak scored that claim on Sat 12 Dec (completed 12:48 UTC); the evidence
+review passed; the small-evidence PR, results review and D32 teach-back follow.
 
-**Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
+**Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
 
 **Stage 14 report (Entry 315):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia's report review is pending. V2/H9 remains unreported until its existing claim is scored and the result accepted.
 

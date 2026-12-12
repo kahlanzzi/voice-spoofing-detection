@@ -9,6 +9,10 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Part E report skeleton `docs/report/part-e.md`: E.0–E.6 with the writer of each subsection; P4 stays in `p4.md` (Entry 323).
+- P4 report: part 2 measurements (setups A and B, U7 on `v0.3.0`, V1–V6) recorded in P4.3 before part 2 (Entry 322).
+- Execution Plan status for week 6 (12 Dec): deploys, P4 dates, D73 and D74, report sections, Open items (Entry 321).
+- Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry 320).
 - D73 approved: all four approvals on #253 recorded after merge; the Stage 14 v2 scoring session may follow (Entry 319).
 - D74 / ADR 0021 remains Proposed after #259 merged; the approval record and Stage 13 brief distinguish the proposal from an approved disposition. No external result accepted (Entries 316–317).
 - Stage 14 v1 report draft: guarded FoR robustness method, H6 result and limits; v2 reserved until accepted scoring (Entry 315).
@@ -21,7 +25,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
 
 ### Fixed
-- Part B distinguishes 90 converted FoR clips from 180 feature comparisons and cites the Stage 1 audit for class totals (Entry 320).
+- Part B distinguishes 90 converted FoR clips from 180 feature comparisons and cites the Stage 1 audit for class totals (Entry 325).
 - Stage 13 brief separates intended procedure and incident facts from authorization to analyze preserved scores; its D32 answer reflects the proposed no-analysis disposition (Entry 317).
 - P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).
 - Decision D72 proposed: usability test Fri 11 – Sun 13 Dec without the live task (amends D55 (4) and D69 (3)) (Entry 302); #242 merged before its approvals, (2) amended in the record PR (Entry 303).
@@ -42,6 +46,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
 
 ### Fixed
+- An upload with NaN or infinite samples gets `422 corrupt_audio` at intake instead of reaching the analyzer (Entry 320).
 - nginx now serves the four bundled web fonts from `/fonts/` with security headers; missing font paths remain 404 (Entry 313).
 - Flagged reviews filters keep keyboard focus on Apply and Clear through URL navigation; 390 px and keyboard review recorded for Overview and Flagged reviews, with spoken screen-reader review still open (Entry 308).
 - Stage 14 v2 test modules now use the existing Torch import guard, so local suites without Torch skip those modules while required CI tests fail if Torch is missing (Entry 298).

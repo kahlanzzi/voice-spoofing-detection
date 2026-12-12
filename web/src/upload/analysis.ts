@@ -55,6 +55,7 @@ const KIND_OF_CODE: Partial<Record<ErrorCode, AnalysisErrorKind>> = {
   unsupported_format: 'format',
   file_too_large: 'size',
   recording_too_long: 'duration',
+  recording_too_large: 'size',
   empty_file: 'empty',
   no_speech: 'no_speech',
   analysis_unavailable: 'service',
