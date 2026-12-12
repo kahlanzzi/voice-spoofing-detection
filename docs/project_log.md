@@ -11398,7 +11398,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 approved 2026-12-11, Entries 310 and ??): one attended scoring session (at least 2.5 h, T4) with R1/R5/R6 at `56e041e`; Donia confirms in writing immediately before it that no other writer of `run_registry.jsonl` is active; no write to that registry before it.
+- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 approved 2026-12-11, Entries 310 and 319): one attended scoring session (at least 2.5 h, T4) with R1/R5/R6 at `56e041e`; Donia confirms in writing immediately before it that no other writer of `run_registry.jsonl` is active; no write to that registry before it.
 - [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299–300): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). PR #239 merged without the approval record; this follow-up adds it with four verified links (Entry 300). Reviewer verification and merge, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
@@ -11932,7 +11932,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Proposed handling:** mark the run invalid, state that Stage 13 has no accepted external result and H2/H8 are not established, prohibit reruns/additional audio access/further score analysis, and preserve all incident artifacts unchanged. The required all-four decision PR and approval commit remain outstanding. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
 - **Gate:** Stage 13 remains open and not accepted. No further score analysis or closeout until the formal all-four decision is approved and merged. AI assistance: Codex checked PR #249 comments and drafted the evidence summary; team review is required.
 
-### Entry ?? — P4 report: the rule for each value, recorded before part 1 (2026-12-09)
+### Entry 318 — P4 report: the rule for each value, recorded before part 1 (2026-12-09)
 
 - **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** D53 (1)–(3), D48 (6), D71 (8), (9); Iheb's P4 brief
   of 30 Nov, "The decision after part 2"; `docs/report/p4.md` P4.4. Report text only: no run, no decision.
@@ -12021,7 +12021,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** WAITING FOR THE ALL-FOUR D74 STATUS TO BE RESOLVED AND D32 TEACH-BACK EVIDENCE.
   No accepted external result is recorded.
 
-### Entry ?? — D73 approved; approvals recorded after merge (2026-12-12)
+### Entry 319 — D73 approved; approvals recorded after merge (2026-12-12)
 
 - **Owner:** Donia Mabrouk (D73 author). **Branch:** `docs/decision-d73-approved`. Docs only: no Drive,
   registry or notebook access. Entry number taken at merge (Execution Plan v3.0 §5.1), as #112 recorded #67
@@ -12048,7 +12048,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Current status — updated 2026-12-11 (through Entry 317)
 
-**D73 approved (Entry ??):** all four approvals are on #253; the Stage 14 v2 scoring session follows this record, attended, with Donia's registry-writer confirmation immediately before R1.
+**D73 approved (Entry 319):** all four approvals are on #253; the Stage 14 v2 scoring session follows this record, attended, with Donia's registry-writer confirmation immediately before R1.
 
 **Stage 13 disposition:** D74 / ADR 0021 remains Proposed after #259 merged as a proposal. The PR has
 Donia's and Malak's approving reviews and Khalil's explicit author comment; no direct Iheb approval is
