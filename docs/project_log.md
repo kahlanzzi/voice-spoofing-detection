@@ -12140,7 +12140,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - Khalil: Live Check implementation follows D67 and L1: consent, native-rate mono PCM16 streaming, server-owned results and ordered windows. Codex assisted implementation and review.
 - Pre-push review fixed missing server limits in page state and microphone capture remaining active when permission arrives after Stop.
 - [verified] Full web checks before review: 61 files / 1,711 tests, typecheck, lint, build, E2E TypeScript compilation passed. After fixes: all three hook tests, typecheck and lint passed.
-- Node 24.21.0 was used; pinned Node 26.13.0 was unavailable. Docker browser E2E and real microphone checks remain open. Final remote refresh failed because github.com did not resolve.
+- Final verification on pinned Node 26.13.0: 61 files / 1,712 tests passed; typecheck, lint and build passed. Isolated Docker Chromium: 86 passed (2.1m); secret scan: 0 matches in 14 files. The original test web container was restored. Latest main confirmed at f65897c. Real-model microphone streaming acceptance remains open.
 - Open: browser/host checks and team review before acceptance. No production deployment performed.
 
 ## Current status — updated 2026-12-12 (D32 response recorded; entry number assigned at merge)
