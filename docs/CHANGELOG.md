@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Stage 14 v2 D73 session evidence: the preserved claim completed once, with small reports, registry and hashes; H9 remains pending results review and D32 teach-back (Entry 324).
 - Stage 18 L2 Live Check page and browser microphone client: consent-gated native-rate PCM streaming, strict `/api/live` message validation, server-only verdicts, ordered window timeline, and recoverable stop/error states; host validation and team acceptance remain open.
 - Part E report skeleton `docs/report/part-e.md`: E.0–E.6 with the writer of each subsection; P4 stays in `p4.md` (Entry 323).
 - P4 report: part 2 measurements (setups A and B, U7 on `v0.3.0`, V1–V6) recorded in P4.3 before part 2 (Entry 322).
