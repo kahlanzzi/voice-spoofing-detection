@@ -191,11 +191,12 @@ export function useLiveSession() {
       if (!navigator.mediaDevices?.getUserMedia || typeof window.AudioContext !== 'function' || typeof window.AudioWorkletNode !== 'function') {
         throw new Error('unsupported_browser')
       }
-      resources.stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
       if (!isCurrent(resourcesRef, resources)) {
-        dispose(resources)
+        stream.getTracks().forEach((track) => track.stop())
         return
       }
+      resources.stream = stream
       resources.context = new window.AudioContext()
       await resources.context.audioWorklet.addModule(pcmWorkletUrl)
       if (!isCurrent(resourcesRef, resources)) {
@@ -263,6 +264,7 @@ export function useLiveSession() {
             return
           }
           resources.ready = message
+          setView((current) => ({ ...current, ready: message }))
           try {
             const context = resources.context!
             const stream = resources.stream!

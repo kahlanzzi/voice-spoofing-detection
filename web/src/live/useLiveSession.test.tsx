@@ -72,7 +72,7 @@ class FakeAudioContext {
 
 function Harness() {
   const { view, start, stop } = useLiveSession()
-  return <><p>{view.phase}</p><p>{view.message}</p><button onClick={() => void start()}>Start</button><button onClick={stop}>Stop</button></>
+  return <><p>{view.phase}</p><p>{view.message}</p><p>{view.ready ? 'Limits: ' + view.ready.window_s + '/' + view.ready.warmup_kept_windows : 'No limits'}</p><button onClick={() => void start()}>Start</button><button onClick={stop}>Stop</button></>
 }
 
 beforeEach(() => {
@@ -99,6 +99,7 @@ describe('useLiveSession', () => {
     expect(sockets.current?.address.protocol).toBe('ws:')
     expect(sockets.current?.sent[0]).toBe(JSON.stringify({ type: 'start', sample_rate: 48000, format: 'pcm_s16le' }))
     expect(captures.current).not.toBeNull()
+    expect(screen.getByText('Limits: 2/3')).toBeTruthy()
 
     const samples = new Float32Array([-1, 0, 0.5])
     act(() => captures.current?.port.onmessage?.({ data: { type: 'pcm', samples: samples.buffer } } as MessageEvent<{ type: string; samples: ArrayBuffer }>))
@@ -118,6 +119,18 @@ describe('useLiveSession', () => {
     expect(screen.getByText('More speech was needed. No verdict is available.')).toBeTruthy()
   })
 
+  it('releases microphone permission granted after Stop without opening a socket', async () => {
+    let grant!: (stream: MediaStream) => void
+    const track = { stop: vi.fn() }
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockImplementation(() => new Promise((resolve) => { grant = resolve }))
+    render(<Harness />)
+    await act(async () => { screen.getByRole('button', { name: 'Start' }).click() })
+    await waitFor(() => expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalled())
+    act(() => screen.getByRole('button', { name: 'Stop' }).click())
+    await act(async () => grant({ getTracks: () => [track] } as unknown as MediaStream))
+    expect(track.stop).toHaveBeenCalledOnce()
+    expect(sockets.current).toBeNull()
+  })
   it('shows a safe no-result state when the analyzer refuses a mock-backed live session', async () => {
     server.unavailable = true
     render(<Harness />)
