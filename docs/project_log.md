@@ -12062,10 +12062,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - **Owner:** Donia Mabrouk (plan status by PR on Fridays; Execution Plan v3.0 §14 item 1). **Branch:**
   `docs/plan-status-w6`. Plan text only: no decision. Late by one day: on Fri 11 the P4 dates were still moving.
-- **What changed in `docs/reference/Execution_Plan_v3.0.md`:** the header (status 12 Dec, `main` `17e6920`,
+- **What changed in `docs/reference/Execution_Plan_v3.0.md`:** the header (status 12 Dec, `main` `b1164e3`,
   register D1–D74 with D74 proposed); every row of "Where we are today"; the Stage 13, Stage 14, P3, P4, L1 and
   P5 cards and their dated notes; §14 Open items rewritten for week 6. Appendix C is unchanged.
-- **Sources [verified on `main` `17e6920`]:** Entries 304–319; #244 (open), #251 (open), #252, #253, #257–#262;
+- **Sources [verified on `main` `b1164e3`]:** Entries 304–320; #244 (merged, Entry 320), #251 (open), #252, #253, #257–#262;
   `docs/decisions/README.md` (D71–D74). **[stated]** the Sat 12 `v0.2.0` deploy (Iheb, 12 Dec), the host windows
   (Khalil, 9 and 12 Dec), the schedule agreed on 9 and 12 Dec (Donia, Iheb, Khalil).
 - **Left as `[to fill]`:** the Thu 10 deploy's reason, A1's time, the P4 part 1 result and the D73 session result,
@@ -12074,11 +12074,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
 
-## Current status — updated 2026-12-12 (through Entry 320)
+## Current status — updated 2026-12-12 (through Entry 321)
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
 
-**D73 approved (Entry 319):** all four approvals are on #253; the Stage 14 v2 scoring session follows this record, attended, with Donia's registry-writer confirmation immediately before R1.
+**D73 approved (Entries 310, 319):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. H9 is computed, not accepted, until the evidence PR, the results review and the D32 teach-back.
+
+**Production and P4 (Entries 304, 318, 321):** `v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis (runbook Part D passed; F5, not mock) [stated by Iheb]; the Thu 10 deploy did not run. P4 part 1 was a no-go on Sat 12 and runs Sun 13, 09:00–13:00 (run sheet v2.3); `v0.3.0` follows Sun 13, 14:00–16:00; part 2 Mon 14 – Wed 16, 09:00–13:00. The rule for each value is on `main` before any run (#252, Entry 318).
 
 **Stage 13 disposition:** D74 / ADR 0021 remains Proposed after #259 merged as a proposal. The PR has
 Donia's and Malak's approving reviews and Khalil's explicit author comment; no direct Iheb approval is
@@ -12086,7 +12088,7 @@ recorded, so the all-four condition and status follow-up remain unresolved. The 
 and D32 teach-back are outstanding. No accepted external result is recorded; no rerun, audio access or
 further saved-score analysis is permitted.
 
-**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
+**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs without the live task; with the deploys and P4 part 1 on Sat 12 and Sun 13, it uses the fallback slot Mon 14, 13:00–15:00, outside the P4 part 2 window (Entries 302, 303, 321).
 
 **Stage 13 (Entries 294, 306–307, 311, 316–317):** the 8 Dec claim/report and incident artifacts remain preserved; the claim is marked succeeded, but the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. On #249, Khalil, Donia and Malak each posted that the run is invalid, no rerun or further DEEP-VOICE access is allowed, and the saved scores must not be accepted or further analyzed. Khalil reports that Iheb gave the same answers face to face; no direct written approval is recorded. D74 was proposed in #259, which merged on 11 Dec, but remains Proposed because the all-four condition is not recorded as satisfied. The brief review and D32 teach-back remain outstanding. No accepted external result, rerun, audio access, score analysis or closeout. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
 
@@ -12096,8 +12098,9 @@ D71 and built L1. Iheb's deployment/live and Donia's detector review remain befo
 **Stage 14 v2 (Entries 299–300):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
 conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per model claim →
 completed). PR #240 merged the approval record with four verified comment links after #239.
-Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
-writer is active immediately before the session.
+The official session did not complete on Tue 8 Dec: claim `ddd491a5…` was created and never scored
+(Entry 310). Under D73 (approved, Entry 319) Malak scored that claim on Sat 12 Dec (completed 12:48 UTC); the evidence
+review passed; the small-evidence PR, results review and D32 teach-back follow.
 
 **Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
 
