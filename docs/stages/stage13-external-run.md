@@ -30,7 +30,7 @@ and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 | In | Hash-pinned metadata manifest | [Frozen manifest](../../data/manifests/deepvoice_frozen_manifest.csv) |
 | In | Passing, hash-pinned D58 evidence matching the run runtime | [Config template](../../configs/external_run.yaml) and runner verification |
 | In | Reviewed paths, approved durable registry/output target and execution readiness | Team → Khalil |
-| Out | One CSV and integrity sidecar per model, with common row columns | Intended procedure only; D74 proposes no further analysis of the disputed run's files. |
+| Out | One CSV and integrity sidecar per model, with common row columns | Intended procedure only; approved D74 prohibits any further analysis of the disputed run's saved files. |
 | Out | Report and finalized dataset-wide claim, with hashes and line count | All-four review; project log and closing evidence PR |
 
 [doc] Paths come from the reviewed configuration. The placeholders in the config template are
@@ -127,7 +127,7 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 - Read-only preflight stdout (Drive file ID `1ajdAkyQQV06tkNtMkyhhIxaI-bl6qTKQ`, 1,415 bytes, SHA-256 `f376563703a8cf841037939183e341d579e6fc0dcccb36a638ba720f47b65b93`) and empty stderr were preserved in the session folder. It recorded F4 `edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc`, F5 `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484` (`crnn`), baseline `42cc4d53a7cd881f56e4fa54fcf4797de8885b404d0a2b31c293555c868df10a`, and manifest `7c7a3e52ef254841f53bc08018bd3f9fe7ad83d6cd84531832513c616695355f` (64 files).
 - Config: `external_run.yaml` (Drive file ID `1Tq9YElvaWExWg9FJgYF9VJYFfL0eUdJ2`, 991 bytes), SHA-256 `5ba5796d07fe9370b40d18e6e3ac8091ed140675ca21f2cd158bd4554e3b4cb9`.
 - Invocation: `invocation.json` (Drive file ID `1i6U2s0oSG51KiPMgdwEikBuV0fPRSwnc`, 808 bytes). **SHA-256 `e90ff4ae51ed4a9bc9542a4f4b01d029a6a1f20763e8d78ec801fe9fd247917b`; its recorded field is `official_run_approved: false`.** It records only the preflight command, not the later Terminal code that created the claim and scored; no exact scoring invocation file or digest was retained. The checklist's actual-session approval table has no session confirmations. Khalil reported that the team approved in person before the run; that report is not linked to exact-session approvals in GitHub.
-- The recorded approval flag conflicts with the later claim and score writes. This record does not retroactively authorize them. Team review must determine how to treat this run; do not infer approval from the successful process exit.
+- The recorded approval flag conflicts with the later claim and score writes. This record does not retroactively authorize them. D74 now declares the run invalid; do not reconstruct the missing scoring command or infer authorization from the successful process exit.
 
 #### Durable claim and outputs
 
@@ -142,14 +142,11 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 - Report counts: 14,960 complete windows; 1,275 filter-dropped windows; 1,303,255 dropped samples. All 64 expected files (56 FAKE, 8 REAL) and all eight speakers were evaluable.
 
 
-### Preliminary result [team review pending]
+### Incident metrics recorded before D74 [not accepted; no further analysis]
 
 The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
 
-The score files and preliminary numerical comparisons above remain part of the incident record, not
-accepted research results. D74 proposes no further analysis of those files. While its status remains
-unresolved, this brief review does not perform pooled D4 reporting or the H2 comparison. Disposition
-review and the D32 teach-back remain pending. No audio access or rescore is part of this review.
+The saved files and numerical comparison above are preserved solely as part of the incident record; they are not accepted research results. Under approved D74, no further analysis of those files is permitted. No pooled D4 reporting or H2 comparison is performed. The all-four disposition brief review and D32 teach-back remain pending. No audio access or rescore is part of this review.
 
 
 
@@ -291,7 +288,7 @@ Stage 13 remains open and gated.
 
 ### External-run limitations
 
-- One claim/run is recorded in §5.1; its approval-state discrepancy is under team review. The results are preliminary, not accepted evidence, and no rerun is permitted.
+- One claim/run is recorded in §5.1. D74 declares it invalid; its saved outputs are not accepted evidence and must not be analyzed further. No rerun is permitted.
 - Synthetic checks exercise behavior, not generalization or real Drive durability.
 - The text-based governance allowlist is not a security sandbox; review actual I/O ordering too.
 - Eight source speakers and one RVC dataset do not establish performance on all speakers, codecs,
@@ -311,7 +308,7 @@ Stage 13 remains open and gated.
 5. **What happens after a disconnect?** Preserve the claim and evidence and stop for review;
    changing the output folder or model set does not authorize another attempt.
 6. **Can results choose the deployed model?** No. D48 fixes deployment independently of test results.
-7. **What may Stage 15 use from this incident?** Under proposed D74, no DEEP-VOICE scores from
+7. **What may Stage 15 use from this incident?** Under approved D74, no DEEP-VOICE scores from
    this disputed run may be analyzed. Stage 15/16 may use only independently accepted FoR
    evidence; this run establishes no external hypothesis.
 
@@ -333,39 +330,34 @@ config, paths and run-session evidence for the four reviewers. Subsequent verifi
 outputs. A failure after the claim goes to the team for review.
 
 The checklist's [session rule](stage13-operator-review.md#41-session-rule--procedure-approvals-recorded-revision-check-open)
-separates fixed inputs from explicitly listed session-dependent fields. Procedure approvals are
-recorded, but the same-revision condition and decision numbering remain open; it never substitutes
-for actual-session approval or permits a retry of a claim.
+separates fixed inputs from explicitly listed session-dependent fields. It never substitutes for
+actual-session approval or permits a retry of a claim. Approved D74 prohibits a rerun; this checklist
+does not authorize another claim or any further DEEP-VOICE access.
 
-## 9. Proposed invalid-run disposition and administrative closure
+## 9. Approved invalid-run disposition and administrative closure
 
-[doc] [Proposed D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
-records the disposition for review. It is not yet an approved decision or a stage closeout.
+[doc] [D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
+records the approved disposition. Approval does not by itself close Stage 13; the brief review and D32 teach-back remain open.
 
-| Reporting item | Proposed disposition after decision approval |
+| Reporting item | Approved disposition |
 |---|---|
 | Accepted external result | None |
 | H2 and H8 | Not established; no supported/refuted claim from this session |
 | External CNN/baseline, shift and file-level comparisons | Unavailable as accepted evidence |
 | Original claim and outputs | Preserved unchanged as incident evidence |
-| Rerun, audio access, further score analysis | Excluded by proposed D74; do not perform while its status is unresolved |
+| Rerun, audio access, further score analysis | Prohibited by approved D74; preserve the incident artifacts unchanged |
 | F5 deployment and accepted FoR evidence | Continue under their existing decisions |
 
-Scope note: sections 1–5.1 preserve the intended method and incident record. If D74 is
-approved, older references to external reporting, pooled D4/H2 or Stage 15/16 use of these
-scores do not authorize that work; follow the disposition in this section. The disputed run
-has no accepted external outputs.
+Scope note: sections 1–5.1 preserve the intended method and incident record. Older references to external reporting, pooled D4/H2 or Stage 15/16 use of these scores do not authorize that work; approved D74 governs. The disputed run has no accepted external outputs.
 
 The original scoring procedure in sections 1–4 documents the intended experiment, and section
 5.1 retains the incident record. Neither supplies an accepted external result.
 
 Closure checklist (record actual evidence; never fill by inference):
-- [ ] All four approve the exact disposition revision on its decision PR.
-- [ ] Approval/status commit is merged by a reviewer; record PR and commit here.
-- [ ] All-four disposition brief review is recorded with any corrections.
-- [ ] D32 teach-back is completed and its date, participants and acceptance are recorded.
-- [ ] Final closeout updates the roadmap, current plan status and report to closed without an
-      accepted external result, citing the decision and review evidence.
+- [x] All four direct approval positions for D74 are recorded on #259; Iheb's approval was posted after #259 merged as a proposal.
+- [x] D74 approval/status update merged in #266; merge commit `cfa2afb66f142ca52133f7a6bdbd52e9b7b99a51`.
+- [ ] All four reviewers complete the disposition brief review and any corrections are recorded.
+- [ ] Khalil completes the D32 teach-back; record the actual date, participants, answers, corrections and acceptance.
+- [ ] After the review and teach-back are complete, a final closeout updates the roadmap, current plan status and report to administratively closed without an accepted external result, citing the decision and actual review evidence.
 
-No inference or score processing is needed for this checklist. Until it is complete, Stage 13
-remains open and not accepted.
+No inference or score processing is needed for this checklist. Until it is complete, Stage 13 remains open and has no accepted external result.
