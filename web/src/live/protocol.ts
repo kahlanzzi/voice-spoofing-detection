@@ -1,4 +1,4 @@
-import type { AnalysisWindow, RiskLevel, Verdict } from '../api/types'
+import type { AnalysisWindow, PolicyProvenance, RiskLevel, Verdict } from '../api/types'
 
 export interface LiveReady {
   type: 'ready'
@@ -26,7 +26,7 @@ export interface LiveWindowUpdate {
   bundle_manifest_sha256: string
   threshold: number
   uncertain_band: [number, number]
-  policy_provenance: Record<string, unknown>
+  policy_provenance: PolicyProvenance
   window: AnalysisWindow
   running_result: RunningResult | null
 }
@@ -71,6 +71,10 @@ function positiveInteger(value: unknown): value is number {
   return Number.isSafeInteger(value) && Number(value) > 0
 }
 
+function nonNegativeInteger(value: unknown): value is number {
+  return Number.isSafeInteger(value) && Number(value) >= 0
+}
+
 function runningResult(value: unknown): value is RunningResult {
   return record(value) && finite(value.spoof_probability) && value.spoof_probability >= 0 && value.spoof_probability <= 1 &&
     VERDICTS.has(value.prediction as Verdict) && finite(value.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
@@ -83,6 +87,15 @@ function windowValue(value: unknown): value is AnalysisWindow {
     (value.p === null || (finite(value.p) && value.p >= 0 && value.p <= 1)) &&
     (VERDICTS.has(value.label as Verdict) || value.label === 'no_speech') &&
     ((value.label === 'no_speech') === (value.p === null))
+}
+
+function policyProvenance(value: unknown): value is PolicyProvenance {
+  return record(value) && finite(value.threshold) && value.threshold >= 0 && value.threshold <= 1 &&
+    finite(value.half_width) && value.half_width >= 0 && value.half_width <= 1 &&
+    finite(value.target_deferral) && value.target_deferral >= 0 && value.target_deferral <= 1 &&
+    finite(value.deferral_on_fit) && value.deferral_on_fit >= 0 && value.deferral_on_fit <= 1 &&
+    nonNegativeInteger(value.n_spoof_fit) && nonNegativeInteger(value.n_bonafide_fit) &&
+    typeof value.model_version === 'string' && typeof value.bundle_manifest_sha256 === 'string' && SHA256.test(value.bundle_manifest_sha256)
 }
 
 export function parseLiveMessage(text: string): LiveServerMessage {
@@ -108,7 +121,9 @@ export function parseLiveMessage(text: string): LiveServerMessage {
       if (typeof value.model_version !== 'string' || typeof value.profile_version !== 'string' || typeof value.policy_version !== 'string' ||
         typeof value.bundle_manifest_sha256 !== 'string' || !SHA256.test(value.bundle_manifest_sha256) ||
         !finite(value.threshold) || !Array.isArray(band) || band.length !== 2 || !finite(band[0]) || !finite(band[1]) ||
-        band[0] > band[1] || !record(value.policy_provenance) || !windowValue(value.window) ||
+        band[0] < 0 || band[1] > 1 || band[0] > value.threshold || value.threshold > band[1] ||
+        !policyProvenance(value.policy_provenance) || value.policy_provenance.model_version !== value.model_version ||
+        value.policy_provenance.bundle_manifest_sha256 !== value.bundle_manifest_sha256 || !windowValue(value.window) ||
         !(value.running_result === null || runningResult(value.running_result))) {
         throw new Error('The live service returned an invalid audio-window result.')
       }
@@ -122,8 +137,7 @@ export function parseLiveMessage(text: string): LiveServerMessage {
       return value as unknown as LiveTrend
     case 'final':
       if (typeof value.session_id !== 'string' || !LIVE_ID.test(value.session_id) ||
-        !Number.isSafeInteger(value.windows_total) || Number(value.windows_total) < 0 ||
-        !Number.isSafeInteger(value.windows_kept) || Number(value.windows_kept) < 0 || value.windows_kept > value.windows_total ||
+        !nonNegativeInteger(value.windows_total) || !nonNegativeInteger(value.windows_kept) || value.windows_kept > value.windows_total ||
         !(value.running_result === null || runningResult(value.running_result))) {
         throw new Error('The live service returned an invalid final result.')
       }
@@ -131,7 +145,7 @@ export function parseLiveMessage(text: string): LiveServerMessage {
     case 'error':
       if (!record(value.error) || typeof value.error.code !== 'string' || typeof value.error.message !== 'string' ||
         value.error.request_id !== null || !(value.session_id === null || (typeof value.session_id === 'string' && LIVE_ID.test(value.session_id))) ||
-        (value.retry_after_s !== undefined && !positiveInteger(value.retry_after_s))) {
+        (value.error.code === 'analysis_unavailable' ? !positiveInteger(value.retry_after_s) : value.retry_after_s !== undefined)) {
         throw new Error('The live service returned an invalid error.')
       }
       return value as unknown as LiveError
