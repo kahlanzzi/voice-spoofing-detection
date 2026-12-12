@@ -12074,7 +12074,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
 
-## Current status — updated 2026-12-12 (through Entry 321)
+### Entry 322 — P4 report: part 2 measurements, recorded before part 2 (2026-12-12)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Branch:** `docs/report-p4-part2-method`. Report text only: no run,
+  no decision. Opened before part 2 (Mon 14 Dec, 09:00 Tunis), for the same reason as P4.0–P4.6 (Entry 305) and
+  the rule for each value (Entry 318): what is measured is on `main` before any number exists.
+- **What changed:** `docs/report/p4.md` P4.3 gets a part 2 subsection: the two setups (A, L = 1; B, L = 3, agreed
+  9 Dec), the live workload and latency definition, and one row each for U7 on `v0.3.0` and V1–V6, with the GPU
+  question kept outside P4 (D53 (1)); the index row names README "Part 2" and the brief.
+- **Sources [verified]:** Iheb's P4 brief (30 Nov), part 2 table; `tools/loadtest/README.md` "Part 2" and
+  `live.py` on #251 (head `964ea8c`, not yet merged; the subsection describes what #251 measures, and #251
+  merges before part 2); `docs/api_design.md` §4.9.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the subsection from the brief and #251, and this
+  entry. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges, before Mon 14, 09:00 Tunis.
+
+## Current status — updated 2026-12-12 (through Entry 322)
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
 
