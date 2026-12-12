@@ -11431,8 +11431,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 approved 2026-12-11, Entries 310 and 319): one attended scoring session (at least 2.5 h, T4) with R1/R5/R6 at `56e041e`; Donia confirms in writing immediately before it that no other writer of `run_registry.jsonl` is active; no write to that registry before it.
-- [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299–300): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). PR #239 merged without the approval record; this follow-up adds it with four verified links (Entry 300). Reviewer verification and merge, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
+- [x] Stage 14 v2 D73 session (Entries 310, 319, 323): Malak scored the preserved 8 Dec claim once on 12 Dec with R1/R5/R6 at `56e041e`; Donia's written registry-writer confirmation preceded R1. Registry line 10 completes the same run. No new claim or retry.
+- [ ] Stage 14 v2 small-evidence PR, results review and D32 teach-back (Entry 323): Donia passed the stored-file review. Copy the small records and hashes; keep per-clip scores on Drive. The reporter's H9 flag is computed, not accepted, until the results and teach-back gates pass.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -12110,11 +12110,21 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges, before Mon 14, 09:00 Tunis.
 
-## Current status — updated 2026-12-12 (through Entry 322)
+### Entry 323 — Stage 14 v2 D73 scoring session and small evidence (2026-12-12)
+
+- **Owner:** Malak Ben Salem. **Decision:** D73, approved in Entry 319. **Run commit:** `56e041e021dc894ae6647b7b335e852ad8de837f`; existing claim and run ID `ddd491a56944400e9f102ba029dd8a35` from 8 Dec. No new claim or rerun.
+- **Session:** Malak reports starting the attended T4 session at approximately 11:41 UTC (12:41 Tunisia time) and finishing section 8 at approximately 12:50 UTC (13:50 Tunisia time). Donia confirmed in writing immediately before R1 that no other Stage 11/14 registry writer was active. R1, sections 2–4, R5 and R6 passed; R6 printed `Existing claim verified: ddd491a56944400e9f102ba029dd8a35 registry lines: 9`. The scoring marker records 11:53:51 UTC; the registry's completion record is dated 12:48:11 UTC. Section 8 wrote the H9 report after scoring. The transcript and stored evidence were reviewed by Donia on 12 Dec.
+- **Evidence [verified by Donia]:** the first nine registry lines match the claim-time state, line 10 completes the same run at the same commit, and the 10-line registry SHA-256 is `1ecb3eee1e8deb66fe8fbdb82714df55b5d067b4075800fa70148b31b71c8810`. The original claim SHA-256 remains `ceb8d34c0030ac10bd7a6ab120ad55a47ae2c9dcbecfbcdc32a7fd4c246c5b4c`. The run report binds the F5 artifact `682c445a…`, nine conditions, test counts, the metrics hash, two CPU passes and `environment_same_as_claim: true`. The small Drive records, H9 report and registry copy are in `docs/audit_evidence/stage14_v2/`; their hashes are listed there. Per-clip scores remain on Drive.
+- **H9 status:** `h9_report.json` records the reporter's computed `h9_supported: true` for the pre-set white Gaussian noise 10 dB comparison. This is not an accepted result. Results review and D32 teach-back remain; no brief or final H9 claim is made in this PR.
+- **Checks:** all nine file SHA-256s, the registry prefix, report links and nine conditions matched the Drive read-back; `git diff --check` was clean. The local full suite stopped at collection (75 errors, 26 skipped, 2 warnings) because this Windows virtual environment lacks project dependencies; no full-suite tests ran. The focused DEEP-VOICE governance test reported 4 passed, 1 warning. Required CI remains pending. No new model scoring or test-audio access occurs during evidence preparation.
+- **AI assistance:** Codex prepared the small-evidence copy, hash manifest and documentation from Malak's Colab output and Donia's evidence review; human review is required before acceptance.
+- **Gate:** WAITING FOR REVIEW of the small-evidence PR, then results review and D32 teach-back.
+
+## Current status — updated 2026-12-12 (through Entry 323)
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
 
-**D73 approved (Entries 310, 319):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. H9 is computed, not accepted, until the evidence PR, the results review and the D32 teach-back.
+**D73 approved (Entries 310, 319, 323):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. H9 is computed, not accepted, until results review and D32 teach-back.
 
 **Production and P4 (Entries 304, 318, 321):** `v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis (runbook Part D passed; F5, not mock) [stated by Iheb]; the Thu 10 deploy did not run. P4 part 1 was a no-go on Sat 12 and runs Sun 13, 09:00–13:00 (run sheet v2.3); `v0.3.0` follows Sun 13, 14:00–16:00; part 2 Mon 14 – Wed 16, 09:00–13:00. The rule for each value is on `main` before any run (#252, Entry 318).
 
@@ -12131,12 +12141,7 @@ further saved-score analysis is permitted.
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
 
-**Stage 14 v2 (Entries 299–300):** check mode passed at `56e041e`; val-A estimate 573.2 s for nine
-conditions, not the session length (test is 2,658 clips; v1 took 42–48 min per model claim →
-completed). PR #240 merged the approval record with four verified comment links after #239.
-The official session did not complete on Tue 8 Dec: claim `ddd491a5…` was created and never scored
-(Entry 310). Under D73 (approved, Entry 319) Malak scored that claim on Sat 12 Dec (completed 12:48 UTC); the evidence
-review passed; the small-evidence PR, results review and D32 teach-back follow.
+**Stage 14 v2 (Entries 299–300, 310, 319, 323):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. H9 has been computed from the stored scores, with acceptance pending results review and D32 teach-back.
 
 **Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
 

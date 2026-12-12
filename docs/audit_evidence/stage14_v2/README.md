@@ -1,0 +1,11 @@
+# Stage 14 v2 official evidence — 12 December 2026
+
+**Owner:** Malak Ben Salem. **Evidence review:** Donia passed the stored-file review on 12 December. **Result acceptance:** pending results review and the D32 teach-back.
+
+This folder contains byte-for-byte copies of the small records written to Drive by notebook 12 at the approved commit `56e041e021dc894ae6647b7b335e852ad8de837f`. The source is `MyDrive/voice-spoofing-detection/processed/metadata/stage14/v2/run/bundle-v2/`; the H9 report is at `.../stage14/v2/h9_report.json`. The canonical copied registry is [`../run_registry.jsonl`](../run_registry.jsonl). SHA-256s for each copy are in `SHA256SUMS.txt`.
+
+Under approved D73, the claim was created on 8 December at 22:49:23 UTC and preserved without scoring. Malak reports starting the attended second session on 12 December at approximately 11:41 UTC (12:41 Tunisia time) and finishing section 8 at approximately 12:50 UTC (13:50 Tunisia time). R6 verified the existing claim and the unchanged nine-line registry; it did not create a new claim. The scoring marker records 11:53:51 UTC. The registry's tenth line records completion at 12:48:11 UTC. Section 8 then wrote the H9 report from stored scores. The scoring environment matched the claim environment (`environment_same_as_claim: true`); `environment.json` and `environment_score.json` have the same SHA-256. The run report records two CPU scoring passes, nine conditions, and the frozen F5 model artifact (`682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2`).
+
+The 10-line registry has SHA-256 `1ecb3eee1e8deb66fe8fbdb82714df55b5d067b4075800fa70148b31b71c8810`; its first nine lines match the claim-time registry exactly. The claim remains unchanged with SHA-256 `ceb8d34c0030ac10bd7a6ab120ad55a47ae2c9dcbecfbcdc32a7fd4c246c5b4c`. The run report and H9 report link to the source score-file hashes; the score files stay on Drive and are excluded from Git.
+
+`h9_report.json` contains the reporter's computed H9 comparison for the pre-set `white_gaussian_noise_10db` condition. Its `h9_supported: true` is a computed flag, **not** an accepted result. Results review and the D32 teach-back remain before acceptance. This evidence does not authorize a new claim, rerun, input change, or threshold change.
