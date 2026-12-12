@@ -11277,7 +11277,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 ## Open items
 
 - [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
-- [ ] Part B report draft (Entry 314): Donia checks the Stage 4–6 wording and cited figures against the accepted briefs and evidence before Stage 19 acceptance; report sections due Thu 17 Dec.
+- [ ] Part B report (Entries 314, 320): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -12046,7 +12046,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer other than Donia checks the four links and merges.
 
-## Current status — updated 2026-12-11 (through Entry 317)
+### Entry 320 — Part B consumer-review correction (2026-12-12)
+
+- **What changed:** Donia reviewed Part B as its Part C consumer (D26), verified the figures and wording against the sources, and found one count description to correct. B.3.2 now distinguishes 90 converted FoR clips from 180 log-Mel/MFCC comparisons. B.0 cites the Stage 1 audit directly for the class totals and codec subgroup counts. No evidence values or frozen settings changed.
+- **Evidence:** `docs/audit_evidence/stage6_preprocessing/invariance.csv` has 180 feature rows (90 converted clip/rate cases × two features); `docs/dataset_audit.md` §2 and §3 give the class and codec subgroup totals. Donia stated that Part B is accepted as the Part C consumer once the B.3.2 wording is fixed; this PR records the fix for review.
+- **AI assistance:** OpenAI Codex checked the sources and drafted the wording and documentation update. Human review remains required before acceptance.
+- **Gate:** **WAITING FOR REVIEW** of this correction.
+
+## Current status — updated 2026-12-12 (through Entry 320)
+
+**Part B (Entries 314, 320):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
 
 **D73 approved (Entry 319):** all four approvals are on #253; the Stage 14 v2 scoring session follows this record, attended, with Donia's registry-writer confirmation immediately before R1.
 

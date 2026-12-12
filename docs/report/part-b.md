@@ -4,7 +4,7 @@
 
 | § | Content | Primary evidence |
 |---|---|---|
-| B.0 | Purpose and data roles | [Stage 4 split report](../audit_evidence/stage4_split/for2sec_split_report.md) |
+| B.0 | Purpose and data roles | [Stage 1 dataset audit](../dataset_audit.md) |
 | B.1 | Leakage-aware split | [Stage 4 split report](../audit_evidence/stage4_split/for2sec_split_report.md) |
 | B.2 | Dataset freeze (F2) | [Stage 5 freeze report](../audit_evidence/stage5_freeze/freeze_report.md) |
 | B.3 | Preprocessing profile (F3) | [Stage 6 profile report](../audit_evidence/stage6_preprocessing/profile_report.md) |
@@ -14,7 +14,7 @@
 
 Part B established the data identity and preprocessing contract used by model development and evaluation. Malak owned the split, manifest freeze, and preprocessing profile; Donia reviewed their hand-over to Part C (D26). The input was the audited FoR-2sec inventory from Stage 1. The split assigned recordings before model choices were made; F2 froze the membership and partition fields; F3 froze the waveform and feature transformations. Part B did not train a detector or measure its accuracy.
 
-The pinned FoR inventory contained **17,721** recordings: **8,800 REAL** and **8,921 FAKE** (**7,592 FAKE_mp3**, **1,329 FAKE_other**). These counts came from the [Stage 4 split report](../audit_evidence/stage4_split/for2sec_split_report.md). The externally reserved DEEP-VOICE material was represented at this stage by file-level metadata only (D20). Part B made no external performance claim.
+The pinned FoR inventory contained **17,721** recordings: **8,800 REAL** and **8,921 FAKE** (**7,592 FAKE_mp3**, **1,329 FAKE_other**). The [Stage 1 dataset audit](../dataset_audit.md) records the class totals and codec subgroup counts directly. The externally reserved DEEP-VOICE material was represented at this stage by file-level metadata only (D20). Part B made no external performance claim.
 
 ## B.1 Stage 4 — Leakage-aware FoR split
 
@@ -61,7 +61,7 @@ The CNN feature path computed **64 natural-log Mel bands** from 0 to **7.6 kHz**
 
 ### B.3.2 Validation and compute
 
-The final validation checked all **17,721** F2 rows and their sample hashes ([profile report](../audit_evidence/stage6_preprocessing/profile_report.md)). D18's invariance check compared **180** converted FoR cases: ten clips per subgroup converted to 40, 44.1, and 48 kHz stereo before the same preprocessing. The maximum relative L2 error was **0.0021238185** against a **0.01** limit, and the minimum cosine similarity was **0.9999977627** against a **0.999** minimum ([profile report](../audit_evidence/stage6_preprocessing/profile_report.json), [`invariance.csv`](../audit_evidence/stage6_preprocessing/invariance.csv)).
+The final validation checked all **17,721** F2 rows and their sample hashes ([profile report](../audit_evidence/stage6_preprocessing/profile_report.md)). D18's invariance check converted **90** FoR clips (ten per subgroup, each to 40, 44.1, and 48 kHz stereo) and compared both log-Mel and MFCC features after the same preprocessing: **180 comparisons**. The maximum relative L2 error was **0.0021238185** against a **0.01** limit, and the minimum cosine similarity was **0.9999977627** against a **0.999** minimum over those 180 comparisons ([profile report](../audit_evidence/stage6_preprocessing/profile_report.json), [`invariance.csv`](../audit_evidence/stage6_preprocessing/invariance.csv)).
 
 The train-only FAKE-versus-REAL RMS separability AUC was **0.698602**, below the preregistered **0.75** threshold, so D39 left loudness normalization off. The train-only FAKE_other-versus-REAL silence AUC was **0.749901** (LOW). Its all-split value, **0.750071** (MODERATE), included test rows and was descriptive only; it was not a gate or a reason to tune the profile ([shortcut screen](../audit_evidence/stage6_preprocessing/shortcut_screen.csv), D39). The validation also reported padding by class and subgroup because trim-and-pad behavior could otherwise be a shortcut.
 
