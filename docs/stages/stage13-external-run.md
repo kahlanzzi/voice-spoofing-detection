@@ -144,7 +144,7 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 
 ### Incident metrics recorded before D74 [not accepted; no further analysis]
 
-The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
+The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These saved numbers and flags are incident evidence only. Under D74, H8 is not established; no model-performance conclusion is drawn from this invalid run. They do not authorize changing the frozen model set or deployment rule.
 
 The saved files and numerical comparison above are preserved solely as part of the incident record; they are not accepted research results. Under approved D74, no further analysis of those files is permitted. No pooled D4 reporting or H2 comparison is performed. The all-four disposition brief review and team acceptance of Khalil's recorded D32 response remain pending. No audio access or rescore is part of this review.
 
