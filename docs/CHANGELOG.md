@@ -9,7 +9,22 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
-- Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry ??).
+- Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry 320).
+- D73 approved: all four approvals on #253 recorded after merge; the Stage 14 v2 scoring session may follow (Entry 319).
+- D74 / ADR 0021 remains Proposed after #259 merged; the approval record and Stage 13 brief distinguish the proposal from an approved disposition. No external result accepted (Entries 316–317).
+- Stage 14 v1 report draft: guarded FoR robustness method, H6 result and limits; v2 reserved until accepted scoring (Entry 315).
+- Part B report draft (Stages 4–6): leakage-aware FoR split, F2 dataset freeze, F3 preprocessing, hand-over and limitations (Entry 314).
+- Stage 18 200% zoom and isolated live-stack review evidence for Overview and Flagged reviews, with generated mock-result limits (Entry 313).
+- P4 report: the rule for each value the P4 decision sets, from Iheb's brief, recorded in P4.4 before part 1, with six readings dated 9 Dec (Entry 318).
+- Decision D73 proposed: score the existing Stage 14 v2 claim (8 Dec, `ddd491a5…`, never scored) once, in a second session at `56e041e`, with three replacement cells; evidence in `docs/audit_evidence/stage14_v2_resume/` (Entry 310).
+- Decisions D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four; approvals recorded after merge (Entry 309).
+- Stage 13 incident vote status: three written invalid/no-rerun dispositions, Khalil's report of Iheb's verbal answer, and a proposed invalid disposition pending the all-four decision (Entry 311).
+- Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
+
+### Fixed
+- Stage 13 brief separates intended procedure and incident facts from authorization to analyze preserved scores; its D32 answer reflects the proposed no-analysis disposition (Entry 317).
+- P4 part 1 not run on Tue 8 Dec because the Mon 7 `v0.2.0` deploy did not start; recorded from the operators' written answers (Entry 304).
+- Decision D72 proposed: usability test Fri 11 – Sun 13 Dec without the live task (amends D55 (4) and D69 (3)) (Entry 302); #242 merged before its approvals, (2) amended in the record PR (Entry 303).
 - UML alignment: no staging (D70), extension marked future work (D69), built live protocol (L1), and F5 CRNN detector (D48); four PlantUML sources and SVGs updated (Entry 301).
 - Stage 14 v2 exact-commit approval record with four verified PR #239 comment links (Entry 300); official run still requires an open registry window.
 - Stage 14 v2 check-mode timing at `56e041e` (val-A, 573.2 s for nine conditions; not the session length) and the all-four approval procedure for the official run (Entry 299).
@@ -20,14 +35,16 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Part C draft completed: C.5 Stage 11 FoR test run, C.6 Stage 12 F4 freeze and hand-over, C.7 discussion and limitations (Entry 293).
 - Overview review answers recorded (deviations, stale banner, time-zone note accepted); manual keyboard/screen-reader pass still open (Entry 292).
 - Stage 14 v2 check-mode Colab notebook and read-only stored-score H9 comparison; observed T4 timing and exact-commit approvals remain pending.
-- Proposed Stage 13 session-review rule and separate procedure/session approval records; all-four approval and decision numbering remain open, with no execution authorization (Entry 294).
+- Stage 13 procedure approvals for identical checklist content are recorded on PR #233; the same-revision interpretation and D73 numbering remain unresolved. No session or run is authorized (Entry 306).
 - Report folder `docs/report/` (writing rules) and Part C draft `part-c.md`: outline, C.0 introduction, C.1 Stage 7, C.2 Stage 8, C.3 Stage 9, C.4 Stage 10 (Entry 290).
 - Track V brief `docs/stages/trackV-model-v2.md` (V1–V5: augmentation, candidates, selection, risk-v2, F5) for the Stage 19 report; index row added (Entry 289).
 - S9 Overview on the D67 layout: two `GET /api/stats` periods, stat cards, 14-day activity chart, Needs review linked to filtered History, "Cannot decide" rate against the deferral rate on validation data, verdict distribution, and the open time-zone decision; unit and e2e tests with axe (Entry 287).
 - L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
 
 ### Fixed
-- An upload with NaN or infinite samples gets `422 corrupt_audio` at intake instead of reaching the analyzer (Entry ??).
+- An upload with NaN or infinite samples gets `422 corrupt_audio` at intake instead of reaching the analyzer (Entry 320).
+- nginx now serves the four bundled web fonts from `/fonts/` with security headers; missing font paths remain 404 (Entry 313).
+- Flagged reviews filters keep keyboard focus on Apply and Clear through URL navigation; 390 px and keyboard review recorded for Overview and Flagged reviews, with spoken screen-reader review still open (Entry 308).
 - Stage 14 v2 test modules now use the existing Torch import guard, so local suites without Torch skip those modules while required CI tests fail if Torch is missing (Entry 298).
 - The browser-test wrapper starts Playwright through pinned Node on Windows and Unix, preserving the secret scan and nginx sign-in budget (Entry 281).
 

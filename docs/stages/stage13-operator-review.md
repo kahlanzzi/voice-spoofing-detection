@@ -73,13 +73,19 @@ IDs and probe evidence, the actual session D58 evidence and the exact official i
 | D58 and preflight evidence | Report location, SHA-256, actual T4 runtime details and printed preflight JSON. |
 | Team review | Explicit approval reference for each of Khalil, Donia, Iheb and Malak. |
 
-### 4.1 Session rule — proposed, awaiting all-four approval
+### 4.1 Session rule — procedure approvals recorded; revision check open
 
-This section records the team's proposed review procedure. **It approves neither a
-session nor a run.** It takes effect only after explicit approval from Khalil, Donia,
-Iheb and Malak is recorded against the same PR revision. Until then, retain the
-existing exact-session approval gate above. Decision numbering (including the proposed
-name D73) remains a question for the team; this section assigns no decision number.
+This section records the procedure approved in PR #233. **It approves neither a
+session nor a run.** The approval records cover all four reviewers and the §4.1–4.2
+file content is identical at the recorded approval commits (Git blob
+`9f7a7aca8bcd8cc213a509e1de8bbd024ddee155`). Donia and Malak's GitHub review records
+name commit `dd2bbbb14bfd65d38466960fb74a1384abede7cb`; Iheb and Khalil explicitly
+name PR head `7a16db53af4462a2109aab247443731747b3d5d6`. Because the full commit IDs
+differ, the team must confirm whether the identical checklist blob satisfies the
+original same-PR-revision condition. Until that is confirmed, retain the existing
+exact-session approval gate above and do not rely on this procedure for a run.
+Decision numbering (including the proposed name D73) remains unresolved; this section
+assigns no decision number.
 
 The team may pre-approve the following fixed parts of one review packet:
 
@@ -129,10 +135,10 @@ Use explicit comment/review permalinks rather than silence, a CI result or a gen
 
 | Reviewer | Procedure approval: PR revision + permalink | Actual-session confirmation: packet + permalink |
 | --- | --- | --- |
-| Khalil | Not recorded here | Not recorded here |
-| Donia | Not recorded here | Not recorded here |
-| Iheb | Not recorded here | Not recorded here |
-| Malak | Not recorded here | Not recorded here |
+| Khalil | PR #233 head `7a16db53af4462a2109aab247443731747b3d5d6`, explicitly approves procedure only ([comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/233#issuecomment-7522828578)) | Not recorded here |
+| Donia | PR #233 review approved at `dd2bbbb14bfd65d38466960fb74a1384abede7cb` ([review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/233#pullrequestreview-6211598211)); review body is empty | Not recorded here |
+| Iheb | PR #233 head `7a16db53af4462a2109aab247443731747b3d5d6`, explicitly approves procedure only ([comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/233#issuecomment-7461515847)) | Not recorded here |
+| Malak | PR #233 review approved at `dd2bbbb14bfd65d38466960fb74a1384abede7cb` ([review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/233#pullrequestreview-6211631034)); review body is empty | Not recorded here |
 
 The actual-session packet retains the source SHA, fixed-input identities and registry/Drive
 target, session start observation and boot ID, report path/hash and runtime lines, complete
@@ -140,9 +146,9 @@ config/invocation contents and hashes, run ID, resolved audio/output paths, allo
 and full read-only preflight output. Record the registry inspection and its time. Verify the
 same session is still present immediately before claiming; if it changed, stop.
 
-After all four procedure approvals, the Monday decision-number question must be recorded as
-either a register entry or a documented clarification under the existing decisions, as the
-team decides. Do not infer a new approved D-ID from this checklist or change frozen artifacts.
+The decision-number question raised for the Monday sync remains unresolved. Record the team's
+answer as either a register entry or a documented clarification under existing decisions.
+Do not infer a new approved D-ID from this checklist or change frozen artifacts.
 
 The reviewed invocation should map to the existing runner in this order:
 

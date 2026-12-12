@@ -1,6 +1,6 @@
 # 0020. Hosting: the production host on Khalil's PC, behind Tailscale Funnel
 
-- **Status:** Proposed (three non-author approvals needed)
+- **Status:** Approved 2026-12-08 (D71; all four; approval recorded after merge in Entry 309)
 - **Date:** 2026-11-27; revised 2026-11-30 (team decisions of 30 Nov)
 - **Register:** D71 (amends D53 (6), D54 (5) as kept by D70 (2), and D70 (5) ("one free VM"); D54 (9) is not
   amended, D70 (5) replaced it)

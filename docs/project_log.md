@@ -10814,6 +10814,32 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 306 — Stage 13 procedure-approval evidence recorded (2026-12-08)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** record the approval evidence for the procedure
+  proposed in Entry 294 / PR #233. No code, model, configuration, runtime or dataset was changed.
+- **Approval evidence [verified, GitHub]:** PR #233 merged at head
+  `7a16db53af4462a2109aab247443731747b3d5d6`. Donia's and Malak's `APPROVED` reviews point to
+  commit `dd2bbbb14bfd65d38466960fb74a1384abede7cb`; Iheb's and Khalil's explicit procedure-only
+  comments name head `7a16db53af4462a2109aab247443731747b3d5d6`. The §4.1–4.2 file blob is identical
+  at both commits (`9f7a7aca8bcd8cc213a509e1de8bbd024ddee155`). Permalinks are recorded in the
+  operator checklist.
+- **Gate interpretation:** the four approvals cover identical procedure text, but the recorded
+  full commit IDs differ. The original checklist requires approval against the same PR revision;
+  the team must confirm whether identical checklist content satisfies that condition. Until then,
+  do not treat the procedure gate as cleared for execution.
+- **Still required:** resolve whether to assign D73 or document the rule under existing decisions;
+  prepare a new attended T4 session packet with same-session D58 and read-only preflight; obtain all
+  four confirmations of that exact session packet before any claim. This does not authorize a run.
+- **Run status:** no official claim or scoring is recorded; no DEEP-VOICE audio was opened or scored.
+- **Checks [verified]:** approval states, comment text, approval commit IDs, final PR head, and the
+  checklist blob IDs were read from GitHub/Git. `git diff --check` is required for this docs-only PR;
+  no test suite or external run was performed.
+- **AI assistance:** Codex transcribed GitHub approval evidence into the checklist and project log.
+  Human review is required; a reviewer merges.
+
+---
+
 ### Entry 291 — Stage 14 v2 notebook and stored-score H9 reporter drafted (2026-12-06)
 
 - **Owner:** Malak Ben Salem. **Scope [doc/code]:** D41, D50/H9 and the Stage 14 v2 procedure in Entry 272. This branch is stacked on the runner in Entry 288 and does not authorize a claim.
@@ -11158,24 +11184,121 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — Fix PR after L1: decoded-size bound, non-finite samples, CI actions, README, CSP note (2026-12-08)
+### Entry 302 — D72 proposed: usability test without the live task (2026-12-08)
 
-- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/stage17-intake-bounds-and-ci`. Entry number "??" until the final merge of `main`; the author sets it then.
+- **Owner:** Iheb Zemzemi (Part E, D26); the usability test is all four (D55 (4)). **Scope [doc]:** `docs/decisions/README.md` D72, with back-references on D55 and D69. Docs only. **Branch:** `docs/decision-d72-usability-without-live`. Entry 302 is now fixed on `main`.
+- **Why:** L1 (#236, Entry 296) reaches the production host only with `v0.3.0`, Fri 11 Dec at the earliest, so D69 (3)'s Thu 10 condition cannot be met. Keeping Fri 11 – Sun 13 keeps the Mon 14 – Tue 15 fallback and leaves P4 part 2 and its decision before the Fri 18 feature freeze (D69 (4)).
+- **Review so far:** Donia approved the draft with two edits, both in the row: the recorded stack, image tag or commit and bundle hash; the R2 wording of option (b) [stated by Donia, 6 Dec]. Khalil does not confirm L1-R2 [stated by Donia, 7 Dec], so the row does not say the mock is refused.
+- **Approval:** all four on one head, then the approval commit (status and this Gate) before merge (Execution Plan v3.0 :142).
+- **AI assistance:** Claude (chat) drafted the row and this entry; Claude Code made the edits. AI does not approve, push or merge.
+- **Departures:** none.
+- **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
+
+---
+
+### Entry 303 — D72 record PR: #242 merged before its approvals; (2) amended (2026-12-08)
+
+- **Owner:** Iheb Zemzemi. **Branch:** `docs/decision-d72-record`. Docs only. Entry 303 is now fixed on `main` (Execution Plan v3.0 :143).
+- **What happened:** #242 (D72, Entry 302) was merged by its author (`kahlanzzi`) on 2026-12-08 at 15:52:23Z as `7e62bdd`, head `8b2e480`, before the four approvals and the approval commit (Execution Plan v3.0 :142, :402). Reviews at that time: malakbensalemm APPROVED on `19e5119` (13:52:57Z, the earlier head); Doniaa00 APPROVED on `8b2e480` (15:35:22Z), then at 15:47:38Z asked for one change to (2) before approving; no review from dridi-khalil; no approval comment from the author. D72 therefore stayed Proposed.
+- **What we did:** (2) of the D72 row now reads as Donia asked: "Mon 14 – Tue 15 Dec stays the fallback, outside the P4 part 2 windows on the production host (Mon 14 – Wed 16, 09:00–13:00; Khalil offered Mon 14, 13:00–15:00), or on a team laptop with the vsd-real stack (D69 (3))." Reason (Donia, #242): Khalil gave Mon 14 – Wed 16, 09:00–13:00 for P4 part 2 on the same production host (7 Dec) [stated by Donia]; a usability session during the load test would distort both (participants see the load; their uploads enter the P4 measurements). Entry 302 keeps its merged text apart from its number (the log is append-only for entries), so this entry carries the change. The Open item, Current status and the CHANGELOG line cite 302 and 303.
+- **Approval:** all four approve this PR's head; then the approval commit sets D72 to Approved and updates this Gate; a reviewer merges.
+- **AI assistance:** Claude (chat) drafted the edits and this entry from the GitHub data; AI does not approve, push or merge.
+- **Departures:** #242 merged by its author before its approvals and while a change was requested (above); recorded here, as #112 recorded #67 (Execution Plan v3.0 :403).
+- **Gate:** **WAITING FOR REVIEW** (all four). A reviewer merges.
+
+---
+
+### Entry 304 — P4 part 1 not run on Tue 8 Dec; the `v0.2.0` deploy did not start on Mon 7 Dec (2026-12-08)
+
+- **Owner:** Donia Mabrouk (P4 owner, Execution Plan v3.0 P4). **Scope [doc]:** log only. No run, no result
+  file, no value changed. D72 Entries 302–303 are now on `main`; D72 remains proposed.
+- **Planned [stated by Donia, Iheb and Khalil, 7 Dec]:** `v0.2.0` deploy on Khalil's PC from Mon 7 Dec 20:00
+  Tunis (19:00 UTC), runbook Part D, D1–D12, outside the Entry 244 windows by agreement of the three; then
+  P4 part 1 on F5, Tue 8 Dec 09:00–13:00 Tunis (part 1 run sheet; part 1 needs `v0.2.0` on the host,
+  Entry 261).
+- **What happened [stated by Iheb and by Khalil, 8 Dec]:** the deploy did not start: D1–D12 were not run;
+  no D4 hash check; no `/api/status` after a `v0.2.0` deploy. P4 part 1 did not run: no client result
+  file on Iheb's laptop and no P4 result file in the accessible Drive. Iheb's shell history shows
+  `pytest -q tests/loadtest` (A3; time and output not recorded) and no client start.
+- **Not recorded:** why the deploy did not start; whether a go/no-go was called on Tue 8; any agreement
+  made during the window; the G1–G7 values. Nothing is reconstructed here.
+- **Host state [stated by Khalil, 8 Dec, after 17:00 Tunis]:** `~/vsd-prod` at `a5a99b7` (`v0.1.0`; the
+  tag's commit, verified); all four services up, API and database healthy; Tailscale reports Funnel on at
+  `https://vsd.tailb4958c.ts.net`. Production therefore still serves `v0.1.0`.
+- **Host reachability [stated by Iheb]:** at 14:38 Tunis (13:38 UTC) on 8 Dec, `vsd.tailb4958c.ts.net`
+  did not resolve from his laptop (public DNS: NXDOMAIN), so production was not reachable from outside
+  then.
+- **Consequences:** no measurement exists and no value is decided (D53 (3)); K stays 2 (D71 (9)).
+  P4 part 1 needs a new date. Of the two options sent on 8 Dec, option A was agreed the same day
+  [stated by Khalil and by Iheb, 8 Dec]: `v0.2.0` deployed on Thu 10 Dec (Khalil available), P4 part 1 on
+  the following morning; option B (part 1 on `v0.3.0` after Fri 11) stays the fallback. The exact times,
+  and the separation from the `v0.3.0` deploy and the usability sessions, go in the next P4 entry. The
+  Execution Plan's P3 and P4 dates move (plan status PR, Fri 11).
+- **Agreed for the next deploy and run [proposed by Donia; agreed by Iheb, 8 Dec]:** the operator posts "started" at the agreed start time
+  and the result at the end; if nothing is posted 30 minutes after the start, the P4 owner asks at once.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted this entry from Iheb's and Khalil's
+  written answers and checked the `v0.1.0` tag; Donia reviewed it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). A reviewer merges.
+
+
+---
+
+
+### Entry 305 — P4 report section: the method (P4.0–P4.6) (2026-12-08)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** new `docs/report/p4.md` and its row in
+  `docs/report/README.md`, as Iheb proposed on 6 Dec (P4 in its own file owned by Donia, linked from
+  Part E). Docs only; no run, no value.
+- **What:** the P4 method written before any measurement: what P4 decides (D53 (3), D71 (8)), host and
+  model, workload, measurements U1–U7, how results are read, run safety, known limitations; P4.7 records
+  that part 1 did not run on Tue 8 Dec (Entry 304); P4.8 results and P4.9 decision are empty.
+- **Checked [verified, `main`]:** every workload figure against `tools/loadtest/README.md` "Audio"; the
+  stop rules against `tools/loadtest/runs.py` l. 31 and l. 129 and `tools/loadtest/host.py` l. 32 (the
+  part 1 run sheet cited l. 116–122 for the `no_speech` stop; the current line is 129); the host facts
+  against D71 (1), (9) and ADR 0020; the Q1 arithmetic (`max_flac` 92,160,000 samples > 10,485,760).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) converted Donia's method draft and checked each
+  figure against `main`; Donia reviewed it. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). D72 is recorded in Entries 302–303 and P4's not-run status in Entry 304 on `main`. A reviewer merges.
+
+---
+
+### Entry 309 — D71 and D72 approved; approvals recorded after merge (2026-12-08)
+
+- **Owner:** Iheb Zemzemi. **Branch:** `docs/decisions-d71-d72-approved`. Docs only. Assigned after merge of #250 on 2026-12-09, as #112 recorded #67 (Execution Plan v3.0 :142, :403).
+- **D71** (production host, ADR 0020; #188, merged 2026-11-30 as Proposed): Donia and Khalil approved #188's head `f4fd625` by review (2026-11-30); Malak and Iheb (author) approved by comment on #188 (2026-12-08). The D71 row and ADR 0020 on `main` are unchanged since `f4fd625` (checked 2026-12-08: empty ADR diff, no changed D71 row line).
+- **D72** (usability test without the live task; #242, Entry 302; record #245, Entry 303): Donia and Khalil approved #245's head `30ca3be` by review; Malak and Iheb (author) approved by comment on #245. Text on `main` as merged in #245.
+- **What we did:** both rows drop "Proposed:" and get their approval records; ADR 0020's status line; the D71 acceptance Open item ticked; the D72 Open item keeps only the test-day record; Current status; CHANGELOG.
+- **Departures:** #245 was merged by its author (`kahlanzzi`) at 2026-12-08T16:27:11Z, before Malak's approval and before this approval commit, as #236 and #242 were. From now on a reviewer merges the author's PRs.
+- **AI assistance:** Claude (chat) drafted the edits and this entry from the GitHub data; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
+---
+
+### Entry 320 — Fix PR after L1: decoded-size bound, non-finite samples, CI actions, README, CSP note (2026-12-08)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/stage17-intake-bounds-and-ci`. Entry number set at the final merge of `main` (12 Dec).
 - **What we did:** (1) Q1 decoded-size bound (D71 (8), ADR 0020 point 8): `max_decoded_samples` 10,485,760 in config and `GET /api/limits`; intake refuses channels × frames above it with `422 recording_too_large`, after the duration check, so every file refused today keeps its code; the web shows it as the size error. (2) Decoded NaN or infinite samples get `422 corrupt_audio` at intake, after the bound (before: 201 on the mock analyzer, 500 `internal_error` on the bundle analyzer). (3) `actions/checkout`, `setup-python`, `setup-node` and `upload-artifact` on their Node 24 majors (v7); the publish checkout pinned to v7.0.1. (4) README gets the `vsd-pg` volume name without `docker compose config`. (5) The CSP note in `api_design.md` §4.9 states what is verified (Donia's review of #236).
 - **Evidence [verified]:** commit 1: `.venv` `tests/api tests/deploy tests/loadtest tests/governance` 1270 passed, 3 skipped; torch set 153 passed; web `tsc` and `eslint` clean; `vitest`: the first full run had one timeout, `playwright.config.test.ts` "starts the actual installed CLI without a platform-specific shell shim" (6354 ms against 5000 ms; it started about a minute after the 11-minute torch set ended, load not measured), a test the change does not touch; the re-run at load 0.77 passed 1688 of 1688; after the docstring edit, limits and governance 207 passed. Commit 2: `tests/api tests/governance` 1134 passed, 3 skipped; torch set 153 passed. Commit 3: `tests/deploy tests/web` 127 passed; CI on the PR shows whether the Node 20 annotations are gone. PostgreSQL 18.7, throwaway database.
-- **Depends on:** D71 approval (point (1) implements D71 (8), still proposed). The value stays a proposal until the P4 decision.
+- **Depends on:** D71, approved by all four (Entry 309); point (1) implements D71 (8). The value stays a proposal until the P4 decision.
 - **AI assistance:** Claude (chat) designed the changes and reviewed each commit's diff; Claude Code made the edits and ran the checks. AI does not approve, push or merge.
 - **Departures:** none.
-- **Gate:** **WAITING FOR REVIEW**. Merges only after D71 is approved. A reviewer merges.
+- **Gate:** **WAITING FOR REVIEW**. D71 is approved (Entry 309). A reviewer merges.
 
 ---
 
 ## Open items
 
+- [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
+- [ ] Part B report draft (Entry 314): Donia checks the Stage 4–6 wording and cited figures against the accepted briefs and evidence before Stage 19 acceptance; report sections due Thu 17 Dec.
+- [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
+
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
-- [ ] Overview acceptance (Entries 287, 292): Malak accepted the deviations, the dropped stale banner and the time-zone note; her 390 px review and a manual keyboard/screen-reader pass remain.
-- [ ] Stage 13 session-review procedure (Entry 294): all-four approval of the same PR revision, decision-number disposition at Mon 7 sync, and a separate actual-session packet before any claim.
-- [ ] Flagged reviews acceptance (Entry 297): merged in PR #237; Malak's 390 px and manual keyboard/screen-reader review remain.
+- [ ] Overview acceptance (Entries 287, 292, 308, 312–313): 390 px light/dark and keyboard review passed with local fixtures; Malak reported a spoken Narrator pass on 9 Dec. Local 200% zoom and isolated running-stack empty and generated mock-result checks are recorded in Entry 313. Team acceptance remains.
+- [x] Stage 13 procedure approvals are recorded in Entry 306 and the operator checklist; the same-revision interpretation remains for team confirmation.
+- [ ] Stage 13 decision-number disposition (Entry 306): decide D73 or document the rule under existing decisions.
+- [ ] Stage 13 run review (Entry 307): the claim for run `00e15c3e29cd499fa1bf38371039bb20` is marked succeeded, but its saved invocation says `official_run_approved: false` and the exact-session approvals are not linked. Preserve the claim and outputs; obtain the team's incident decision. No rerun, restart or further DEEP-VOICE access.
+- [ ] Stage 13 closeout (Entry 307): after the team resolves the run-status issue, complete pooled D4 and H2 using stored scores, obtain independent results review and D32 teach-back, and update the brief. Stage 13 is not accepted or closed.
+- [ ] Flagged reviews acceptance (Entries 297, 308, 312–313): 390 px light/dark and keyboard review found and fixed a filter focus loss (PR #243 merged); Malak reported a spoken Narrator pass on 9 Dec. Local 200% zoom and isolated running-stack empty/filter and generated mock-result/note checks are recorded in Entry 313. Team acceptance remains.
 - [ ] D67 Analyze/Result/History acceptance (Entries 280–282): real-stack Chromium passed; manual keyboard/screen-reader and Malak visual review remain, followed by green CI and teammate approval.
 
 - [x] Disambiguate the two provisional Entry 254 citations: PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48/Linux CI status (Entry 257). Both original entries remain unchanged.
@@ -11186,7 +11309,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] A tag ruleset: only the repository admin creates, moves or deletes `v*` tags.
 - [ ] Windows after 13 Dec (Sun 20 rehearsals, Wed 23 final checks and the professor's access) to agree with Khalil (Entry 244).
 - [ ] On the host: fill `vsd-prod-config` (production `api.yaml`, `allowed_origins` = the sidecar origin) and `vsd-ts-config` (`deploy/tailscale/serve.json`) before the first start; write the host runbook.
-- [ ] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`).
+- [x] D71 acceptance: Malak's review of #188 and an approval commit, in a follow-up docs PR (`Execution_Plan_v3.0.md:140`). Done: approved by all four, recorded in Entry 309.
 - [ ] Sidecar: confirm userspace mode (`TS_USERSPACE`) with Funnel on the host, then harden (`cap_drop`, `read_only`).
 - [ ] SSH deploy job (D71 (4)) after the TBD-CHECKS in ADR 0020; bundle volume in the F5 swap PR.
 
@@ -11287,6 +11410,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
+- [ ] Stage 14 v2 claim made 8 Dec, not scored (D73 approved 2026-12-11, Entries 310 and 319): one attended scoring session (at least 2.5 h, T4) with R1/R5/R6 at `56e041e`; Donia confirms in writing immediately before it that no other writer of `run_registry.jsonl` is active; no write to that registry before it.
 - [ ] Stage 14 v2 official preparation (Entries 272, 276, 288, 291, 299–300): procedure merged; val-A timing command, runner, notebook and H9 reporter merged in PR #231. T4 check mode at `56e041e` observed (Entry 299). PR #239 merged without the approval record; this follow-up adds it with four verified links (Entry 300). Reviewer verification and merge, the non-overlapping registry window and the official session remain. No official v2 test access is authorized.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
@@ -11650,9 +11774,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] P4: nothing bounds how many request bodies nginx buffers (`/var/cache/nginx` is sized for 2K bodies as an assumption); decide whether to add `limit_conn` on `POST /api/analyses` (Entry 214).
 - [ ] P4 on the production host before acceptance: observe a full pool behind nginx (the API's own `503` with request ID after the drain, not nginx's) (Entry 214).
 - [ ] Move the test environment from Python 3.14.6 to 3.13, the image's 3.13.15 (D15), after P1: logits differ by at most 3.81e-06, every `risk_level` equal (Entry 217).
-- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217). Built in the fix PR (Entry ??) with 10,485,760, proposed; the value is set by the P4 decision; D71 approval open.
-- [x] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217). Done in the fix PR (Entry ??).
-- [x] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217). Done in the fix PR (Entry ??).
+- [ ] Decide a decoded-size bound (Q1) before the production host is reachable by others (D71 point 8: before the usability test): a max FLAC raises a worker's VmHWM to about 800 MB (measured, Entry 217). Built in the fix PR (Entry 320) with 10,485,760, proposed; the value is set by the P4 decision; D71 approval open.
+- [x] Reject non-finite samples at intake with 422 (a float WAV with NaN reaches the analyzer); Iheb, follow-up PR after P1 (Entry 217). Done in the fix PR (Entry 320).
+- [x] README.md:193 still gets the volume name with `docker compose config | grep` before a delete step; replace it with the project-filtered `docker volume ls` (follow-up PR, Iheb) (Entry 217). Done in the fix PR (Entry 320).
 - [ ] Pin librosa's transitive dependencies (numba, soxr and the others): today they match `vsd-p1` by resolution, not by pin; only `filelock` differs (Entry 217).
 - [ ] P4: test concurrency by script (a manual two-tab test did not produce overlapping uploads; no `/tmp` sample showed two at once) and measure the replacement worker under load (Entry 217).
 - [x] api_design §7 still says SQLite for the D63 migration target; correct it in the D63 implementation PR (0002 schema file). Done: §7 describes schema 0002 in PostgreSQL; `migrate_sqlite` reads the schema-1 columns only (`a98d62c`, Entry 256).
@@ -11759,12 +11883,196 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [ ] Stage 6: re-run the shortcut screen *after* preprocessing (silence, bandwidth).
 - [ ] Stage 6: decide the silence / voice-activity detector explicitly (energy-based vs `silero-vad`) and record it as a decision; D17 depends on it.
 - [ ] Phase 0 leftovers: confirm ML lead (0.9), W&B project (0.6). `requirements.txt` pinned (Entry 17); confirm the 3.13 install on the first CI run of the PR.
+- [ ] D72: at the test, record the tested stack, image tag or commit, and the `/api/status` bundle hash (Entries 302, 303); approved by all four, recorded in Entry 309.
 
 ---
 
-## Current status — updated 2026-12-08 (through Entry ??)
+### Entry 307 — Stage 13 scoring session recorded; approval-state incident (2026-12-08)
 
-**Fix PR (Entry ??):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; merges only after D71 is approved.
+- **Owner:** Khalil Dridi. **Scope [verified]:** record the Drive artifacts from one Stage 13 scoring session. This entry does not authorize, accept or close the stage.
+- **Session [verified from preserved files]:** source `507f87a485926f4dbfb7cf539e1de4e4b88f1766`; runtime boot ID `dd819a32-236a-4e63-89ae-8842a72bac49`; active runtime observed at `2026-12-08T19:20:55.219487Z`. Same-session D58 report at `processed/metadata/stage11/dry_run/20261208T192337Z/rehearsal/rehearsal_report.json`, SHA-256 `9bb92e23aed8d50fa2ef9973544082813cf5945b9188d6ab6b4694f8cab2844e`; runtime lines: Python 3.13.16, torch 2.11.0+cu130, Tesla T4. Read-only preflight stdout (Drive ID `1ajdAkyQQV06tkNtMkyhhIxaI-bl6qTKQ`, 1,415 bytes) has empty stderr (stdout SHA-256 `f376563703a8cf841037939183e341d579e6fc0dcccb36a638ba720f47b65b93`) and records the 64-file manifest `7c7a3e52ef254841f53bc08018bd3f9fe7ad83d6cd84531832513c616695355f`, F4 `edf4a205e12fc948a68575ebaa929145481aaa535d34e3353ef9535f92840efc`, F5 `64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484` (`crnn`) and baseline `42cc4d53a7cd881f56e4fa54fcf4797de8885b404d0a2b31c293555c868df10a`.
+- **Approval-state discrepancy [verified]:** saved `invocation.json` (Drive ID `1i6U2s0oSG51KiPMgdwEikBuV0fPRSwnc`, 808 bytes) records `official_run_approved: false` (invocation SHA-256 `e90ff4ae51ed4a9bc9542a4f4b01d029a6a1f20763e8d78ec801fe9fd247917b`). That file captures only preflight; the later claim/scoring Terminal code and its invocation digest were not preserved. The actual-session confirmation cells in `stage13-operator-review.md` remain unfilled. Khalil reports that the team approved in person before the run, but those exact-session confirmations are not linked in GitHub. The session proceeded to create a claim and score despite the saved approval flag. This is recorded as a governance incident, not as retroactive authorization.
+- **Claim and report [verified from Drive bytes]:** run ID `00e15c3e29cd499fa1bf38371039bb20`; claim path `registry/claim-c0663eeb14fbe2f86900ed1bc36c60062f040139753d200aa224b01c0137ae57.json`, SHA-256 `7d099700653fd990d0945bed3155fad7c8efea00d2367541249b62904752bb7c`, 705 bytes / 15 lines, status `succeeded`, claimed `19:39:06.653440Z`, finished `19:51:39.261412Z`. Report path `output/00e15c3e29cd499fa1bf38371039bb20/report.json`, SHA-256 `f497a15d78e2d884380c2ba0a0f9b6e692c33e975ef286ddab40647932d1be1a`. The claim and report are in the approved Drive target; no audio or score CSV is added to Git.
+- **Counts/results [verified, team review pending]:** 14,960 complete windows; 1,275 filter-dropped windows; 1,303,255 dropped samples; all 64 files (56 FAKE, 8 REAL) across eight speakers evaluable. The primary filtered H8 comparison is v1 EER 0.3665525019, v2 EER 0.4924154026, v1-minus-v2 -0.1258629007, 95% interval [-0.2294478976, -0.0094638687], `supported: false`; the unfiltered H8 comparison is also false. This is evidence, not accepted interpretation or a change to D48.
+- **Not done:** pooled D4, H2 against Stage 11 FoR reference, independent team results review, D32 teach-back and brief acceptance. Further work must use saved scores only. No rerun, resume, claim replacement or additional DEEP-VOICE access.
+- **AI assistance:** Codex inspected the preserved Drive claim, invocation, config, preflight, report and sidecars; drafted this record. Team review is required.
+- **Gate:** team incident review first; then results review and D32 closeout. **STAGE 13 NOT ACCEPTED OR CLOSED.**
+
+---
+
+### Entry 308 — Overview and Flagged reviews mobile/keyboard review (2026-12-08)
+
+- **Scope [verified]:** the current Overview and Flagged reviews sources were opened at a 390 px viewport with isolated API fixtures, in light and dark themes. Both pages fit without document-level horizontal overflow. Overview's chart, data table, Needs review links and rate text were inspected; the pending and reviewed review lists, status tabs, filters and result links were inspected.
+- **Keyboard and accessibility-tree evidence [verified]:** Tab reached the skip link, mobile menu, page actions, chart's 14 individually named days, data-table toggle and review links. The browser accessibility tree exposed headings, labelled regions, tables, form fields, status tabs and live load announcements in reading order. On Flagged reviews, applying or clearing URL filters originally replaced the form and dropped focus to `body`. The form now stays mounted and derives fields from the navigation entry; Apply and Clear retain focus, including after Back navigation.
+- **Checks [verified]:** `npm test -- --run src/pages/FlaggedReviews.test.tsx` — 4 passed; `npm test -- --run` — 57 files, 1,688 tests passed; `npm run typecheck`, `npm run lint` and `npm run build` passed; `tests/governance/test_deepvoice_access.py` — 4 passed. `python -m pytest -q` could not collect the full suite on this Windows host: Application Control blocked the `psycopg` binary DLL and `pandas._libs.testing`; no full-suite result is claimed. The local fixtures did not read or change production analyses or notes.
+- **Limit:** browser accessibility-tree inspection is not a spoken screen-reader pass. Overview and Flagged reviews still need a human pass with a screen reader before acceptance. Teammate review and green CI are required for the focus fix. AI assistance: Codex performed the browser inspection, implemented the focus fix and test, and recorded these results for Malak's review.
+
+### Entry 310 — D73 proposed: score the existing Stage 14 v2 claim once (2026-12-09)
+
+- **Owner:** Donia Mabrouk (Stage 14 reviewer; Execution Plan v3.0 §10, owner Malak). **Scope [doc]:** D41,
+  D48 (8), notebook 12 at `56e041e` ("a failed or interrupted official claim is not retried without a new
+  team decision"). Decision proposal only: no session, no Drive or registry access by this PR. **Branch:**
+  `docs/decision-stage14-v2-resume`. Decision and entry numbers provisional (Execution Plan v3.0 §5.1).
+- **What happened [stated by Malak, 9 Dec]:** official session at `56e041e` on Tue 8 Dec around 23:49 Tunis;
+  section 6 ran more than once; an earlier attempt's error was not kept; the later attempt stopped at
+  `assert not STAGE14_V2.exists()`; no other registry writer seen (not independently verifiable); sections 7–8
+  not run, nothing changed since.
+- **Evidence [verified from Malak's read-only cell output, 9 Dec]:** claim `ddd491a56944400e9f102ba029dd8a35`
+  at `56e041e`, `crnn-v2-seed1`; registry 9 lines, line 9 the only Stage 14 v2 record (`started`,
+  2026-12-08T22:49:23Z); registry SHA-256 `1e1492bb…` = the claim's `registry_sha256`; no scoring marker, no
+  `conditions/`; T4, Python 3.13.16. **[verified, Donia's review]** the claim's `official_approval_sha256`
+  `c7906036…` is the approval record merged in #240 (`dfb0192`), the only version on `main`. The read-only
+  cell's runtime-history line only matched itself (Claude's error, corrected in the review): it is not evidence.
+- **What changed:** the D73 row (Proposed) in `docs/decisions/README.md`;
+  `docs/audit_evidence/stage14_v2_resume/README.md` with the evidence, why `score` can consume the claim in a
+  second session (read at `56e041e`: `stage14_v2_run.score`, `stage14_run._read_claim`), and the exact cells
+  R1, R5, R6 that replace notebook 12's sections 1, 5 and 6.
+- **Checks [verified, Claude, Linux sandbox]:** R1, R5 and R6 run against a fake Drive tree with stubbed
+  `google.colab` and approval validator, the recorded hashes swapped for the fake files': all pass on an
+  intact claim and stop on a scoring marker (R1), a changed registry (R6), a changed environment file (R6)
+  and a second Stage 14 v2 record (R6). The cells were not run on Colab or against the real Drive.
+- **Decisions:** D73 proposed; approval by all four on its PR, then the approval commit, then a reviewer merges.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read the code at `56e041e`, drafted the row, the
+  evidence file, the cells and this entry, and ran the simulation. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR ALL-FOUR APPROVAL.** No session before the approval commit is on `main`.
+
+### Entry 311 — Stage 13 incident dispositions recorded; formal decision pending (2026-12-09)
+
+- **Scope:** record the incident votes visible on PR #249 and the next governance gate. This entry does not accept the 8 December scoring session or close Stage 13.
+- **Written positions [verified from PR #249]:** Khalil, Donia and Malak each state that the run is invalid because the exact scoring command cannot be verified; they agree to no rerun or further DEEP-VOICE audio access; and they reject an exception to accept or further analyze the preserved scores. Links and the evidence boundary are in [`20261209-incident-vote-status.md`](audit_evidence/stage13/20261209-incident-vote-status.md).
+- **Iheb [reported, not independently verified]:** Khalil reports that Iheb gave the same answers face to face. No written incident disposition from Iheb was present on PR #249 when checked; do not represent the verbal report as Iheb's own written approval.
+- **Proposed handling:** mark the run invalid, state that Stage 13 has no accepted external result and H2/H8 are not established, prohibit reruns/additional audio access/further score analysis, and preserve all incident artifacts unchanged. The required all-four decision PR and approval commit remain outstanding. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
+- **Gate:** Stage 13 remains open and not accepted. No further score analysis or closeout until the formal all-four decision is approved and merged. AI assistance: Codex checked PR #249 comments and drafted the evidence summary; team review is required.
+
+### Entry 318 — P4 report: the rule for each value, recorded before part 1 (2026-12-09)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** D53 (1)–(3), D48 (6), D71 (8), (9); Iheb's P4 brief
+  of 30 Nov, "The decision after part 2"; `docs/report/p4.md` P4.4. Report text only: no run, no decision.
+  **Branch:** `docs/report-p4-decision-rules`. Entry number taken at merge (Execution Plan v3.0 §5.1).
+- **What changed:** P4.4 gets a subsection with the brief's rule for each value the P4 decision sets (K, L,
+  `L_MAX`, `analysis_timeout_s`, `analysis_retry_after_s`, the worker start timeout, the tmpfs sizes, the Q1
+  bound, the `live_*` values), until now only in the brief (a claude.ai doc), and the GPU rule kept outside
+  P4 (D53 (1)). The P4.0–P4.9 index row for P4.4 names the brief as a source.
+- **Why now:** part 1 runs Fri 11 Dec. Recording the rules in the repo first means the numbers cannot choose
+  their own rule (the same reason as P4.0–P4.6, Entry 305). They stay proposals: the decision (all four)
+  adopts or changes them, and a change after the results says so (D48 (6)).
+- **Readings added on 9 Dec, before any run [stated by Donia], marked (9 Dec) in the table:** (1) K: part 1
+  runs at K = 2, so U2's levels are concurrent clients; it can confirm K = 2 or show that it does not fit;
+  a K above 2 needs a run at that K on `v0.3.0`, none is planned. (2) L at most 3 (V2 tests 1–3); if level 1
+  fails, the decision says live analysis does not fit. (3) `L_MAX`: the 2 s ceiling picks L, then the
+  measured p95 rounded up to 0.5 s. (4) `analysis_timeout_s` and `analysis_retry_after_s` from the server's
+  `processing_ms`, not the client's `latency_s`, which includes the upload; 60 s or more needs nginx changed
+  in the same PR. (5) Q1: idle stack plus K times the largest U7 worker `VmHWM` at the bound, under 3.0 GiB;
+  `max_flac` reported, not used. (6) `live_idle_timeout_s` stays below nginx's 60 s.
+- **Checks [verified]:** every value, file and line cited was read on `main` `7d74251`: `api/config.py`
+  (the analysis deadline is the longest an analysis holds a worker; `analysis_retry_after_s` <=
+  `analysis_timeout_s`), `configs/api.yaml`, `docker-compose.yml` l. 5–9 (tmpfs follows K, 2K bodies),
+  `deploy/nginx.conf` (60 s), `tests/deploy/test_nginx_conf.py` (both timeouts above the API's).
+- **Decisions:** none.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) copied the brief's rules, drafted the (9 Dec)
+  readings for Donia's review and wrote this entry. AI does not approve, push or merge.
+- **Gate:** review by Iheb (brief author) and Khalil; a reviewer merges. Opened before the Fri 11 window.
+
+### Entry 312 — Spoken Narrator review reported for Overview and Flagged reviews (2026-12-09)
+
+- **Scope [stated by Malak]:** in response to the 390 px spoken Narrator checklist for Overview and Flagged reviews, Malak reported "all sounded correct". The checklist named the page headings, chart summary and data table, Needs review link, Pending/Reviewed tabs, filter labels, result link and status changes. The report is recorded in [`stage18_narrator/README.md`](audit_evidence/stage18_narrator/README.md). No spoken issue was reported.
+- **Context [verified]:** the built interface at `633b621` was shown at 390 CSS px with local sample API data; the relevant Overview and Flagged reviews source files match `main` at `694bf42`. PR #243 merged the filter-focus fix. This was not the live nginx/API stack, and no model, production analysis or note was used.
+- **Limit:** the audio was heard by Malak, not captured by Codex. This is her reported spoken pass, not an independently verified announcement transcript. Browser zoom at 200% and live-stack checks remain separate HANDOFF-v3 gates. Team review of this evidence and wider screen acceptance remain open.
+- **AI assistance:** Codex prepared the sample-data view and checklist, compared the source files, and drafted this entry from Malak's report. A teammate reviews it before acceptance. **Gate: WAITING FOR REVIEW.**
+
+### Entry 313 — 200% zoom and running-stack review found a font route gap (2026-12-10)
+
+- **Scope [verified]:** Overview and Flagged reviews were inspected at browser zoom 200% and on an isolated current-source nginx/API/PostgreSQL stack with a mock analyzer. The detailed observations and limits are in [`stage18_zoom_live/README.md`](audit_evidence/stage18_zoom_live/README.md). The 390 CSS px running-stack views had no horizontal document overflow; Overview and both review queues loaded empty states, and the request-ID filter retained focus and updated the URL. A generated WAV then produced one synthetic mock result: Overview showed one analysis and a Needs review link; the result appeared in Pending reviews, and saving a disposable note moved it to Reviewed. nginx logged 200 for `GET /api/stats` and `GET /api/analyses`.
+- **Finding and fix [verified]:** nginx initially returned 404 for all four bundled `/fonts/*.woff2` files despite their presence in the image. A file-only `/fonts/` route now serves them with the existing security headers. After rebuilding, `nginx -t` succeeded; all four font requests returned 200 with `font/woff2` and `nosniff`, while a missing font returned 404. Focused nginx tests: `25 passed, 2 warnings in 1.23s` in an isolated Python 3.13 container.
+- **Limit:** live-stack data was generated locally; one synthetic mock result and note were exercised, not the uncertain verdict or production model. The populated 200% sample view served its fonts locally but did not exercise nginx; the corrected live build's empty states were reviewed at 200% afterward. No production system, real speech recording or external dataset was used. Team review and wider HANDOFF-v3 acceptance remain open.
+- **AI assistance:** Codex ran the isolated stack and browser checks, fixed the nginx route and added its regression check, and drafted this evidence. **Gate: WAITING FOR REVIEW.**
+
+### Entry 314 — Part B report drafted from accepted Stage 4–6 evidence (2026-12-10)
+
+- **Owner:** Malak Ben Salem (Part B, D26). **Scope [doc]:** `docs/report/part-b.md` now drafts B.0–B.4 from the accepted Stage 4 split, Stage 5 F2 freeze and Stage 6 F3 profile briefs. It cites their committed split, freeze, profile, invariance, shortcut and benchmark evidence for each measured figure. It describes the near-duplicate leakage proxy, separate val-A/val-B purposes, metadata-only external manifest and preprocessing limits without claiming model or external performance.
+- **Review gate:** Donia, the Part B consumer, checks the wording and figures before acceptance. Stage 14 v2 and Stage 13 results are not included. This branch is stacked on the Stage 18 corrective main PR because Entry 313 is not yet on main. The report index, Open items and CHANGELOG are updated.
+- **AI assistance:** Codex compared the accepted briefs and evidence, drafted B.0–B.4, and checked the links and figures for review. **Gate: WAITING FOR REVIEW.**
+
+### Entry 315 — Stage 14 v1 report drafted from accepted FoR results (2026-12-10)
+
+- **Owner:** Malak Ben Salem (Stage 14, D26). **Scope [doc]:** `docs/report/stage14.md` drafts the v1 guarded method, the two separate D41 claims, the nine frozen FoR degradations, the exact H6 forced-binary REAL endpoint and observed result, descriptive EER and three-way rates, and limitations. Every figure cites the accepted v1 brief or committed metrics. The v2/H9 result is reserved until its existing claim is scored and reviewed; no external Stage 13 result is included.
+- **Review gate:** Donia checks the wording and source figures before Stage 19 acceptance. The report index, Open items and CHANGELOG are updated. This branch is stacked on the Part B report branch to keep separate report sections in separate review units.
+- **AI assistance:** Codex compared the v1 brief, result page and evidence, drafted the section, and checked its relative links. **Gate: WAITING FOR REVIEW.**
+
+### Entry 316 — Stage 13 invalid-run decision and closure checklist proposed (2026-12-10)
+
+- **Owner:** Khalil Dridi. **Branch:** `docs/stage13-final-disposition`; merged in PR #259 on 2026-12-11 (`ac9c4fc`).
+- **Scope:** proposed D74 / ADR 0021 records invalidity, no accepted external result, H2/H8 not
+  established, no rerun/audio access/further score analysis, and unchanged incident preservation.
+  It separates the decision approval from the later disposition brief review and D32 teach-back.
+- **Evidence checked:** PR #249 has direct written invalid-run positions from Khalil, Donia and Malak.
+  Iheb's same answer remains Khalil-reported. On #259, Donia and Malak approved by review and Khalil
+  explicitly approved in an author comment; no direct Iheb approval is recorded. Since D74 requires all
+  four, #259's merge did not approve the decision. No approval is inferred or backdated.
+- **Changes:** decision row and ADR; Stage 13 brief closure checklist; changelog. No experiment,
+  Drive access, score processing, dataset access or deployment change.
+- **AI assistance:** Codex read current main and PR #249, drafted the proposal and checked its diff
+  and relative document links. Governance: 4 passed in 0.83s using the existing vsd-test venv;
+  document links and diff whitespace checks passed. No full-suite result or new model result claimed.
+- **Gate:** D74 remains Proposed; approval/status follow-up and D32 evidence remain outstanding.
+  Stage 13 remains open and not accepted.
+
+### Entry 317 — Stage 13 post-merge status and brief consistency review (2026-12-11)
+
+- **Owner:** Khalil Dridi. **Scope [doc]:** record that #259 merged as a proposal, reconcile D74's
+  approval/status record, and clarify that the brief describes the intended method and incident facts
+  without authorizing analysis of the preserved scores.
+- **Evidence:** #259 merged at `ac9c4fc`; its approval record contains reviews from Donia and Malak and
+  Khalil's explicit author comment. No direct Iheb approval is recorded. D74 still requires all four
+  and remains Proposed. The D32 teach-back has not been completed.
+- **Changes:** assign Entry 316 at merge; update the current status and changelog; clarify the D32 answer
+  and section scope in the Stage 13 brief. No score analysis, audio access, rerun, claim/registry change,
+  or model work was performed.
+- **AI assistance:** Codex reviewed the decision register, ADR, brief, and merged approval record; ran
+  `git diff --check`. This is a documentation review only, not approval or closure.
+- **Gate:** WAITING FOR THE ALL-FOUR D74 STATUS TO BE RESOLVED AND D32 TEACH-BACK EVIDENCE.
+  No accepted external result is recorded.
+
+### Entry 319 — D73 approved; approvals recorded after merge (2026-12-12)
+
+- **Owner:** Donia Mabrouk (D73 author). **Branch:** `docs/decision-d73-approved`. Docs only: no Drive,
+  registry or notebook access. Entry number taken at merge (Execution Plan v3.0 §5.1), as #112 recorded #67
+  and Entry 309 recorded D71 and D72.
+- **D73** (score the existing Stage 14 v2 claim `ddd491a56944400e9f102ba029dd8a35` once at `56e041e`; Entry
+  310; [#253](https://github.com/kahlanzzi/voice-spoofing-detection/pull/253), merged 2026-12-09 at `087f213` as Proposed). Approvals, all on #253 [verified, read on
+  GitHub 2026-12-12]: Malak and Khalil by review before the merge, and each by comment naming D73 as merged
+  in `087f213`; Donia (author) by comment, 2026-12-09; Iheb by comment, 2026-12-11, after the merge. Iheb's
+  comment also carries an unrelated extra line, which he was asked to edit out; the approval wording and
+  the link stay.
+- **Text approved = text on `main`** [verified, `df67a5b`]: the D73 row is unchanged since `087f213`
+  except its status cell (the number note added in #254: D73 stays this decision); the evidence file
+  `docs/audit_evidence/stage14_v2_resume/README.md` is byte-identical (SHA-256 `cfa9ab5f…`).
+- **What we did:** the D73 row drops "Proposed" and gets its approval record; the Stage 14 v2 Open item
+  states the session conditions; Current status; CHANGELOG.
+- **Departure:** #253 was merged by a reviewer (`malakbensalemm`) at 2026-12-09T19:54Z, before Iheb's
+  approval and before this approval commit (Execution Plan v3.0 §5.1: approval commit before merge), as
+  #242, #245 and #259. The author did not merge.
+- **Next:** Malak books an attended T4 slot of at least 2.5 h after this PR is on `main`; Donia posts the
+  registry-writer confirmation in writing immediately before R1; any failed gate stops the session (D73 (4)).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read #253 and `main`, drafted the edits and this
+  entry. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer other than Donia checks the four links and merges.
+
+## Current status — updated 2026-12-12 (through Entry 320)
+
+**Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
+
+**D73 approved (Entry 319):** all four approvals are on #253; the Stage 14 v2 scoring session follows this record, attended, with Donia's registry-writer confirmation immediately before R1.
+
+**Stage 13 disposition:** D74 / ADR 0021 remains Proposed after #259 merged as a proposal. The PR has
+Donia's and Malak's approving reviews and Khalil's explicit author comment; no direct Iheb approval is
+recorded, so the all-four condition and status follow-up remain unresolved. The disposition brief review
+and D32 teach-back are outstanding. No accepted external result is recorded; no rerun, audio access or
+further saved-score analysis is permitted.
+
+**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs Fri 11 – Sun 13 Dec without the live task, its fallback outside the P4 part 2 windows (Entries 302, 303).
+
+**Stage 13 (Entries 294, 306–307, 311, 316–317):** the 8 Dec claim/report and incident artifacts remain preserved; the claim is marked succeeded, but the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. On #249, Khalil, Donia and Malak each posted that the run is invalid, no rerun or further DEEP-VOICE access is allowed, and the saved scores must not be accepted or further analyzed. Khalil reports that Iheb gave the same answers face to face; no direct written approval is recorded. D74 was proposed in #259, which merged on 11 Dec, but remains Proposed because the all-four condition is not recorded as satisfied. The brief review and D32 teach-back remain outstanding. No accepted external result, rerun, audio access, score analysis or closeout. D73 is assigned to the Stage 14 v2 resume proposal (Entry 310); any future Stage 13 decision takes the next available D-number.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
@@ -11775,9 +12083,15 @@ completed). PR #240 merged the approval record with four verified comment links 
 Official run, at least 2.5 h attended, when a T4 is available and Donia confirms no other registry
 writer is active immediately before the session.
 
-**Flagged reviews (Entry 297):** the synthetic/uncertain pending and reviewed queues, URL filters,
-paging and request-ID detail return path merged in PR #237. Manual 390 px and keyboard/screen-reader
-acceptance remain.
+**Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
+
+**Stage 14 report (Entry 315):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia's report review is pending. V2/H9 remains unreported until its existing claim is scored and the result accepted.
+
+**Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
+paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
+found a filter focus loss, fixed in PR #243 with a regression test. Malak reported that the spoken Narrator
+check sounded correct on the sample-data view. Local 200% zoom and isolated running-stack empty/filter and
+generated mock-result/note checks are recorded; nginx's missing font route was fixed and verified. Team acceptance remains.
 
 **L1 (Entry 296):** `/api/live` is built end to end on
 `feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
@@ -11790,7 +12104,7 @@ a reviewer merges.
 separate approval records prepared. All-four procedure approval and the D73 question remain
 open. This does not approve a session, a restart or external-data scoring.
 
-**Overview (Entry 287):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292); her 390 px review and a manual keyboard/screen-reader pass remain. Time-zone open decision 6 is still open.
+**Overview (Entries 287, 308, 312–313):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292). The 390 px light/dark, keyboard and accessibility-tree review passed with local fixtures; Malak reported that the spoken Narrator check sounded correct on the sample-data view. Local 200% zoom and isolated running-stack empty and generated mock-result checks are recorded. Team acceptance remains. Time-zone open decision 6 is still open.
 
 **Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) merged in PR #234 (Entry 293). Track V section `track-v.md` (V.0–V.6) drafted, waiting for review (Entry 295).
 
@@ -11806,7 +12120,7 @@ The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and 
 UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
 None of this authorizes or completes Stage 13.
 
-**P4 part 1 (Entry 275):** runs Tue 8 Dec on F5 only, after the Mon 7 `v0.2.0` deploy; export only until a backup and restore is tested.
+**P4 part 1 (Entries 275, 304):** did not run on Tue 8 Dec: the Mon 7 `v0.2.0` deploy did not start (reason not recorded). Option A agreed: `v0.2.0` on Thu 10 Dec, part 1 the following morning; F5 only; export only until a backup and restore is tested.
 
 **L1 consumer review (Entries 273, 284):** source-pinned consumer findings and integration cases
 are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
