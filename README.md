@@ -188,7 +188,7 @@ Remove only the PostgreSQL volume, as in
 
 ```bash
 docker compose down                                # stop the stack; both volumes are kept
-docker compose config | grep -m1 '_vsd-pg$'        # the volume's real name: <project>_vsd-pg
+docker volume ls --filter "label=com.docker.compose.project=$(basename "$PWD")" --format '{{.Name}}' | grep '_vsd-pg$'   # the volume's real name: <project>_vsd-pg
 docker volume rm voice-spoofing-detection_vsd-pg   # the name printed above
 docker compose up -d --build --wait
 docker compose exec api python -m api.admin create-account analyst01

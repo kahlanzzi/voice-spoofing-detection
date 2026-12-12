@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry 320).
 - D73 approved: all four approvals on #253 recorded after merge; the Stage 14 v2 scoring session may follow (Entry 319).
 - D74 / ADR 0021 remains Proposed after #259 merged; the approval record and Stage 13 brief distinguish the proposal from an approved disposition. No external result accepted (Entries 316–317).
 - Stage 14 v1 report draft: guarded FoR robustness method, H6 result and limits; v2 reserved until accepted scoring (Entry 315).
@@ -41,6 +42,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - L1 groundwork: `websockets==17.4` pinned, and the seven `live_*` config keys of api_design §9 loaded and validated (min ≤ max, even message cap of at least 2 bytes); no endpoint yet (Entry 283).
 
 ### Fixed
+- An upload with NaN or infinite samples gets `422 corrupt_audio` at intake instead of reaching the analyzer (Entry 320).
 - nginx now serves the four bundled web fonts from `/fonts/` with security headers; missing font paths remain 404 (Entry 313).
 - Flagged reviews filters keep keyboard focus on Apply and Clear through URL navigation; 390 px and keyboard review recorded for Overview and Flagged reviews, with spoken screen-reader review still open (Entry 308).
 - Stage 14 v2 test modules now use the existing Torch import guard, so local suites without Torch skip those modules while required CI tests fail if Torch is missing (Entry 298).

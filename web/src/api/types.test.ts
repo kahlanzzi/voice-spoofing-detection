@@ -31,7 +31,7 @@ describe('AnalysisResponse', () => {
 describe('ErrorCode', () => {
   it('lists every §6 code exactly once', () => {
     const codes = section6Codes()
-    expect(codes).toHaveLength(18)
+    expect(codes).toHaveLength(19)
     expect([...ERROR_CODES].sort()).toEqual(codes.sort())
   })
 

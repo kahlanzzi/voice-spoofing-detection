@@ -4,6 +4,7 @@
 formats: [wav, flac, mp3]                      # mock; open decision 2
 max_size_bytes: 20971520                       # 20 MB; mock; open decision 2
 max_duration_s: 60                             # mock; open decision 2
+max_decoded_samples: 10485760                  # = max_size_bytes / 2 at 20 MB; set by the Q1 decision (P4); D71 (8), proposed
 audio_deletion: Deleted when processing finishes   # depends on open decision 4
 analysis_timeout_s: 30                         # proposal; not a latency target (open decision 5)
 # Analysis process pool (D53 (2)): K worker processes per API process; a request that finds all K busy gets

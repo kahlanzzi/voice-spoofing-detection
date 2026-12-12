@@ -270,6 +270,7 @@ describe('every answer but a good 2xx is S5', () => {
     ['422 corrupt_audio', () => apiError(422, 'corrupt_audio'), 'corrupt', ID],
     ['422 empty_file', () => apiError(422, 'empty_file'), 'empty', ID],
     ['422 recording_too_long', () => apiError(422, 'recording_too_long'), 'duration', ID],
+    ['422 recording_too_large', () => apiError(422, 'recording_too_large'), 'size', ID],
     ['429 too_many_requests', () => apiError(429, 'too_many_requests', null), 'server', null],
     ['500 with an ID', () => apiError(500, 'internal_error'), 'server', ID],
     ['500 with no ID', () => apiError(500, 'internal_error', null), 'server', null],
