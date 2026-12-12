@@ -5,7 +5,7 @@
 | **Stage** | 13 — DEEP-VOICE external evaluation |
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewers** | All four team members |
-| **Status** | D74 approved 2026-12-12: invalid run, no accepted external result; administrative closure pending all-four disposition brief review and team acceptance of the D32 response |
+| **Status** | D74 approved 2026-12-12: invalid run, no accepted external result; administrative closure pending all-four disposition brief review and independent reviewer teach-back and its acceptance |
 | **Date** | 2026-12-02 |
 | **Related PRs** | #133, #138, #147, #149, #197, #200, #205, #206, #207, #249, #259, #266, #269 |
 
@@ -18,7 +18,7 @@ under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run
 support primary filtered and unfiltered reports, speaker summaries and secondary file-level results.
 This brief also records one disputed scoring session and preliminary, unaccepted content in §5.1.
 The saved invocation says `official_run_approved: false`, and the exact scoring command was not
-preserved. The four direct approvals for D74 / ADR 0021 are recorded on [PR #259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259); Iheb’s approval was posted after #259 merged as a proposal. The approval/status update was merged in [PR #266](https://github.com/kahlanzzi/voice-spoofing-detection/pull/266) (merge commit `cfa2afb66f142ca52133f7a6bdbd52e9b7b99a51`). The approved disposition declares the run invalid, accepts no external result, establishes neither H2 nor H8, prohibits rerun, further DEEP-VOICE access and saved-score analysis, and requires preservation of the incident artifacts unchanged. Stage 13 is not yet administratively closed: the all-four disposition-brief review and team acceptance of the recorded D32 response remain open. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
+preserved. The four direct approvals for D74 / ADR 0021 are recorded on [PR #259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259); Iheb’s approval was posted after #259 merged as a proposal. The approval/status update was merged in [PR #266](https://github.com/kahlanzzi/voice-spoofing-detection/pull/266) (merge commit `cfa2afb66f142ca52133f7a6bdbd52e9b7b99a51`). The approved disposition declares the run invalid, accepts no external result, establishes neither H2 nor H8, prohibits rerun, further DEEP-VOICE access and saved-score analysis, and requires preservation of the incident artifacts unchanged. Stage 13 is not yet administratively closed: the all-four disposition-brief review and independent reviewer teach-back and its acceptance remain open. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
 and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
@@ -111,7 +111,7 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
 - [verified, Drive bytes] A scoring session and its claim/report/score digests are summarized in §5.1 and `docs/audit_evidence/stage13/20261208-run-incident.md`. The saved invocation records `official_run_approved: false`; exact-session approvals are not linked in the operator checklist. Treat this as a governance incident, not retroactive authorization. The claim is preserved; no rerun or additional audio access is allowed.
-- [verified from merged decision record] D74 / ADR 0021 is approved and its approval/status update merged in #266. The 8 December run is invalid; no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE audio access or analysis of saved scores is authorized. Khalil confirmed on 2026-12-12 that he understood and approved the D32 responses below; the wording was assistant-drafted and he authorized its use, so it is not presented as verbatim user-authored wording. All-four disposition-brief review and team acceptance of the D32 record remain open before final administrative closeout. Do not commit raw audio, score CSVs or model files.
+- [verified from merged decision record] D74 / ADR 0021 is approved and its approval/status update merged in #266. The 8 December run is invalid; no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE audio access or analysis of saved scores is authorized. Khalil confirmed on 2026-12-12 that he understood and approved the D32 responses below; the wording was assistant-drafted and he authorized its use, so it is not presented as verbatim user-authored wording. All-four disposition-brief review and independent reviewer teach-back and its acceptance remain open before final administrative closeout. Do not commit raw audio, score CSVs or model files.
 - [verified from merged records] PR #197 merged the D48 model-set guard: `prepare_guarded_run`
   refuses a v1-only setup because F5 froze before the cutoff, and its regression test confirms
   refusal occurs before D58 checks or claim creation. The full dependency-inclusive Linux suite
@@ -144,9 +144,9 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 
 ### Incident metrics recorded before D74 [not accepted; no further analysis]
 
-The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These results do not support v2 outperforming v1 on this external set. They do not authorize changing the frozen model set or deployment rule.
+The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These saved numbers and flags are incident evidence only. Under D74, H8 is not established; no model-performance conclusion is drawn from this invalid run. They do not authorize changing the frozen model set or deployment rule.
 
-The saved files and numerical comparison above are preserved solely as part of the incident record; they are not accepted research results. Under approved D74, no further analysis of those files is permitted. No pooled D4 reporting or H2 comparison is performed. The all-four disposition brief review and team acceptance of Khalil's recorded D32 response remain pending. No audio access or rescore is part of this review.
+The saved files and numerical comparison above are preserved solely as part of the incident record; they are not accepted research results. Under approved D74, no further analysis of those files is permitted. No pooled D4 reporting or H2 comparison is performed. The all-four disposition brief review and independent reviewer teach-back and its acceptance remain pending. No audio access or rescore is part of this review.
 
 
 
@@ -312,16 +312,31 @@ Stage 13 remains open and gated.
    this disputed run may be analyzed. Stage 15/16 may use only independently accepted FoR
    evidence; this run establishes no external hypothesis.
 
-### D32 response to the approved D74 disposition (2026-12-12)
+### Author-confirmed disposition responses (2026-12-12; not the D32 reviewer teach-back)
 
 **Participant:** Khalil Dridi, Stage 13 operator.
-**Record and provenance:** Khalil confirmed in chat on 2026-12-12 that he understood and agreed with these five answers and authorized their use. ChatGPT drafted the wording shown to him; it is not represented as a verbatim response written by Khalil. No corrections were requested. Team/facilitator acceptance remains pending review.
+**Record and provenance:** Khalil confirmed in chat on 2026-12-12 that he understood and agreed with these five answers and authorized their use. ChatGPT drafted the wording shown to him; it is not represented as a verbatim response written by Khalil. No corrections were requested. These are the author/operator's confirmed responses. They do not satisfy D32's requirement for a reviewer to answer section 7 without asking the author.
 
 1. **Why wait for F5?** DEEP-VOICE is a one-time external evaluation. F5 had to be frozen first so v1, v2 and baseline could be evaluated together.
 2. **What is the Stage 13 outcome?** The run is invalid because the exact scoring command could not be verified. No external result is accepted; H2 and H8 are not established.
 3. **What happens to the saved scores?** Preserve the incident evidence unchanged. Do not analyze the saved scores.
 4. **Can the run be repeated?** No. Do not rerun or access DEEP-VOICE audio again.
 5. **What must the final report say?** There is no accepted external result; H2 and H8 are not established; disclose the approval/recording deviation.
+
+### Independent reviewer D32 teach-back — pending
+
+A reviewer other than Khalil must answer all seven section 7 questions without asking the
+author. Record the actual reviewer, date/time, reviewed revision, answers, corrections and
+acceptance link here before marking D32 complete. The five author-confirmed responses above
+are preparation only; no independent teach-back is claimed.
+
+| Required evidence | Actual record |
+|---|---|
+| Reviewer name | Pending designation |
+| Date/time and reviewed commit | Not recorded |
+| Independent answers to section 7 questions 1–7 | Not recorded |
+| Corrections and their resolution | Not recorded |
+| Acceptance and source link | Pending |
 
 ## 8. How to verify
 
@@ -348,7 +363,7 @@ does not authorize another claim or any further DEEP-VOICE access.
 ## 9. Approved invalid-run disposition and administrative closure
 
 [doc] [D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
-records the approved disposition. Approval does not by itself close Stage 13; the all-four brief review and team acceptance of the recorded D32 response remain open.
+records the approved disposition. Approval does not by itself close Stage 13; the all-four brief review and independent reviewer teach-back and its acceptance remain open.
 
 | Reporting item | Approved disposition |
 |---|---|
@@ -368,8 +383,8 @@ Closure checklist (record actual evidence; never fill by inference):
 - [x] All four direct approval positions for D74 are recorded on #259; Iheb's approval was posted after #259 merged as a proposal.
 - [x] D74 approval/status update merged in #266; merge commit `cfa2afb66f142ca52133f7a6bdbd52e9b7b99a51`.
 - [ ] All four reviewers complete the disposition brief review and any corrections are recorded.
-- [x] Khalil confirmed on 2026-12-12 that he understood and approved the five D32 responses above. The wording was assistant-drafted and authorized for use; no corrections were requested. Team acceptance remains pending.
-- [ ] All four reviewers complete the disposition-brief review and record any corrections and acceptance of the D32 response.
+- [x] Khalil confirmed on 2026-12-12 that he understood and approved the five D32 responses above. The wording was assistant-drafted and authorized for use; no corrections were requested. This is not the independent reviewer teach-back; D32 remains open.
+- [ ] An independent reviewer answers all seven section 7 questions without the author; reviewer, date/time, revision, answers, corrections and acceptance are recorded above.
 - [ ] After review and D32 acceptance, a final closeout updates the roadmap, current plan status and report to administratively closed without an accepted external result, citing the decision and actual review evidence.
 
 No inference or score processing is needed for this checklist. Until it is complete, Stage 13 remains open and has no accepted external result.
