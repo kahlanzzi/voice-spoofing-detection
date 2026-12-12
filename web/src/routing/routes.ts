@@ -4,7 +4,7 @@
 
 export const REQUEST_ID = /^req_[0-9a-f]{32}$/
 
-export const APP_ROUTES = ['/signin', '/analyze', '/history', '/history/:requestId', '/overview', '/reviews', '/status'] as const
+export const APP_ROUTES = ['/signin', '/analyze', '/live', '/history', '/history/:requestId', '/overview', '/reviews', '/status'] as const
 
 export type AppRoute = (typeof APP_ROUTES)[number]
 

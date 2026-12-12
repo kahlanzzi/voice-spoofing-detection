@@ -147,6 +147,7 @@ describe('in-app navigation', () => {
 
   it.each([
     ['/history', 'History', 'History page'],
+    ['/live', 'Live check', 'Live check page'],
     [`/history/${ID}`, 'Analysis details', 'Analysis details page'],
     ['/overview', 'Overview', 'Overview page'],
     ['/status', 'System status', 'System status page'],

@@ -5,6 +5,7 @@ import { Navigate, type RouteObject } from 'react-router'
 import AnalysisDetails from '../pages/AnalysisDetails'
 import Analyze from '../pages/Analyze'
 import History from '../pages/History'
+import LiveCheck from '../pages/LiveCheck'
 import NotFound from '../pages/NotFound'
 import Overview from '../pages/Overview'
 import FlaggedReviews from '../pages/FlaggedReviews'
@@ -31,6 +32,7 @@ export const routes: RouteObject[] = [
                 Component: Shell,
                 children: [
                   { path: '/analyze', caseSensitive: true, Component: Analyze },
+                  { path: '/live', caseSensitive: true, Component: LiveCheck },
                   { path: '/history', caseSensitive: true, Component: History },
                   { path: '/history/:requestId', caseSensitive: true, Component: AnalysisDetails },
                   { path: '/overview', caseSensitive: true, Component: Overview },

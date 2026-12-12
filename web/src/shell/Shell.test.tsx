@@ -118,8 +118,8 @@ describe('layout and landmarks', () => {
     expect(within(rail()).getByText('VoiceCheck')).toBeTruthy()
     expect(within(rail()).getByRole('button', { name: 'New analysis' })).toBeTruthy()
     const links = within(nav()).getAllByRole('link')
-    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Analyze', 'History', 'Flagged reviews', 'System status'])
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/overview', '/analyze', '/history', '/reviews', '/status'])
+    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Analyze', 'Live check', 'History', 'Flagged reviews', 'System status'])
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/overview', '/analyze', '/live', '/history', '/reviews', '/status'])
   })
 
   it('the rail foot holds the analyst, the theme and Sign out (PR 6b; the status line is PR 7)', () => {
@@ -134,6 +134,7 @@ describe('layout and landmarks', () => {
 describe('the current page', () => {
   it.each([
     ['/analyze', 'Analyze'],
+    ['/live', 'Live check'],
     ['/history', 'History'],
     ['/reviews', 'Flagged reviews'],
     [`/history/${ID}`, 'History'],
@@ -169,13 +170,13 @@ describe('skip link and keyboard order', () => {
     renderAt('/overview')
     await screen.findByRole('link', { name: 'Service status: Ready for analysis (mock)' })
     const order: (string | null)[] = []
-    for (let i = 0; i < 10; i += 1) {
+    for (let i = 0; i < 11; i += 1) {
       await userEvent.tab()
       const active = document.activeElement
       order.push(active instanceof HTMLSelectElement ? `select ${active.id}` : (active?.textContent ?? null))
     }
     expect(order).toEqual([
-      'Skip to main content', 'New analysis', 'Overview', 'Analyze', 'History', 'Flagged reviews', 'System status',
+      'Skip to main content', 'New analysis', 'Overview', 'Analyze', 'Live check', 'History', 'Flagged reviews', 'System status',
       'Service status: Ready for analysis (mock)', 'select rail-theme', 'Sign out',
     ])
   })
