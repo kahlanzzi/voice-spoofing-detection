@@ -12135,6 +12135,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges, before Mon 14, 09:00 Tunis.
 
+### Stage 18 L2 client review (2026-12-12; entry number assigned at merge)
+
+- Khalil: Live Check implementation follows D67 and L1: consent, native-rate mono PCM16 streaming, server-owned results and ordered windows. Codex assisted implementation and review.
+- Pre-push review fixed missing server limits in page state and microphone capture remaining active when permission arrives after Stop.
+- [verified] Full web checks before review: 61 files / 1,711 tests, typecheck, lint, build, E2E TypeScript compilation passed. After fixes: all three hook tests, typecheck and lint passed.
+- Node 24.21.0 was used; pinned Node 26.13.0 was unavailable. Docker browser E2E and real microphone checks remain open. Final remote refresh failed because github.com did not resolve.
+- Open: browser/host checks and team review before acceptance. No production deployment performed.
+
 ## Current status — updated 2026-12-12 (D32 response recorded; entry number assigned at merge)
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
@@ -12417,6 +12425,8 @@ T4; Entry 215 records the result and closes the blocker.
 
 **Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
 (Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
+
+**L2 Live Check:** feature branch implemented and reviewed; browser/host validation and team acceptance remain open (L2 entry above).
 
 **What is next:**
 1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then
