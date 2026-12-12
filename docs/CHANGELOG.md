@@ -24,6 +24,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 incident vote status: three written invalid/no-rerun dispositions, Khalil's report of Iheb's verbal answer, and a proposed invalid disposition pending the all-four decision (Entry 311).
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
 
+### Changed
+- Stage 13 brief and status now record approved D74 and Khalil's confirmed D32 responses with the assistant-drafted wording disclosed; no external result is accepted (Entry ??; number assigned at merge).
+
 ### Fixed
 - Part B distinguishes 90 converted FoR clips from 180 feature comparisons and cites the Stage 1 audit for class totals (Entry 325).
 - Stage 13 brief separates intended procedure and incident facts from authorization to analyze preserved scores; its D32 answer reflects the proposed no-analysis disposition (Entry 317).
