@@ -11334,6 +11334,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
+
 - [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
 - [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
@@ -12151,7 +12153,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** OpenAI Codex checked the sources and drafted the wording and documentation update. Human review remains required before acceptance.
 - **Gate:** **WAITING FOR REVIEW** of this correction.
 
-## Current status — updated 2026-12-12 (through Entry 325; Stage 13 D32 entry number pending)
+### Entry 326 — Stage 13 D74 wording and independent D32 review correction (2026-12-12)
+
+- **Owner:** Khalil. Reviewer feedback identified an H8 interpretation in brief section 5.1 and a distinction missing between author-confirmed answers and D32's reviewer teach-back.
+- **Correction:** remove the model-performance interpretation; H8 remains not established. Existing numerical text is labelled solely as incident evidence. No incident artifact or score is read or changed.
+- **D32:** the five assistant-drafted answers confirmed by Khalil remain disclosed as author/operator responses. An independent reviewer must answer all seven section 7 questions without asking the author and record name, date/time, reviewed revision, answers, corrections and acceptance. No such review is asserted.
+- **Checks:** documentation diff and conflict-marker checks passed; no executable code changed and no tests run.
+- **AI assistance:** Codex drafted these corrections from the review message and D74. **Gate:** corrections, all-four brief review, independent D32 acceptance and final administrative closeout remain open. Stage 13 has no accepted external result.
+
+## Current status — updated 2026-12-12 (through Entry 326)
 
 **Part B (Entries 314, 325):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
 
@@ -12161,7 +12171,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **Production and P4 (Entries 304, 318, 321):** `v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis (runbook Part D passed; F5, not mock) [stated by Iheb]; the Thu 10 deploy did not run. P4 part 1 was a no-go on Sat 12 and runs Sun 13, 09:00–13:00 (run sheet v2.3); `v0.3.0` follows Sun 13, 14:00–16:00; part 2 Mon 14 – Wed 16, 09:00–13:00. The rule for each value is on `main` before any run (#252, Entry 318).
 
-**Stage 13 disposition:** D74 / ADR 0021 is approved by all four direct approval positions recorded on #259; the approval/status update merged in #266. The 8 Dec run is invalid, no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE access or saved-score analysis is permitted. PR #269 updates the brief. Khalil confirmed on 12 Dec that he understood and approved the five D32 answers; their assistant-drafted provenance is disclosed. All-four brief review and team acceptance remain open before administrative closure.
+**Stage 13 disposition:** D74 / ADR 0021 is approved by all four direct approval positions recorded on #259; the approval/status update merged in #266. The 8 Dec run is invalid, no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE access or saved-score analysis is permitted. PR #269 updates the brief. Khalil confirmed on 12 Dec that he understood and approved the five D32 answers; their assistant-drafted provenance is disclosed. All-four brief review and an independent reviewer's section 7 teach-back (identity, date/time, revision, answers, corrections and acceptance; Entry 326) remain open before administrative closure. Khalil's confirmed responses do not satisfy that independent review.
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs without the live task; with the deploys and P4 part 1 on Sat 12 and Sun 13, it uses the fallback slot Mon 14, 13:00–15:00, outside the P4 part 2 window (Entries 302, 303, 321).
 
