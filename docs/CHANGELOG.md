@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Fixed
+- Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
+
 ### Added
 - Stage 14 v2 D73 session evidence: the preserved claim completed once, with small reports, registry and hashes; H9 remains pending results review and D32 teach-back (Entry 324).
 - Part E report skeleton `docs/report/part-e.md`: E.0–E.6 with the writer of each subsection; P4 stays in `p4.md` (Entry 323).
