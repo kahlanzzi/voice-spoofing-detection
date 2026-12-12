@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- D73 approved: all four approvals on #253 recorded after merge; the Stage 14 v2 scoring session may follow (Entry ??).
 - D74 / ADR 0021 remains Proposed after #259 merged; the approval record and Stage 13 brief distinguish the proposal from an approved disposition. No external result accepted (Entries 316–317).
 - Stage 14 v1 report draft: guarded FoR robustness method, H6 result and limits; v2 reserved until accepted scoring (Entry 315).
 - Part B report draft (Stages 4–6): leakage-aware FoR split, F2 dataset freeze, F3 preprocessing, hand-over and limitations (Entry 314).
