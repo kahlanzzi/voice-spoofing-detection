@@ -1,8 +1,8 @@
 # 0021. Stage 13 invalid-run disposition
 
-- **Status:** Proposed; Donia and Malak approved by review and Khalil explicitly approved by author comment on #259; no direct approval from Iheb is recorded. The original all-four condition remains unresolved; no closure is asserted.
+- **Status:** Proposed; all four direct approval positions are recorded on #259, including Iheb's comment after it merged as a proposal. The approval/status update is pending this follow-up PR; Stage 13 closure is not asserted.
 - **Date:** 2026-12-10
-- **Register:** D74 (assigned when #259 merged on 2026-12-11; status remains Proposed)
+- **Register:** D74 (assigned when #259 merged on 2026-12-11; status remains Proposed pending the approval/status follow-up)
 - **Deciders:** Donia Mabrouk, Iheb Zemzemi, Malak Ben Salem, Khalil Dridi
 
 ## Context
@@ -17,8 +17,9 @@ The incident and available artifact identities are recorded in
 [the incident record](../audit_evidence/stage13/20261208-run-incident.md).
 [The vote record](../audit_evidence/stage13/20261209-incident-vote-status.md) and
 [PR #249](https://github.com/kahlanzzi/voice-spoofing-detection/pull/249) contain three direct
-written dispositions. Khalil reports the same answers from Iheb face to face; that report
-is not Iheb's direct written approval. These facts do not justify reconstructing the command.
+written incident dispositions. Iheb's direct approval of D74 / ADR 0021 was later posted on
+[#259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7652543501),
+after that PR merged as a proposal. These facts do not justify reconstructing the command.
 
 ## Proposed decision
 
@@ -33,8 +34,9 @@ is not Iheb's direct written approval. These facts do not justify reconstructing
 4. Report the procedural deviation and missing evidence plainly. Do not use saved numerical
    results to establish hypotheses, compare models, tune anything or select this disposition.
    The decision rests on unverifiable procedure, independently of result direction.
-5. After all four approve this decision on the PR, add the approval/status commit before a
-   reviewer merges. Then complete the Stage 13 disposition brief review and D32 teach-back,
+5. All four direct approval positions are now recorded on #259; Iheb's was posted after it
+   merged as a proposal. Record the approval/status update in this follow-up PR and have a
+   reviewer merge it. Then complete the Stage 13 disposition brief review and D32 teach-back,
    record their actual evidence, and close the stage administratively with no accepted result.
    Administrative closure never means successful external evaluation.
 6. F5 deployment remains governed by D48 (5). Accepted FoR evidence and independent FoR-only
@@ -42,27 +44,30 @@ is not Iheb's direct written approval. These facts do not justify reconstructing
 
 ## Approval record
 
-Approval positions on #259 were submitted on the PR. Any status change after its merge must be
-recorded in a follow-up PR. A past session approval or approval of #249 alone does not change
-D74's status.
+All four direct approvals are recorded on #259. Iheb's approval was posted after #259 merged;
+the decision text was unchanged, and this follow-up PR records the approval/status update. A
+past session approval or approval of #249 alone does not change D74's status.
 
 | Decider | Direct approval position on #259 | Link / revision |
 |---|---|---|
 | Donia Mabrouk | Approved by review | [Review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6289556700) (1eea703) |
-| Iheb Zemzemi | No direct approval recorded | — |
+| Iheb Zemzemi (`kahlanzzi`) | Explicit approval comment (after #259 merged) | [Comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7652543501) |
 | Malak Ben Salem | Approved by review | [Review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6288296575) (1eea703) |
 | Khalil Dridi | Explicit approval comment (PR author) | [Comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6288232209) (1eea703) |
 
-The decision text was unchanged by the conflict-resolution merge. Since the proposal requires
-all four and no direct Iheb approval is recorded, D74 remains Proposed; merging #259 alone did
-not approve the decision.
+The decision text was unchanged by the conflict-resolution merge. Donia and Malak approved by
+review, Khalil approved in an explicit author comment, and Iheb explicitly approved in a comment
+after #259 merged as a proposal. The original pre-merge all-four sequence was therefore not met
+on #259; this follow-up records the later approval and the proposed status change. D74 remains
+Proposed on `main` until a reviewer merges the approval/status PR.
 
 ## Consequences and closure evidence
 
-- D74/ADR 0021 numbering was assigned when #259 merged; D74 remains Proposed and the required
-  approval/status record is still absent.
-- Resolve the unsatisfied approval condition through a team-recorded follow-up before changing
-  status. Do not infer approval from the merge.
+- D74/ADR 0021 numbering was assigned when #259 merged. All four direct approval positions are
+  now recorded on #259; this PR is the required approval/status follow-up before D74 changes from
+  Proposed.
+- D74 does not close Stage 13. The disposition brief review and D32 teach-back still need actual
+  review evidence before administrative closure.
 - Once the decision status is validly recorded, cite the follow-up PR, approval commit and
   direct approval links in the brief.
 - Record the brief review and actual D32 teach-back (date, participants, corrections and acceptance).
