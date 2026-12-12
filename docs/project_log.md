@@ -12058,6 +12058,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer other than Donia checks the four links and merges.
 
+### Entry ?? — Execution Plan status, week 6 (2026-12-12)
+
+- **Owner:** Donia Mabrouk (plan status by PR on Fridays; Execution Plan v3.0 §14 item 1). **Branch:**
+  `docs/plan-status-w6`. Plan text only: no decision. Late by one day: on Fri 11 the P4 dates were still moving.
+- **What changed in `docs/reference/Execution_Plan_v3.0.md`:** the header (status 12 Dec, `main` `17e6920`,
+  register D1–D74 with D74 proposed); every row of "Where we are today"; the Stage 13, Stage 14, P3, P4, L1 and
+  P5 cards and their dated notes; §14 Open items rewritten for week 6. Appendix C is unchanged.
+- **Sources [verified on `main` `17e6920`]:** Entries 304–319; #244 (open), #251 (open), #252, #253, #257–#262;
+  `docs/decisions/README.md` (D71–D74). **[stated]** the Sat 12 `v0.2.0` deploy (Iheb, 12 Dec), the host windows
+  (Khalil, 9 and 12 Dec), the schedule agreed on 9 and 12 Dec (Donia, Iheb, Khalil).
+- **Left as `[to fill]`:** the Thu 10 deploy's reason, A1's time, the P4 part 1 result and the D73 session result,
+  filled in the next status update or by their own entries; the `part-e.md` PR number.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) drafted the edits from the log and the merged PRs, and this
+  entry. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
 ## Current status — updated 2026-12-12 (through Entry 320)
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
