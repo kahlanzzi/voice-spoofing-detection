@@ -1,0 +1,31 @@
+{
+  "condition_id": "white_gaussian_noise_10db",
+  "f2_manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+  "h9_supported": true,
+  "hypothesis": "H9",
+  "minimum_absolute_gain": 0.05,
+  "n_clips": 2658,
+  "n_groups": 2658,
+  "paired_eer_gain_v1_minus_v2": {
+    "confidence": 0.95,
+    "estimate": 0.15,
+    "high": 0.1665463835986722,
+    "low": 0.1312755230705216,
+    "n_invalid": 0,
+    "n_resamples": 2000
+  },
+  "registry_sha256": "1ecb3eee1e8deb66fe8fbdb82714df55b5d067b4075800fa70148b31b71c8810",
+  "schema_version": 1,
+  "v1_degraded_eer": 0.23257575757575757,
+  "v1_family_label": "training_family_not_assumed",
+  "v1_model_id": "cnn-v1-seed0",
+  "v1_report_sha256": "839491453a50deee47a99f17fd1978af2b33012c9e9e02ca609a134d0559a2c6",
+  "v1_run_id": "ef6badc0b1434185bc459f3031383ef2",
+  "v1_score_csv_sha256": "e72b116b7c171b82145ea7de03f46a649d175b92c37e2d48dbf3af46b94bd5d2",
+  "v2_degraded_eer": 0.08257575757575758,
+  "v2_family_label": "unseen_training_family",
+  "v2_model_id": "crnn-v2-seed1",
+  "v2_report_sha256": "1e9071520265e11050d6e332df15e180aa807e8e07be41adf067631a314bb098",
+  "v2_run_id": "ddd491a56944400e9f102ba029dd8a35",
+  "v2_score_csv_sha256": "1127a48759c6284f233fd6ecaee166720395eb621af738bb70ce3220c9a45d4b"
+}

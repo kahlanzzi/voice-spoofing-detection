@@ -1,0 +1,242 @@
+{
+  "claim_sha256": "ceb8d34c0030ac10bd7a6ab120ad55a47ae2c9dcbecfbcdc32a7fd4c246c5b4c",
+  "clean_scores": {
+    "csv_sha256": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+    "run_id": "2f296c2913e547238046ab3b46482c93"
+  },
+  "code_commit": "56e041e021dc894ae6647b7b335e852ad8de837f",
+  "conditions": {
+    "low_pass_3400hz": {
+      "csv_sha256": "8bde95bc5667e828e95ad1605f03e97edda55f44ae63c0ea5ae9c5e836e270e9",
+      "features": {
+        "array_sha256": "8f1ee139deed89f03b1f59f2defdddc0785c585fb52ebb781f9de73c59cd14fa",
+        "degraded_waveforms_sha256": "34afd1ae8378ca1ca4fa3eddf790f248a242ad607ee3556167a4c38a3d18d6d7",
+        "feature": "log_mel",
+        "features_sha256": "e66966b4d52b4eae04ed329fe5f89d90e1d84fd8f1be958e7cfa3bbdc6bf3e2a",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "2cd4429e58ad30cebf73edc991e08ee59cee9470d9d6b88434cca6f5fb9804a2"
+    },
+    "low_pass_4000hz": {
+      "csv_sha256": "409b86b1c8efa3dbb69ac2371934b7d58bf4516f9d426f3db59f254da7aa9ebd",
+      "features": {
+        "array_sha256": "768d7f028afffaf5ac005863d864571ca03b76fbc94cca9c11fdebc79759f652",
+        "degraded_waveforms_sha256": "5868f3c9e3966734076de1e43d4aa7dc75050423751b4a0feef2a1fdae8bb53e",
+        "feature": "log_mel",
+        "features_sha256": "0c53026031b942c3d2f9b9b0674a4250fa93ec5584bea00606b1e5ffea430ab4",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "e886ed2f5453be064ee4637bf38d1477011384b7e1a6fe34c127eaeb67463639"
+    },
+    "low_pass_6000hz": {
+      "csv_sha256": "01369994374009268d724c22a32db08e7d14ca65343f54150399938bb1d039b5",
+      "features": {
+        "array_sha256": "930fe0d508241928931632bb85d1f04843a0edec0856409c6c0a1b8b8ceeb6b3",
+        "degraded_waveforms_sha256": "8f703c2426c8bf5b6a4b39be2e66253536e19221ddbb450401c72b489d2366f4",
+        "feature": "log_mel",
+        "features_sha256": "09bee29fbf7abd748483d1f86611ed6a070ca0c0ad7e1142ddca242db87a5db0",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "7faeb7ea3a39bc1e757a3098c62c7c035ece4b73fa7b78bae7f208997e30bfae"
+    },
+    "mp3_128kbps": {
+      "csv_sha256": "db617e771db923144843f4129e2dc620cabd0be20cdeb7ee39c094a1e52b21e1",
+      "features": {
+        "array_sha256": "6ad8f2797bce682d16516ae0f92eefcb6885ad7247737dac776684de790dcbab",
+        "degraded_waveforms_sha256": "acb026fef3d9e81ac2e9f620574f2733e6843e274b73b86d759c1de2e86a7c64",
+        "feature": "log_mel",
+        "features_sha256": "8b7892e176c21ccc68f836b9fa00a64739f227644ea03f7470e86a0801380118",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "b1c5962fc4602f37683c1d4c497aa484b5f115a95bebfad2d2df0108b9972a2d"
+    },
+    "mp3_32kbps": {
+      "csv_sha256": "0f6913d26e77444192af26db254c6a061e77925ea5f2dbd22cf6ed9a60e567d8",
+      "features": {
+        "array_sha256": "b741edb0141334d64047a0fe97d96fc46f8b43494741f0e82848b89d7c3055b2",
+        "degraded_waveforms_sha256": "069aceceb0dd6f3d1e111d49f413e3f4378da46095eb39999425282a2e026374",
+        "feature": "log_mel",
+        "features_sha256": "30f928de9a64588e278d3efd74f038caee5fe50f711eb885a2185f5fca9a4cbc",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "2f525c03b84694cae84dbc5fc2f10aa7b43d25c12b1f6a573ab945bc1a24a0a5"
+    },
+    "mp3_64kbps": {
+      "csv_sha256": "8a28edc6c3f3dd0f646e22b5c4f0732df8534a4332388a3eead1725a91e25014",
+      "features": {
+        "array_sha256": "9f664169c0f5e78294f5b5fc21cce9487ab0c847c08278fc53690a96e2ff3b68",
+        "degraded_waveforms_sha256": "f04c48f779cb32daa0b6df743a645d07a7bc029388942dd00d7e08403cd0c0cb",
+        "feature": "log_mel",
+        "features_sha256": "eb0178729979d180b72345a1dfee779b796ad53df5c4cc984c7c3ec879cd56be",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "566a8864335f0fa7444fefbf0a0ed5290b080c46c8b737cd1cb9256a526724a9"
+    },
+    "white_gaussian_noise_10db": {
+      "csv_sha256": "1127a48759c6284f233fd6ecaee166720395eb621af738bb70ce3220c9a45d4b",
+      "features": {
+        "array_sha256": "0cb6c18e07124330569a2c6792ed0711c8b1d4ece36fa28a1aed1c30d20d4bdb",
+        "degraded_waveforms_sha256": "d89bc5b96ea02dd963ded73dbb0972909db145e56f54e305686027d913b19b48",
+        "feature": "log_mel",
+        "features_sha256": "a628560664d574cabe6a3872d31e72fbdea1b0808f1cc92a12395a0323053e1d",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "6ca202c384878c655a2c0ffb5c2b94e9a5c8d292e2c9f97b73020944a0d5445a"
+    },
+    "white_gaussian_noise_20db": {
+      "csv_sha256": "f1e2d9fd735e719a669f77006addb2f6f6678793467407a51bde60c2b587620d",
+      "features": {
+        "array_sha256": "c3b68ee7c6998384f2c7b94c875e9a42ae901305b54885e9715d0ad8e633dfa8",
+        "degraded_waveforms_sha256": "82af227fc58cbdb2cac21dfe1a6d9828bea45d763632722a6be12caf15b5a551",
+        "feature": "log_mel",
+        "features_sha256": "89befe25bf8b4b4946c60aa4170d7e347d2f8b0710144cd3b63da42ba9171d69",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "a6d2205b1920963b8552e106a38b51fd6955844c69115a1c2cde0866edd75238"
+    },
+    "white_gaussian_noise_30db": {
+      "csv_sha256": "dc40ea538d0ceb51221e980d3ec1c90eae7ac5c6758d144375b648671e22f67d",
+      "features": {
+        "array_sha256": "7a43cf8bea6494bd2245e368979a499d8233bf40db4c0f6457f04ae06593ae49",
+        "degraded_waveforms_sha256": "727dbf9aafdaa13251b5f678812b4d1f2ce7086c0a7b4d7ad9c9d3ea55097309",
+        "feature": "log_mel",
+        "features_sha256": "4484f36e0e246f129c4428721c40446e7fcc589905fa86925150ad92ab244e48",
+        "n_clips": 2658
+      },
+      "n_rows": 2658,
+      "sidecar_sha256": "7c5069ba6848fbab7d31d78a5a358d726428c3b1fe890109b6088786ecbedb82"
+    }
+  },
+  "counts": {
+    "label": {
+      "FAKE": 1338,
+      "REAL": 1320
+    },
+    "subgroup": {
+      "FAKE_mp3": 1139,
+      "FAKE_other": 199,
+      "REAL": 1320
+    }
+  },
+  "dataset": "for",
+  "environment_files": {
+    "environment.json": "54d2a6dbd0d0650c89e9bc1fed3e2e4c4402f4f5203ae0be4c4ffadc4e6c2b29",
+    "pip_freeze.txt": "166ce380415dfc5fbb2fead8d156a74b12bf5330a8dd021cdc7378bf4726cf95"
+  },
+  "environment_same_as_claim": true,
+  "environment_score_sha256": "54d2a6dbd0d0650c89e9bc1fed3e2e4c4402f4f5203ae0be4c4ffadc4e6c2b29",
+  "evaluation_purpose": "stage14_robustness",
+  "metrics_report_sha256": "fadfef4872d1faec6ab82a193959aa6dd5f61d0ec313f8b38873d2a8d692d568",
+  "model_artifact_sha256": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+  "model_id": "crnn-v2-seed1",
+  "model_kind": "v2_bundle",
+  "model_role": "v2_bundle_seed",
+  "pre_scoring_checks": {
+    "clean.model_artifact_sha256": {
+      "actual": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "expected": "682c445a1d93e1c9933e91204e515e9b1be4fbdeabad6e1d95b2db5f55a075e2",
+      "passed": true
+    },
+    "clean.model_role": {
+      "actual": "v2_bundle_seed",
+      "expected": "v2_bundle_seed",
+      "passed": true
+    },
+    "code_commit": {
+      "actual": "56e041e021dc894ae6647b7b335e852ad8de837f",
+      "expected": "recorded",
+      "passed": true
+    },
+    "environment.python": {
+      "actual": "3.13",
+      "expected": "3.13",
+      "passed": true
+    },
+    "environment.torch": {
+      "actual": "2.11.0",
+      "expected": "2.11.0",
+      "passed": true
+    },
+    "f2_manifest_sha256": {
+      "actual": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "expected": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+      "passed": true
+    },
+    "f5.architecture": {
+      "actual": "crnn",
+      "expected": "crnn",
+      "passed": true
+    },
+    "f5.bundle_seed": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "f5.manifest_sha256": {
+      "actual": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
+      "expected": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
+      "passed": true
+    },
+    "f5.profile_fingerprint": {
+      "actual": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "expected": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+      "passed": true
+    },
+    "f5.profile_sha256": {
+      "actual": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "expected": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+      "passed": true
+    },
+    "f5.record_sha256": {
+      "actual": "3828467b19057a9d207534157ea9802bd5f3b8ff0c85b84a0898a8b2aa47088f",
+      "expected": "3828467b19057a9d207534157ea9802bd5f3b8ff0c85b84a0898a8b2aa47088f",
+      "passed": true
+    },
+    "f5.stage11_v2_run_id": {
+      "actual": "2f296c2913e547238046ab3b46482c93",
+      "expected": "2f296c2913e547238046ab3b46482c93",
+      "passed": true
+    },
+    "official_runtime": {
+      "actual": {
+        "colab_runtime_version": "2026.10",
+        "ffmpeg_version_line": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "gpu": "Tesla T4",
+        "implementation": "CPython",
+        "librosa": "0.11.0",
+        "numpy": "2.1.3",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130"
+      },
+      "expected": "recorded",
+      "passed": true
+    },
+    "sample_rate": {
+      "actual": 16000,
+      "expected": 16000,
+      "passed": true
+    },
+    "stage11_v2.report_sha256": {
+      "actual": "65b7a039fdbb7e611fb8ae3d2a750e3d39619ce80b38131636f431a98aff032b",
+      "expected": "65b7a039fdbb7e611fb8ae3d2a750e3d39619ce80b38131636f431a98aff032b",
+      "passed": true
+    }
+  },
+  "run_id": "ddd491a56944400e9f102ba029dd8a35",
+  "schema_version": 1,
+  "scoring": {
+    "device": "cpu",
+    "passes": 2
+  },
+  "scoring_marker_sha256": "76e6abfdc27c460ac0215dc81e38817bdddd1caf161a2c9e229aa97ea712920f",
+  "split": "test"
+}
