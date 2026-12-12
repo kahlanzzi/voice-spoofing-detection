@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- P4 report: part 2 measurements (setups A and B, U7 on `v0.3.0`, V1–V6) recorded in P4.3 before part 2 (Entry 322).
 - Execution Plan status for week 6 (12 Dec): deploys, P4 dates, D73 and D74, report sections, Open items (Entry 321).
 - Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry 320).
 - D73 approved: all four approvals on #253 recorded after merge; the Stage 14 v2 scoring session may follow (Entry 319).
