@@ -1,8 +1,8 @@
 # 0021. Stage 13 invalid-run disposition
 
-- **Status:** Proposed; all four direct approval positions are recorded on #259, including Iheb's comment after it merged as a proposal. The approval/status update is pending this follow-up PR; Stage 13 closure is not asserted.
+- **Status:** Approved 2026-12-12 by the four direct approval positions recorded on #259; Iheb's comment came after #259 merged as a proposal. This follow-up PR records the approval/status update; Stage 13 closure is not asserted.
 - **Date:** 2026-12-10
-- **Register:** D74 (assigned when #259 merged on 2026-12-11; status remains Proposed pending the approval/status follow-up)
+- **Register:** D74 (assigned when #259 merged on 2026-12-11; approved status recorded in this follow-up PR; Stage 13 closure remains open)
 - **Deciders:** Donia Mabrouk, Iheb Zemzemi, Malak Ben Salem, Khalil Dridi
 
 ## Context
@@ -21,7 +21,7 @@ written incident dispositions. Iheb's direct approval of D74 / ADR 0021 was late
 [#259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7652543501),
 after that PR merged as a proposal. These facts do not justify reconstructing the command.
 
-## Proposed decision
+## Decision
 
 1. Declare the 8 December run invalid as external evaluation evidence. Stage 13 has no accepted
    external result. H2 and H8 are not established; neither is reported as supported or refuted
@@ -34,11 +34,11 @@ after that PR merged as a proposal. These facts do not justify reconstructing th
 4. Report the procedural deviation and missing evidence plainly. Do not use saved numerical
    results to establish hypotheses, compare models, tune anything or select this disposition.
    The decision rests on unverifiable procedure, independently of result direction.
-5. All four direct approval positions are now recorded on #259; Iheb's was posted after it
-   merged as a proposal. Record the approval/status update in this follow-up PR and have a
-   reviewer merge it. Then complete the Stage 13 disposition brief review and D32 teach-back,
-   record their actual evidence, and close the stage administratively with no accepted result.
-   Administrative closure never means successful external evaluation.
+5. The four direct approval positions are recorded on #259; Iheb's was posted after it merged as
+   a proposal. This follow-up PR records the approval/status update. After a reviewer merges it,
+   complete the Stage 13 disposition brief review and D32 teach-back, record their actual evidence,
+   and close the stage administratively with no accepted result. Administrative closure never
+   means successful external evaluation.
 6. F5 deployment remains governed by D48 (5). Accepted FoR evidence and independent FoR-only
    Stage 15/16 work are unaffected. External analyses remain unavailable.
 
@@ -58,16 +58,16 @@ past session approval or approval of #249 alone does not change D74's status.
 The decision text was unchanged by the conflict-resolution merge. Donia and Malak approved by
 review, Khalil approved in an explicit author comment, and Iheb explicitly approved in a comment
 after #259 merged as a proposal. The original pre-merge all-four sequence was therefore not met
-on #259; this follow-up records the later approval and the proposed status change. D74 remains
-Proposed on `main` until a reviewer merges the approval/status PR.
+on #259; this follow-up records the later approval and D74's approved status. A reviewer must
+merge this approval/status PR before the updated status appears on `main`.
 
 ## Consequences and closure evidence
 
 - D74/ADR 0021 numbering was assigned when #259 merged. All four direct approval positions are
-  now recorded on #259; this PR is the required approval/status follow-up before D74 changes from
-  Proposed.
-- D74 does not close Stage 13. The disposition brief review and D32 teach-back still need actual
-  review evidence before administrative closure.
+  now recorded on #259; this PR is the required approval/status follow-up. D74 does not close
+  Stage 13.
+- The disposition brief review and D32 teach-back still need actual review evidence before
+  administrative closure.
 - Once the decision status is validly recorded, cite the follow-up PR, approval commit and
   direct approval links in the brief.
 - Record the brief review and actual D32 teach-back (date, participants, corrections and acceptance).
