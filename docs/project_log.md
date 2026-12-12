@@ -11286,6 +11286,27 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry ?? — Part E report skeleton (2026-12-12)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/report-part-e-skeleton`. **Scope [doc]:** one new
+  report file with headings, writers and sources only: no report text, number or result.
+- **What we did:** `docs/report/part-e.md` with E.0–E.6 (API, dashboard, usability test, production, security
+  and data handling, limitations) and the writer of each subsection; the screen subsections follow the screen
+  owners in `docs/design/HANDOFF-v3.md` §1 (Overview Donia, Analyse/Result, History and Live check Khalil,
+  Flagged reviews Malak, Administration Iheb); E.2.8 Sign-in and E.3 Usability test say "writer to confirm".
+  P4 stays in its own file, `p4.md` (Donia), and is cited, not repeated. A row in `docs/report/README.md` and a
+  CHANGELOG line. Sections due Thu 17 Dec (Execution Plan v3.0).
+- **Sources checked [verified, `a5d53dd`]:** every path the file cites exists. Stages 17 and 18 have no stage
+  brief in `docs/stages/`, so the file names `docs/api_design.md`, `docs/design/HANDOFF-v3.md` and
+  `docs/threat_model.md` as its sources; the production runbook is a shared document outside the repository.
+- **Departures:** promised for Wed 9 Dec; pushed Sat 12 Dec. The files prepared on 9 Dec were lost, so the
+  skeleton was rebuilt on `main` (`a5d53dd`) with the same structure.
+- **AI assistance:** Claude (chat) drafted the file and this entry and checked the cited paths on a clone of
+  `main`; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
