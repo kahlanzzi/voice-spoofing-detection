@@ -18,7 +18,7 @@ The incident and available artifact identities are recorded in
 [The vote record](../audit_evidence/stage13/20261209-incident-vote-status.md) and
 [PR #249](https://github.com/kahlanzzi/voice-spoofing-detection/pull/249) contain three direct
 written incident dispositions. Iheb's direct approval of D74 / ADR 0021 was later posted on
-[#259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7652543501),
+[#259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7653022630),
 after that PR merged as a proposal. These facts do not justify reconstructing the command.
 
 ## Decision
@@ -51,7 +51,7 @@ past session approval or approval of #249 alone does not change D74's status.
 | Decider | Direct approval position on #259 | Link / revision |
 |---|---|---|
 | Donia Mabrouk | Approved by review | [Review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6289556700) (1eea703) |
-| Iheb Zemzemi (`kahlanzzi`) | Explicit approval comment (after #259 merged) | [Comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7652543501) |
+| Iheb Zemzemi (`kahlanzzi`) | Explicit approval comment (after #259 merged) | [Comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#issuecomment-7653022630) |
 | Malak Ben Salem | Approved by review | [Review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6288296575) (1eea703) |
 | Khalil Dridi | Explicit approval comment (PR author) | [Comment](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259#pullrequestreview-6288232209) (1eea703) |
 
