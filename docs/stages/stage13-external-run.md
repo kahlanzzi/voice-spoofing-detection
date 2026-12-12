@@ -5,7 +5,7 @@
 | **Stage** | 13 — DEEP-VOICE external evaluation |
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewers** | All four team members |
-| **Status** | 2026-12-08 scoring session disputed; incident disposition and stage closure pending |
+| **Status** | D74 approved 2026-12-12: invalid run, no accepted external result; administrative closure pending the disposition brief review and D32 teach-back |
 | **Date** | 2026-12-02 |
 | **Related PRs** | #133, #138, #147, #149, #197, #200, #205, #206, #207 |
 
@@ -18,10 +18,7 @@ under one dataset-wide claim. F5 was verified before the D48 cutoff, so this run
 support primary filtered and unfiltered reports, speaker summaries and secondary file-level results.
 This brief also records one disputed scoring session and preliminary, unaccepted content in §5.1.
 The saved invocation says `official_run_approved: false`, and the exact scoring command was not
-preserved. Three written incident dispositions on PR #249 say the run is invalid; Khalil reports
-that Iheb gave the same answer in person. The required disposition approval/status record remains
-outstanding. The proposed D74 disposition calls for no further analysis of preserved scores. Stage 13
-has no accepted external result and is not closed. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
+preserved. The four direct approvals for D74 / ADR 0021 are recorded on [PR #259](https://github.com/kahlanzzi/voice-spoofing-detection/pull/259); Iheb’s approval was posted after #259 merged as a proposal. The approval/status update was merged in [PR #266](https://github.com/kahlanzzi/voice-spoofing-detection/pull/266) (merge commit `cfa2afb66f142ca52133f7a6bdbd52e9b7b99a51`). The approved disposition declares the run invalid, accepts no external result, establishes neither H2 nor H8, prohibits rerun, further DEEP-VOICE access and saved-score analysis, and requires preservation of the incident artifacts unchanged. Stage 13 is not yet administratively closed: the all-four disposition brief review and D32 teach-back remain open. See the [incident vote status](../audit_evidence/stage13/20261209-incident-vote-status.md)
 and [Execution Plan v3.0 §10](../reference/Execution_Plan_v3.0.md).
 
 ## 2. Inputs → outputs
@@ -114,13 +111,13 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
 - [verified, Drive bytes] A scoring session and its claim/report/score digests are summarized in §5.1 and `docs/audit_evidence/stage13/20261208-run-incident.md`. The saved invocation records `official_run_approved: false`; exact-session approvals are not linked in the operator checklist. Treat this as a governance incident, not retroactive authorization. The claim is preserved; no rerun or additional audio access is allowed.
-- [doc] Three written incident dispositions on PR #249 reject accepting or further analyzing the saved scores; Khalil reports that Iheb gave the same answer in person, but his written disposition and the all-four decision PR/approval commit remain outstanding. The proposed handling is to mark the session invalid, report no accepted external result and H2/H8 as not established, and preserve all incident evidence unchanged. No rerun, further audio access, score analysis or closeout is authorized while the formal decision is pending. Do not commit raw audio, score CSVs or model files.
+- [verified from merged decision record] D74 / ADR 0021 is approved and its approval/status update merged in #266. The 8 December run is invalid; no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE audio access or analysis of saved scores is authorized. The remaining Stage 13 gates are the all-four disposition brief review, the actual D32 teach-back, and a final administrative closeout that records those real review/teach-back facts. Do not commit raw audio, score CSVs or model files.
 - [verified from merged records] PR #197 merged the D48 model-set guard: `prepare_guarded_run`
   refuses a v1-only setup because F5 froze before the cutoff, and its regression test confirms
   refusal occurs before D58 checks or claim creation. The full dependency-inclusive Linux suite
   passed in the CI run recorded by PR #200 (2,788 passed, 1 skipped, 6 warnings; CI source PR #198).
   This resolves the earlier Linux-CI gap for the two log-Mel scorer checks that Windows Application
-  Control could not run locally. The same-session D58 report and preflight are recorded for the 8 Dec run in §5.1. The approval-state discrepancy remains unresolved; this CI result does not authorize treating the scoring session as accepted.
+  Control could not run locally. The same-session D58 report and preflight are recorded for the 8 Dec run in §5.1. D74 resolves how the incident is treated: the run is invalid and its outputs are not accepted. This CI result does not change that disposition.
 
 ### 5.1 Scoring session record and approval-state discrepancy (2026-12-08)
 
