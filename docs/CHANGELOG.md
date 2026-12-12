@@ -9,7 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
-- Execution Plan status for week 6 (12 Dec): deploys, P4 dates, D73 and D74, report sections, Open items (Entry ??).
+- Execution Plan status for week 6 (12 Dec): deploys, P4 dates, D73 and D74, report sections, Open items (Entry 321).
 - Decoded-size bound `max_decoded_samples` (D71 (8), proposed): uploads above it get `422 recording_too_large`; published by `GET /api/limits` (Entry 320).
 - D73 approved: all four approvals on #253 recorded after merge; the Stage 14 v2 scoring session may follow (Entry 319).
 - D74 / ADR 0021 remains Proposed after #259 merged; the approval record and Stage 13 brief distinguish the proposal from an approved disposition. No external result accepted (Entries 316–317).

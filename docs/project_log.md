@@ -12058,7 +12058,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer other than Donia checks the four links and merges.
 
-### Entry ?? — Execution Plan status, week 6 (2026-12-12)
+### Entry 321 — Execution Plan status, week 6 (2026-12-12)
 
 - **Owner:** Donia Mabrouk (plan status by PR on Fridays; Execution Plan v3.0 §14 item 1). **Branch:**
   `docs/plan-status-w6`. Plan text only: no decision. Late by one day: on Fri 11 the P4 dates were still moving.
