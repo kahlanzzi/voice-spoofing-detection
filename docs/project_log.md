@@ -11286,7 +11286,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — Part E report skeleton (2026-12-12)
+### Entry 323 — Part E report skeleton (2026-12-12)
 
 - **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/report-part-e-skeleton`. **Scope [doc]:** one new
   report file with headings, writers and sources only: no report text, number or result.
@@ -11312,6 +11312,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Open:** all-four review of the disposition brief and D32 record, followed by final administrative closeout. No pooled D4/H2 analysis is authorized.
 - **AI assistance:** ChatGPT drafted the five answer phrasings and recorded Khalil's confirmation; no audio, claim or score files were accessed or changed.
 - **Gate:** **WAITING FOR ALL-FOUR REVIEW**. Entry number is assigned at merge.
+
+---
+
+### Entry ?? — Entry 323 numbered after merge; PR #267 merged by its author (2026-12-12)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/number-entry-323`. **Scope [doc]:** two
+  number fixes and this record; no other text changed.
+- **What happened [verified, `021295a`]:** PR #267 (Part E skeleton) was merged at `021295a` by its author,
+  Iheb, without a review and without the final merge that numbers the entry, so `main` carried an unnumbered entry in
+  this log and in `docs/CHANGELOG.md`. The 8 Dec rule is that a reviewer merges.
+- **What we did:** numbered the Part E skeleton entry 323 in this log and in `docs/CHANGELOG.md`. The text of
+  Entry 323 is unchanged; its Gate line still says "WAITING FOR REVIEW", and this entry is the record that it
+  was merged without one. A review after merge is asked of Donia and Khalil on PR #267; any finding is fixed in
+  a new PR.
+- **AI assistance:** Claude (chat) drafted this fix and entry on a clone of `main`; AI does not approve, push
+  or merge.
+- **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.
 
 ---
 
