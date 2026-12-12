@@ -11286,7 +11286,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — Part E report skeleton (2026-12-12)
+### Entry 323 — Part E report skeleton (2026-12-12)
 
 - **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/report-part-e-skeleton`. **Scope [doc]:** one new
   report file with headings, writers and sources only: no report text, number or result.
@@ -11304,6 +11304,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** Claude (chat) drafted the file and this entry and checked the cited paths on a clone of
   `main`; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
+
+---
+
+### Entry ?? — Entry 323 numbered after merge; PR #267 merged by its author (2026-12-12)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/number-entry-323`. **Scope [doc]:** two
+  number fixes and this record; no other text changed.
+- **What happened [verified, `021295a`]:** PR #267 (Part E skeleton) was merged at `021295a` by its author,
+  Iheb, without a review and without the final merge that numbers the entry, so `main` carried an unnumbered entry in
+  this log and in `docs/CHANGELOG.md`. The 8 Dec rule is that a reviewer merges.
+- **What we did:** numbered the Part E skeleton entry 323 in this log and in `docs/CHANGELOG.md`. The text of
+  Entry 323 is unchanged; its Gate line still says "WAITING FOR REVIEW", and this entry is the record that it
+  was merged without one. A review after merge is asked of Donia and Khalil on PR #267; any finding is fixed in
+  a new PR.
+- **AI assistance:** Claude (chat) drafted this fix and entry on a clone of `main`; AI does not approve, push
+  or merge.
+- **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.
 
 ---
 
@@ -11431,8 +11448,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 results review (Entries 265–266, 269): PR #211 merged with green required CI; Malak reports Donia approved the results in person on 5 Dec. The committed small evidence hashes and nine-condition reports were rechecked locally. No official rerun is authorized.
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
-- [x] Stage 14 v2 D73 session (Entries 310, 319, 323): Malak scored the preserved 8 Dec claim once on 12 Dec with R1/R5/R6 at `56e041e`; Donia's written registry-writer confirmation preceded R1. Registry line 10 completes the same run. No new claim or retry.
-- [ ] Stage 14 v2 small-evidence PR, results review and D32 teach-back (Entry 323): Donia passed the stored-file review. Copy the small records and hashes; keep per-clip scores on Drive. The reporter's H9 flag is computed, not accepted, until the results and teach-back gates pass.
+- [x] Stage 14 v2 D73 session (Entries 310, 319, 324): Malak scored the preserved 8 Dec claim once on 12 Dec with R1/R5/R6 at `56e041e`; Donia's written registry-writer confirmation preceded R1. Registry line 10 completes the same run. No new claim or retry.
+- [ ] Stage 14 v2 small-evidence PR, results review and D32 teach-back (Entry 324): Donia passed the stored-file review. Copy the small records and hashes; keep per-clip scores on Drive. The reporter's H9 flag is computed, not accepted, until the results and teach-back gates pass.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -12110,7 +12127,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   entry. AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges, before Mon 14, 09:00 Tunis.
 
-### Entry 323 — Stage 14 v2 D73 scoring session and small evidence (2026-12-12)
+### Entry 324 — Stage 14 v2 D73 scoring session and small evidence (2026-12-12)
 
 - **Owner:** Malak Ben Salem. **Decision:** D73, approved in Entry 319. **Run commit:** `56e041e021dc894ae6647b7b335e852ad8de837f`; existing claim and run ID `ddd491a56944400e9f102ba029dd8a35` from 8 Dec. No new claim or rerun.
 - **Session:** Malak reports starting the attended T4 session at approximately 11:41 UTC (12:41 Tunisia time) and finishing section 8 at approximately 12:50 UTC (13:50 Tunisia time). Donia confirmed in writing immediately before R1 that no other Stage 11/14 registry writer was active. R1, sections 2–4, R5 and R6 passed; R6 printed `Existing claim verified: ddd491a56944400e9f102ba029dd8a35 registry lines: 9`. The scoring marker records 11:53:51 UTC; the registry's completion record is dated 12:48:11 UTC. Section 8 wrote the H9 report after scoring. The transcript and stored evidence were reviewed by Donia on 12 Dec.
@@ -12120,11 +12137,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** Codex prepared the small-evidence copy, hash manifest and documentation from Malak's Colab output and Donia's evidence review; human review is required before acceptance.
 - **Gate:** WAITING FOR REVIEW of the small-evidence PR, then results review and D32 teach-back.
 
-## Current status — updated 2026-12-12 (through Entry 323)
+## Current status — updated 2026-12-12 (through Entry 324)
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
 
-**D73 approved (Entries 310, 319, 323):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. H9 is computed, not accepted, until results review and D32 teach-back.
+**D73 approved (Entries 310, 319, 324):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. H9 is computed, not accepted, until results review and D32 teach-back.
 
 **Production and P4 (Entries 304, 318, 321):** `v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis (runbook Part D passed; F5, not mock) [stated by Iheb]; the Thu 10 deploy did not run. P4 part 1 was a no-go on Sat 12 and runs Sun 13, 09:00–13:00 (run sheet v2.3); `v0.3.0` follows Sun 13, 14:00–16:00; part 2 Mon 14 – Wed 16, 09:00–13:00. The rule for each value is on `main` before any run (#252, Entry 318).
 
@@ -12141,7 +12158,7 @@ further saved-score analysis is permitted.
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
 
-**Stage 14 v2 (Entries 299–300, 310, 319, 323):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. H9 has been computed from the stored scores, with acceptance pending results review and D32 teach-back.
+**Stage 14 v2 (Entries 299–300, 310, 319, 324):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. H9 has been computed from the stored scores, with acceptance pending results review and D32 teach-back.
 
 **Report Part B (Entry 314):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence; Donia's figure and wording review is pending before Stage 19 acceptance. It contains no Stage 13 or Stage 14 result.
 
