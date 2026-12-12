@@ -7,6 +7,7 @@ export const APP_NAME = 'Voice Check analyst console'
 export const PAGE_NAMES: Record<AppRoute, string> = {
   '/signin': 'Sign in',
   '/analyze': 'Analyze a recording',
+  '/live': 'Live check',
   '/history': 'History',
   '/reviews': 'Flagged reviews',
   '/history/:requestId': 'Analysis details',

@@ -35,3 +35,18 @@ test('/api/live: start under the mock analyzer is refused with analysis_unavaila
   ])
   expect(logs.filter((text) => text.includes('Content Security Policy'))).toEqual([])
 })
+
+test('/live: microphone access is gated by consent and the screen invents no result', async ({ signedInPage: page }) => {
+  let socketCount = 0
+  page.on('websocket', () => { socketCount += 1 })
+  await page.goto('/live')
+  await expect(page.getByRole('heading', { level: 1, name: 'Live check' })).toBeVisible()
+  const start = page.getByRole('button', { name: 'Start live check' })
+  await expect(start).toBeDisabled()
+  await expect(page.getByText('A server verdict appears after the required speech windows are processed.')).toBeVisible()
+  await expect(page.getByText(/other party’s consent may be legally required/i)).toBeVisible()
+  await page.getByRole('checkbox', { name: /permission to analyze this call’s audio/i }).check()
+  await expect(start).toBeEnabled()
+  // Checking the box alone must not request a socket or microphone.
+  expect(socketCount).toBe(0)
+})

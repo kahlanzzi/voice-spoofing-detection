@@ -12143,6 +12143,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** all nine file SHA-256s, the registry prefix, report links and nine conditions matched the Drive read-back; `git diff --check` was clean. The local full suite stopped at collection (75 errors, 26 skipped, 2 warnings) because this Windows virtual environment lacks project dependencies; no full-suite tests ran. The focused DEEP-VOICE governance test reported 4 passed, 1 warning. Required CI remains pending. No new model scoring or test-audio access occurs during evidence preparation.
 - **AI assistance:** Codex prepared the small-evidence copy, hash manifest and documentation from Malak's Colab output and Donia's evidence review; human review is required before acceptance.
 - **Gate:** WAITING FOR REVIEW of the small-evidence PR, then results review and D32 teach-back.
+### Stage 18 L2 client review (2026-12-12; entry number assigned at merge)
+
+- Khalil: Live Check implementation follows D67 and L1: consent, native-rate mono PCM16 streaming, server-owned results and ordered windows. Codex assisted implementation and review.
+- Pre-push review fixed missing server limits in page state and microphone capture remaining active when permission arrives after Stop.
+- [verified] Full web checks before review: 61 files / 1,711 tests, typecheck, lint, build, E2E TypeScript compilation passed. After fixes: all three hook tests, typecheck and lint passed.
+- Final verification on pinned Node 26.13.0: 61 files / 1,712 tests passed; typecheck, lint and build passed. Isolated Docker Chromium: 86 passed (2.1m); secret scan: 0 matches in 14 files. The original test web container was restored. Latest main confirmed at f65897c. Real-model microphone streaming acceptance remains open.
+- Open: browser/host checks and team review before acceptance. No production deployment performed.
 
 ### Entry 325 — Part B consumer-review correction (2026-12-12)
 
@@ -12430,6 +12437,8 @@ T4; Entry 215 records the result and closes the blocker.
 
 **Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
 (Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
+
+**L2 Live Check:** feature branch implemented and reviewed; browser/host validation and team acceptance remain open (L2 entry above).
 
 **What is next:**
 1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then
