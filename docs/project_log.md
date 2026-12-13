@@ -11334,6 +11334,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] L2 local real-bundle follow-up (Entry ??): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.
+
 - [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
 
 - [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
@@ -12276,7 +12278,18 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   does not approve, push or merge.
 - **Gate:** review by Iheb (D69 (5)); a reviewer merges, after the Sun 13 part 1 window.
 
-## Current status — updated 2026-12-13 (through Entry 330)
+### Entry ?? — L2 real-bundle local browser verification and D67 badges (2026-12-14)
+
+- **Owner:** Khalil; human review pending. **Base [verified]:** `main` `fdd4f0a` (includes #251); separate `fix/stage18-live-acceptance` branch/worktree, independent of waiting #276/#277. D67/HANDOFF-v3 and L1's merged contract remain the build source.
+- **Correction:** Live Check reused bare verdict wording and lacked D67 verdict icons. It now uses shared Likely authentic / Likely synthetic / Cannot decide text and icons in its running-result badge and timeline. Server values, labels, thresholds, risk and capture logic are unchanged. Three display and five cleanup/error regression tests added.
+- **Real stack [verified]:** downloaded only the five frozen F5 bundle files outside Git. `architecture: crnn`, manifest `64d7464e…8ba484`, `F5 verify OK` before analyzer start. Separate Compose project `vsd-live-acceptance-1b837e8a`, loopback 8127, private disposable credentials and volumes; original `vsd-test` services on 8001 untouched. API Python 3.13.15 / Torch 2.11.0+cpu, Node 26.13.0 / locked Playwright 1.64.1, Chromium 156.0.8078.4.
+- **Browser evidence [verified, not human acceptance]:** clean source `ec0376f8736d6e2fc5408cb08d1a8861ddd983d3`, generated fake-microphone tone only. Nine checks passed: consent, real F5/warm-up/ordered windows, five-window Stop/final and capture release, 1440/1024/390 light/dark overflow and zero axe WCAG A/AA violations, measured 720 CSS px/DPR 2 reflow, fresh consent, one-window Stop/no verdict, keyboard Start/route cleanup, interrupted-socket cleanup. [Record and screenshots](audit_evidence/stage18_live_acceptance/README.md). A root-font override was caught as ineffective and excluded from the final claim; neither manual zoom nor a text-only-resize pass is asserted.
+- **Repeatability/privacy:** opt-in `npm run test:live-real` refuses remote origins, a mock or wrong manifest; uses an isolated disposable account and a new outside-Git output folder. Temporary generated WAV is removed. No hardware capture, personal recording, dataset audio, PCM/cookie/password export, trace or video. D74 external audio/scores/registry/incident artifacts were not accessed or analyzed.
+- **Checks [verified]:** full web suite `61 files / 1,720 tests passed`, 40.44 s; focused Live Check `4 files / 23 tests passed`, 2.32 s; typecheck, lint, build and E2E TypeScript compilation passed. Governance: `202 passed in 2.52s`. Full Python/API/Torch suite not repeated for this frontend-only change; remote CI remains a gate. Initial wrong-working-directory test invocations were corrected rather than interpreted as application failures.
+- **Cleanup [verified]:** `Account live-smoke disabled; 8 session(s) ended.` Only the isolated acceptance stack was stopped; its volume and all outside-Git attempts remain preserved. Original web/API containers still run on 8001. No production service or host was operated.
+- **AI assistance:** OpenAI Codex reviewed/fixed the client display, implemented regressions and the opt-in check, operated the isolated stack, preserved evidence and drafted docs. **Gate:** WAITING FOR HUMAN REVIEW; physical microphone/browser permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team D67/L2 acceptance remain separate. No Stage 18/19 closeout is claimed. Entry number assigned at merge.
+
+## Current status — updated 2026-12-14 (through Entry 330; L2 follow-up pending numbering)
 
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
 
@@ -12562,7 +12575,7 @@ T4; Entry 215 records the result and closes the blocker.
 **Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
 (Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
 
-**L2 Live Check:** feature branch implemented and reviewed; browser/host validation and team acceptance remain open (L2 entry above).
+**L2 Live Check (#272; local follow-up Entry ??):** implementation is merged; local F5 browser verification and the D67 verdict badge correction are prepared for review. Generated-signal checks pass on the isolated stack with verified F5 and pinned tools. Physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. This is not P4 or model-accuracy evidence.
 
 **What is next:**
 1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then

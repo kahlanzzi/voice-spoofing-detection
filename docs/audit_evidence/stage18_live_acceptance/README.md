@@ -73,3 +73,12 @@ lifecycle regressions were added.
 AI assistance: Codex reviewed the client, fixed the D67 badge discrepancy, added
 regression/smoke coverage, operated the isolated stack and drafted this evidence.
 Human review and any remaining D67/L2 acceptance checks are required.
+
+
+## End of verification
+
+The disposable account was disabled: `Account live-smoke disabled; 8 session(s)
+ended.` Only `vsd-live-acceptance-1b837e8a` web/API/database containers were
+stopped. Its volume was kept for review; the original web/API containers on
+port 8001 remained running. No production host was operated.
+Governance checks: `202 passed in 2.52s`.
