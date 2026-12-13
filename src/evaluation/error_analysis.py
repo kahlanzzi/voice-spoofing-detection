@@ -51,6 +51,8 @@ def score_diagnostics(scores, threshold: float, subgroups) -> dict:
     Caller supplies the frozen threshold, verified score file and F2 subgroup
     join. Baseline margins have no confidence or uncertain-band interpretation.
     """
+    if not np.isin(scores.label, ["REAL", "FAKE"]).all():
+        raise ValueError("saved labels must be REAL or FAKE")
     labels = np.array([1 if value == "FAKE" else 0 for value in scores.label])
     groups = np.asarray(subgroups)
     if groups.ndim != 1 or len(groups) != len(labels) or not np.isin(groups, SUBGROUPS).all():

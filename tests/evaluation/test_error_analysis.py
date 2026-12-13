@@ -58,3 +58,10 @@ def test_baseline_confidence_is_not_invented():
 def test_bad_subgroup_join_fails(groups):
     with pytest.raises(ValueError):
         score_diagnostics(clips(), .5, groups)
+
+
+def test_unknown_label_is_not_silently_treated_as_real():
+    scores = clips()
+    scores.label = ("unknown", "FAKE", "FAKE")
+    with pytest.raises(ValueError, match="REAL or FAKE"):
+        score_diagnostics(scores, .5, ["REAL", "FAKE_other", "FAKE_mp3"])
