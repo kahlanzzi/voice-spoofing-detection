@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-12-13T21:47:27.287425+00:00",
+  "boot_id": "3cbbe860-f21a-47a2-b9f1-bbf8ececa345",
+  "source_commit": "16aee086bf0f4d922c67dd5bf2954703865a2d4d",
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "src.evaluation.for_cue_metadata",
+    "--root",
+    "/content/stage16-for-waveforms",
+    "--manifest",
+    "/content/stage16-for-cues/data/manifests/for2sec_frozen_manifest.csv",
+    "--config",
+    "/content/stage16-for-cues/configs/preprocessing.yaml",
+    "--out",
+    "/content/drive/MyDrive/voice-spoofing-detection-stage16-khalil-output/20261213T214727Z/metadata"
+  ],
+  "archive_sha256": "9bddb83503ab442e9c7f54a1b7b9c02bc0ce32ed93f7863f28de5f59b6540b46",
+  "bundle_sha256": "91d53d7889247c2c40d4e54721647e4d61d4f433574c7657ccd1414195aee3b6",
+  "runtime_image": "2026.10 CPU",
+  "python": "3.13.18",
+  "account": "khalil.dridi.dk@gmail.com",
+  "end_utc": "2026-12-13T21:48:26.129235+00:00",
+  "exit_code": 0
+}

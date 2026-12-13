@@ -51,3 +51,18 @@ def test_h7_constant_train_is_not_estimable():
 def test_invalid_vectors_fail(bad):
     with pytest.raises(ValueError):
         spearman(bad,bad)
+
+
+def test_correlation_counts_constant_cluster_resamples():
+    r=correlation([1,1,2,2],[1,1,2,2],['a','a','b','b'],n_resamples=100)
+    assert r['estimate'] == pytest.approx(1)
+    assert 0 < r['ci']['n_invalid'] < 100
+
+
+def test_mismatched_pairs_and_nonbinary_predictions_are_refused():
+    with pytest.raises(ValueError,match='paired'):
+        correlation([1,2],[1,2,3],list('ab'))
+    with pytest.raises(ValueError,match='binary'):
+        silence_comparison([0,1],[0,1],[0,1],list('ab'))
+    with pytest.raises(ValueError,match='binary'):
+        quartile_table([0,1],[0,1],[0,1],np.array([0,1]))

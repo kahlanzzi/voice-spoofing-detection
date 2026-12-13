@@ -1,0 +1,47 @@
+FoR F3 metadata: 1000/15062 verified
+FoR F3 metadata: 2000/15062 verified
+FoR F3 metadata: 3000/15062 verified
+FoR F3 metadata: 4000/15062 verified
+FoR F3 metadata: 5000/15062 verified
+FoR F3 metadata: 6000/15062 verified
+FoR F3 metadata: 7000/15062 verified
+FoR F3 metadata: 8000/15062 verified
+FoR F3 metadata: 9000/15062 verified
+FoR F3 metadata: 10000/15062 verified
+FoR F3 metadata: 11000/15062 verified
+FoR F3 metadata: 12000/15062 verified
+FoR F3 metadata: 13000/15062 verified
+FoR F3 metadata: 14000/15062 verified
+FoR F3 metadata: 15000/15062 verified
+{
+  "schema_version": 1,
+  "dataset": "for",
+  "splits": [
+    "train",
+    "test"
+  ],
+  "rows": 15062,
+  "train_rows": 12404,
+  "test_rows": 2658,
+  "manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+  "config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+  "profile_fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+  "f3_implementation_commit": "6e1718547756ef04744ce0b3b1b73bb839920052",
+  "shortcut_stats_source_sha256": "d1b8e6bb5448da1df7def8a30b4f5faaa222b52c00e113d7fa88dca688b13356",
+  "generator_commit": "16aee086bf0f4d922c67dd5bf2954703865a2d4d",
+  "csv_sha256": "0ed26080ce099fef021feb76c21cade78c7dc79faa2f32caf831d99e95135ba0",
+  "every_audio_hash_verified": true,
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "librosa": "1.0.0",
+    "soundfile": "0.14.0",
+    "scipy": "1.18.1",
+    "soxr": "1.1.0",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0"
+  },
+  "scope": "F3 waveform cues only; no model inference or persisted waveforms/features"
+}
