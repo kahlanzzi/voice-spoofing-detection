@@ -1,9 +1,9 @@
 {
-  "source_commit": "3c3409ca24bb407614c066157f175b5db75e5892",
+  "source_commit": "ec0376f8736d6e2fc5408cb08d1a8861ddd983d3",
   "working_tree_dirty": false,
   "origin": "http://127.0.0.1:8127",
   "node_version": "v26.13.0",
-  "started_utc": "2026-12-13T23:13:39.845Z",
+  "started_utc": "2026-12-13T23:17:53.128Z",
   "fixture": "generated 48 kHz tone via Chromium fake microphone",
   "scope": "real-bundle transport/lifecycle, not model accuracy, hardware microphone or production acceptance",
   "checks": [
@@ -11,7 +11,7 @@
     "Real F5 handshake, ordered windows and server warm-up verified",
     "Stop releases every capture track and shows the matching server final",
     "1440/1024/390 light and dark: no overflow; axe WCAG A/AA passed",
-    "200% text resize at 390 px retains document reflow",
+    "High-density desktop reflow verified at 720 CSS px / DPR 2; not manual browser zoom",
     "Another check resets consent and server results",
     "Short Stop below three kept windows produces no verdict",
     "Keyboard Start and route navigation release capture",
@@ -27,5 +27,5 @@
   "completed_windows": 5,
   "kept_windows": 5,
   "passed": true,
-  "finished_utc": "2026-12-13T23:13:55.290Z"
+  "finished_utc": "2026-12-13T23:18:10.426Z"
 }

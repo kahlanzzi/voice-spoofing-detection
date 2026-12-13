@@ -3,7 +3,7 @@
 Owner: Khalil. Computed local verification; **team/hardware acceptance remains open**.
 The current project uses D67/HANDOFF-v3 and L1's existing contract, not a prototype
 backend. Branch started at main `fdd4f0a` (includes #251); clean verification source
-`3c3409ca24bb407614c066157f175b5db75e5892`.
+`ec0376f8736d6e2fc5408cb08d1a8861ddd983d3`.
 
 ## What was actually checked
 
@@ -27,7 +27,9 @@ backend. Branch started at main `fdd4f0a` (includes #251); clean verification so
   no-final-result error and released capture. No CSP failure was observed.
 - Light and dark at 1440/1024/390 CSS px: no horizontal document overflow,
   zero axe WCAG 2.0/2.1/2.2 A/AA violations using the existing approved tag list.
-  390 px also reflowed at 200% **text size**. This is not a manual browser-zoom claim.
+  High-density desktop reflow was separately asserted at 720 CSS px / DPR 2
+  (a 1440-physical-pixel desktop at 200%-equivalent layout). This is not a manual
+  browser-zoom or text-only-resize claim.
 - Isolated database last four records: stopped 5/5 with server verdict;
   stopped 1/1 with null verdict; two disconnected 0/0 with null verdict.
   All were `model-v2`, `is_mock=false`. No auth/session cookie or PCM was exported.
@@ -36,7 +38,10 @@ The run summary preserves source/dirty state, UTC times, versions and checks.
 Screenshots show only the authenticated disposable Live Check account, never a
 password page. Full-size light/dark screenshots and earlier diagnostic attempts
 remain outside Git at `C:/Users/dridi/Documents/Codex/live-acceptance-check/`.
-`SHA256SUMS.txt` binds the selected clean-run evidence byte for byte.
+`SHA256SUMS.txt` binds the selected clean-run evidence byte for byte. Earlier
+font-override runs remain outside Git as superseded diagnostics: setting the
+root font to 200% did not enlarge pixel-sized text, so it is not counted as a
+text-resize pass. The final check asserts the actual viewport and DPR instead.
 
 ## Confirmed correction
 
