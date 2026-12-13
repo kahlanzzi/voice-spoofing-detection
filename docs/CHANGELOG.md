@@ -12,6 +12,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
 
 ### Added
+- Stage 16 partial FoR error analysis from accepted Stage 11 v1/v2/baseline scores: subgroup, displayed-confidence and deferral counts, accepted H5 source, aggregate evidence and draft brief/report. H7/D43 await F3 metadata; no external analysis or stage closeout (Stage 16 Entry ??).
 - Stage 15 FoR-only calibration reporting from hash-verified accepted Stage 11 v1/v2 saved scores: ten-bin ECE, reliability diagrams, frozen-band summaries, aggregate evidence and brief; Donia review and independent D32 teach-back pending (Entry ??). No external analysis under D74.
 - Stage 18 D67 sign-in layout: desktop introduction and form, narrow-screen brand and form, with the existing D47 session behavior (Entry 328).
 - Stage 14 v1 report source links for D46 CPU scoring, the four-person H6 approval and the official CNN claim (Entry 327).

@@ -85,7 +85,7 @@ flowchart LR
 | 13 DEEP-VOICE external run | Khalil | [`stage13-external-run.md`](stage13-external-run.md) | draft preparation; run and closing evidence pending |
 | 14 Robustness | Malak | v1: [`stage14-v1-robustness.md`](stage14-v1-robustness.md); v2: after the v2 run | v1 accepted (D32 teach-back: Donia alone, without the author, 2026-12-05; all six questions answered; no corrections to the brief; confirmed by approval of the docs/stage14-v1-closeout PR, Entry 274); v2 pending |
 | 15 Calibration analysis | Khalil | [stage15-calibration.md](stage15-calibration.md) | FoR computation complete; Donia review and independent D32 teach-back pending; external analysis unavailable under D74 |
-| 16 Error analysis | Khalil | `stage16-error-analysis.md` | after the stage closes |
+| 16 Error analysis | Khalil | [stage16-error-analysis.md](stage16-error-analysis.md) | Partial: accepted FoR score-only diagnostics computed; H7/D43 metadata/results, Donia review and independent D32 pending |
 | 17 API | Iheb | `stage17-api.md` | after the stage closes |
 | 18 Dashboard | Iheb | `stage18-dashboard.md` | after the stage closes |
 | 19 Tests, docs, delivery | Iheb + all | `stage19-delivery.md` | after the stage closes |
