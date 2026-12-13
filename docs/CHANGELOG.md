@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Added
+- Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
+
 ### Fixed
 - Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
 

@@ -2,3 +2,4 @@
 *.log -text
 cue_report.md -text
 SHA256SUMS.txt -text
+independent-verification.json whitespace=cr-at-eol
