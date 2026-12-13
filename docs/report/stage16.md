@@ -1,4 +1,4 @@
-# Stage 16 — Error analysis on accepted FoR scores (partial draft)
+# Stage 16 — Error analysis on accepted FoR scores (review draft)
 
 The score-only analysis used the accepted Stage 11 outputs for CNN v1 seed 0,
 CRNN v2 seed 1 and baseline-v1. All three represented the same 2,658 FoR test

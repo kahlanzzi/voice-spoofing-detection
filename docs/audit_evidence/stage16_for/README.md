@@ -29,3 +29,10 @@ score rows. Aggregate Stage 6 AUCs do not contain this information and are not
 substitutes. FoR has no verified speaker IDs; D14 groups and fileN are not speakers.
 See the [brief](../../stages/stage16-error-analysis.md) and
 [guide](../../stage16_error_analysis.md). This is not Stage 16 closeout.
+
+
+## Later cue-analysis snapshot
+
+The original score-only exports above are unchanged. H7/D43 were subsequently
+computed from verified F3 train/test cues; the [separate cue evidence](../stage16_for_cues/README.md)
+records the complete run and findings. Stage 16 acceptance is still pending.

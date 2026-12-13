@@ -1,11 +1,12 @@
 # Stage 16: offline FoR error diagnostics
 
 Owner: Khalil. Protocol Ã‚Â§10 / D31 / D41 / D43. Review: Donia.
-This is the score-only part of Stage 16; H7 and D43 are not computed yet.
+The FoR score diagnostics and H7/D43 computations are complete for review;
+scientific acceptance and the independent D32 teach-back remain pending.
 It is stacked on Stage 15 PR #276 and reuses its accepted-input verifier.
 Neither stage is accepted merely because the code runs.
 
-## Inputs and reproduction
+## Inputs and reproduction (score-only snapshot)
 
 Use the accepted Stage 11 v1/v2 saved-score pairs outside Git:
 
@@ -51,12 +52,14 @@ Exports are aggregate JSON, a slice-count CSV, a Markdown summary and checksums.
 No clip IDs or individual scores are exported. The JSON records the analysis
 commit, runtime, source file hashes, frozen thresholds and pending work.
 
-## Remaining metadata-dependent work
+## Metadata-dependent H7 and D43 (computed; review pending)
 
-Malak's saved per-clip F3 metadata is needed for both train and test. It must be
-bound to the frozen FoR manifest, profile fingerprint/configuration and the
-frozen `shortcut_stats` implementation, with a source SHA-256. Aggregate Stage 6
-shortcut AUCs contain no per-clip values or quartile boundaries and cannot be used.
+Malak confirmed that Stage 6 did not save per-clip cues. The metadata was therefore
+generated from pinned FoR train/test audio with the unchanged frozen F3 waveform
+and shortcut functions. Its manifest, config, profile fingerprint and source hash
+were checked before use. The CSV was saved and re-hashed before analysis; it is
+bound to the [execution record](audit_evidence/stage16_for_cues/README.md).
+Aggregate Stage 6 AUCs and Stage 1 audit values were not substituted.
 
 H7 requires REAL train-derived silence quartiles, frozen-threshold REAL test
 false-synthetic rates in the top/bottom quartiles, the pre-registered difference
@@ -69,9 +72,8 @@ scores with F3 RMS, with four primary exploratory intervals (two models Ãƒâ�
 classes), invalid-resample counts, and train-derived class-specific RMS-quartile
 tables. CNN seeds 1Ã¢â‚¬â€œ2 require their accepted raw-score files for descriptive rows.
 There is no causal claim or multiplicity correction and no later model change.
-Record quartile ties/constant-value and undefined-statistic handling explicitly
-before interpreting the test cue values. None of these missing results is filled
-with an aggregate proxy or an inferred value.
+Quartile ties/constant-value and undefined-statistic rules were committed in
+`f63b1bb` before cue analysis. No aggregate proxy or inferred cue value was used.
 
 FoR speaker analysis is unavailable because source speaker metadata is absent
 (dataset audit Ã‚Â§2). Neither fileN nor D14 near-duplicate groups are speaker IDs.
@@ -80,12 +82,13 @@ claiming clean FoR diagnostics establish robustness or external generalization.
 
 ## Review and branch order
 
-Donia reviews the statistics, threat wording and remaining-cue evidence. A named
+Donia reviews the statistics, threat wording, full cue evidence and disclosed
+CPU runtime provenance. A named
 reviewer independently answers the brief's D32 questions and records revision,
 date/time and corrections before acceptance. Stage 16 remains open.
 While #276 is pending, this PR targets its feature branch. After #276 merges,
 incorporate its accepted revision, retarget to main, recheck the diff/CI and have
-a reviewer merge. This partial report does not authorize a closeout.
+a reviewer merge. These computations do not authorize a closeout without independent review.
 
 ## F3 cue export (D43/H7)
 
@@ -97,7 +100,8 @@ The exporter verifies the F2 manifest and each audio hash before decoding, the
 F3 config/fingerprint and frozen waveform/shortcut implementation. It exports
 only path/split/label/group, silence fraction and RMS plus a provenance sidecar
 and checksums. All 15,062 train/test rows must pass; validation subsets are excluded.
-Keep per-clip metadata outside Git. Execution and scientific acceptance are pending.
+Keep per-clip metadata outside Git. The clean Colab run completed; scientific
+acceptance remains pending.
 The single-line governance exemption is limited to this frozen-row selection;
 any additional test-split scoring request remains a test failure.
 
@@ -125,3 +129,24 @@ Only v1 bundle H7 is a hypothesis test. Baseline/v2 silence comparisons and v2
 loudness are descriptive. D43 includes seeds 1/2 raw-logit correlations only;
 no unapproved calibrated probabilities are invented for the other seeds.
 Existing score-only evidence is preserved; per-clip metadata stays outside Git.
+
+## Completed run and result pointers
+
+The [preserved cue evidence](audit_evidence/stage16_for_cues/README.md) records
+clean generator/analysis commits, full command arrays, same-session boot ID,
+start/end UTC, exit codes, runtime and hashes. The executed notebook and full
+15,062-row metadata are on Drive and backed up outside Git. Both commands exited
+0; independent download/read-back checks passed. The previous score-only export
+is unchanged as a historical snapshot.
+
+H7 v1: top 2/341 versus bottom 1/612 REAL false-synthetic, difference 0.4231
+percentage points, 95% CI [-0.3300, 1.4829] points: not supported. D43 reports all
+four primary exploratory intervals and class-specific train-quartile tables.
+See the [report](report/stage16.md) for every primary value and the descriptive
+v2/other-seed results. No model/threshold change follows these findings.
+
+Colab CPU 2026.10/Python 3.13.18 was used for F3 cue generation and saved-score
+analysis, not a D58 T4 scoring session. The exact numeric packages are recorded;
+no log-Mel/MFCC outputs or fitted models were recomputed. Required remote CI,
+Donia's content review and a named independent D32 teach-back still gate merge
+and Stage 16 acceptance. Stage 15 #276 remains the stacked dependency.

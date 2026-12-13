@@ -9,7 +9,8 @@ No acceptance or closeout is recorded here.
 - F3 implementation `6e1718547756ef04744ce0b3b1b73bb839920052`; waveform and
   shortcut function matched it, config/fingerprint matched the frozen record.
 - 15,062 FoR metadata rows: 12,404 train, 2,658 test. Every source audio hash
-  verified before decoding; no model inference, persisted waveforms or feature cache.
+  verified before decoding; no model inference or persisted generated F3 waveforms/features. Pinned raw
+  FoR files were extracted to temporary Colab storage for the verified reads.
 - Metadata CSV SHA-256: `0ed26080ce099fef021feb76c21cade78c7dc79faa2f32caf831d99e95135ba0`.
 - Original provenance SHA-256: `657536ea7f4a93f678565e150052b5039cc1647512dd48be151bdd1a14205180`.
 - Original report SHA-256: `d41df2e1a585090a96f1159856aa0bca2cb89560c83b5a9d786112402fa72d82`.

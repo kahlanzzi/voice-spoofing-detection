@@ -1,10 +1,10 @@
-# Stage 16 — FoR error analysis (partial)
+# Stage 16 — FoR error analysis (review draft)
 
 | | |
 |---|---|
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewer** | Donia Mabrouk; independent D32 teach-back pending |
-| **Status** | Draft: score-only results computed; H7/D43 pending metadata |
+| **Status** | FoR computations complete; Donia review and independent D32 pending |
 | **Date** | 2026-12-13 |
 | **Dependency** | Stacked on Stage 15 #276; accepted Stage 11 scores are the data source |
 
@@ -14,8 +14,8 @@ This stage describes where the frozen systems made mistakes on accepted FoR test
 outputs. The current part separates false-synthetic and false-authentic errors,
 subgroups, confidence bins and deferral. It reuses accepted scores and thresholds
 without running any model again. The v1 H5 result is reused from the accepted
-Stage 11 report. H7 silence and D43 loudness analyses still need per-clip F3
-metadata. No external result is accessed or interpreted under D74.
+Stage 11 report. H7 silence and D43 loudness analyses now use newly generated, hash-verified F3
+metadata from pinned FoR train/test audio, with no model inference. No external result is accessed or interpreted under D74.
 
 ## 2. Inputs → outputs
 
@@ -23,7 +23,7 @@ metadata. No external result is accessed or interpreted under D74.
 |---|---|---|
 | In | Accepted CNN v1 seed 0, CRNN v2 seed 1 and baseline-v1 CSV/sidecars | Outside Git, the accepted Stage 11 folders |
 | In | Accepted reports, F2 manifest, frozen risk policies | Same hash-pinned verifier as [Stage 15](../stage15_calibration.md) |
-| Pending | Train/test F3 silence fraction and RMS, with provenance | Requested from Malak; no replacement data invented |
+| In | Train/test F3 silence fraction and RMS, with provenance | Generated from the frozen F3 waveform; [record](../audit_evidence/stage16_for_cues/README.md) |
 | Out | Aggregate counts, slice CSV, source hashes and limitations | [stage16_for](../audit_evidence/stage16_for/README.md) |
 | Out | Reproduction guide and report draft | [guide](../stage16_error_analysis.md), [report](../report/stage16.md) |
 
@@ -36,14 +36,16 @@ metadata. No external result is accessed or interpreted under D74.
 5. Separately count deferrals and errors among non-deferred verdicts.
 6. Report the fixed subgroup and FR-06 displayed-confidence slices.
 7. Reuse accepted H5 evidence and map observations to threat-model limits.
-8. Export aggregates from a clean commit; leave missing cue/speaker evidence explicit.
+8. Generate F3 cues with every source hash checked; save/re-hash metadata before analysis.
+9. Compute pre-registered H7/D43 with train-only quartiles and D14 intervals.
+10. Preserve full commands, outputs and checksums; leave unavailable speaker evidence explicit.
 
 ## 4. Key decisions and why
 
 - **D29, D2:** retain the frozen baseline threshold and CNN risk policies.
 - **D31/D41/D45:** use saved Stage 11 outputs; no new test run or fitted calibration.
 - **D57 / H5:** subgroup recall uses forced-binary denominators; reuse the accepted result/CI.
-- **H7 / D43:** train-derived cue boundaries and D14-clustered uncertainty; currently pending.
+- **H7 / D43:** train-derived cue boundaries and D14-clustered uncertainty; computed, review pending.
 - **D14:** duplicate groups are not speakers; speaker independence is not established.
 - **D74:** no external audio/score analysis or new external conclusions.
 - **D32:** review and independent teach-back are required before stage acceptance.
@@ -70,7 +72,20 @@ V1 H5 was **not supported** in the accepted Stage 11 report: forced-binary recal
 was 1.0 in both FAKE_mp3 and FAKE_other; difference 0.0, 95% CI [0.0, 0.0].
 The collapsed interval is reported, not hidden. This does not prove absence of
 MP3 shortcuts, especially with ceiling recall and dataset confounding.
-V2 subgroup observations remain descriptive. H7/D43 have no result yet.
+V2 subgroup observations remain descriptive.
+
+[verified, pending review] H7/D43 ran from clean analysis commit `eb64980` after
+metadata read-back. H7 v1: top 2/341 versus bottom 1/612 REAL false-synthetic;
+difference 0.4231 percentage points, 95% CI [-0.3300, 1.4829] points, so not
+supported. D43's v1 REAL/FAKE and baseline REAL intervals exclude zero; baseline
+FAKE does not. All four primary intervals and quartile denominators are reported
+in [the report](../report/stage16.md), with v2 and seeds 1/2 descriptive only.
+These are exploratory associations, not causal shortcuts or grounds for tuning.
+The [cue evidence](../audit_evidence/stage16_for_cues/README.md) preserves runtime,
+source/metadata hashes and exact invocations. Relevant Colab checks passed:
+`371 passed in 11.75s`. Metadata and reports passed independent read-back;
+SciPy coefficients/counts and a separate H7 bootstrap matched. The full API,
+Torch and database suite was not repeated for this FoR component; CI remains a gate.
 
 ## 6. Limitations and threat mapping
 
@@ -79,8 +94,8 @@ V2 subgroup observations remain descriptive. H7/D43 have no result yet.
 - T3/T4: clean outputs do not establish degradation or narrowband behavior; Stage 14 owns that evidence.
 - T5: H5 is a subgroup association check, not proof of how the detector works.
 - T6: displayed-confidence/deferral slices are descriptive in-domain counts; no external-shift conclusion.
-- T7: silence-related interpretation awaits H7 cues; no pipeline cause is inferred.
-- D43 loudness results, other-seed descriptive rows, content review and independent D32 are pending.
+- T7: H7/D43 describe bounded FoR associations; no pipeline cause is inferred.
+- D43 loudness and other-seed rows are computed; content review and independent D32 remain pending.
 
 ## 7. Questions the professor may ask
 
@@ -90,7 +105,7 @@ V2 subgroup observations remain descriptive. H7/D43 have no result yet.
 4. **How are confidence bins formed?** FR-06 displayed confidence, rounded to two decimals, in ten fixed equal-width bins. Verdicts still use unrounded p.
 5. **What did H5 establish?** Its pre-registered difference was not supported; that does not prove there are no MP3 artifacts.
 6. **Why no per-speaker table?** FoR has no verified speaker metadata. Duplicate groups and fileN tokens cannot substitute for it.
-7. **Why are H7/D43 pending?** Saved scores alone lack F3 silence/RMS values and the train-derived quartile boundaries they require.
+7. **What did H7/D43 require?** Newly generated, hash-verified F3 silence/RMS metadata and train-only boundaries; they are now computed, with human review pending.
 
 Reviewer record: pending. Author-drafted answers are not an independent D32
 teach-back. Record reviewer, date/time, revision, answers and corrections before acceptance.
@@ -100,5 +115,19 @@ teach-back. Record reviewer, date/time, revision, answers and corrections before
 See the [exact commands and input checks](../stage16_error_analysis.md).
 The unit tests use synthetic rows; aggregate evidence tests recheck hashes,
 class totals, slice totals and explicit pending status. No audio is needed.
-The score-only stage remains incomplete until H7/D43 evidence is available,
-reviewed and reported, with any unavoidable limitation explicitly accepted.
+FoR computations and their evidence are available. Acceptance remains pending
+content review and independent D32, with unavailable speaker analysis disclosed.
+
+### Cue-analysis review additions
+
+- Explain why train/test FoR waveform cue extraction was needed while no new model
+  inference was allowed, and identify the preserved metadata/report hashes.
+- Reconstruct H7's 1/612 and 2/341 rates and why the interval/5-point rule does not
+  support H7, without claiming proof that silence cannot affect the model.
+- Name all four D43 primary intervals and distinguish them from descriptive v2
+  and other-seed results; explain why neither association nor non-association
+  authorizes a new model, threshold or calibration.
+
+These are questions for the independent reviewer. No assistant-written response
+is recorded as a human teach-back. Review identity, revision, date/time and any
+corrections remain blank until the reviewer supplies them.
