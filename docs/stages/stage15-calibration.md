@@ -7,7 +7,7 @@
 | **Reviewer** | Donia Mabrouk; independent D32 teach-back pending |
 | **Status** | In review: computation complete, not accepted |
 | **Date** | 2026-12-13 |
-| **Source** | Clean analysis commit `9267814`; full SHA in the evidence JSON |
+| **Source** | Clean analysis commit `a3957bb`; full SHA in the evidence JSON |
 
 ## 1. In one paragraph
 

@@ -2,7 +2,7 @@
 
 Status: computed, awaiting Donia's review and an independent D32 teach-back.
 The exports were generated from clean analysis commit
-`9267814` on Python 3.13.16, NumPy 2.5.3 and Matplotlib 3.11.2.
+`a3957bb` on Python 3.13.16, NumPy 2.5.3 and Matplotlib 3.11.2.
 The full commit is in `calibration_report.json`; `SHA256SUMS.txt` binds the
 seven aggregate exports. This README and `.gitattributes` are not generated exports.
 

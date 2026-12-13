@@ -7,7 +7,7 @@
     "status": "unavailable under D74"
   },
   "acceptance": "pending Donia review and D32 teach-back",
-  "analysis_commit": "92678142e071c6fba80f09d71835c38706f83e8c",
+  "analysis_commit": "a3957bb2d8de1187834cb55637b2d3158b9ae65b",
   "conventions": {
     "after": "stored p, checked against the frozen FoR val-B calibration",
     "analysis": "descriptive point estimates",
