@@ -63,6 +63,32 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--files", nargs="+", default=["max_wav", "bound_mono_wav", "bound_flac", "max_flac"],
                    choices=sorted(audio.SPECS))
 
+    # Part 2 (live.py, brief "Part 2"): the live_* values come from the host config and the server's ready.
+    p = sub.add_parser("v1", help="V1 one live session")
+    _common(p)
+    p.add_argument("--seconds", type=float, default=60.0)
+
+    p = sub.add_parser("v2", help="V2 sessions alone, then mixed with uploads at K (needs L >= the top level)")
+    _common(p)
+    p.add_argument("--levels", type=int, nargs="+", default=[1, 2, 3])
+    p.add_argument("--level-seconds", type=float, default=120.0)
+    p.add_argument("--pause-seconds", type=float, default=30.0)
+    p.add_argument("--phases", nargs="+", default=["alone", "mixed"], choices=["alone", "mixed"])
+
+    p = sub.add_parser("v3", help="V3 admission: L sessions, then one more (expects 1013)")
+    _common(p)
+    p.add_argument("--seconds", type=float, default=30.0, help="how long the L held sessions stream")
+
+    p = sub.add_parser("v4", help="V4 message cap: exactly the cap, then one byte more (expects 1009)")
+    _common(p)
+
+    p = sub.add_parser("v5", help="V5 one session past live_max_session_s (expects 4408; about 10 min)")
+    _common(p)
+
+    p = sub.add_parser("v6", help="V6 idle limit: a little audio, then silence (expects 4408)")
+    _common(p)
+    p.add_argument("--audio-seconds", type=float, default=4.0)
+
     p = sub.add_parser("summarize", help="summary and U4 from result files (no network)")
     p.add_argument("files", nargs="+", type=Path)
     p.add_argument("--k", type=int, help="K for U4 (default: from the files' host config)")
@@ -81,7 +107,11 @@ def main(argv: list[str] | None = None) -> int:
             rs = read_records(path)
             k = k if k is not None else rs[0]["host_config"]["config"]["analysis_workers"]
             records += rs
-        print(json.dumps(runs.summarize(records, k), indent=2, sort_keys=True))
+        summary = runs.summarize(records, k)
+        if any(r.get("type") == "session" for r in records):  # part 2 files: add the live summary
+            from tools.loadtest import live
+            summary["live"] = live.summarize(records)
+        print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
     if args.command == "audio":
         out = check_out_dir(args.out)
@@ -92,6 +122,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "u2" and args.level_seconds < 300:
         print("warning: the brief asks for at least 300 s per level", file=sys.stderr)
+    if args.command in ("v1", "v2", "v3", "v4", "v5", "v6"):
+        from tools.loadtest import live  # imported here: part 1 commands never need the WebSocket client
+        live.live_config(args.host_config)  # stop before the password prompt if the host config has no live_*
+        args.password = getpass.getpass(f"password for {args.username}: ")
+        return live.COMMANDS[args.command](args)
     args.password = getpass.getpass(f"password for {args.username}: ")
     return {"preflight": runs.preflight, "u1": runs.u1, "u2": runs.u2, "u3": runs.u3, "u7": runs.u7}[args.command](args)
 

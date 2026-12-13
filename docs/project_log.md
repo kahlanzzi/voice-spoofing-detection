@@ -11373,7 +11373,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 **Track P P4 tools (Entry 255)**
 - [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
 - [ ] Before the run: the account `loadtest` (Khalil, start of the window); the host commands' first real `docker` run (`config`, `sample`) on the host.
-- [ ] Part 2 PR (V1–V6) after L1 merges, with L1's WebSocket library.
+- [ ] Part 2 PR (V1–V6) after L1 merges, with L1's WebSocket library. (built on `feat/p4-loadtest-part2`, Entry 330; review by Iheb; merge after the Sun 13 part 1 window)
 
 **Track V V4 v2 Stage 11 (Entry 248)**
 - [x] Review of `docs/audit_evidence/stage11_v2_run/` and the registry byte copy; merged by Iheb in #194.
@@ -12185,12 +12185,12 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** focused sign-in and shell suite: 6 files, 141 tests passed; full web unit suite: 61 files, 1,712 tests passed; TypeScript, e2e TypeScript compilation and ESLint passed; the Vite build passed with output in a writable local folder. A Chromium spec checks desktop and 390 px layout, horizontal overflow and axe in light/dark; it awaits CI on the real test stack. The live-stack e2e suite was not run locally.
 - **AI assistance:** OpenAI Codex implemented the layout and updated UI text checks. **Gate:** teammate review and green required CI before merge.
 
-### Entry ?? — Part E: E.2.2 Overview written; E.3 writer confirmed (2026-12-13)
+### Entry 329 — Part E: E.2.2 Overview written; E.3 writer confirmed (2026-12-13)
 
 - **Owner:** Donia Mabrouk (Overview builder, HANDOFF-v3 §1; P5 Phase 2). **Scope [doc]:** report text only:
   `docs/report/part-e.md` §E.2.2 replaces its *To be written* line; the E.3 writer is set to Donia (confirmed by
   Iheb, Part E owner, in the team chat on 13 Dec). No code, decision, evidence or result changed.
-  **Branch:** `docs/part-e-overview`. Entry number given by the reviewer at merge.
+  **Branch:** `docs/part-e-overview`. Merged in #278 by Iheb; numbered 329 by merge order in #251's update.
 - **Sources [doc]:** Entries 287 (build, the thirteen design decisions, tests), 292 (deviations accepted,
   merge of #228), 308 (390 px and keyboard review), 312 (spoken Narrator pass, stated by Malak) and 313 (200%
   zoom, `/fonts/` route); D67, ADR 0018; ADR 0008 §8; `docs/api_design.md` §4.7 and open decision 6. The
@@ -12201,7 +12201,86 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   push or merge.
 - **Gate:** review by Malak (screens, accessibility) and Iheb (Part E owner); a reviewer merges.
 
-## Current status — updated 2026-12-13 (through Entry 328)
+### Entry 330 — Track P P4: `tools/loadtest/` part 2 (live sessions V1–V6), code only (2026-12-09, rebased 2026-12-13)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Scope [doc]:** D53 (1)–(3), (6), D69 (5), D70 (3), (4); Execution Plan
+  v3.0 P4; Iheb's P4 brief of 30 Nov, part 2 table (V1–V6) and decision rules; `docs/api_design.md` §4.9 and
+  `api/live_protocol.py`, `api/routers/live.py` as built in L1 (Entry 296). Code and tests only: no run on the
+  production host, no decision. **Branch:** `feat/p4-loadtest-part2`. Entry number taken at merge (Execution
+  Plan v3.0 §5.1). **Merge after the P4 part 1 window of Sun 13 Dec:** part 1 runs on the A2 SHA
+  `b1164e3ac9e9d114914ae05158803d929e4d9e15` in both clones (run sheet v2.3 A2, A4), so this merge does not
+  change part 1's tools. Part 2 needs it on `main` before Mon 14, 08:00 (part 2 A2).
+- **What changed:**
+  - `tools/loadtest/live.py` (new): `v1`–`v6` over `wss://<host>/api/live` with `websockets==17.4` (L1's pin;
+    no new dependency). It reuses part 1's `Run`: one sign-in, preflight, host config, header, stop flag and
+    summary. The session cookie and the Origin of `--base-url` go in the handshake; the audio is part 1's
+    27-tone signal at 48 kHz mono (`pcm_s16le`), a 60 s block looped, in 100 ms messages (9,600 B) at
+    real-time pace. Window latency = from the message holding a window's last sample to its `window_update`.
+    Records: `live_setup`, `session`, `window` (index, label, latency; never p or a result), and part 1's
+    `request` records for V2's mixed uploads.
+  - `tools/loadtest/runs.py`: `USES` has V1–V6 (only V2 uploads), and a measurement with no upload file no
+    longer falls back to `args.files` (the old `or` did, for an empty tuple). Part 1 behaviour is unchanged.
+  - `tools/loadtest/__main__.py`: `v1`–`v6`; the live module is imported only for them; a host config without
+    the `live_*` values stops the command before the password prompt; `summarize` adds a `live` part.
+  - `tools/loadtest/host.py`: `config` records the seven `live_*` values, read with a default, so the same
+    script still works on `v0.2.0` (values `null`); `export-live` exports the run's `live_session` rows
+    (end reason, window counts, latency p50/p95/max) after validating every ID as `live_[0-9a-f]{32}`.
+    Export only: nothing is deleted.
+  - `tests/loadtest/test_loadtest_live.py` (new, 18 tests) against a scripted `/api/live` on 127.0.0.1;
+    `tests/loadtest/test_loadtest_host.py` +4 tests; `tools/loadtest/README.md` part 2 section.
+- **Choices beyond the brief [stated by Donia]:**
+  (1) **Two setups.** L is 1 in the deployed config (`configs/api.bundle.yaml` l. 11), so V2's 2 and 3
+  sessions need L = 3: setup A (L = 1: V1, V3, V4, V5, V6) and setup B (L = 3: V2), each with its own host
+  config, never mixed; L is changed on the `vsd-prod-config` volume and the api restarted, then restored to 1.
+  Agreed by Donia, Iheb and Khalil on 9 Dec (Entry 322; `docs/report/p4.md` P4.3). (2) **No demo speech:** D17 is an
+  energy rule, so the synthetic signal keeps every window, as the brief's 1 Dec correction says for uploads; the
+  brief's open question about demo audio no longer applies. (3) **Stop rules added:** a session that ends
+  without a close frame or with 1011 or 1012 stops the run (the API failed or restarted, as after the host
+  sampler's 3.3 GiB stop), and so does a `ready` whose limits differ from the host config. In V2's alone phase,
+  a refusal at admission (`analysis_unavailable`, close 1013) also stops the run: every level is at most L, so
+  it means a slot was not free (added after Iheb's review, 13 Dec). The expected 1009, 1013 (V3, V2 mixed) and
+  4408 refusals are measurements. (4) V5 runs at real time (about 10 min): a faster stream would fill
+  `live_window_backlog` and measure `live_overloaded` instead.
+- **Checks [verified, Claude, Linux sandbox, Python 3.13.18, PostgreSQL 16.15]:**
+  - `pytest -q tests/loadtest`: 60 passed (38 part 1, 18 live, 4 host). `pytest -q tests/governance
+    tests/deploy tests/loadtest`: 367 passed. Full suite without torch (the three modules of Entry 299
+    ignored): 2,531 passed, 56 skipped, 1 failed: `test_database_uses_the_c_collation`, which fails the same
+    way on `main` `7d74251` because the sandbox server's collation is `C.UTF-8` (CI's is `C`).
+  - **End to end against the real L1 code:** the real app (`create_app`, real pool with two workers, real
+    PostgreSQL) under uvicorn 0.54 `--ws websockets-sansio`, with the repo's non-mock `LiveFakeAnalyzer`
+    (`tests/api/_analyzers.py`), driven through `python -m tools.loadtest` with `--allow-mock --allow-dirty`
+    (the fake analyzer's hash is not F4 or F5). Setup A (L = 1, idle 5 s, session limit 20 s): V1 10 s,
+    5 windows, `final`, 1000; V3 extra session `analysis_unavailable`, `retry_after_s` 30, 1013 (3 of 3
+    runs); V4 `message_too_large`, 1009; V5 `live_too_long`, 4408, after 10 windows; V6 `live_idle_timeout`,
+    4408, 5.0 s after the last audio. Setup B (L = 3): V2 levels 1–3 alone and mixed, every session 1000 with
+    every window, 188 maximum-WAV uploads all `201` from the API. `host.py export-live` read 12 of 12 V2
+    sessions from the real `live_session` table. These latencies come from a fake analyzer in a sandbox:
+    protocol evidence, not measurements.
+  - **Found and fixed by the end-to-end run:** V3's extra session recorded close 1013 without its
+    `analysis_unavailable`: L1 sends the error right after accept and closes, so `start` can meet a closed
+    socket and the buffered error was never read. Fixed; regression test
+    `test_v3_reads_the_refusal_even_when_the_server_closed_before_start` fails on the old code and passes now.
+- **Rebase [verified, Claude, Linux sandbox, Python 3.13.18], 13 Dec:** the same code on `main` `55c3973` (first rebased on `e0eb616`, then again after #278).
+  `main` changed nothing in `tools/loadtest/` or `tests/loadtest/` since `7d74251`; its only change near this PR
+  is the Q1 bound in `configs/api.yaml` and `configs/api.bundle.yaml` (`max_decoded_samples`, `bd77854`), which
+  the tools do not read. With the review fix (V2 alone-phase stop and two
+  tests: `test_v2_alone_refusal_at_admission_stops_the_run`, which fails without the guard, and
+  `test_v2_mixed_refusal_is_a_result_not_a_stop`): `pytest -q tests/loadtest`: 62 passed (38 part 1, 20 live,
+  4 host); `pytest -q tests/governance tests/deploy tests/loadtest`: 370 passed. The end-to-end run above was
+  not repeated.
+- **Not done:** no run on the production host (part 2 runs on `v0.3.0`, from Mon 14 Dec); the
+  host commands that call `docker` were tested with fakes and, for `export-live`, with local `psql`.
+- **Decisions:** none. L, `L_MAX` and the `live_*` values are set by the P4 decision after part 2 (D53 (3)).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) read the brief and the L1 code, wrote the tool, the
+  tests, the README and this entry, and ran the checks above. Donia and Iheb (reviewer) review every line; AI
+  does not approve, push or merge.
+- **Gate:** review by Iheb (D69 (5)); a reviewer merges, after the Sun 13 part 1 window.
+
+## Current status — updated 2026-12-13 (through Entry 330)
+
+**P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
+
+**Part E (Entry 329):** E.2.2 Overview written (#278); E.3 Usability writer Donia; results after the Mon 14 sessions.
 
 **D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
 
