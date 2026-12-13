@@ -161,7 +161,7 @@ describe('sign out', () => {
     const router = renderAt('/history?verdict=a')
     await userEvent.click(signOutButton())
     expect(router.state.location.pathname + router.state.location.search).toBe('/signin')
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Sign in to the analyst console')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Welcome back')
     expect(screen.queryByRole('alert')).toBeNull()
   })
 

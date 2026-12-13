@@ -1,10 +1,10 @@
-// S1 Sign in (HANDOFF §1 line 23; prototype docs/design/analyst-console-prototype.html lines 832-856, 1436-1447).
+// S1 Sign in (D67: docs/design/HANDOFF-v3.md and voicecheck-enterprise-d67.html).
 // POST /api/session (docs/api_design.md §4.8). On 200 it only calls markSignedIn: the guard (SignInGate) then
 // sends the analyst to the checked `next`, so this screen never reads `next` or navigates.
 //
 // The password lives only in this component's state: sent in the POST body and nowhere else, never stored or
 // logged (eslint.config.js bans storage, console and timers here). It is cleared after every failed answer
-// (the prototype keeps only the Analyst ID, line 1444) and kept on a field error, when nothing was sent.
+// and kept on a field error, when nothing was sent.
 // One request at a time: a ref, set before any await, plus disabled buttons.
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { apiFetch } from '../api/client'
@@ -112,19 +112,36 @@ export default function SignIn({ variant }: { variant: SignInVariant }) {
 
   return (
     <main className="signin" id="main">
-      <form className="signin-card" method="post" noValidate aria-labelledby="si-h" onSubmit={(event) => void submit(event)}>
+      <aside className="signin-intro" aria-label="About VoiceCheck">
         <div className="signin-brand">
-          <div className="brand-mark">
-            <Icon name="wave" size={20} />
-          </div>
-          <div>
-            <div className="brand-name">Voice Check</div>
-            <div className="signin-sub">Analyst console</div>
-          </div>
+          <span className="signin-brand-mark"><Icon name="wave" size={20} /></span>
+          <span>VoiceCheck</span>
         </div>
+        <div className="signin-message">
+          <p className="signin-eyebrow">Voice deepfake detection</p>
+          <p className="signin-headline">Review every result<br />with the right context.</p>
+          <p>A focused workspace for analyzing recordings, examining evidence, and reviewing uncertain results.</p>
+          <ul className="signin-steps">
+            <li><Icon name="upload" /><span><strong>Analyze a recording</strong><small>Upload audio or start a live check.</small></span></li>
+            <li><Icon name="file" /><span><strong>Understand the result</strong><small>Review the verdict, policy and audio windows.</small></span></li>
+            <li><Icon name="shieldcheck" /><span><strong>Keep decisions accountable</strong><small>Inspect flagged results and record review notes.</small></span></li>
+          </ul>
+        </div>
+        <p className="signin-disclaimer">Decision support only. Results do not establish a speaker’s identity.</p>
+      </aside>
+      <section className="signin-right" aria-label="Sign in form">
+        <header className="signin-mobile-header">
+          <div className="signin-brand">
+            <span className="signin-brand-mark"><Icon name="wave" size={20} /></span>
+            <span>VoiceCheck</span>
+          </div>
+        </header>
+        <div className="signin-center">
+      <form className="signin-form" method="post" noValidate aria-labelledby="si-h" onSubmit={(event) => void submit(event)}>
         <h1 id="si-h" tabIndex={-1} ref={h1Ref}>
-          Sign in to the analyst console
+          Welcome back
         </h1>
+        <p className="signin-sub">Sign in to your VoiceCheck workspace.</p>
         {variant === 'expired' && !expiredSeen && (
           <Banner tone="info" icon="clock" role="status">
             Your session expired. Sign in again to continue where you left off.
@@ -142,13 +159,13 @@ export default function SignIn({ variant }: { variant: SignInVariant }) {
         )}
         <TextField
           id="si-user"
-          label="Analyst ID"
+          label="Username"
           name="username"
           autoComplete="username"
           ref={usernameRef}
           value={username}
           onChange={(event) => setUsername(event.target.value)}
-          error={fieldErrors.username ? 'Enter your analyst ID.' : null}
+          error={fieldErrors.username ? 'Enter your username.' : null}
           invalid={invalid}
           describedBy={invalid ? 'si-banner' : undefined}
         />
@@ -183,6 +200,9 @@ export default function SignIn({ variant }: { variant: SignInVariant }) {
           {busy === 'submit' ? 'Signing in…' : busy === 'retry' ? 'Checking…' : ''}
         </p>
       </form>
+        </div>
+        <footer className="signin-footer">VoiceCheck · Decision support workspace</footer>
+      </section>
     </main>
   )
 }

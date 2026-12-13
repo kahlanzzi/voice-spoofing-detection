@@ -1,30 +1,81 @@
-/* S1 Sign in (Stage 18 PR 4). Tokens only for colour, type, radius, space and motion; from the prototype
-   (docs/design/analyst-console-prototype.html): sign-in 280-285 and 443. Layout sizes with no HANDOFF token (440,
-   36 px) are the prototype's values. The prototype's 22 / 18 / 14 px text uses the nearest tokens (Entry 134).
-   Buttons, banners, fields and the spinner come from web/src/components/ (PR 8a, Entry 141). */
-
+/* D67 sign-in layout. The form retains the existing D47 session behavior. */
 .signin {
-  max-width: none; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
-  padding-block: var(--sp-7); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--surface);
 }
-.signin-card {
-  width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
-  padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); box-shadow: var(--elev-2);
+.signin-intro {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-7) var(--sp-8);
+  border-right: 1px solid var(--line);
+  background: var(--surface-2);
 }
-.signin-card h1 { font-size: var(--fs-lg); }
-.signin-card h1:focus { outline: none; }
-.signin-brand { display: flex; align-items: center; gap: var(--sp-3); }
-.signin-brand .brand-mark {
-  width: 36px; height: 36px; border-radius: var(--r-md); background: var(--nav); color: var(--nav-ink-strong);
-  display: grid; place-items: center; flex: none;
+.signin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
 }
-.brand-name { font-weight: 700; font-size: var(--fs-md); }
-.signin-sub, .signin-help { font-size: var(--fs-sm); color: var(--muted); }
-
-/* Retry sits at the start of the card's column (it was part of .btn-secondary before PR 8a). */
-.signin-card .btn-secondary { align-self: flex-start; }
-
-@media (max-width: 640px) {
-  .signin-card { padding: var(--sp-5) var(--sp-4); }
+.signin-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.signin-message { width: 100%; max-width: 390px; margin: auto; }
+.signin-eyebrow {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.signin-headline {
+  margin: var(--sp-4) 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+}
+.signin-message > p:not(.signin-eyebrow, .signin-headline) { color: var(--muted); line-height: 1.8; }
+.signin-steps { display: grid; gap: var(--sp-5); margin: var(--sp-7) 0 0; padding: 0; list-style: none; }
+.signin-steps li { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.signin-steps li > svg { flex: none; color: var(--accent); margin-top: 2px; }
+.signin-steps strong { display: block; font-size: var(--fs-sm); font-weight: 600; }
+.signin-steps small { display: block; margin-top: var(--sp-1); color: var(--muted); font-size: var(--fs-xs); }
+.signin-disclaimer { color: var(--muted); font-size: var(--fs-xs); }
+.signin-right { display: flex; flex-direction: column; min-width: 0; padding: var(--sp-6); }
+.signin-mobile-header { display: none; }
+.signin-center { flex: 1; display: flex; align-items: center; justify-content: center; padding: var(--sp-7) var(--sp-4); }
+.signin-form { width: 100%; max-width: 350px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.signin-form h1 { font-size: var(--fs-xl); }
+.signin-form h1:focus { outline: none; }
+.signin-sub { color: var(--muted); font-size: var(--fs-sm); margin-top: calc(-1 * var(--sp-3)); margin-bottom: var(--sp-2); }
+.signin-form .field { margin: 0; }
+.signin-form .btn-primary { width: 100%; }
+.signin-form .btn-secondary { align-self: flex-start; }
+.signin-help, .signin-footer { color: var(--muted); font-size: var(--fs-xs); text-align: center; }
+.signin-footer { padding: var(--sp-3) 0; }
+@media (max-width: 1000px) {
+  .signin { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .signin-intro { padding: var(--sp-6); }
+  .signin-headline { font-size: var(--fs-2xl); }
+}
+@media (max-width: 720px) {
+  .signin { display: block; }
+  .signin-intro { display: none; }
+  .signin-right { min-height: 100vh; min-height: 100dvh; padding: var(--sp-5); }
+  .signin-mobile-header { display: block; }
+  .signin-center { padding: var(--sp-7) 0; }
+}
+@media (max-width: 390px) {
+  .signin-right { padding-left: var(--sp-4); padding-right: var(--sp-4); }
 }

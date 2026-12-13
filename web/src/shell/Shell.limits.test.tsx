@@ -75,7 +75,7 @@ describe('GET /api/limits', () => {
     await settled('ready')
     act(() => markSignedOut())
     expect(getLimits().status).toBe('idle')
-    await screen.findByRole('heading', { level: 1, name: 'Sign in to the analyst console' })
+    await screen.findByRole('heading', { level: 1, name: 'Welcome back' })
     act(() => markSignedIn('analyst01'))
     await act(() => router.navigate('/analyze'))
     await settled('ready')
