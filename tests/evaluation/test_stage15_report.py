@@ -129,3 +129,29 @@ def test_dirty_checkout_never_creates_output(accepted, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="clean checkout"):
         report.write_report({}, out)
     assert not out.exists()
+
+
+def test_committed_aggregate_evidence_hashes_counts_and_ece():
+    # Reads only small committed aggregate files, never the saved clip scores.
+    evidence = report.REPO / "docs/audit_evidence/stage15_for"
+    data = json.loads((evidence / "calibration_report.json").read_text(encoding="utf-8"))
+    entries = (evidence / "SHA256SUMS.txt").read_text().splitlines()
+    assert len(entries) == 7
+    for line in entries:
+        digest, name = line.split("  ")
+        assert Path(name).name == name
+        assert report.sha256(evidence / name) == digest
+    assert data["dataset"] == "for"
+    assert data["H3"]["status"] == "not established"
+    for key, model in data["models"].items():
+        assert model["inputs"]["accepted_metrics_sha256"] == report.SOURCES[key]["metrics_sha256"]
+        for view in ("before", "after"):
+            stats = model[view]
+            assert stats["n"] == 2658
+            assert stats["n_spoof"] == 1338
+            assert stats["n_bonafide"] == 1320
+            assert sum(row["count"] for row in stats["bins"]) == stats["n"]
+            independent = sum(row["count"] / stats["n"] * abs(row["mean_p"] - row["spoof_frequency"])
+                              for row in stats["bins"] if row["count"])
+            assert stats["ece"] == pytest.approx(independent, abs=1e-15)
+        assert model["deferral_rate"] == model["n_deferred"] / model["after"]["n"]

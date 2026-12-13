@@ -1,0 +1,2 @@
+# Preserve the exact hashed export bytes on every checkout.
+* -text
