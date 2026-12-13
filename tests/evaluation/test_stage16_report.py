@@ -111,3 +111,23 @@ def test_dirty_checkout_never_creates_output(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="clean committed"):
         report.write_report({}, out)
     assert not out.exists()
+
+
+def test_committed_score_only_artifacts_are_bound_and_not_final():
+    root = report.REPO / "docs/audit_evidence/stage16_for"
+    for line in (root / "SHA256SUMS.txt").read_text().splitlines():
+        digest, name = line.split("  ")
+        assert Path(name).name == name
+        assert report.sha256(root / name) == digest
+    data = json.loads((root / "error_report.json").read_text())
+    assert set(data["pending"]) == {"H7", "D43"}
+    assert data["speaker_analysis"]["status"] == "unavailable"
+    for model in data["models"].values():
+        total = model["overall"]
+        assert total["n"] == 2658
+        assert total["n_spoof"] == 1338 and total["n_bonafide"] == 1320
+        assert sum(row["n"] for row in model["subgroups"].values()) == 2658
+        assert sum(row["n"] for row in model["deferral"].values()) == 2658
+        if "bins" in model["confidence"]:
+            assert sum(row["n"] for row in model["confidence"]["bins"]) == 2658
+        assert total["n_non_deferred"] + total["n_deferred"] == 2658
