@@ -52,5 +52,11 @@ optional Matplotlib package is absent; install the reporting requirements to run
 them. Hash/count tests also validate committed aggregate evidence without loading
 any per-clip score file.
 
+The FoR governance guard has three exact-line exceptions for this reader's
+accepted-report split validation, F2 manifest metadata filter and output split
+label. It does not exempt the module as a whole. A regression test confirms that
+adding a test-split scoring call is still rejected; these explicit exceptions
+are part of this PR's human review.
+
 Acceptance requires Donia's content review and a named independent reviewer
 answering the brief's questions without the author, with corrections recorded (D32).

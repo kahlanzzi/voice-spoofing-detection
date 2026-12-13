@@ -11334,6 +11334,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Stage 15 FoR calibration (Entry 330): Donia reviews the input provenance, ten-bin conventions, aggregate evidence and report wording; record a named independent D32 reviewer, revision, date/time, answers and corrections before acceptance. H3 is not established and external RQ4 analysis is unavailable under D74. Stage 16 remains separate work.
+
 - [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
 
 - [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
@@ -12185,7 +12187,19 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** focused sign-in and shell suite: 6 files, 141 tests passed; full web unit suite: 61 files, 1,712 tests passed; TypeScript, e2e TypeScript compilation and ESLint passed; the Vite build passed with output in a writable local folder. A Chromium spec checks desktop and 390 px layout, horizontal overflow and axe in light/dark; it awaits CI on the real test stack. The live-stack e2e suite was not run locally.
 - **AI assistance:** OpenAI Codex implemented the layout and updated UI text checks. **Gate:** teammate review and green required CI before merge.
 
-## Current status — updated 2026-12-13 (through Entry 328)
+### Entry 330 — Stage 15 calibration analysis from accepted FoR scores (2026-12-13)
+
+- **Owner:** Khalil; review Donia. **Scope [doc]:** Protocol section 10 / FR-18, D31/D41/D45 stored-score reuse, and D74's prohibition on further external analysis. Entry 329 is reserved by open P4 PR #251; 330 is provisional until merge.
+- **Inputs [verified]:** the connected Google Drive profile was `khalil.dridi.dk@gmail.com`. Only the accepted `cnn-v1-seed0.csv/.json` and `crnn-v2-seed1.csv/.json` were downloaded outside Git. Their SHA-256 values match the committed accepted Stage 11 metrics reports; exact F2 test IDs, labels and speaker groups match. Frozen policies and stored verdicts were checked. Stored p was kept unchanged; supplemental recalculation permits eight float64 epsilons of absolute platform drift and records the observed maximum.
+- **Work:** added a ten-equal-width-bin reliability/ECE calculation, strict accepted-input reader and aggregate report/PNG/SVG exporter. The clean analysis commit is `a3957bb` (full SHA in `docs/audit_evidence/stage15_for/calibration_report.json`). Dependencies are isolated in `requirements-stage15.txt`; training/API pins and frozen rules are unchanged. The brief, reproduction guide and Stage 19 report draft are linked from their indexes.
+- **Results [verified, pending review]:** on 2,658 FoR test clips (1,338 FAKE, 1,320 REAL), v1 ECE before/after = 0.11468262962027524 / 0.004383263167511791; v2 = 0.0053739022528898435 / 0.004917162219020879. Frozen-band deferrals = 273 / 2,658 and 275 / 2,658. These are descriptive in-domain point estimates, not an external comparison. A separate standard-library CSV calculation reproduced ECE within 1e-14 and exactly reproduced deferral counts.
+- **Evidence:** `docs/audit_evidence/stage15_for/` contains aggregate JSON, bins CSV, Markdown, two PNG/SVG figures and their SHA-256 list. No per-clip scores, audio, checkpoint or secret is committed. D74 incident evidence, registry and outputs were not accessed or changed. H3 remains not established; external RQ4 is unavailable. No new model inference or test-split scoring was performed.
+- **Checks [verified]:** initial full Linux/PostgreSQL 18.7 / CPU Torch run at `23c84d2`: `3 failed, 3337 passed, 1 skipped, 1 warning in 998.94s`. The three failures were a test subprocess stub leaking into Matplotlib's first font lookup (two tests) and the FoR AST guard flagging metadata comparisons/report labels (one test). The stub now replaces only the reporter's dependency. Three exact-line metadata exceptions are added for review, with no file-wide exemption and a regression test rejecting new scoring calls. Fresh Linux verification of all affected Stage 15, score-format and governance tests at `86b7ce9`: `325 passed in 3.80s`; local: `325 passed in 4.68s`. The original full-suite failure log and JUnit XML remain outside Git under the task verification folder. The full suite was not repeated after these test-only fixes; required remote CI remains a merge gate. Documentation links, task-file token scan and final diff whitespace checks passed. No Python formatter/linter is configured for this change.
+- **AI assistance:** OpenAI Codex implemented and tested the reporter, verified accepted FoR inputs and generated the review artifacts. **Gate:** WAITING FOR HUMAN REVIEW; Donia content review and independent D32 teach-back are not yet recorded. Stage 15 is not closed.
+
+## Current status — updated 2026-12-13 (through Entry 330)
+
+**Stage 15 FoR calibration (Entry 330):** computation and review artifacts are prepared from the two accepted Stage 11 bundle-seed score files. Both ten-bin ECE point estimates are lower after frozen calibration on FoR. Donia review and independent D32 teach-back remain open. There is no accepted external comparison; H3 is not established (D74). Stage 16 is separate work.
 
 **D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
 
