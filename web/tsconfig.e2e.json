@@ -17,5 +17,5 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true
   },
-  "include": ["e2e", "playwright.config.ts", "playwright.config.test.ts"]
+  "include": ["e2e", "playwright.config.ts", "playwright.config.test.ts", "src/live/protocol.ts", "src/api/types.ts"]
 }
