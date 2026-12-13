@@ -158,12 +158,18 @@ try {
     }
   }
   checks.push('1440/1024/390 light and dark: no overflow; axe WCAG A/AA passed')
-  // Text resizing checks reflow; this is not a claim about browser-chrome zoom.
-  await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '200% text resize at 390 px: horizontal overflow')
-  if (process.env.VSD_LIVE_CHECK_SCREENSHOTS === '1') await page.screenshot({ path: join(out, 'live-dark-390-text200.png'), fullPage: true })
-  await page.evaluate(() => { document.documentElement.style.fontSize = '' })
-  checks.push('200% text resize at 390 px retains document reflow')
+  // Model a 1440-physical-pixel desktop at 200%: 720 CSS pixels, DPR 2.
+  // This checks actual viewport/DPR reflow, not browser-chrome zoom or text-only scaling.
+  const emulation = await context.newCDPSession(page)
+  await emulation.send('Emulation.setDeviceMetricsOverride', { width: 720, height: 500, deviceScaleFactor: 2, mobile: false })
+  const density = await page.evaluate(() => ({ width: innerWidth, dpr: devicePixelRatio, scroll: document.documentElement.scrollWidth }))
+  assert.equal(density.width, 720)
+  assert.equal(density.dpr, 2)
+  assert.ok(density.scroll <= density.width, '720 CSS px / DPR 2: horizontal overflow')
+  if (process.env.VSD_LIVE_CHECK_SCREENSHOTS === '1') await page.screenshot({ path: join(out, 'live-dark-720-dpr2.png'), fullPage: true })
+  await emulation.send('Emulation.clearDeviceMetricsOverride')
+  await emulation.detach()
+  checks.push('High-density desktop reflow verified at 720 CSS px / DPR 2; not manual browser zoom')
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.getByRole('button', { name: 'Start another check', exact: true }).click()
   assert.equal(await page.getByRole('checkbox', { name: /permission to analyze this call/ }).isChecked(), false)

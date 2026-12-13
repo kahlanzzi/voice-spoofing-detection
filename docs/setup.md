@@ -566,7 +566,7 @@ microphone: no microphone hardware, personal recording or corpus is used.
 Both fake-device and fake-UI flags are needed for file-backed capture. It checks
 consent, real server windows/warm-up/Stop, a short Stop without a verdict, route
 cleanup, interruption, keyboard Start, light/dark axe scans at 1440/1024/390 px
-and 200% text reflow. The temporary generated WAV is deleted afterwards.
+and high-density reflow at 720 CSS px / DPR 2. The temporary generated WAV is deleted afterwards.
 
 `verification.json` records source commit/dirty state, Node/browser versions,
 UTC start/end, manifest identity and check results. Existing output is never
@@ -574,8 +574,8 @@ overwritten. Traces, video, cookies, passwords and PCM are not exported.
 Optional `VSD_LIVE_CHECK_SCREENSHOTS=1` saves only authenticated Live Check
 states after sign-in; never a password page. Generated-signal transport checks
 are not model-accuracy, hardware microphone, screen-reader, production/Funnel,
-P4 capacity or human usability acceptance. The resize check is **text resize**,
-not a claim that browser-chrome zoom was manually operated.
+P4 capacity or human usability acceptance. The density check is a 200%-equivalent desktop viewport,
+not a claim that browser-chrome zoom or text-only scaling was manually operated.
 
 After preserving verification output, disable the disposable account and stop
 only the isolated project. Retain its volume until review if needed; never
