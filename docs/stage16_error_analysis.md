@@ -1,6 +1,6 @@
 # Stage 16: offline FoR error diagnostics
 
-Owner: Khalil. Protocol §10 / D31 / D41 / D43. Review: Donia.
+Owner: Khalil. Protocol Â§10 / D31 / D41 / D43. Review: Donia.
 This is the score-only part of Stage 16; H7 and D43 are not computed yet.
 It is stacked on Stage 15 PR #276 and reuses its accepted-input verifier.
 Neither stage is accepted merely because the code runs.
@@ -65,17 +65,17 @@ descriptive FAKE_other correlation and baseline comparison. It remains a v1
 hypothesis; any v2 extension is descriptive under the current plan.
 
 D43 requires within-class Spearman correlations of raw CNN bundle/baseline
-scores with F3 RMS, with four primary exploratory intervals (two models × two
+scores with F3 RMS, with four primary exploratory intervals (two models Ã— two
 classes), invalid-resample counts, and train-derived class-specific RMS-quartile
-tables. CNN seeds 1–2 require their accepted raw-score files for descriptive rows.
+tables. CNN seeds 1â€“2 require their accepted raw-score files for descriptive rows.
 There is no causal claim or multiplicity correction and no later model change.
 Record quartile ties/constant-value and undefined-statistic handling explicitly
 before interpreting the test cue values. None of these missing results is filled
 with an aggregate proxy or an inferred value.
 
 FoR speaker analysis is unavailable because source speaker metadata is absent
-(dataset audit §2). Neither fileN nor D14 near-duplicate groups are speaker IDs.
-The report maps each available finding to the limits of T1–T7 rather than
+(dataset audit Â§2). Neither fileN nor D14 near-duplicate groups are speaker IDs.
+The report maps each available finding to the limits of T1â€“T7 rather than
 claiming clean FoR diagnostics establish robustness or external generalization.
 
 ## Review and branch order
@@ -86,3 +86,17 @@ date/time and corrections before acceptance. Stage 16 remains open.
 While #276 is pending, this PR targets its feature branch. After #276 merges,
 incorporate its accepted revision, retarget to main, recheck the diff/CI and have
 a reviewer merge. This partial report does not authorize a closeout.
+
+## F3 cue export (D43/H7)
+
+Malak confirmed that Stage 6 saved aggregate screens only. Generate the missing
+train/test metadata with `python -m src.evaluation.for_cue_metadata --root <FoR-root>
+--manifest data/manifests/for2sec_frozen_manifest.csv --config configs/preprocessing.yaml
+--out <new-outside-Git-folder>`. This is waveform preprocessing, never inference.
+The exporter verifies the F2 manifest and each audio hash before decoding, the
+F3 config/fingerprint and frozen waveform/shortcut implementation. It exports
+only path/split/label/group, silence fraction and RMS plus a provenance sidecar
+and checksums. All 15,062 train/test rows must pass; validation subsets are excluded.
+Keep per-clip metadata outside Git. Execution and scientific acceptance are pending.
+The single-line governance exemption is limited to this frozen-row selection;
+any additional test-split scoring request remains a test failure.
