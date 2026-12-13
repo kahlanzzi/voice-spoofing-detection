@@ -11336,7 +11336,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
 
-- [ ] Stage 14 v1 report draft (Entry 315): Donia reviews the guarded method, H6 figures and limitations against the accepted brief and committed evidence. Add v2/H9 only after its approved scoring and review.
+- [ ] Stage 14 v1 report draft (Entries 315, 327): Donia's content review checked the figures and requested the D46 (1), H6 approval and claim sources; this follow-up adds them for review. Add v2/H9 only after its results review and D32 acceptance.
 - [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
@@ -12169,7 +12169,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** documentation diff and conflict-marker checks passed; no executable code changed and no tests run.
 - **AI assistance:** Codex drafted these corrections from the review message and D74. **Gate:** corrections, all-four brief review, independent D32 acceptance and final administrative closeout remain open. Stage 13 has no accepted external result.
 
-## Current status — updated 2026-12-12 (through Entry 326)
+### Entry 327 — Stage 14 v1 report source follow-up (2026-12-13)
+
+- **Owner:** Malak. Donia reviewed the v1 report's numbers against the committed evidence and requested explicit sources for CPU scoring and the official approval/claim.
+- **Change [doc]:** D.14.0 and D.14.1 now cite D46 (1) for two CPU scoring passes. D.14.1 links the four-person H6 approval record (#209, Entry 263) and the CNN claim recording the runtime and approval binding. No result, metric or frozen procedure changed.
+- **Checks:** documentation links and `git diff --check` passed; `tests/governance/test_deepvoice_access.py`: 4 passed, 1 pytest cache warning (worktree cache path denied). No executable code changed. Donia's content acceptance awaits this correction and teammate review.
+- **AI assistance:** OpenAI Codex located the source records and drafted the citations. **Gate:** WAITING FOR HUMAN REVIEW.
+
+## Current status — updated 2026-12-13 (through Entry 327)
 
 **Part B (Entries 314, 325):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
 
@@ -12192,7 +12199,7 @@ D71 and built L1. Iheb's deployment/live and Donia's detector review remain befo
 
 **Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
 
-**Stage 14 report (Entry 315):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia's report review is pending. V2/H9 remains unreported until its existing claim is scored and the result accepted.
+**Stage 14 report (Entries 315, 327):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia checked the figures and requested three explicit source links; this follow-up supplies them for review. V2/H9 remains unreported until its result is reviewed and accepted under D32.
 
 **Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review

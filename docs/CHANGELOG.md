@@ -12,6 +12,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
 
 ### Added
+- Stage 14 v1 report source links for D46 CPU scoring, the four-person H6 approval and the official CNN claim (Entry 327).
 - Stage 14 v2 D73 session evidence: the preserved claim completed once, with small reports, registry and hashes; H9 remains pending results review and D32 teach-back (Entry 324).
 - Stage 18 L2 Live Check page and browser microphone client: consent-gated native-rate PCM streaming, strict `/api/live` message validation, server-only verdicts, ordered window timeline, and recoverable stop/error states; host validation and team acceptance remain open.
 - Part E report skeleton `docs/report/part-e.md`: E.0–E.6 with the writer of each subsection; P4 stays in `p4.md` (Entry 323).
