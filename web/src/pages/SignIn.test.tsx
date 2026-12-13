@@ -49,9 +49,9 @@ const EXPIRED: SessionState = { status: 'signedOut', reason: 'expired' }
 const UNAVAILABLE: SessionState = { status: 'unavailable' }
 
 const PASSWORD = '  correct horse battery staple  '
-const TITLE = 'Sign in to the analyst console'
+const TITLE = 'Welcome back'
 const COPY = {
-  invalid: 'The analyst ID or password is not correct. Check both and try again.',
+  invalid: 'The username or password is not correct. Check both and try again.',
   denied: 'This account does not have access to the analyst console. Ask your administrator for access.',
   locked: 'This account is temporarily locked. Try again later, or ask your administrator.',
   unavailable: 'Sign-in is temporarily unavailable. Try again in a few minutes.',
@@ -88,7 +88,7 @@ function renderAt(entry = '/signin', state: SessionState = SIGNED_OUT) {
   return { router, user: userEvent.setup() }
 }
 
-const idField = () => screen.getByLabelText('Analyst ID') as HTMLInputElement
+const idField = () => screen.getByLabelText('Username') as HTMLInputElement
 const passwordField = () => screen.getByLabelText('Password') as HTMLInputElement
 const submitButton = () => screen.getByRole('button', { name: /^(Sign in|Signing in…)$/ }) as HTMLButtonElement
 const alertText = () => screen.queryByRole('alert')?.textContent ?? null
@@ -126,7 +126,7 @@ describe('default', () => {
     expect(idField().getAttribute('aria-invalid')).toBe('false')
   })
 
-  it('the keyboard order: Analyst ID, password, Show, Sign in', async () => {
+  it('the keyboard order: Username, password, Show, Sign in', async () => {
     const { user } = renderAt()
     await user.tab()
     expect(document.activeElement).toBe(idField())
@@ -154,7 +154,7 @@ describe('field errors (nothing is sent)', () => {
     await user.click(submitButton())
     expect(fetchMock).not.toHaveBeenCalled()
     for (const [field, text] of [
-      [idField(), 'Enter your analyst ID.'],
+      [idField(), 'Enter your username.'],
       [passwordField(), 'Enter your password.'],
     ] as const) {
       expect(field.getAttribute('aria-invalid')).toBe('true')
@@ -163,11 +163,11 @@ describe('field errors (nothing is sent)', () => {
     expect(document.activeElement).toBe(idField())
   })
 
-  it('spaces only in Analyst ID: its error only, and the password is kept', async () => {
+  it('spaces only in Username: its error only, and the password is kept', async () => {
     const { user } = renderAt()
     await fillAndSubmit(user, '   ')
     expect(fetchMock).not.toHaveBeenCalled()
-    expect(screen.getByText('Enter your analyst ID.')).toBeTruthy()
+    expect(screen.getByText('Enter your username.')).toBeTruthy()
     expect(screen.queryByText('Enter your password.')).toBeNull()
     expect(passwordField().value).toBe(PASSWORD)
     expect(document.activeElement).toBe(idField())
@@ -229,7 +229,7 @@ describe('failed answers', () => {
     ['nginx 503', () => new Response(NGINX_503, { status: 503 }), 'unavailable'],
     ['500 internal_error', () => apiError(500, 'internal_error'), 'unavailable'],
     ['403 origin_not_allowed', () => apiError(403, 'origin_not_allowed'), 'unavailable'],
-  ] as const)('%s: alert, password cleared, Analyst ID kept, focus', async ([, answer, variant]) => {
+  ] as const)('%s: alert, password cleared, Username kept, focus', async ([, answer, variant]) => {
     fetchMock.mockResolvedValue(answer())
     const { user } = renderAt()
     await user.click(screen.getByRole('button', { name: 'Show password' }))

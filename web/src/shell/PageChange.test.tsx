@@ -301,7 +301,7 @@ describe('sign-in and expiry', () => {
   it('expiry mid-page: focus on the S1 h1 and the expiry message', async () => {
     renderAt(['/history'], SIGNED_IN)
     await act(async () => store.set(EXPIRED))
-    expect(h1().textContent).toBe('Sign in to the analyst console')
+    expect(h1().textContent).toBe('Welcome back')
     expect(document.activeElement).toBe(h1())
     expect(announced()).toBe('Your session expired. Sign in again to continue.')
     expect(document.title).toBe('Sign in · Voice Check analyst console')
@@ -311,7 +311,7 @@ describe('sign-in and expiry', () => {
     renderAt(['/history'], SIGNED_IN)
     scrollTo.mockClear()
     await act(async () => store.set(SIGNED_OUT_BY_ANALYST))
-    expect(h1().textContent).toBe('Sign in to the analyst console')
+    expect(h1().textContent).toBe('Welcome back')
     expect(document.activeElement).toBe(h1())
     expect(announced()).toBe('Signed out.')
     expect(document.title).toBe('Sign in · Voice Check analyst console')
@@ -320,7 +320,7 @@ describe('sign-in and expiry', () => {
 
   it('a first load of /signin after a sign-out says nothing', () => {
     renderAt(['/analyze'], SIGNED_OUT_BY_ANALYST)
-    expect(h1().textContent).toBe('Sign in to the analyst console')
+    expect(h1().textContent).toBe('Welcome back')
     expect(announced()).toBe('')
   })
 })

@@ -7,12 +7,12 @@ import { ACCOUNTS, typeSecret } from './support/secret-guard.ts'
 import { COPY, countSignInPosts, signInForm, signInResponse } from './support/signin.ts'
 import { mustAdmin } from './support/stack.ts'
 
-test('field errors: both messages, aria-invalid, focus on the Analyst ID, nothing sent', async ({ page }) => {
+test('field errors: both messages, aria-invalid, focus on Username, nothing sent', async ({ page }) => {
   const posts = countSignInPosts(page)
   await page.goto('/signin')
   const form = signInForm(page)
   await form.submit.click()
-  await expect(page.getByText('Enter your analyst ID.')).toBeVisible()
+  await expect(page.getByText('Enter your username.')).toBeVisible()
   await expect(page.getByText('Enter your password.')).toBeVisible()
   await expect(form.username).toHaveAttribute('aria-invalid', 'true')
   await expect(form.password).toHaveAttribute('aria-invalid', 'true')
@@ -21,7 +21,7 @@ test('field errors: both messages, aria-invalid, focus on the Analyst ID, nothin
   await expectNoAxeViolations(page, 'S1 field errors')
 })
 
-test('invalid credentials: banner, password cleared, Analyst ID kept and focused', async ({ page }) => {
+test('invalid credentials: banner, password cleared, Username kept and focused', async ({ page }) => {
   await page.goto('/signin')
   const form = signInForm(page)
   const response = signInResponse(page)

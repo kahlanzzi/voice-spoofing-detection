@@ -99,7 +99,7 @@ describe('everything else is unavailable, never a wrong password', () => {
 
 it('the copy is the prototype text (lines 834-837), one per variant', () => {
   expect(SIGN_IN_COPY).toEqual({
-    invalid: 'The analyst ID or password is not correct. Check both and try again.',
+    invalid: 'The username or password is not correct. Check both and try again.',
     denied: 'This account does not have access to the analyst console. Ask your administrator for access.',
     locked: 'This account is temporarily locked. Try again later, or ask your administrator.',
     unavailable: 'Sign-in is temporarily unavailable. Try again in a few minutes.',

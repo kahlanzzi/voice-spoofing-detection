@@ -11334,6 +11334,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
+
 - [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
 
 - [ ] Stage 14 v1 report draft (Entries 315, 327): Donia's content review checked the figures and requested the D46 (1), H6 approval and claim sources; this follow-up adds them for review. Add v2/H9 only after its results review and D32 acceptance.
@@ -12176,7 +12178,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** documentation links and `git diff --check` passed; `tests/governance/test_deepvoice_access.py`: 4 passed, 1 pytest cache warning (worktree cache path denied). No executable code changed. Donia's content acceptance awaits this correction and teammate review.
 - **AI assistance:** OpenAI Codex located the source records and drafted the citations. **Gate:** WAITING FOR HUMAN REVIEW.
 
-## Current status — updated 2026-12-13 (through Entry 327)
+### Entry 328 — D67 sign-in screen layout (2026-12-13)
+
+- **Owner:** Malak. **Source:** D67, HANDOFF-v3 §1 and the corrected Enterprise preview. Iheb's existing D47 session flow remains in place.
+- **Change:** `/signin` uses the preview's two-column desktop layout, narrow-screen brand and form, Username label, introduction and decision-support note. The existing server session request, guard redirect, error responses, retry and keyboard focus behavior are retained. No email sign-in, role model, demo access or new backend endpoint is added.
+- **Checks:** focused sign-in and shell suite: 6 files, 141 tests passed; full web unit suite: 61 files, 1,712 tests passed; TypeScript, e2e TypeScript compilation and ESLint passed; the Vite build passed with output in a writable local folder. A Chromium spec checks desktop and 390 px layout, horizontal overflow and axe in light/dark; it awaits CI on the real test stack. The live-stack e2e suite was not run locally.
+- **AI assistance:** OpenAI Codex implemented the layout and updated UI text checks. **Gate:** teammate review and green required CI before merge.
+
+## Current status — updated 2026-12-13 (through Entry 328)
+
+**D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
 
 **Part B (Entries 314, 325):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
 

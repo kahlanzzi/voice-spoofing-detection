@@ -33,6 +33,12 @@ below remain historical where this implementation note supersedes them.
 - Donia's `parseStored` export and `.reminder/.skel/.state/.num` selectors remain available to Overview.
   Overview, Flagged reviews and Live check are separate owners or work units.
 
+**D67 sign-in implementation (Entry 328, pending human acceptance):** `/signin` uses the Enterprise
+preview's split introduction and form on desktop, and a single-column form with the VoiceCheck
+brand on narrow screens. The fields are Username and Password. The existing D47 `POST /api/session`,
+session guard, error states, retry, and focus behavior remain the authority. There is no Explore
+demo, email sign-in, browser-managed role, or client-side account creation.
+
 **Verification boundary:** isolated browser fixtures passed at 1440, 1024 and 390 px, light/dark,
 including axe WCAG A/AA checks, note saving and Back restoration. Fixture outputs are UI checks,
 not model evidence. Linux/Python/PostgreSQL checks passed (Entry 280). The real-stack Chromium

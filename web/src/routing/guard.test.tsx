@@ -72,7 +72,7 @@ function heading(): string | null {
   return screen.queryByRole('heading', { level: 1 })?.textContent ?? null
 }
 
-const S1_TITLE = 'Sign in to the analyst console'
+const S1_TITLE = 'Welcome back'
 
 // Which S1 variant is on screen (PR 4): Retry only when unavailable, the notice only when expired.
 function s1Variant(): string {
@@ -191,7 +191,7 @@ describe('no sign-in flash while checking', () => {
   it.each(['/analyze', `/signin?next=%2Fhistory`])('%s shows no S1 until the check answers', async (entry) => {
     renderAt(entry, CHECKING)
     expect(screen.queryByRole('heading', { name: S1_TITLE })).toBeNull()
-    expect(screen.queryByLabelText('Analyst ID')).toBeNull()
+    expect(screen.queryByLabelText('Username')).toBeNull()
     act(() => store.set(SIGNED_OUT))
     expect(await screen.findByRole('heading', { level: 1, name: S1_TITLE })).toBeTruthy()
   })

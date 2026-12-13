@@ -7,7 +7,7 @@ import { isHttpError } from '../api/errors'
 export type SignInError = 'invalid' | 'denied' | 'locked' | 'unavailable'
 
 export const SIGN_IN_COPY: Record<SignInError, string> = {
-  invalid: 'The analyst ID or password is not correct. Check both and try again.',
+  invalid: 'The username or password is not correct. Check both and try again.',
   denied: 'This account does not have access to the analyst console. Ask your administrator for access.',
   locked: 'This account is temporarily locked. Try again later, or ask your administrator.',
   unavailable: 'Sign-in is temporarily unavailable. Try again in a few minutes.',

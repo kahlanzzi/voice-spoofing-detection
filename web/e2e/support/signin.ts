@@ -6,7 +6,7 @@ export const NEXT = '/history?verdict=a&verdict=b'
 export const SIGNIN_WITH_NEXT = '/signin?next=%2Fhistory%3Fverdict%3Da%26verdict%3Db'
 
 export const COPY = {
-  invalid: 'The analyst ID or password is not correct. Check both and try again.',
+  invalid: 'The username or password is not correct. Check both and try again.',
   denied: 'This account does not have access to the analyst console. Ask your administrator for access.',
   locked: 'This account is temporarily locked. Try again later, or ask your administrator.',
   unavailable: 'Sign-in is temporarily unavailable. Try again in a few minutes.',
@@ -14,7 +14,7 @@ export const COPY = {
 
 export function signInForm(page: Page) {
   return {
-    heading: page.getByRole('heading', { level: 1, name: 'Sign in to the analyst console' }),
+    heading: page.getByRole('heading', { level: 1, name: 'Welcome back' }),
     username: page.locator('#si-user'),
     password: page.locator('#si-pass'),
     submit: page.getByRole('button', { name: 'Sign in', exact: true }),
