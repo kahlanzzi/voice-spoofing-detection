@@ -295,6 +295,27 @@ def test_v2_refuses_a_level_above_l(tmp_path, server):
     assert "live_sessions_max" in records[-1]["stopped"] and not _sessions(records)
 
 
+def test_v2_alone_refusal_at_admission_stops_the_run(tmp_path, server):
+    # The host config says L = 2 but the server admits one session: level 2's second session is refused.
+    url = server(FakeLive(limit=1))
+    args = _args(tmp_path, url, limit=2, levels=[1, 2], level_seconds=4, pause_seconds=0, phases=["alone", "mixed"])
+    assert live.v2(args) == 1
+    _, records = _records(tmp_path, "V2")
+    refused = [s for s in _sessions(records) if s["error_code"] == "analysis_unavailable"]
+    assert refused and refused[0]["run_label"] == "alone" and refused[0]["close_code"] == 1013
+    assert "refused at admission" in records[-1]["stopped"]
+    assert not [s for s in _sessions(records) if s["run_label"] == "mixed"]  # stopped before the mixed phase
+
+
+def test_v2_mixed_refusal_is_a_result_not_a_stop(tmp_path, server):
+    url = server(FakeLive(limit=1))
+    args = _args(tmp_path, url, limit=2, levels=[2], level_seconds=4, pause_seconds=0, phases=["mixed"])
+    assert live.v2(args) == 0
+    _, records = _records(tmp_path, "V2")
+    refused = [s for s in _sessions(records) if s["error_code"] == "analysis_unavailable"]
+    assert refused and refused[0]["close_code"] == 1013 and records[-1]["stopped"] is None
+
+
 def test_no_speech_window_stops_the_run(tmp_path, server):
     url = server(FakeLive(label="no_speech"))
     assert live.v1(_args(tmp_path, url, seconds=8)) == 1

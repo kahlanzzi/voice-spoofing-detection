@@ -134,7 +134,9 @@ and the tag do not change. Restore L = 1 after the window. The part 2 run sheet 
 - a refused handshake, or a session ending without a close frame or with 1011 or 1012 (the API failed or
   restarted, as after the host sampler's 3.3 GiB stop);
 - a `ready` whose `max_message_bytes`, `idle_timeout_s` or `max_session_s` differs from the host config
-  (stale host config, or a config change during the window), or `ready.is_mock` not `false`.
+  (stale host config, or a config change during the window), or `ready.is_mock` not `false`;
+- in V2's alone phase, a session refused at admission (`analysis_unavailable`, close 1013): every level is at
+  most L, so the refusal means a slot was not free, not a measurement. In the mixed phase a 1013 is a result.
 The expected refusals above (1009, 1013, 4408) are measurements.
 
 The host config must have the `live_*` values: `host.py config` writes them on a stack with L1 (`null` on

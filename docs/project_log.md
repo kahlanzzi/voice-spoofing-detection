@@ -12236,8 +12236,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   energy rule, so the synthetic signal keeps every window, as the brief's 1 Dec correction says for uploads; the
   brief's open question about demo audio no longer applies. (3) **Stop rules added:** a session that ends
   without a close frame or with 1011 or 1012 stops the run (the API failed or restarted, as after the host
-  sampler's 3.3 GiB stop), and so does a `ready` whose limits differ from the host config. The expected 1009,
-  1013 and 4408 refusals are measurements. (4) V5 runs at real time (about 10 min): a faster stream would fill
+  sampler's 3.3 GiB stop), and so does a `ready` whose limits differ from the host config. In V2's alone phase,
+  a refusal at admission (`analysis_unavailable`, close 1013) also stops the run: every level is at most L, so
+  it means a slot was not free (added after Iheb's review, 13 Dec). The expected 1009, 1013 (V3, V2 mixed) and
+  4408 refusals are measurements. (4) V5 runs at real time (about 10 min): a faster stream would fill
   `live_window_backlog` and measure `live_overloaded` instead.
 - **Checks [verified, Claude, Linux sandbox, Python 3.13.18, PostgreSQL 16.15]:**
   - `pytest -q tests/loadtest`: 60 passed (38 part 1, 18 live, 4 host). `pytest -q tests/governance
@@ -12261,9 +12263,11 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Rebase [verified, Claude, Linux sandbox, Python 3.13.18], 13 Dec:** the same code on `main` `55c3973` (first rebased on `e0eb616`, then again after #278).
   `main` changed nothing in `tools/loadtest/` or `tests/loadtest/` since `7d74251`; its only change near this PR
   is the Q1 bound in `configs/api.yaml` and `configs/api.bundle.yaml` (`max_decoded_samples`, `bd77854`), which
-  the tools do not read. `pytest -q tests/loadtest`: 60 passed; `pytest -q tests/governance tests/deploy
-  tests/loadtest`: 368 passed (one test more on `main` than at `7d74251`). The end-to-end run above was not
-  repeated.
+  the tools do not read. With the review fix (V2 alone-phase stop and two
+  tests: `test_v2_alone_refusal_at_admission_stops_the_run`, which fails without the guard, and
+  `test_v2_mixed_refusal_is_a_result_not_a_stop`): `pytest -q tests/loadtest`: 62 passed (38 part 1, 20 live,
+  4 host); `pytest -q tests/governance tests/deploy tests/loadtest`: 370 passed. The end-to-end run above was
+  not repeated.
 - **Not done:** no run on the production host (part 2 runs on `v0.3.0`, from Mon 14 Dec); the
   host commands that call `docker` were tested with fakes and, for `export-live`, with local `psql`.
 - **Decisions:** none. L, `L_MAX` and the `live_*` values are set by the P4 decision after part 2 (D53 (3)).

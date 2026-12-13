@@ -21,7 +21,10 @@ Stop rules, on top of part 1's (preflight; 20 consecutive 5xx for V2's mixed upl
 - a window_update labelled no_speech (the audio must keep every window, as runs.py requires for uploads);
 - a refused handshake, or a session that ends without a close frame or with 1011 or 1012: the API failed or
   restarted, which is what the host sampler's 3.3 GiB safety stop does (host.py). More sessions would measure
-  a restart, not the service.
+  a restart, not the service;
+- in V2's alone phase, a session refused at admission (analysis_unavailable, close 1013): every level is at most
+  L (checked before the first session), so a refusal there means a slot was not free when it should be, not a
+  measurement. In the mixed phase a 1013 is a result (the L rule counts it).
 Expected refusals (V3's 1013, V4's 1009, V5's and V6's 4408) are measurements, not stops.
 
 Records after the header: "live_setup" (once), "session" (one per session), "window" (one per window_update:
@@ -133,6 +136,10 @@ class LiveRun:
         elif record["close_code"] in SERVER_FAILURE_CLOSES and not record["stopped_by_tool"]:
             self.halt(f"a session ended with close {record['close_code']} ({record['error_code']}): the API "
                       "failed or restarted")
+        elif (record["measurement"] == "V2" and record["run_label"] == "alone"
+              and record["error_code"] == "analysis_unavailable"):
+            self.halt(f"V2 alone level {record['level']} (at most L) was refused at admission "
+                      f"(analysis_unavailable, close {record['close_code']}): a slot was not free")
         ready = record["ready"]
         if ready:
             for server_key, config_key in READY_VS_CONFIG:
