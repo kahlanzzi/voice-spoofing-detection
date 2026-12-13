@@ -113,3 +113,15 @@ bootstrap, 2,000 resamples, seed 2026, 95% percentile intervals; invalid draws
 are counted. H7 support requires top-minus-bottom >= .05 and CI lower > 0.
 D43 reports all four primary exploratory intervals without multiplicity
 correction or causal claims. No threshold or model changes follow these results.
+
+### Verified cue report
+
+After the metadata CSV and its sidecar are durably saved and re-hashed, run
+`python -m src.evaluation.stage16_cues --metadata <folder> --metadata-sha256
+<provenance.json-digest> --v1-scores <v1-folder> --v2-scores <v2-folder>
+--baseline-scores <baseline-folder> --other-scores <v1-folder> --out <new-folder>`.
+It verifies exact manifest identities, CSV/sidecar and accepted score hashes.
+Only v1 bundle H7 is a hypothesis test. Baseline/v2 silence comparisons and v2
+loudness are descriptive. D43 includes seeds 1/2 raw-logit correlations only;
+no unapproved calibrated probabilities are invented for the other seeds.
+Existing score-only evidence is preserved; per-clip metadata stays outside Git.
