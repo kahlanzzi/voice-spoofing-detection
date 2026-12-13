@@ -12185,6 +12185,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks:** focused sign-in and shell suite: 6 files, 141 tests passed; full web unit suite: 61 files, 1,712 tests passed; TypeScript, e2e TypeScript compilation and ESLint passed; the Vite build passed with output in a writable local folder. A Chromium spec checks desktop and 390 px layout, horizontal overflow and axe in light/dark; it awaits CI on the real test stack. The live-stack e2e suite was not run locally.
 - **AI assistance:** OpenAI Codex implemented the layout and updated UI text checks. **Gate:** teammate review and green required CI before merge.
 
+### Entry ?? — Part E: E.2.2 Overview written; E.3 writer confirmed (2026-12-13)
+
+- **Owner:** Donia Mabrouk (Overview builder, HANDOFF-v3 §1; P5 Phase 2). **Scope [doc]:** report text only:
+  `docs/report/part-e.md` §E.2.2 replaces its *To be written* line; the E.3 writer is set to Donia (confirmed by
+  Iheb, Part E owner, in the team chat on 13 Dec). No code, decision, evidence or result changed.
+  **Branch:** `docs/part-e-overview`. Entry number given by the reviewer at merge.
+- **Sources [doc]:** Entries 287 (build, the thirteen design decisions, tests), 292 (deviations accepted,
+  merge of #228), 308 (390 px and keyboard review), 312 (spoken Narrator pass, stated by Malak) and 313 (200%
+  zoom, `/fonts/` route); D67, ADR 0018; ADR 0008 §8; `docs/api_design.md` §4.7 and open decision 6. The
+  section states that acceptance is not complete: Entries 312 and 313 wait for team review.
+- **Checks:** `pytest -q tests/governance`; `git diff --check`.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) condensed Donia's held-outside contribution into
+  the section and checked each fact against the entries above; Donia reviews every line. AI does not approve,
+  push or merge.
+- **Gate:** review by Malak (screens, accessibility) and Iheb (Part E owner); a reviewer merges.
+
 ## Current status — updated 2026-12-13 (through Entry 328)
 
 **D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
