@@ -2,14 +2,17 @@
 import { useState } from 'react'
 import type { Verdict } from '../api/types'
 import Button from '../components/Button'
-import Icon from '../components/Icon'
+import Icon, { type IconName } from '../components/Icon'
+import { VERDICT_SHORT } from '../components/resultText'
 import { useLiveSession, type LivePhase } from '../live/useLiveSession'
 import './LiveCheck.css'
 
-const VERDICT_LABEL: Record<Verdict, string> = { synthetic: 'Synthetic', uncertain: 'Uncertain', authentic: 'Authentic' }
+const VERDICT_ICON: Record<Verdict, IconName> = { synthetic: 'alert', uncertain: 'help', authentic: 'shieldcheck' }
 
-function windowLabel(label: string): string {
-  return label === 'no_speech' ? 'No speech' : VERDICT_LABEL[label as Verdict]
+function windowLabel(label: Verdict | 'no_speech') {
+  return label === 'no_speech'
+    ? <><Icon name="minus" size={13} /><span>No speech</span></>
+    : <><Icon name={VERDICT_ICON[label]} size={13} /><span>{VERDICT_SHORT[label]}</span></>
 }
 
 function phaseLabel(phase: LivePhase): string {
@@ -72,7 +75,7 @@ export default function LiveCheck() {
           <section className="panel live-result" aria-labelledby="live-result-title">
             <div className="live-card-head">
               <div><p className="kicker">Server result</p><h2 id="live-result-title">Running verdict</h2></div>
-              {running && <span className={`verdict-tag verdict-${running.prediction}`}>{VERDICT_LABEL[running.prediction]}</span>}
+              {running && <span className={`verdict-tag verdict-${running.prediction}`}><Icon name={VERDICT_ICON[running.prediction]} size={13} />{VERDICT_SHORT[running.prediction]}</span>}
             </div>
             {running ? (
               <dl className="live-metrics">
