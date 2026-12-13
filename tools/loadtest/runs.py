@@ -49,7 +49,9 @@ def load_host_config(path: Path) -> dict:
 
 
 USES = {"preflight": ("short_wav", "max_wav"), "U1": ("short_wav", "max_wav", "max_flac"), "U2": ("max_wav",),
-        "U3": ("max_wav",)}
+        "U3": ("max_wav",),
+        # Part 2 (live.py): only V2's mixed phase uploads files.
+        "V1": (), "V2": ("max_wav",), "V3": (), "V4": (), "V5": (), "V6": ()}
 
 
 class Run:
@@ -57,7 +59,8 @@ class Run:
 
     def __init__(self, args, measurement: str):
         self.args = args
-        self.uses = USES.get(measurement) or tuple(args.files)  # U7: the files chosen on the command line
+        # U7: the files chosen on the command line; a measurement with no upload (V1, V3-V6) uses none.
+        self.uses = USES[measurement] if measurement in USES else tuple(args.files)
         self.measurement = measurement
         commit = tool_commit()
         if commit["tools_loadtest_dirty"] and not args.allow_dirty:

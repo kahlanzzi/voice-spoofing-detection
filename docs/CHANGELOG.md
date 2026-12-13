@@ -12,7 +12,8 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
 
 ### Added
-- Report Part E §E.2.2 Overview written from the Overview entries; E.3 Usability writer set to Donia (Entry ??).
+- P4 part 2 tools: live sessions V1–V6 over `/api/live` (`tools/loadtest/live.py`), the `live_*` values in the host config and `host.py export-live`, with tests against a scripted `/api/live` (Entry 330).
+- Report Part E §E.2.2 Overview written from the Overview entries; E.3 Usability writer set to Donia (Entry 329).
 - Stage 18 D67 sign-in layout: desktop introduction and form, narrow-screen brand and form, with the existing D47 session behavior (Entry 328).
 - Stage 14 v1 report source links for D46 CPU scoring, the four-person H6 approval and the official CNN claim (Entry 327).
 - Stage 14 v2 D73 session evidence: the preserved claim completed once, with small reports, registry and hashes; H9 remains pending results review and D32 teach-back (Entry 324).

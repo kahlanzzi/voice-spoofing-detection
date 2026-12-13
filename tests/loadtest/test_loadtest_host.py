@@ -100,5 +100,50 @@ def test_purge_deletes_only_after_the_exact_confirmation(tmp_path, monkeypatch, 
 def test_parser_knows_every_command():
     parser = host.build_parser()
     for argv in (["config", "--host-label", "h", "--out", "c.json"], ["sample", "--out", "o", "--tmpfs"],
-                 ["u5", "--out", "o"], ["u7", "--out", "o"], ["export-purge", "--out", "o", "f.jsonl"]):
+                 ["u5", "--out", "o"], ["u7", "--out", "o"], ["export-purge", "--out", "o", "f.jsonl"],
+                 ["export-live", "--out", "o", "f.jsonl"]):
         assert parser.parse_args(argv).command == argv[0]
+
+
+SID = ["live_" + c * 32 for c in "0a"]
+
+
+def test_config_snippet_reads_live_keys_with_a_default():
+    """v0.2.0 (part 1) has no live_* config keys: they are read with getattr(..., None), the others strictly."""
+    assert "getattr(c, k, None) for k in ('live_sessions_max'" in host._CONFIG_SNIPPET
+    assert "getattr(c, k) for k in ('analysis_workers'" in host._CONFIG_SNIPPET
+
+
+def test_live_session_ids_only_sessions_that_reached_ready(tmp_path):
+    path = _client_file(tmp_path, [
+        {"type": "session", "session_id": SID[0]}, {"type": "session", "session_id": SID[0]},
+        {"type": "session", "session_id": None},  # refused at admission: no record on the server
+        {"type": "window", "session_id": SID[1]},
+    ])
+    assert host.live_session_ids([path]) == [SID[0]]
+
+
+def test_live_session_ids_refuse_anything_else_before_sql(tmp_path):
+    path = _client_file(tmp_path, [{"type": "session", "session_id": "live_x'); DELETE FROM account; --"}])
+    with pytest.raises(SystemExit, match="malformed"):
+        host.live_session_ids([path])
+
+
+def test_export_live_parses_rows_and_never_deletes(tmp_path, monkeypatch):
+    calls = []
+
+    def psql(db, sql):
+        calls.append(sql)
+        return (f"{SID[0]}|2026-12-14T08:00:00Z|2026-12-14T08:01:00Z|stopped|48000|30|30|210|340|512|f|{'b' * 64}\n"
+                f"{SID[1]}|2026-12-14T08:00:00Z|2026-12-14T08:00:05Z|overloaded|48000|0|0||||f|{'b' * 64}\n")
+    monkeypatch.setattr(host, "containers", lambda project: {"api": "a", "db": "d"})
+    monkeypatch.setattr(host, "psql", psql)
+    path = _client_file(tmp_path, [{"type": "session", "session_id": s} for s in SID])
+    assert host.main(["export-live", "--out", str(tmp_path / "host"), str(path)]) == 0
+    assert len(calls) == 1 and calls[0].startswith("SELECT session_id") and "DELETE" not in calls[0]
+    [export] = list((tmp_path / "host").glob("*_host_live_session.jsonl"))
+    rows = [json.loads(line) for line in export.read_text().splitlines()]
+    first, second = rows[1], rows[2]
+    assert (first["latency_p95_ms"], first["windows_total"], first["is_mock"]) == (340, 30, False)
+    assert second["latency_p50_ms"] is None and second["end_reason"] == "overloaded"
+    assert {"type": "export_count", "found": 2, "expected": 2} in rows
