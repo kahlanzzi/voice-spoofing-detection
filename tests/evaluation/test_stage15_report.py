@@ -113,6 +113,8 @@ def test_plot_export_is_hashable_aggregate_only_and_never_overwrites(accepted, t
         assert report.sha256(out / filename) == digest
     for svg in out.glob("*.svg"):
         assert ET.parse(svg).getroot().tag.endswith("svg")
+        assert b"\r" not in svg.read_bytes()
+        assert all(line == line.rstrip() for line in svg.read_text().splitlines())
     with (out / "reliability_bins.csv").open() as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 40

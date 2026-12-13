@@ -171,8 +171,14 @@ def write_report(report: dict, out: Path) -> None:
         for ax in axes:
             ax.legend()
         fig.suptitle(f"{name}: FoR test — ten equal-width bins")
+        svg = io.StringIO()
         with matplotlib.rc_context({"svg.hashsalt": "stage15"}):
-            fig.savefig(out / f"reliability_{name}.svg", metadata={"Date": None})
+            fig.savefig(svg, format="svg", metadata={"Date": None})
+        # Matplotlib writes CRLF and trailing path whitespace on Windows.
+        # Normalize the export itself before hashing, rather than Git filters.
+        (out / f"reliability_{name}.svg").write_text(
+            "\n".join(line.rstrip() for line in svg.getvalue().splitlines()) + "\n",
+            encoding="utf-8", newline="\n")
         fig.savefig(out / f"reliability_{name}.png", dpi=150)
         plt.close(fig)
     summary += ["", "Bins: [0,.1), … [.9,1]. Empty-bin means are null; all test rows enter ECE.",
