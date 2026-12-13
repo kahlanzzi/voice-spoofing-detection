@@ -2,6 +2,7 @@
 import csv
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -104,7 +105,10 @@ def test_plot_export_is_hashable_aggregate_only_and_never_overwrites(accepted, t
     folder, source, _ = accepted
     monkeypatch.setattr(report, "SOURCES", {"v1": source, "v2": source})
     data = report.build_report(v1_scores=folder, v2_scores=folder)
-    monkeypatch.setattr(report.subprocess, "check_output", lambda args, **kw: "c" * 40 if "rev-parse" in args else "")
+    # Replace only this module's dependency, not global subprocess.check_output:
+    # Matplotlib's first font lookup invokes a command and expects bytes.
+    monkeypatch.setattr(report, "subprocess", SimpleNamespace(
+        check_output=lambda args, **kw: "c" * 40 if "rev-parse" in args else ""))
     out = tmp_path / "report"
     report.write_report(data, out)
     assert json.loads((out / "calibration_report.json").read_text())["H3"]["status"] == "not established"
@@ -126,7 +130,7 @@ def test_plot_export_is_hashable_aggregate_only_and_never_overwrites(accepted, t
 
 def test_dirty_checkout_never_creates_output(accepted, tmp_path, monkeypatch):
     pytest.importorskip("matplotlib")
-    monkeypatch.setattr(report.subprocess, "check_output", lambda args, **kw: " M changed")
+    monkeypatch.setattr(report, "subprocess", SimpleNamespace(check_output=lambda args, **kw: " M changed"))
     out = tmp_path / "dirty-output"
     with pytest.raises(ValueError, match="clean checkout"):
         report.write_report({}, out)
