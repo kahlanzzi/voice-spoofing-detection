@@ -1,6 +1,6 @@
 # Stage 16: offline FoR error diagnostics
 
-Owner: Khalil. Protocol Â§10 / D31 / D41 / D43. Review: Donia.
+Owner: Khalil. Protocol Ã‚Â§10 / D31 / D41 / D43. Review: Donia.
 This is the score-only part of Stage 16; H7 and D43 are not computed yet.
 It is stacked on Stage 15 PR #276 and reuses its accepted-input verifier.
 Neither stage is accepted merely because the code runs.
@@ -65,17 +65,17 @@ descriptive FAKE_other correlation and baseline comparison. It remains a v1
 hypothesis; any v2 extension is descriptive under the current plan.
 
 D43 requires within-class Spearman correlations of raw CNN bundle/baseline
-scores with F3 RMS, with four primary exploratory intervals (two models Ã— two
+scores with F3 RMS, with four primary exploratory intervals (two models Ãƒâ€” two
 classes), invalid-resample counts, and train-derived class-specific RMS-quartile
-tables. CNN seeds 1â€“2 require their accepted raw-score files for descriptive rows.
+tables. CNN seeds 1Ã¢â‚¬â€œ2 require their accepted raw-score files for descriptive rows.
 There is no causal claim or multiplicity correction and no later model change.
 Record quartile ties/constant-value and undefined-statistic handling explicitly
 before interpreting the test cue values. None of these missing results is filled
 with an aggregate proxy or an inferred value.
 
 FoR speaker analysis is unavailable because source speaker metadata is absent
-(dataset audit Â§2). Neither fileN nor D14 near-duplicate groups are speaker IDs.
-The report maps each available finding to the limits of T1â€“T7 rather than
+(dataset audit Ã‚Â§2). Neither fileN nor D14 near-duplicate groups are speaker IDs.
+The report maps each available finding to the limits of T1Ã¢â‚¬â€œT7 rather than
 claiming clean FoR diagnostics establish robustness or external generalization.
 
 ## Review and branch order
@@ -100,3 +100,16 @@ and checksums. All 15,062 train/test rows must pass; validation subsets are excl
 Keep per-clip metadata outside Git. Execution and scientific acceptance are pending.
 The single-line governance exemption is limited to this frozen-row selection;
 any additional test-split scoring request remains a test failure.
+
+### Statistical conventions fixed before cue analysis
+
+H7 uses NumPy linear train-REAL 25th/75th percentiles: bottom includes values
+<= q25 and top includes values >= q75. If cutoffs coincide/overlap or either
+test tail is empty, the comparison is not estimable (not a negative finding).
+D43 uses class-specific linear train quartiles; ties enter the lower bin and
+empty bins remain with null rates/medians. Spearman uses average tied ranks;
+constant inputs are undefined. Each defined CI uses the existing D14 cluster
+bootstrap, 2,000 resamples, seed 2026, 95% percentile intervals; invalid draws
+are counted. H7 support requires top-minus-bottom >= .05 and CI lower > 0.
+D43 reports all four primary exploratory intervals without multiplicity
+correction or causal claims. No threshold or model changes follow these results.
