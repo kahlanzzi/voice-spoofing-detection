@@ -12315,7 +12315,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   does not approve, push or merge.
 - **Gate:** review by Iheb (D69 (5)); a reviewer merges, after the Sun 13 part 1 window.
 
-### Entry ?? — L2 real-bundle local browser verification and D67 badges (2026-12-14)
+### Entry 332 — L2 real-bundle local browser verification and D67 badges (2026-12-14)
 
 - **Owner:** Khalil; human review pending. **Base [verified]:** `main` `fdd4f0a` (includes #251); separate `fix/stage18-live-acceptance` branch/worktree, independent of waiting #276/#277. D67/HANDOFF-v3 and L1's merged contract remain the build source.
 - **Correction:** Live Check reused bare verdict wording and lacked D67 verdict icons. It now uses shared Likely authentic / Likely synthetic / Cannot decide text and icons in its running-result badge and timeline. Server values, labels, thresholds, risk and capture logic are unchanged. Three display and five cleanup/error regression tests added.
@@ -12326,14 +12326,121 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Cleanup [verified]:** `Account live-smoke disabled; 8 session(s) ended.` Only the isolated acceptance stack was stopped; its volume and all outside-Git attempts remain preserved. Original web/API containers still run on 8001. No production service or host was operated.
 - **AI assistance:** OpenAI Codex reviewed/fixed the client display, implemented regressions and the opt-in check, operated the isolated stack, preserved evidence and drafted docs. **Gate:** WAITING FOR HUMAN REVIEW; physical microphone/browser permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team D67/L2 acceptance remain separate. No Stage 18/19 closeout is claimed. Entry number assigned at merge.
 
-### Entry ?? — PR #279 clean-build test mock correction (2026-12-14)
+### Entry 333 — PR #279 clean-build test mock correction (2026-12-14)
 
 - **Owner / scope:** Khalil; Codex reproduced and corrected the test-only TypeScript failure. No application behavior, dependencies, scientific inputs or preserved browser artifacts changed.
 - **Failure [verified]:** remote web job 151588638509 at `b06b054` failed with TS2416. A local `tsc -b --force` reproduced it: the base fake worklet inferred `Promise<undefined>`, while its delayed override returned `Promise<void>`. The earlier incremental check missed the incompatibility; it is not evidence of a clean-build pass.
 - **Correction / checks [verified]:** explicitly type the base mock's async return as `Promise<void>`. Forced TypeScript build (all referenced projects), ESLint and Vite production build passed. Full web suite: `61 passed (61)` files, `1720 passed (1720)` tests, 25.85 s.
 - **Gate:** push the focused correction and rerun remote CI; human review and the previously listed hardware/accessibility/production acceptance remain open. No external data, saved scores or registry accessed. Entry number assigned at merge.
 
-## Current status — updated 2026-12-14 (through Entry 330; L2 follow-up pending numbering)
+### Entry 334 — P4 part 1 (uploads) on the production host, two windows (2026-12-13)
+
+- **Owner:** Donia Mabrouk (P4 owner, Execution Plan v3.0 P4). Host operator: Khalil Dridi (Khalil's PC,
+  D71 (1)); client operator: Iheb Zemzemi. **Scope [doc]:** D53 (3) load test, part 1 (uploads), measurements
+  only; D69 (5); D70 (3). Procedure: `tools/loadtest/README.md` and run sheet v2.3, with the deviations below.
+- **Windows [verified, chat]:** planned 09:00–13:00 Tunis; a 10:45–14:45 proposal (09:16 UTC) was not agreed,
+  so no step ran in the planned window. **Window 1**, agreed in writing: 12:45–14:45 Tunis (11:45–13:45 UTC),
+  no new step 1–7 after 13:00 UTC (Iheb yes by 11:22 UTC, Khalil yes by 11:31 UTC; Malak's A8 yes 09:28 UTC). Reason: go checks
+  not complete by 09:00; Khalil available until 14:45 Tunis. **Window 2** (run sheet §C, a second window on
+  `v0.2.0`), agreed by all four in the evening meeting and in writing: 21:15–22:45 Tunis (20:15–21:45 UTC), no
+  new step after 22:15 Tunis, same tools commit and `host_config.json`, order U2, U3, step 8a, U7 if before
+  22:15, step 8b, E1 (all four in the evening meeting; in writing: Iheb by 19:55 UTC, Malak A8 by 20:04 UTC,
+  Khalil agreed in the evening meeting, not in writing); go by 20:05 UTC by Donia, after the setup check (U2 started 20:09:26 UTC).
+- **Setup [verified, at go]:**
+  - `/api/status` re-read at 11:36:51 UTC (Donia, signed in): state `ready`, mock `false`,
+    `bundle_manifest_sha256` `64d7464e…8ba484` (F5, D66); model-v2 / preprocessing-v1 / risk-v2. First read
+    Sat 12 Dec 15:44:54 UTC (A1).
+  - **Tool commit:** client clone and host clone `~/vsd-p4` both `b1164e3ac9e9d114914ae05158803d929e4d9e15`,
+    `tools/loadtest` clean (G1); `tests/loadtest` at that commit: 38 passed (A3, Iheb).
+  - **Production commit:** `~/vsd-prod` = `4fee79a` (`v0.2.0`), untouched; images `vsd-api:v0.2.0`,
+    `vsd-web:v0.2.0`, pinned db and tailscale digests.
+  - **Host config** (step 0, G5): `host_config.json` SHA-256 `752a8e720d6c21e23e54b49f69f71fd96f4b3100102fa4eb2db735ab4b7a577c`;
+    `analysis_workers` 2, analyzer `bundle`, F5 hash.
+  - **Client load** (G2, Iheb, 11:19:50 UTC): load 1.17 / 1.20 / 1.44; RAM 3,705 of 7,835 MB used; Wi-Fi
+    (home); open: terminal, Opera. No separate G2 was recorded for window 2. **Host load** (G3, Khalil, 11:33:19 UTC): WSL load
+    0.28 / 0.22 / 0.19; WSL memory 3,916 MB total, 2,489 MB available, no swap; Windows open: Codex, WhatsApp,
+    Ubuntu, Docker Desktop.
+  - Go for window 1 by 11:40 UTC (11:37–11:40) by Donia on G1–G4 and G7.
+- **Host events [verified, operators' outputs]:**
+  - Sat 12 Dec: Khalil's normal Windows account lost access to WSL (`E_ACCESSDENIED`) and Docker; both work
+    from an administrator PowerShell. The stack started together at 14:51:03 UTC; cause not identified.
+  - Sun 13 Dec: WSL had stopped; Khalil started Ubuntu from an administrator PowerShell and all four containers
+    started at 10:52:55 UTC, restarts 0, same images. Cause of the WSL stop not identified; no reboot or sleep
+    event found (AC sleep: never). Rule for the window: PC on mains power, the Ubuntu window kept open.
+  - Sun 13 Dec, between the windows: all containers started again at 19:43:48 UTC; cause not identified. Before window 2
+    the setup was checked unchanged: a new `host.py config` (`host_config_check.json`) had the same `config`,
+    `tmpfs` and `images` (image IDs) as `host_config.json`; `/api/status` at 20:03:23 UTC: ready, mock false, F5.
+    Runs continued on Donia's decision, recorded as a deviation.
+- **Runs [verified, result files]:**
+
+  | Step | Start–end (UTC) | Client file | Host file | Outcome |
+  |---|---|---|---|---|
+  | U5 | 11:48:37–11:50:47 | — | `20261213T114837Z-0272de_host_u5.jsonl` | 5 starts: 11.82, 6.04, 6.16, 5.64, 5.46 s |
+  | preflight | 12:13:09–12:13:46 (retry; first attempt from 12:04:23, refused sign-in, no client file) | `20261213T121309Z-63f66a_preflight.jsonl` | `20261213T120423Z-20c729_host_sample.jsonl` (first attempt only) | header `"bundle": "F5"`; uplink 49.93 Mbit/s; no stop |
+  | U1 | 12:26:26–12:39:27 | `20261213T122626Z-10c39c_U1.jsonl` | `20261213T122111Z-eb84c8_host_sample.jsonl` (12:21:11–13:07:36) | 60/60 `201` from the API, no stop; latency p50 / max: `short_wav` 0.51 / 2.36 s, `max_wav` 25.35 / 37.35 s (send p50 20.01 s), `max_flac` 12.00 / 16.35 s (send p50 4.11 s); `max_flac` → `201` (A7: no Q1 bound in `v0.2.0`) |
+  | U2 + U6 (window 2) | 20:09:26–20:32:16 (levels 1–4: 20:09:26–20:14:36, 20:15:06–20:20:28, 20:20:58–20:26:14, 20:26:44–20:32:16) | `20261213T200926Z-673dc2_U2.jsonl` | `20261213T200834Z-3093fb_host_sample.jsonl` (20:08:34–20:35:03) | all four levels completed, `stopped: null`; `201` from the API 12 / 26 / 29 / 35 per level (2.4 / 5.2 / 5.8 / 7.0 completed per minute); latency p50 24.12 / 23.50 / 28.02 / 33.97 s, send share of latency p50 65 / 42 / 76 / 68 %; level 3 also 7 × `network/ConnectTimeout`; no 503; peak summed memory 1.48 GiB; safety stops 0 [Khalil]; `--stop-gib 3.0` |
+  | U3 (window 2) | 20:37:38–20:39:52 | `20261213T203738Z-6f8897_U3.jsonl` | `20261213T203611Z-ba33ca_host_sample.jsonl` | 3 concurrent × 3 rounds: 9/9 `201` from the API, no stop; latency p50 22.91 s, send share p50 84 %; **the extra request did not get `503`** (expected `503` + `Retry-After`); recorded as measured, not re-run |
+  | U7 (window 2) | 21:04:43–21:12:13 (started before the 22:15 Tunis cut-off) | `20261213T210443Z-95280f_U7.jsonl` | `20261213T210026Z-8b9181_host_u7.jsonl` | 4/4 `201`: `max_wav` 19.97 s, `bound_mono_wav` 17.89 s, `bound_flac` 3.70 s, `max_flac` 14.41 s (send 2.17 s). Worker VmHWM (peak since the api restart before each file): `max_wav` 430,928 kB, `bound_mono_wav` 431,308 kB, `bound_flac` 432,584 kB, `max_flac` 751,344 kB (read about 9 min after its upload) [Khalil] |
+  | U4 summary | 21:16 UTC | `part1_summary_20261213.json` | — | over the five client files: 177 × `201` from the API (preflight 2, U1 60, U2 102, U3 9, U7 4), 7 × network `ConnectTimeout`, no `504`, no nginx `503`; largest `201` latency at K = 34.71 s (U2 level 2). It pools by file and level across runs (e.g. `max_wav@3` = U2 level 3 + U3), so per-run figures come from each run's own summary |
+  | export 8a | 20:59:17 (before U7) | — | `20261213T205917Z-3f9402_host_processing_ms.jsonl` | `--export-only` on preflight, U1, U2, U3: "exported processing_ms for 173 of 173 analyses" (2 + 60 + 102 + 9); rows kept |
+  | export 8b | 21:23:46 (file name) | — | `20261213T212346Z-9a9d45_host_processing_ms.jsonl` | `--export-only` on U7 (file hash checked): 4 of 4; rows kept |
+
+  Other host sample files, kept: `20261213T120204Z-ac02bf` (12:02:04 UTC), a preflight sampler stopped before
+  any client run, and `20261213T200623Z-7a600d` (20:06:23 UTC), a U2 sampler stopped before Iheb's U2 run
+  [Khalil]; U1's sampler is `20261213T122111Z-eb84c8`, U3's
+  `20261213T203611Z-ba33ca`.
+
+  SHA-256: client files (6) in Iheb's `SHA256SUMS.txt` (`P4 / part1_2026-12-13 / client`), all `OK` with
+  `sha256sum -c` by Donia and by Claude; the summary is `1933d5ffd917819ff78349fff1092b89e97dbd1c2eef32c7cd4ae15597cc599a`.
+  Host files: 11 files listed with their SHA-256 in Khalil's `SHA256SUMS.txt` (`P4 / part1_2026-12-13 /
+  host`; committed with the evidence, checked with `sha256sum -c`), including `host_config.json` = `752a8e72…`.
+- **Deviations and stops:**
+  1. **Sampler memory stop 3.0 GiB instead of 3.3** (`--stop-gib 3.0` on every `host.py sample`): the WSL VM
+     has 3,916 MB and no swap, so 3.3 GiB left about 0.5 GiB outside the containers; 3.0 GiB is the P4.4 limit
+     for K and Q1, so no decision input is lost. Agreed by Khalil (by 11:40 UTC) and Iheb (in writing for window 2, by 19:55 UTC; not given in writing for window 1).
+  2. **Preflight sign-in:** the first attempt got `401 invalid_credentials`; one retry succeeded, the account was
+     not locked. Run sheet D asks to stop and have Khalil check the account first; that was not done.
+  3. **Preflight host sample missing** for the successful retry (the first attempt's sample ends with
+     `stats_error` at 12:07:08Z, message `docker stats failed: ` with no detail). Not re-run: preflight gives no decision input.
+  4. **Window 1 ended after U1.** At 12:37 UTC Donia proposed running U2 instead of U1, but U1 had already
+     started at 12:26:26 UTC; U2, U3 and U7 did not start before the 13:00 UTC cut-off.
+  5. **Second window on `v0.2.0` the same evening** (run sheet §C): see Windows above; the order put U2 and U3
+     first and step 8a (export) before U7, so the earlier results were exported before the step with no
+     memory guard. Step 8a ran at 20:59:17 UTC and U7 started at 21:04:43 UTC, as agreed.
+  6. **Host event 3** between the windows (see Host events); setup checked unchanged before window 2.
+  7. Step 7 (`summarize`, files only) ran after the last client run.
+- **After the window:** `loadtest` account disabled by 21:33 UTC ("Account loadtest disabled; 0 session(s) ended."), kept for part 2;
+  files copied to the team Drive (client files on Sun 13 evening, by Donia after `sha256sum -c`; host files on
+  Mon 14 by 11:41 UTC, by Khalil); no `pg_dump` by P4 and no purge. Iheb's restore test of
+  Sat 12 Dec, 16:03–16:08 (time zone not stated), is separate and does not change G7.
+- **No value decided** (D53 (3)): K stays 2 (D71 (9)). The P4 decision follows part 2 and says which values
+  lack a part 1 measurement (decision skeleton §4).
+- **Usability sessions:** none on the host during the window (A8, all four in writing).
+- **First observations [descriptive only, no decision]:**
+  - Every header of the five client files shows the same setup: tools `b1164e3` (not dirty), bundle `"F5"`,
+    mock `false`, host config `752a8e72…`, so window 2 used the same setup as window 1.
+  - No `503` or `504` in U2 (levels 1–4) or U3; U3's extra request, sent to K + 1 = 3 concurrent uploads, got
+    `201`. Iheb's report: upload sending dominated the latency (send p50 18.0 s of 22.9 s) [stated by Iheb;
+    from the client file: ..]. Hypothesis, not tested: nginx receives the whole body before the API sees it,
+    so the three requests did not reach the API's two workers at the same time. P4.4 says a send-dominated
+    level measures the uplink, not K; the P4 decision applies that rule.
+  - U2 level 3 had 7 × `network/ConnectTimeout` (no connection to the host, no HTTP status), all in the
+    level's first 25 s: 3 at 20:20:58.06–.07 UTC (its first three requests), 2 at 20:21:13.28, 2 at
+    20:21:23.34–.36; none afterwards to the level's end (20:26:14), and none in levels 1, 2 and 4 [stated by
+    Iheb, from the client file]. These requests did not reach the API and are not counted as API capacity
+    (P4.4 "Who answered"). Cause not identified.
+  - Peak summed container memory in U2: 1.48 GiB (1.484832763671875) against the 3.0 GiB stop; no safety stop
+    [Khalil, from `20261213T200834Z-3093fb_host_sample.jsonl`]. If the uploads were send-dominated, the two
+    workers may not have been loaded together, so this peak does not by itself show K = 2 fits at full load.
+  - Each of the six sample files has one `stats_error` (`docker stats failed: `, empty message), immediately
+    before its final `end` record [Khalil]: the CPU reading interrupted by Ctrl+C when the sampler was
+    stopped. Memory readings are a separate loop and are complete.
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) wrote the run sheet, the commands and this entry's
+  frame; the values are from the result files and the operators' reports. AI does not approve, push or merge.
+- **Note on times:** times written "by HH:MM" are when the message reached the entry's writer, an upper bound.
+- **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). A reviewer merges.
+
+## Current status — updated 2026-12-14 (through Entry 334)
 
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
 
@@ -12347,7 +12454,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **D73 approved (Entries 310, 319, 324):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. H9 is computed, not accepted, until results review and D32 teach-back.
 
-**Production and P4 (Entries 304, 318, 321):** `v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis (runbook Part D passed; F5, not mock) [stated by Iheb]; the Thu 10 deploy did not run. P4 part 1 was a no-go on Sat 12 and runs Sun 13, 09:00–13:00 (run sheet v2.3); `v0.3.0` follows Sun 13, 14:00–16:00; part 2 Mon 14 – Wed 16, 09:00–13:00. The rule for each value is on `main` before any run (#252, Entry 318).
+**Production and P4 (Entries 304, 318, 321, 334):** `v0.2.0` deployed Sat 12 Dec [stated by Iheb]; P4 part 1 ran on it Sun 13 in two windows, every planned step, no stop (Entry 334). `v0.3.0` deployed Sun 13, 22:31–23:05 Tunis, runbook Part E E1–E12 pass [stated by Iheb]. P4 part 2 ran Mon 14 on `v0.3.0` (entry to follow). The P4 decision follows, by the rules on `main` before any run (#252, Entry 318). #279 (Entries 332–333) numbered here by merge order.
 
 **Stage 13 disposition:** D74 / ADR 0021 is approved by all four direct approval positions recorded on #259; the approval/status update merged in #266. The 8 Dec run is invalid, no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE access or saved-score analysis is permitted. PR #269 updates the brief. Khalil confirmed on 12 Dec that he understood and approved the five D32 answers; their assistant-drafted provenance is disclosed. All-four brief review and an independent reviewer's section 7 teach-back (identity, date/time, revision, answers, corrections and acceptance; Entry 326) remain open before administrative closure. Khalil's confirmed responses do not satisfy that independent review.
 
