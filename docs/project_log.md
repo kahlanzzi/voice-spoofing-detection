@@ -11305,7 +11305,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   `main`; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**. A reviewer merges.
 
-### Entry ?? — Stage 13 D32 response recorded after D74 (2026-12-12)
+### Entry 339 — Stage 13 D32 response recorded after D74 (2026-12-12)
 
 - **Outcome [doc]:** D74 / ADR 0021 is approved and merged in #266. The 8 Dec Stage 13 run is invalid; no external result is accepted, H2/H8 are not established, and the incident artifacts remain unchanged. No rerun, further DEEP-VOICE access or saved-score analysis is permitted.
 - **D32 record [stated by Khalil in chat]:** on 12 Dec, Khalil confirmed that he understood and agreed with five answers about waiting for F5, the invalid-run outcome, preserving the incident evidence, prohibiting rerun/audio access, and reporting no accepted result. He authorized use of the answers drafted by ChatGPT; they are explicitly not presented as verbatim wording from Khalil. No corrections were requested. Team acceptance remains pending.
@@ -11315,7 +11315,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — Entry 323 numbered after merge; PR #267 merged by its author (2026-12-12)
+### Entry 338 — Entry 323 numbered after merge; PR #267 merged by its author (2026-12-12)
 
 - **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/number-entry-323`. **Scope [doc]:** two
   number fixes and this record; no other text changed.
@@ -12500,7 +12500,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Team decision [stated by Donia]:** at approximately 13:35 UTC on 14 Dec, Malak, Donia, Iheb and Khalil agreed to close the usability activity without results and not repeat it before the feature freeze. The missing evidence remains a limitation in Part E §E.3; the live task had already been excluded by D72.
 - **AI assistance:** OpenAI Codex assembled this entry and Part E §E.3 from Donia's Claude-drafted frame and the team's messages; Iheb reviews the wording and sources before merge.
 
-## Current status — updated 2026-12-14 (through Entry 337)
+### Entry 340 — Entries 338 and 339 numbered after merge (2026-12-14)
+
+- **Owner:** Malak Ben Salem, who applied Donia's patch. **Branch:** `docs/number-entries-338-339`. **Scope [doc]:** entry numbers only, in
+  this log and in `docs/CHANGELOG.md`, plus this record; the text of the two entries is unchanged.
+- **What happened [verified on `main` `a8f0d9f`]:** two entries of 12 Dec reached `main` without a number. The
+  Entry 323 numbering record came in with PR #268 (commit `ef1ac90` by Iheb), merged at `d25abcb` (12 Dec,
+  17:30 UTC) by Donia. The Stage 13 D32 record came in with PR #271 (commits `f804a99` and `3ec286e` by Khalil),
+  merged at `f65897c` (12 Dec, 17:52 UTC) by Khalil, its author; the 8 Dec rule is that a reviewer merges.
+  The L2 Live Check status line still said "local follow-up Entry ??", although that is Entry 332.
+- **What we did:** numbered the two entries by merge order, 338 (#268) and 339 (#271), and the CHANGELOG line
+  of #271; set the L2 reference to Entry 332. Their Gate lines still say what they said at merge; this entry
+  is the record. No other text changed.
+- **AI assistance:** Claude (chat) found the unnumbered entries and their merge commits on a clone of `main` and
+  drafted this change for Donia; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb confirms 338–340 are still free before merge). A reviewer merges.
+
+## Current status — updated 2026-12-14 (through Entry 340)
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
@@ -12788,7 +12804,7 @@ T4; Entry 215 records the result and closes the blocker.
 **Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
 (Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
 
-**L2 Live Check (#272; local follow-up Entry ??):** implementation is merged; local F5 browser verification and the D67 verdict badge correction are prepared for review. Generated-signal checks pass on the isolated stack with verified F5 and pinned tools. Physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. This is not P4 or model-accuracy evidence.
+**L2 Live Check (#272; local follow-up Entry 332):** implementation is merged; local F5 browser verification and the D67 verdict badge correction are prepared for review. Generated-signal checks pass on the isolated stack with verified F5 and pinned tools. Physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. This is not P4 or model-accuracy evidence.
 
 **What is next:**
 1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then

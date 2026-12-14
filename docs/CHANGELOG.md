@@ -41,7 +41,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ### Changed
 - P4 decision D75: `analysis_timeout_s` 10, `analysis_retry_after_s` 5 (nginx `Retry-After` 5), `analysis_worker_start_timeout_s` 40 (healthcheck start period 70 s), `live_sessions_max` 3; K, tmpfs, Q1 bound and live limits confirmed; evidence in `docs/audit_evidence/p4/` (Entries 335–336).
-- Stage 13 brief and status now record approved D74 and Khalil's confirmed D32 responses with the assistant-drafted wording disclosed; no external result is accepted (Entry ??; number assigned at merge).
+- Stage 13 brief and status now record approved D74 and Khalil's confirmed D32 responses with the assistant-drafted wording disclosed; no external result is accepted (Entry 339).
 
 ### Fixed
 - Part B distinguishes 90 converted FoR clips from 180 feature comparisons and cites the Stage 1 audit for class totals (Entry 325).
