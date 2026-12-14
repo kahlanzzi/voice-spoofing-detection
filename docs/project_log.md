@@ -11332,6 +11332,43 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 331 — nginx upload slots and per-visitor sign-in limit (ADR 0020 points 7 and 12) (2026-12-14)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `fix/nginx-upload-slots-signin-limits`, from `main`
+  `fdd4f0a`. **Scope [code]:** `deploy/nginx.conf`, `docker-compose.prod.yml`, a comment in
+  `docker-compose.yml`, `tests/deploy/test_nginx_conf.py`, three web tests (the 429 text); docs: ADR 0020 points
+  7 and 12, `docs/api_design.md` §4.8 and §6, `docs/setup.md`, CHANGELOG. No API code, no schema change.
+- **Design [doc]:** phase A design "nginx buffering and sign-in bucket" (12 Dec), decisions 1–3 agreed by Iheb,
+  Khalil (12 Dec 16:35), Donia (16:42, 16:45) and Malak (in writing, 14 Dec 12:32); built after P4
+  part 2's tools merged, so P4 measures one nginx setup until `v0.3.1`.
+- **Fix 1, upload slots:** `limit_conn` of 4 on `POST /api/analyses` with a constant key (GET, the History list,
+  is not counted); `limit_conn_status 503` routed to `@unavailable`, so the 5th upload gets the same
+  `503 analysis_unavailable` and `Retry-After` as a full pool, before its body is read. 4 x 22 MB = 88 MB fits the
+  96 MB tmpfs; a new test fails CI if slots x body ever exceeds the tmpfs. P4's loads stay within 4.
+- **Fix 2, sign-in:** (A) `real_ip_header X-Forwarded-For`, `real_ip_recursive off`, `set_real_ip_from` the
+  sidecar's fixed address only (`10.254.81.10` on a fixed `10.254.81.0/24` default network in
+  `docker-compose.prod.yml`, outside Docker's default pools and Tailscale's range). Check C1 (12 Dec) showed
+  Funnel sets the visitor's real address there and replaces forged values; `X-Real-IP` is never used. The local
+  stack (port 8001) keeps the TCP peer. (B) A global zone with a constant key, 30 per minute, burst 10, on
+  `POST /api/session` beside the per-visitor 10 per minute, burst 5. The 429 text is now "Too many sign-in
+  attempts; try again later." The API still never sees an address (headers still blanked; no address in the
+  access log).
+- **Deploy note for `v0.3.1` [proposed]:** the prod network gets a fixed subnet, so Compose has to recreate
+  `vsd_default`; the runbook part for `v0.3.1` should stop the stack (`down`, never `down -v`) before `up`,
+  then check the sidecar's address and Funnel. To check on the host before the deploy.
+- **Checks [verified, Claude's workspace, not the PR head]:** `tests/deploy` 111 passed; with the old
+  `nginx.conf`, 10 of the nginx tests fail. Not run there: `nginx -t` in the image, the web tests, the full
+  suite. To run by Iheb before pushing.
+- **After the deploy (design step 4):** the 30 Nov behaviour test repeated: 20 failed sign-ins from one
+  network give 429 while a phone on another network still signs in; 20 with forged `X-Forwarded-For` still
+  reach 429 (if not, the `real_ip` lines are removed at once); 5 parallel maximum uploads: 4 accepted, the
+  5th gets 503 with `Retry-After`.
+- **AI assistance:** Claude (chat) drafted the change, the tests and this entry from the agreed design; AI does
+  not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Khalil or Donia). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] L2 local real-bundle follow-up (Entry ??): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.

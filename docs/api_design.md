@@ -502,7 +502,10 @@ Sessions are stored in the database (`session` table, section 7).
 - **Rate limit (nginx):** nginx limits `POST /api/session` per client IP (`signin_rate_per_minute`,
   `signin_burst`, with `nodelay`: requests within the burst are answered at once, not queued) and
   answers over-limit requests itself with `429 too_many_requests` in the section 6 shape. `GET` and
-  `DELETE /api/session` are not limited. The IP stays in nginx memory only; the API never sees or stores it (§1). nginx
+  `DELETE /api/session` are not limited. Behind the production Funnel sidecar, the client IP is the address
+  Tailscale puts in `X-Forwarded-For`, trusted only from the sidecar's fixed address (ADR 0020 point 7). A
+  second, global limit (30 per minute, burst 10, the same for every address together) bounds sign-in
+  whatever the address. The IP stays in nginx memory only; the API never sees or stores it (§1). nginx
   stops floods before they reach argon2, and lockout stops slow guessing against one account. In
   production the API runs only behind nginx. In development there is no IP limit, and lockout
   still applies.
@@ -837,7 +840,7 @@ Every error uses one shape:
 | `access_denied` | 403 | Correct password but account disabled; or signed in, not allowed (section 4.8) | S1 Access denied |
 | `invalid_credentials` | 401 | Unknown username or wrong password, same body for both (section 4.8) | S1 Invalid credentials |
 | `account_locked` | 429 | Username locked after failed sign-ins (section 4.8) | S1 Temporarily locked |
-| `too_many_requests` | 429 | nginx per-IP rate limit on `POST /api/session` (section 4.8) | S1 Sign-in service unavailable |
+| `too_many_requests` | 429 | nginx rate limit on `POST /api/session`, per IP or global (section 4.8) | S1 Sign-in service unavailable |
 | `sign_in_unavailable` | 503 | Account store cannot be read or written | S1 Sign-in service unavailable |
 | `origin_not_allowed` | 403 | Missing or other `Origin` on a request that changes data (section 4.8) | none (the app is same-origin) |
 | `not_found` | 404 | Unknown request ID or route | S8 Unknown request ID |
@@ -864,7 +867,8 @@ Rules:
   its proxy timeouts above `analysis_timeout_s`, so the API's codes reach the app first. nginx answers
   itself only in these cases, in this shape with `request_id: null` and no `X-Request-ID` header:
   `413 file_too_large` (body above its own limit), `503 analysis_unavailable` (API not reachable or
-  silent past the proxy timeout; with `Retry-After` equal to `analysis_retry_after_s`), `429 too_many_requests` (`POST /api/session` rate limit) and
+  silent past the proxy timeout, or all 4 upload slots of `POST /api/analyses` in use; with `Retry-After` equal to
+  `analysis_retry_after_s`), `429 too_many_requests` (`POST /api/session` rate limit) and
   `404 not_found` (a path it does not route, section 2).
 
 ## 7. Storage
