@@ -12289,6 +12289,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Cleanup [verified]:** `Account live-smoke disabled; 8 session(s) ended.` Only the isolated acceptance stack was stopped; its volume and all outside-Git attempts remain preserved. Original web/API containers still run on 8001. No production service or host was operated.
 - **AI assistance:** OpenAI Codex reviewed/fixed the client display, implemented regressions and the opt-in check, operated the isolated stack, preserved evidence and drafted docs. **Gate:** WAITING FOR HUMAN REVIEW; physical microphone/browser permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team D67/L2 acceptance remain separate. No Stage 18/19 closeout is claimed. Entry number assigned at merge.
 
+### Entry ?? — PR #279 clean-build test mock correction (2026-12-14)
+
+- **Owner / scope:** Khalil; Codex reproduced and corrected the test-only TypeScript failure. No application behavior, dependencies, scientific inputs or preserved browser artifacts changed.
+- **Failure [verified]:** remote web job 151588638509 at `b06b054` failed with TS2416. A local `tsc -b --force` reproduced it: the base fake worklet inferred `Promise<undefined>`, while its delayed override returned `Promise<void>`. The earlier incremental check missed the incompatibility; it is not evidence of a clean-build pass.
+- **Correction / checks [verified]:** explicitly type the base mock's async return as `Promise<void>`. Forced TypeScript build (all referenced projects), ESLint and Vite production build passed. Full web suite: `61 passed (61)` files, `1720 passed (1720)` tests, 25.85 s.
+- **Gate:** push the focused correction and rerun remote CI; human review and the previously listed hardware/accessibility/production acceptance remain open. No external data, saved scores or registry accessed. Entry number assigned at merge.
+
 ## Current status — updated 2026-12-14 (through Entry 330; L2 follow-up pending numbering)
 
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).

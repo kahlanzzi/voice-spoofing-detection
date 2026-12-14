@@ -63,7 +63,7 @@ class FakeCapture {
 class FakeAudioContext {
   sampleRate = 48000
   destination = {}
-  audioWorklet = { addModule: vi.fn(async () => undefined) }
+  audioWorklet = { addModule: vi.fn(async (): Promise<void> => undefined) }
   close = vi.fn(async () => undefined)
   resume = vi.fn(async () => undefined)
   createMediaStreamSource = vi.fn(() => ({ connect: vi.fn(), disconnect: vi.fn() }))

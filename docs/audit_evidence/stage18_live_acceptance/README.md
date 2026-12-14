@@ -82,3 +82,16 @@ ended.` Only `vsd-live-acceptance-1b837e8a` web/API/database containers were
 stopped. Its volume was kept for review; the original web/API containers on
 port 8001 remained running. No production host was operated.
 Governance checks: `202 passed in 2.52s`.
+
+## PR #279 clean-build correction (2026-12-14)
+
+The first remote web job failed at TypeScript TS2416: the base test mock's
+`addModule` inferred `Promise<undefined>`, incompatible with the delayed
+`Promise<void>` override. A local forced build reproduced the error; the earlier
+incremental typecheck did not establish a clean-build pass. The base mock now
+explicitly returns `Promise<void>`. No application or evidence artifact changed.
+
+After the fix: `tsc -b --force`, full ESLint and the production build passed;
+Vitest printed `61 passed (61)` files and `1720 passed (1720)` tests in 25.85 s.
+Remote CI must run again after the correction is pushed. The preserved real-stack
+record and its hashes remain unchanged; no stack or scientific run was repeated.
