@@ -536,6 +536,51 @@ decision (D21). DEEP-VOICE: only the accesses listed in D20 before the single gu
 `tests/governance/test_deepvoice_access.py` fails CI if its paths appear elsewhere. Datasets are
 never committed or redistributed (D25).
 
+### Live Check with a real bundle (opt-in)
+
+The normal end-to-end suite uses the mock and includes destructive outage/lockout
+checks. **Do not point it at the real-model stack.** The separate
+`npm run test:live-real` command runs only Live Check verification against an
+isolated real-bundle development stack, through nginx on a loopback origin.
+It never starts/stops Compose or edits a store/config itself.
+
+1. Verify a copy of F5 outside Git, then start an isolated real-model project
+   using the Compose files above. Use a separate project/volumes and an unused
+   loopback port; ensure its private API config allows that origin. Do not stop
+   an existing host/production service or reuse its database for this check.
+2. Create a disposable account named `live-smoke` or `live-smoke-<suffix>` in
+   that isolated store using `python -m api.admin create-account`. Keep its
+   generated password private; never put it in command arguments or a PR.
+3. With Node 26.13.0 and the locked Playwright browser installed, provide process
+   environment variables `VSD_LIVE_CHECK_URL` (e.g. `http://127.0.0.1:8127`),
+   `VSD_LIVE_CHECK_USER`, `VSD_LIVE_CHECK_PASSWORD` and `VSD_LIVE_CHECK_OUT`
+   (a new absolute directory outside Git). From `web/`, run:
+
+   ```text
+   npm run test:live-real
+   ```
+
+The command refuses remote origins, a mock analyzer or a manifest different
+from `configs/api.bundle.yaml`. A generated WAV drives Chromium's fake
+microphone: no microphone hardware, personal recording or corpus is used.
+Both fake-device and fake-UI flags are needed for file-backed capture. It checks
+consent, real server windows/warm-up/Stop, a short Stop without a verdict, route
+cleanup, interruption, keyboard Start, light/dark axe scans at 1440/1024/390 px
+and high-density reflow at 720 CSS px / DPR 2. The temporary generated WAV is deleted afterwards.
+
+`verification.json` records source commit/dirty state, Node/browser versions,
+UTC start/end, manifest identity and check results. Existing output is never
+overwritten. Traces, video, cookies, passwords and PCM are not exported.
+Optional `VSD_LIVE_CHECK_SCREENSHOTS=1` saves only authenticated Live Check
+states after sign-in; never a password page. Generated-signal transport checks
+are not model-accuracy, hardware microphone, screen-reader, production/Funnel,
+P4 capacity or human usability acceptance. The density check is a 200%-equivalent desktop viewport,
+not a claim that browser-chrome zoom or text-only scaling was manually operated.
+
+After preserving verification output, disable the disposable account and stop
+only the isolated project. Retain its volume until review if needed; never
+purge another project's data. Return to the original stack unchanged.
+
 ## End-to-end tests (Stage 18)
 
 Playwright drives a real browser against the **real stack**: nginx on http://localhost:8001 in front of the
