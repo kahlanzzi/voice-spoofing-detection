@@ -4,22 +4,22 @@
 formats: [wav, flac, mp3]                      # mock; open decision 2
 max_size_bytes: 20971520                       # 20 MB; mock; open decision 2
 max_duration_s: 60                             # mock; open decision 2
-max_decoded_samples: 10485760                  # = max_size_bytes / 2 at 20 MB; set by the Q1 decision (P4); D71 (8), proposed
+max_decoded_samples: 10485760                  # = max_size_bytes / 2 at 20 MB; confirmed by D75 from P4 U7 (docs/report/p4.md P4.9); D71 (8)
 audio_deletion: Deleted when processing finishes   # depends on open decision 4
-analysis_timeout_s: 30                         # proposal; not a latency target (open decision 5)
+analysis_timeout_s: 10                         # set by D75 from P4 (docs/report/p4.md P4.9); above the 5 s rule with a stated reason (D48 (6)); not a latency target (open decision 5)
 # Analysis process pool (D53 (2)): K worker processes per API process; a request that finds all K busy gets
 # 503 analysis_unavailable with Retry-After. docker-compose.yml sizes the api and web tmpfs from K.
-analysis_workers: 2                            # mock, not measured; K per API process, replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3))
-analysis_retry_after_s: 30                     # mock, not measured; Retry-After on a full pool, <= analysis_timeout_s, replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3))
-analysis_worker_start_timeout_s: 20            # measured in P1: slowest of 7 starts (5 warm, 1 after the page cache was dropped, 1 earlier) 5.16 s from 'Waiting for application startup' to 'Application startup complete' with K = 2 workers, x3 rounded up to 10 s; re-measure on the production host, before production acceptance (D70), in P4
-# Live analysis /api/live (§4.9, D51 (b), D52, D53 (2), (6)): proposed values until the P4 part 2 decision (D53 (3), NFR-15).
-live_sessions_max: 1                           # mock, not measured; L concurrent live sessions (D53 (2))
-live_max_message_bytes: 65536                  # proposal; largest binary audio message (D53 (6)); even, at least 2 (whole s16 samples, §4.9)
-live_window_backlog: 2                         # proposal; complete windows a session may have waiting for a worker
-live_idle_timeout_s: 30                        # proposal; time without audio before a session ends
-live_max_session_s: 600                        # proposal; longest session in stream time (the longest DEEP-VOICE file)
-live_sample_rate_min: 8000                     # proposal; accepted start.sample_rate range, min <= max
-live_sample_rate_max: 192000                   # proposal
+analysis_workers: 2                            # K per API process; set by D75 from P4 (docs/report/p4.md P4.9)
+analysis_retry_after_s: 5                       # Retry-After on a full pool, <= analysis_timeout_s; set by D75 from P4 (docs/report/p4.md P4.9); = deploy/nginx.conf @unavailable
+analysis_worker_start_timeout_s: 40            # 3 x the slowest of 5 production starts (11.8 s, P4 U5), rounded up to 10 s; set by D75 from P4 (docs/report/p4.md P4.9)
+# Live analysis /api/live (§4.9, D51 (b), D52, D53 (2), (6)): values set or confirmed by D75 from P4 (D53 (3), NFR-15).
+live_sessions_max: 3                           # L concurrent live sessions (D53 (2)); set by D75 from P4 (docs/report/p4.md P4.9)
+live_max_message_bytes: 65536                  # largest binary audio message (D53 (6)); even, at least 2 (whole s16 samples, §4.9); confirmed by D75 (P4 V4)
+live_window_backlog: 2                         # complete windows a session may have waiting for a worker; kept by D75 (no P4 measurement targets it)
+live_idle_timeout_s: 30                        # time without audio before a session ends; confirmed by D75 (P4 V6); below nginx 60 s
+live_max_session_s: 600                        # longest session in stream time; confirmed by D75 (P4 V5)
+live_sample_rate_min: 8000                     # accepted start.sample_rate range, min <= max; kept by D75
+live_sample_rate_max: 192000                   # kept by D75
 page_size_max: 50                              # proposal
 note_max_chars: 2000                           # proposal
 stats_time_zone: UTC                           # open decision 6

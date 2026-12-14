@@ -12440,7 +12440,56 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Note on times:** times written "by HH:MM" are when the message reached the entry's writer, an upper bound.
 - **Gate:** **WAITING FOR REVIEW** (Iheb, Khalil). A reviewer merges.
 
-## Current status — updated 2026-12-14 (through Entry 334)
+### Entry 335 — P4 part 2 (live sessions) on the production host (2026-12-14)
+
+- **Owner:** Donia Mabrouk (P4 owner). Host operator Khalil Dridi, client operator Iheb Zemzemi. **Scope [doc]:**
+  D53 (3) part 2, measurements only; run sheet v1.1 with Iheb's §C.2 checked against runbook E7 (v1's `sed`
+  pattern matched nothing because line 16 of the production `api.yaml` carries a trailing comment).
+- **Setup [verified, result files]:** `v0.3.0` = `b1164e3` (deployed Sun 13, 21:31–22:05 UTC, runbook Part E
+  E1–E12 pass [stated by Iheb]); tools `fdd4f0a` (#251), not dirty; F5, mock false in every header and every live
+  `ready`. Host configs: A `c1be5a42…` (L = 1), B `e01ae462…` (L = 3), A restored `f0400760…` (config, tmpfs and
+  images equal to A). `/api/status` and G5 (image ID and registry digest) checked by Donia before the go.
+- **Window:** the morning window was not run (no go before 12:00 Tunis). Go by Donia after 12:00 UTC (the
+  preflight started 12:11:24 UTC); window 12:00–14:00 UTC, no new step after 13:30 UTC, L = 1 by 14:00 UTC.
+- **Runs [verified, result files]:** preflight (uplink 11.1 Mbit/s; Sunday 49.9); U7 (`max_flac` →
+  `422 recording_too_large`, A7 met); V4 (`1009`); V1 (p95 1.42 s, from its first two windows); V3 (`1013`,
+  `retry_after_s` 30); V6 (`4408` 30.2 s after the last audio); C.2 setup B 12:55:23–13:21:54 UTC (one changed
+  line, restored byte for byte, `cmp exit 0`); V2 all six levels, p95 ≤ 0.27 s, no `1013`; V5 (`4408` after 300
+  windows). No stop. Exports: 17 of 17 live sessions, 40 of 40 analyses. `loadtest` disabled ("Account loadtest
+  disabled; 0 session(s) ended."). Figures: `docs/report/p4.md` P4.8.2.
+- **Deviations:** V5 run after V2 and the L restore (decided 12:41 UTC, so that V2 started first); an aborted U7
+  start and an aborted V4 sampler start, kept, no measurement; the first U7 host reading of `max_flac` was first
+  read as a decoding cost and corrected: the bound refuses in the API process (`api/intake.py` l. 175–184), so
+  the value is the worker baseline.
+- **Host event:** all containers started at 10:52:35 UTC, before the window, after a Windows Update download
+  that started at 10:50:16 UTC (likely related, not proven); Windows Update paused until about 28 Dec.
+- **No value decided here;** the decision is D75 (Entry 336).
+- **AI assistance:** Claude (claude.ai, Claude Opus 5.5) wrote the run sheet and this entry from the result files
+  and the operators' outputs; Iheb corrected §C.2. AI does not approve, push or merge.
+
+### Entry 336 — P4 decision D75 proposed: capacity values from the load test (2026-12-14)
+
+- **Owner:** Donia Mabrouk (author). **Approval:** all four (D53 (3)). **Scope [doc + config]:** D75 row;
+  ADR 0015 Amended line; `configs/api.yaml` and `configs/api.bundle.yaml` (timeout 10, retry 5, worker start 40,
+  L 3); `deploy/nginx.conf` `Retry-After` 5; `deploy/api.Dockerfile` healthcheck start period 70 s (= start
+  timeout + 30, `tests/deploy`); `docs/api_design.md` §9; `docs/report/p4.md` P4.7–P4.9; the result files under
+  `docs/audit_evidence/p4/` (45 files, four `SHA256SUMS.txt`, all `OK`).
+- **Values:** K 2, L 3, `L_MAX` 1.5 s, `analysis_timeout_s` 10, `analysis_retry_after_s` 5,
+  `analysis_worker_start_timeout_s` 40, tmpfs unchanged, Q1 bound confirmed, live values confirmed. Two rules
+  changed after the results, with reasons (D48 (6)): `L_MAX` (Iheb: covers V1) and `analysis_timeout_s` (Iheb:
+  shared host, D71 (10)); Khalil proposed the rule's 5 s; Donia chose 10 s.
+- **Checks [verified, Claude, Linux sandbox]:** `pytest tests/deploy tests/governance tests/api`: 706 passed
+  (PostgreSQL tests skipped; CI runs them); `tests/loadtest` 62 passed; both configs load with `api.config`.
+- **Not here:** the production `api.yaml` (Iheb, runbook E7, after merge, then `v0.3.1`); the GPU question
+  (D53 (1), separate).
+- **AI assistance:** Claude computed every value from the result files by the P4.4 rules and wrote this PR's
+  text and changes; the team decides. AI does not approve, push or merge.
+- **Gate:** **WAITING FOR ALL FOUR APPROVALS.** D75's status becomes "Approved" in this PR before merge; a
+  reviewer merges.
+
+## Current status — updated 2026-12-14 (through Entry 336)
+
+**P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 proposes K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; waiting for all four approvals, then `v0.3.1` (E7).
 
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
 
@@ -12454,7 +12503,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 **D73 approved (Entries 310, 319, 324):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. H9 is computed, not accepted, until results review and D32 teach-back.
 
-**Production and P4 (Entries 304, 318, 321, 334):** `v0.2.0` deployed Sat 12 Dec [stated by Iheb]; P4 part 1 ran on it Sun 13 in two windows, every planned step, no stop (Entry 334). `v0.3.0` deployed Sun 13, 22:31–23:05 Tunis, runbook Part E E1–E12 pass [stated by Iheb]. P4 part 2 ran Mon 14 on `v0.3.0` (entry to follow). The P4 decision follows, by the rules on `main` before any run (#252, Entry 318). #279 (Entries 332–333) numbered here by merge order.
+**Production and P4 (Entries 304, 318, 321, 334):** `v0.2.0` deployed Sat 12 Dec [stated by Iheb]; P4 part 1 ran on it Sun 13 in two windows, every planned step, no stop (Entry 334). `v0.3.0` deployed Sun 13, 22:31–23:05 Tunis, runbook Part E E1–E12 pass [stated by Iheb]. P4 part 2 ran Mon 14 on `v0.3.0` (Entry 335). The P4 decision D75 is proposed (Entry 336), by the rules on `main` before any run (#252, Entry 318). #279 (Entries 332–333) numbered here by merge order.
 
 **Stage 13 disposition:** D74 / ADR 0021 is approved by all four direct approval positions recorded on #259; the approval/status update merged in #266. The 8 Dec run is invalid, no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE access or saved-score analysis is permitted. PR #269 updates the brief. Khalil confirmed on 12 Dec that he understood and approved the five D32 answers; their assistant-drafted provenance is disclosed. All-four brief review and an independent reviewer's section 7 teach-back (identity, date/time, revision, answers, corrections and acceptance; Entry 326) remain open before administrative closure. Khalil's confirmed responses do not satisfy that independent review.
 
