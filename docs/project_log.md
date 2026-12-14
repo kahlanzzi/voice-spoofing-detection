@@ -11502,7 +11502,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
 - [x] Stage 14 v2 D73 session (Entries 310, 319, 324): Malak scored the preserved 8 Dec claim once on 12 Dec with R1/R5/R6 at `56e041e`; Donia's written registry-writer confirmation preceded R1. Registry line 10 completes the same run. No new claim or retry.
-- [ ] Stage 14 v2 small-evidence PR, results review and D32 teach-back (Entry 324): Donia passed the stored-file review. Copy the small records and hashes; keep per-clip scores on Drive. The reporter's H9 flag is computed, not accepted, until the results and teach-back gates pass.
+- [ ] Stage 14 v2 results review and D32 teach-back (Entries 324, 341): Donia passed the stored-file review and the small evidence is committed. The H9 observation, v2 brief and report section are drafted for review. The reporter's H9 flag is computed, not accepted, until both human gates pass; per-clip scores remain on Drive.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -12516,7 +12516,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   drafted this change for Donia; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Iheb confirms 338–340 are still free before merge). A reviewer merges.
 
-## Current status — updated 2026-12-14 (through Entry 340)
+### Entry 341 — Stage 14 v2 H9 observation, brief and report draft (2026-12-14)
+
+- **Owner:** Malak Ben Salem (D26). **Scope [doc]:** Stage 14 v2 result observation, D32 brief and Stage 14 report section; no model run or registry write.
+- **Sources [verified]:** the committed Stage 14 v2 small evidence (Entry 324) and v1 run report. Donia passed the stored-file integrity review on 12 Dec; results review and D32 teach-back have not been recorded.
+- **Observation [computed, pending acceptance]:** under predeclared `white_gaussian_noise_10db`, the stored-score reporter gives v1 EER 0.2325757576, v2 EER 0.0825757576 and paired gain 0.1500, 95% D14-group interval [0.1312755231, 0.1665463836] from 2,000 resamples, no invalid resamples. The generated `h9_supported: true` is not an accepted team result.
+- **What changed:** added `docs/results/stage14_v2.md` and `docs/stages/stage14-v2-robustness.md`; added D.14.4–D.14.5 to `docs/report/stage14.md`; updated their index rows, Open items, Current status and CHANGELOG. The brief records D73's preserved claim, second session, unchanged scoring environment, limits and seven teach-back questions. Per-clip scores and the once-only claim stay untouched.
+- **AI assistance:** OpenAI Codex drafted the text and checked the figures against the committed JSON reports. A teammate must review sources and interpretation before acceptance or merge.
+- **Gate:** **WAITING FOR REVIEW** — Donia reviews the result and report as the Stage 14 consumer; an independent reviewer completes D32 teach-back and records brief acceptance. CI and branch update are required before a reviewer merges.
+
+## Current status — updated 2026-12-14 (through Entry 341)
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
@@ -12543,7 +12552,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
 
-**Stage 14 v2 (Entries 299–300, 310, 319, 324):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. H9 has been computed from the stored scores, with acceptance pending results review and D32 teach-back.
+**Stage 14 v2 (Entries 299–300, 310, 319, 324, 341):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. The H9 observation, brief and report section are drafted from committed small evidence; H9 is computed but not accepted until results review and independent D32 teach-back.
 
 **Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
 

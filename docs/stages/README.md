@@ -83,7 +83,7 @@ flowchart LR
 | 12 ModelBundle freeze (F4) | Donia | [`stage12-bundle-freeze.md`](stage12-bundle-freeze.md) | accepted (D32 teach-back: Iheb, Khalil and Malak, face to face, 2026-11-15; Donia attended as author, correcting only; no corrections to the brief; confirmed by approval of the docs/stage12-brief PR) |
 | Track V Model v2 (V1–V5) | Donia (lead); V1 Malak | [`trackV-model-v2.md`](trackV-model-v2.md) | draft (in review, Entry 289); the v2 FoR test run is §9 of the Stage 11 brief (accepted) |
 | 13 DEEP-VOICE external run | Khalil | [`stage13-external-run.md`](stage13-external-run.md) | draft preparation; run and closing evidence pending |
-| 14 Robustness | Malak | v1: [`stage14-v1-robustness.md`](stage14-v1-robustness.md); v2: after the v2 run | v1 accepted (D32 teach-back: Donia alone, without the author, 2026-12-05; all six questions answered; no corrections to the brief; confirmed by approval of the docs/stage14-v1-closeout PR, Entry 274); v2 pending |
+| 14 Robustness | Malak | v1: [`stage14-v1-robustness.md`](stage14-v1-robustness.md); v2: [`stage14-v2-robustness.md`](stage14-v2-robustness.md) | v1 accepted (D32 teach-back: Donia alone, without the author, 2026-12-05; Entry 274); v2 brief drafted, H9 computed, results review and D32 teach-back pending |
 | 15 Calibration analysis | Khalil | `stage15-calibration.md` | after the stage closes |
 | 16 Error analysis | Khalil | `stage16-error-analysis.md` | after the stage closes |
 | 17 API | Iheb | `stage17-api.md` | after the stage closes |
