@@ -176,7 +176,7 @@ Short form in the register row; details here, with the same numbers.
    can block sign-in for all. The 30 Nov results (Funnel test) fit this: spoofed `X-Forwarded-For` did not escape
    the limit, and the phone signing in right after the laptop got 429 shows only one refill (one request per
    6 s), not a per-visitor limit.
-   - Fix (built, Entry ??): nginx takes the client address from `X-Forwarded-For` only on connections from
+   - Fix (built, Entry 331): nginx takes the client address from `X-Forwarded-For` only on connections from
      the sidecar's fixed address (`set_real_ip_from`, one address on a fixed Compose subnet in
      `docker-compose.prod.yml`; `real_ip_recursive off`); `X-Real-IP` is never used. Check C1 (12 Dec, a
      throwaway Funnel node with the same Tailscale image): Funnel sets `X-Forwarded-For` to the visitor's real
@@ -253,7 +253,7 @@ Short form in the register row; details here, with the same numbers.
     limit that does not depend on the client address; the shared sign-in bucket is part of the same fix. Such
     a limit bounds memory; one visitor can still use it up. Reason: both are reachable without an account once
     Funnel is on.
-    - Fix (built, Entry ??): at most 4 `POST /api/analyses` at once for everyone together (`limit_conn`, a
+    - Fix (built, Entry 331): at most 4 `POST /api/analyses` at once for everyone together (`limit_conn`, a
       constant key), so nginx buffers at most 4 x 22 MB = 88 MB in the 96 MB tmpfs (a test checks slots x body
       <= tmpfs); the 5th gets nginx's own `503 analysis_unavailable` with `Retry-After` before its body is read.
       Sign-in: point 7's fix. One visitor can still occupy the 4 slots, as accepted above.
