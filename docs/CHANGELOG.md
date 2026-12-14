@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Fixed
+- nginx (ADR 0020 points 7 and 12): at most 4 uploads buffered at once (the 5th gets 503 with Retry-After); sign-in limited per visitor from the Funnel sidecar's X-Forwarded-For, plus a global backstop; neutral 429 text (Entry ??).
 - Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
 
 ### Added

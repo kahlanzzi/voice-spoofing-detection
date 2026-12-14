@@ -41,7 +41,7 @@ describe('ApiError.fromResponse', () => {
   it.each([
     [404, 'not_found', '{"error":{"code":"not_found","message":"The requested resource was not found.","request_id":null}}\n'],
     [413, 'file_too_large', '{"error":{"code":"file_too_large","message":"The file is larger than the size limit.","request_id":null}}\n'],
-    [429, 'too_many_requests', '{"error":{"code":"too_many_requests","message":"Too many sign-in attempts from this address; try again later.","request_id":null}}\n'],
+    [429, 'too_many_requests', '{"error":{"code":"too_many_requests","message":"Too many sign-in attempts; try again later.","request_id":null}}\n'],
     [503, 'analysis_unavailable', '{"error":{"code":"analysis_unavailable","message":"The analysis service is unavailable.","request_id":null}}\n'],
   ])('nginx %i → %s', async (status, code, body) => {
     const error = await ApiError.fromResponse(response(status, body))

@@ -457,18 +457,21 @@ back.
   would need a CSP change by decision.
 - **Errors:** API answers pass through unchanged (`proxy_intercept_errors` off). nginx answers itself
   only with `413 file_too_large` (body above `client_max_body_size 22m`, which sits above the API's own
-  limit), `503 analysis_unavailable` (API stopped or silent for 60 s), `429 too_many_requests` and
+  limit), `503 analysis_unavailable` (API stopped or silent for 60 s, or 4 uploads already in progress),
+  `429 too_many_requests` and
   `404 not_found`, all in the §6 shape with `request_id: null`. An API answer carries `X-Request-ID`,
   an nginx one does not.
-- **Rate limit:** `POST /api/session` 10 per minute per client IP, burst 5, `nodelay` (§4.8). `GET` and
-  `DELETE /api/session` are not limited.
+- **Rate limit:** `POST /api/session` 10 per minute per client IP, burst 5, `nodelay` (§4.8), plus a global
+  30 per minute, burst 10, for every address together. `GET` and `DELETE /api/session` are not limited. In
+  production the client IP comes from `X-Forwarded-For`, trusted only from the Funnel sidecar's fixed address
+  (`docker-compose.prod.yml`); locally it is the TCP peer.
 - **No client IP:** the access log has no address, header or query string; the error log is at `crit`
   (its lines carry a `client:` field); `X-Forwarded-For`, `X-Real-IP` and `Forwarded` are cleared towards
   the API. The IP is used only as the rate-limit key, in nginx memory.
 - **Uploads:** nginx buffers each request body before passing it on, under `/var/cache/nginx`, a 96 MiB
-  tmpfs (2K x 22 MiB = 88 MiB for K = 2, rounded up to 32 MiB): in memory, never on disk. Nothing bounds
-  how many bodies nginx buffers, so this size is an assumption, not an enforced limit. nginx's own `503`
-  carries `Retry-After` too.
+  tmpfs (2K x 22 MiB = 88 MiB for K = 2, rounded up to 32 MiB): in memory, never on disk. At most 4
+  uploads (`POST /api/analyses`) are in progress at once, for everyone together; the 5th gets nginx's own
+  `503 analysis_unavailable` before its body is read. nginx's own `503` carries `Retry-After` too.
 - **Restart:** nginx resolves `api` once at start. If the `api` container is recreated (not just
   stopped and started), run `docker compose restart web` too.
 - **HTTPS:** plain HTTP, `localhost` only. The `Secure` session cookie works over plain HTTP only on
