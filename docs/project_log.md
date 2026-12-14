@@ -12487,12 +12487,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   (D53 (1), separate).
 - **AI assistance:** Claude computed every value from the result files by the P4.4 rules and wrote this PR's
   text and changes; the team decides. AI does not approve, push or merge.
-- **Gate:** **WAITING FOR ALL FOUR APPROVALS.** D75's status becomes "Approved" in this PR before merge; a
-  reviewer merges.
+- **Approval:** D75 approved by all four on #283, 14 Dec 2026 (Iheb, Khalil, Malak, Donia); status set to
+  "Approved" in this PR before merge, as the skeleton requires.
+- **Gate:** CI green and the branch up to date with `main`; a reviewer merges.
 
 ## Current status — updated 2026-12-14 (through Entry 336)
 
-**P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 proposes K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; waiting for all four approvals, then `v0.3.1` (E7).
+**P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
 
