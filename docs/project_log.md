@@ -11371,7 +11371,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
-- [ ] L2 local real-bundle follow-up (Entry ??): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.
+- [ ] D55 (4) usability evidence remains unmet: Malak stated sessions occurred, but no reliable outcomes or SUS answers were recorded; the team closed the activity without results on 14 Dec and agreed not to repeat before the freeze (Entry 337; Part E §E.3).
+
+- [ ] L2 local real-bundle follow-up (Entry 332): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.
 
 - [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
 
@@ -12491,13 +12493,20 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   "Approved" in this PR before merge, as the skeleton requires.
 - **Gate:** CI green and the branch up to date with `main`; a reviewer merges.
 
-## Current status — updated 2026-12-14 (through Entry 336)
+### Entry 337 — Stage 18 usability closeout without results (2026-12-14)
+
+- **Prepared [doc]:** the moderator pack fixed three tasks, success rules, a ten-item SUS form and a session log under D55 (4) and D72. Claude made offline synthetic eSpeak NG demo audio for Donia; Donia pre-tested it on production v0.3.0 on 14 Dec, 11:13–11:16 UTC: file A returned "Likely authentic voice" (request `req_9c58e3669b124227a19d790153fff591`); file C returned "Cannot decide" (request `req_067daf2d33ed46b7b4c22f67c9e0a01c`). There was no file B, so the plan used file A's result for task 2. Khalil reset the `usability` account password; Donia held it privately.
+- **Record [stated by Malak]:** Malak stated that four participants took part on 14 Dec, but no reliable session record was kept: no task outcomes, hints, times, participant words or ten-item SUS answers. The earlier approximate times and outcomes are excluded. No task results or SUS score are reported. D55 (4)'s usability evidence and target mean SUS ≥ 68 were not met.
+- **Team decision [stated by Donia]:** at approximately 13:35 UTC on 14 Dec, Malak, Donia, Iheb and Khalil agreed to close the usability activity without results and not repeat it before the feature freeze. The missing evidence remains a limitation in Part E §E.3; the live task had already been excluded by D72.
+- **AI assistance:** OpenAI Codex assembled this entry and Part E §E.3 from Donia's Claude-drafted frame and the team's messages; Iheb reviews the wording and sources before merge.
+
+## Current status — updated 2026-12-14 (through Entry 337)
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
 
-**Part E (Entry 329):** E.2.2 Overview written (#278); E.3 Usability writer Donia; results after the Mon 14 sessions.
+**Part E (Entries 329, 337):** E.2.2 Overview written (#278). Malak wrote E.3 Usability from the prepared kit and pre-test record; Malak stated that four participants took part, but no reliable session record or SUS answers exist. No usability result is reported, D55 (4) remains unmet, and the team decided on 14 Dec not to repeat before the freeze.
 
 **D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
 

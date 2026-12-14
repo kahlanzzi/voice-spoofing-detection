@@ -16,7 +16,7 @@ cites it and does not repeat it.
 | E.0 | Introduction: what Part E delivers and the rules fixed first | Iheb | D26, D51–D55, D69, D70 |
 | E.1 | Stage 17 — API | Iheb | `docs/api_design.md` |
 | E.2 | Stage 18 — Dashboard | screen owners | D55, D67; `docs/design/HANDOFF-v3.md` |
-| E.3 | Usability test | Donia | D55 (4), D72 |
+| E.3 | Usability test | Malak | D55 (4), D72 |
 | E.4 | Production | Iheb | D70, D71, ADR 0020; the production runbook |
 | E.5 | Security and data handling | Iheb | `docs/threat_model.md`; D47, D68, D69 (2) |
 | E.6 | Limitations | Iheb | the sections above |
@@ -158,8 +158,45 @@ PR #228 by its reviewer, Malak (Entries 287, 292).
 
 ## E.3 Usability test
 
-*To be written by Donia* (D55 (4) as amended by D72: no live task; participants, task success, SUS; the
-tested stack, image tag or commit and bundle hash).
+### E.3.1 What the test had to show
+
+D55 (4) asked for usability evidence rather than a judgement of taste: the interface was redesigned around
+the analyst's decision (D67, ADR 0018), and a moderated test with people outside the team was to measure whether
+that decision could be read. D72 removed the live task from the script, because the live screen (L2) could
+not be ready on the tested stack in time; the live screen therefore has no usability evidence, and this part
+says so (D72 (3)).
+
+### E.3.2 What was prepared
+
+- **Plan:** 3–5 participants outside the team, moderated, about 20 minutes each, on Mon 14 Dec 2026 on the
+  production stack (`v0.3.0` = `b1164e3`, F5 bundle `64d7464e…8ba484`); three tasks (D72 (1)): analyse a
+  recording, read the verdict, explain an uncertain result; then the standard ten-item System Usability Scale
+  (Brooke, 1996), target mean ≥ 68 (D55 (4)). Success rules were fixed before the sessions (kit §4).
+- **Demo files:** no demo audio set existed (it was a P3 hand-over item), so two files were made as synthetic
+  speech with eSpeak NG 1.51, offline (D70 (4): synthetic audio only; commands recorded). Pre-tested once on
+  the production stack on 14 Dec, 11:13–11:16 UTC: file A → "Likely authentic voice" (LOW), file C →
+  "Cannot decide" (MEDIUM). No tested file gave "Likely synthetic voice", so task 2 was to use file A's
+  result screen. Three more files were tested and not used (one eSpeak clip "Cannot decide"; two tone files
+  "Likely authentic voice").
+- **Account and materials:** a `usability` test account (password reset on 14 Dec); the moderator pack
+  (script, success rules, SUS form, session log).
+
+### E.3.3 Results
+
+Malak, the note-taker, reports that four participants took part on Mon 14 Dec [stated by Malak]. **No session
+record was kept** (no task outcomes, hints, times or SUS answers), so **no task results or SUS score are
+reported, and the D55 (4) target (mean SUS ≥ 68) is not met.** On 14 Dec the team decided not to repeat the
+sessions before the feature freeze (all four: Malak, Donia, Iheb, Khalil; Entry 337).
+
+### E.3.4 Limitations
+
+- **The usability requirement is not met:** D55 (4) (and the usability condition of D67, ADR 0018 §6) has no
+  recorded evidence in this project.
+- No natural-voice demo audio: the pre-tested files were synthetic speech and tone mixes.
+- Pre-test observations, descriptive only: the deployed model labelled synthetic speech "Likely authentic
+  voice" once and "Cannot decide" twice, and labelled tone mixes (no voice) "Likely authentic voice"; these
+  are five single uploads, not an evaluation.
+- No live task (D72 (3)): the live screen has no usability evidence.
 
 ---
 

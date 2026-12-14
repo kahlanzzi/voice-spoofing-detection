@@ -16,6 +16,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ### Added
 - P4 part 1 (uploads) measured on the production host on `v0.2.0`, two windows, no stop; results in the team Drive, committed with the P4 decision (Entry 334).
+- Part E §E.3 and the Stage 18 usability closeout record: preparation and four participants [stated by Malak], no usable task or SUS results, D55 (4) unmet, and the 14 Dec all-four no-repeat decision (Entry 337).
 - Opt-in loopback-only real-bundle Live Check browser verification with generated microphone input, private disposable credentials, preserved check evidence and explicit remaining acceptance limits.
 - P4 part 2 tools: live sessions V1–V6 over `/api/live` (`tools/loadtest/live.py`), the `live_*` values in the host config and `host.py export-live`, with tests against a scripted `/api/live` (Entry 330).
 - Report Part E §E.2.2 Overview written from the Overview entries; E.3 Usability writer set to Donia (Entry 329).
