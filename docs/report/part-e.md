@@ -186,7 +186,7 @@ says so (D72 (3)).
 Malak, the note-taker, reports that four participants took part on Mon 14 Dec [stated by Malak]. **No session
 record was kept** (no task outcomes, hints, times or SUS answers), so **no task results or SUS score are
 reported, and the D55 (4) target (mean SUS ≥ 68) is not met.** On 14 Dec the team decided not to repeat the
-sessions before the feature freeze (all four: Malak, Donia, Iheb, Khalil; Entry ??).
+sessions before the feature freeze (all four: Malak, Donia, Iheb, Khalil; Entry 337).
 
 ### E.3.4 Limitations
 
