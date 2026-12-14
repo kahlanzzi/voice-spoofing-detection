@@ -341,7 +341,7 @@ def test_full_pool_answers_503_with_retry_after_and_code(app_with, control):
     until(lambda: len(started(control)) == 2)  # both workers hold a job
     response = upload(client, audio_bytes())
     assert response.status_code == 503
-    assert response.headers["retry-after"] == str(cfg.analysis_retry_after_s) == "30"
+    assert response.headers["retry-after"] == str(cfg.analysis_retry_after_s) == "5"  # D75 (P4)
     body = response.json()
     assert body == {"error": {"code": "analysis_unavailable", "message": "The analysis service is busy; try again later.",
                               "request_id": response.headers["x-request-id"]}}
