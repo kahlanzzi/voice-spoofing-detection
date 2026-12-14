@@ -39,6 +39,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Report section `docs/report/p4.md`: the P4 method (P4.0–P4.6), written before any measurement (Entry 305).
 
 ### Changed
+- P4 decision D75: `analysis_timeout_s` 10, `analysis_retry_after_s` 5 (nginx `Retry-After` 5), `analysis_worker_start_timeout_s` 40 (healthcheck start period 70 s), `live_sessions_max` 3; K, tmpfs, Q1 bound and live limits confirmed; evidence in `docs/audit_evidence/p4/` (Entries 335–336).
 - Stage 13 brief and status now record approved D74 and Khalil's confirmed D32 responses with the assistant-drafted wording disclosed; no external result is accepted (Entry ??; number assigned at merge).
 
 ### Fixed

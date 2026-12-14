@@ -1,0 +1,405 @@
+{"containers": ["api", "db", "ts-vsd", "web"], "label": "preflight", "measurement": "host_sample", "project": "vsd", "run_id": "20261213T120423Z-20c729", "schema_version": 1, "started_utc": "2026-12-13T12:04:23.973Z", "stop_gib": 3.0, "tmpfs_loop": false, "type": "header"}
+{"containers": {"api": {"current": 533561344, "peak": 543502336}, "db": {"current": 94425088, "peak": 105672704}, "ts-vsd": {"current": 106553344, "peak": 110518272}, "web": {"current": 23048192, "peak": 27602944}}, "sum_current_bytes": 757587968, "type": "memory", "utc": "2026-12-13T12:04:23.974Z"}
+{"cpu_perc": "3.02%", "mem_perc": "0.35%", "mem_usage": "13.61MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:26.151Z"}
+{"cpu_perc": "61.93%", "mem_perc": "14.10%", "mem_usage": "552.2MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:26.153Z"}
+{"cpu_perc": "19.94%", "mem_perc": "0.70%", "mem_usage": "27.51MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:26.153Z"}
+{"cpu_perc": "10.14%", "mem_perc": "1.39%", "mem_usage": "54.63MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:26.153Z"}
+{"containers": {"api": {"current": 533831680, "peak": 596881408}, "db": {"current": 97996800, "peak": 105672704}, "ts-vsd": {"current": 106500096, "peak": 110518272}, "web": {"current": 23666688, "peak": 27602944}}, "sum_current_bytes": 761995264, "type": "memory", "utc": "2026-12-13T12:04:25.974Z"}
+{"cpu_perc": "4.02%", "mem_perc": "0.46%", "mem_usage": "17.96MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:28.175Z"}
+{"cpu_perc": "0.30%", "mem_perc": "12.87%", "mem_usage": "503.9MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:28.175Z"}
+{"cpu_perc": "0.82%", "mem_perc": "0.71%", "mem_usage": "28MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:28.175Z"}
+{"cpu_perc": "0.05%", "mem_perc": "1.40%", "mem_usage": "54.78MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:28.175Z"}
+{"containers": {"api": {"current": 533254144, "peak": 596881408}, "db": {"current": 97550336, "peak": 105672704}, "ts-vsd": {"current": 106364928, "peak": 110518272}, "web": {"current": 23207936, "peak": 27602944}}, "sum_current_bytes": 760377344, "type": "memory", "utc": "2026-12-13T12:04:27.974Z"}
+{"cpu_perc": "5.52%", "mem_perc": "0.37%", "mem_usage": "14.4MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:30.209Z"}
+{"cpu_perc": "31.30%", "mem_perc": "13.15%", "mem_usage": "515MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:30.209Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.71%", "mem_usage": "27.72MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:30.209Z"}
+{"cpu_perc": "0.03%", "mem_perc": "1.39%", "mem_usage": "54.31MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:30.209Z"}
+{"containers": {"api": {"current": 543100928, "peak": 596881408}, "db": {"current": 98201600, "peak": 105672704}, "ts-vsd": {"current": 103051264, "peak": 110518272}, "web": {"current": 27262976, "peak": 27602944}}, "sum_current_bytes": 771616768, "type": "memory", "utc": "2026-12-13T12:04:29.975Z"}
+{"cpu_perc": "4.63%", "mem_perc": "0.37%", "mem_usage": "14.58MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:32.251Z"}
+{"cpu_perc": "0.25%", "mem_perc": "12.87%", "mem_usage": "504.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:32.251Z"}
+{"cpu_perc": "0.04%", "mem_perc": "0.70%", "mem_usage": "27.3MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:32.251Z"}
+{"cpu_perc": "8.69%", "mem_perc": "1.41%", "mem_usage": "55.21MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:32.251Z"}
+{"containers": {"api": {"current": 534171648, "peak": 596881408}, "db": {"current": 98463744, "peak": 105672704}, "ts-vsd": {"current": 106602496, "peak": 110518272}, "web": {"current": 27238400, "peak": 27602944}}, "sum_current_bytes": 766476288, "type": "memory", "utc": "2026-12-13T12:04:31.975Z"}
+{"cpu_perc": "5.07%", "mem_perc": "0.36%", "mem_usage": "14.28MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:34.296Z"}
+{"cpu_perc": "0.24%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:34.296Z"}
+{"cpu_perc": "0.25%", "mem_perc": "0.71%", "mem_usage": "27.81MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:34.296Z"}
+{"cpu_perc": "0.03%", "mem_perc": "1.40%", "mem_usage": "54.87MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:34.296Z"}
+{"containers": {"api": {"current": 530141184, "peak": 596881408}, "db": {"current": 94453760, "peak": 105672704}, "ts-vsd": {"current": 107077632, "peak": 110518272}, "web": {"current": 26660864, "peak": 27602944}}, "sum_current_bytes": 758333440, "type": "memory", "utc": "2026-12-13T12:04:33.975Z"}
+{"cpu_perc": "8.20%", "mem_perc": "0.36%", "mem_usage": "14.24MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:36.360Z"}
+{"cpu_perc": "0.58%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:36.360Z"}
+{"cpu_perc": "0.06%", "mem_perc": "0.71%", "mem_usage": "27.93MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:36.361Z"}
+{"cpu_perc": "0.15%", "mem_perc": "1.39%", "mem_usage": "54.64MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:36.361Z"}
+{"containers": {"api": {"current": 530018304, "peak": 596881408}, "db": {"current": 94904320, "peak": 105672704}, "ts-vsd": {"current": 103010304, "peak": 110518272}, "web": {"current": 23187456, "peak": 27602944}}, "sum_current_bytes": 751120384, "type": "memory", "utc": "2026-12-13T12:04:35.976Z"}
+{"cpu_perc": "18.09%", "mem_perc": "0.36%", "mem_usage": "14.29MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:38.411Z"}
+{"cpu_perc": "0.33%", "mem_perc": "12.87%", "mem_usage": "504MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:38.411Z"}
+{"cpu_perc": "0.06%", "mem_perc": "0.71%", "mem_usage": "27.8MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:38.411Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "55.02MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:38.412Z"}
+{"containers": {"api": {"current": 530518016, "peak": 596881408}, "db": {"current": 94281728, "peak": 105672704}, "ts-vsd": {"current": 106881024, "peak": 110518272}, "web": {"current": 23437312, "peak": 27602944}}, "sum_current_bytes": 755118080, "type": "memory", "utc": "2026-12-13T12:04:37.976Z"}
+{"cpu_perc": "6.16%", "mem_perc": "0.37%", "mem_usage": "14.57MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:40.469Z"}
+{"cpu_perc": "1.74%", "mem_perc": "12.96%", "mem_usage": "507.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:40.469Z"}
+{"cpu_perc": "0.29%", "mem_perc": "0.71%", "mem_usage": "27.67MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:40.469Z"}
+{"cpu_perc": "7.79%", "mem_perc": "1.40%", "mem_usage": "54.64MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:40.469Z"}
+{"containers": {"api": {"current": 530472960, "peak": 596881408}, "db": {"current": 94457856, "peak": 105672704}, "ts-vsd": {"current": 102264832, "peak": 110518272}, "web": {"current": 23744512, "peak": 27602944}}, "sum_current_bytes": 750940160, "type": "memory", "utc": "2026-12-13T12:04:39.977Z"}
+{"cpu_perc": "14.88%", "mem_perc": "0.37%", "mem_usage": "14.5MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:42.540Z"}
+{"cpu_perc": "36.64%", "mem_perc": "12.89%", "mem_usage": "505MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:42.540Z"}
+{"cpu_perc": "0.17%", "mem_perc": "0.69%", "mem_usage": "26.84MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:42.541Z"}
+{"cpu_perc": "50.37%", "mem_perc": "1.40%", "mem_usage": "54.92MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:42.541Z"}
+{"containers": {"api": {"current": 530616320, "peak": 596881408}, "db": {"current": 94314496, "peak": 105672704}, "ts-vsd": {"current": 102494208, "peak": 110518272}, "web": {"current": 23154688, "peak": 27602944}}, "sum_current_bytes": 750579712, "type": "memory", "utc": "2026-12-13T12:04:41.977Z"}
+{"cpu_perc": "6.58%", "mem_perc": "0.37%", "mem_usage": "14.6MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:44.604Z"}
+{"cpu_perc": "5.59%", "mem_perc": "12.89%", "mem_usage": "505MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:44.604Z"}
+{"cpu_perc": "2.05%", "mem_perc": "0.72%", "mem_usage": "28.28MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:44.604Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.5MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:44.604Z"}
+{"containers": {"api": {"current": 534372352, "peak": 596881408}, "db": {"current": 97751040, "peak": 105672704}, "ts-vsd": {"current": 102842368, "peak": 110518272}, "web": {"current": 27217920, "peak": 27602944}}, "sum_current_bytes": 762183680, "type": "memory", "utc": "2026-12-13T12:04:43.978Z"}
+{"cpu_perc": "10.39%", "mem_perc": "0.36%", "mem_usage": "14.13MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:46.679Z"}
+{"cpu_perc": "7.88%", "mem_perc": "12.97%", "mem_usage": "507.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:46.680Z"}
+{"cpu_perc": "0.36%", "mem_perc": "0.71%", "mem_usage": "27.82MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:46.680Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.64MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:46.681Z"}
+{"containers": {"api": {"current": 529760256, "peak": 596881408}, "db": {"current": 98689024, "peak": 105672704}, "ts-vsd": {"current": 102510592, "peak": 110518272}, "web": {"current": 23465984, "peak": 27602944}}, "sum_current_bytes": 754425856, "type": "memory", "utc": "2026-12-13T12:04:45.978Z"}
+{"cpu_perc": "6.49%", "mem_perc": "0.37%", "mem_usage": "14.48MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:48.715Z"}
+{"cpu_perc": "6.51%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:48.715Z"}
+{"cpu_perc": "2.95%", "mem_perc": "0.82%", "mem_usage": "32MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:48.715Z"}
+{"cpu_perc": "0.03%", "mem_perc": "1.41%", "mem_usage": "55.14MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:48.715Z"}
+{"containers": {"api": {"current": 533463040, "peak": 596881408}, "db": {"current": 98623488, "peak": 105672704}, "ts-vsd": {"current": 103149568, "peak": 110518272}, "web": {"current": 26943488, "peak": 27602944}}, "sum_current_bytes": 762179584, "type": "memory", "utc": "2026-12-13T12:04:47.979Z"}
+{"cpu_perc": "5.26%", "mem_perc": "0.37%", "mem_usage": "14.32MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:50.759Z"}
+{"cpu_perc": "7.11%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:50.759Z"}
+{"cpu_perc": "7.46%", "mem_perc": "0.72%", "mem_usage": "28.07MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:50.759Z"}
+{"cpu_perc": "0.04%", "mem_perc": "1.39%", "mem_usage": "54.34MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:50.759Z"}
+{"containers": {"api": {"current": 533508096, "peak": 596881408}, "db": {"current": 94289920, "peak": 105672704}, "ts-vsd": {"current": 102813696, "peak": 110518272}, "web": {"current": 27160576, "peak": 27602944}}, "sum_current_bytes": 757772288, "type": "memory", "utc": "2026-12-13T12:04:49.979Z"}
+{"cpu_perc": "7.08%", "mem_perc": "0.35%", "mem_usage": "13.7MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:52.799Z"}
+{"cpu_perc": "74.08%", "mem_perc": "12.90%", "mem_usage": "505.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:52.799Z"}
+{"cpu_perc": "7.79%", "mem_perc": "0.72%", "mem_usage": "28.17MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:52.799Z"}
+{"cpu_perc": "16.77%", "mem_perc": "1.41%", "mem_usage": "55.41MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:52.799Z"}
+{"containers": {"api": {"current": 543694848, "peak": 596881408}, "db": {"current": 98664448, "peak": 105672704}, "ts-vsd": {"current": 103088128, "peak": 110518272}, "web": {"current": 23351296, "peak": 27602944}}, "sum_current_bytes": 768798720, "type": "memory", "utc": "2026-12-13T12:04:51.979Z"}
+{"cpu_perc": "5.43%", "mem_perc": "0.35%", "mem_usage": "13.82MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:54.844Z"}
+{"cpu_perc": "5.95%", "mem_perc": "12.90%", "mem_usage": "505.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:54.845Z"}
+{"cpu_perc": "5.12%", "mem_perc": "0.72%", "mem_usage": "28.2MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:54.845Z"}
+{"cpu_perc": "0.04%", "mem_perc": "1.41%", "mem_usage": "55.18MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:54.845Z"}
+{"containers": {"api": {"current": 534179840, "peak": 596881408}, "db": {"current": 94199808, "peak": 105672704}, "ts-vsd": {"current": 106610688, "peak": 110518272}, "web": {"current": 23515136, "peak": 27602944}}, "sum_current_bytes": 758505472, "type": "memory", "utc": "2026-12-13T12:04:53.979Z"}
+{"cpu_perc": "6.48%", "mem_perc": "0.36%", "mem_usage": "14.16MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:56.890Z"}
+{"cpu_perc": "6.42%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:56.890Z"}
+{"cpu_perc": "5.25%", "mem_perc": "0.72%", "mem_usage": "28.12MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:56.890Z"}
+{"cpu_perc": "0.03%", "mem_perc": "1.39%", "mem_usage": "54.61MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:56.890Z"}
+{"containers": {"api": {"current": 530448384, "peak": 596881408}, "db": {"current": 94564352, "peak": 105672704}, "ts-vsd": {"current": 106483712, "peak": 110518272}, "web": {"current": 22945792, "peak": 27602944}}, "sum_current_bytes": 754442240, "type": "memory", "utc": "2026-12-13T12:04:55.980Z"}
+{"cpu_perc": "5.04%", "mem_perc": "0.36%", "mem_usage": "13.92MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:04:58.941Z"}
+{"cpu_perc": "5.48%", "mem_perc": "12.86%", "mem_usage": "503.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:04:58.941Z"}
+{"cpu_perc": "5.96%", "mem_perc": "0.71%", "mem_usage": "27.62MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:04:58.941Z"}
+{"cpu_perc": "6.91%", "mem_perc": "1.41%", "mem_usage": "55.23MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:04:58.941Z"}
+{"containers": {"api": {"current": 533893120, "peak": 596881408}, "db": {"current": 98033664, "peak": 105672704}, "ts-vsd": {"current": 106463232, "peak": 110518272}, "web": {"current": 26972160, "peak": 27602944}}, "sum_current_bytes": 765362176, "type": "memory", "utc": "2026-12-13T12:04:57.981Z"}
+{"cpu_perc": "6.35%", "mem_perc": "0.36%", "mem_usage": "14.11MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:00.993Z"}
+{"cpu_perc": "8.97%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:00.993Z"}
+{"cpu_perc": "7.82%", "mem_perc": "0.72%", "mem_usage": "28.26MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:00.993Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.37MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:00.993Z"}
+{"containers": {"api": {"current": 529739776, "peak": 596881408}, "db": {"current": 93691904, "peak": 105672704}, "ts-vsd": {"current": 106999808, "peak": 110518272}, "web": {"current": 27332608, "peak": 27602944}}, "sum_current_bytes": 757764096, "type": "memory", "utc": "2026-12-13T12:04:59.981Z"}
+{"containers": {"api": {"current": 533696512, "peak": 596881408}, "db": {"current": 97652736, "peak": 105672704}, "ts-vsd": {"current": 107171840, "peak": 110518272}, "web": {"current": 26836992, "peak": 27602944}}, "sum_current_bytes": 765358080, "type": "memory", "utc": "2026-12-13T12:05:01.981Z"}
+{"cpu_perc": "5.11%", "mem_perc": "0.34%", "mem_usage": "13.46MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:03.014Z"}
+{"cpu_perc": "46.77%", "mem_perc": "13.16%", "mem_usage": "515.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:03.014Z"}
+{"cpu_perc": "6.57%", "mem_perc": "0.72%", "mem_usage": "28.21MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:03.014Z"}
+{"cpu_perc": "13.98%", "mem_perc": "1.48%", "mem_usage": "58MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:03.014Z"}
+{"containers": {"api": {"current": 534630400, "peak": 596881408}, "db": {"current": 98193408, "peak": 105672704}, "ts-vsd": {"current": 107315200, "peak": 110518272}, "web": {"current": 26644480, "peak": 27602944}}, "sum_current_bytes": 766783488, "type": "memory", "utc": "2026-12-13T12:05:03.981Z"}
+{"cpu_perc": "5.54%", "mem_perc": "0.35%", "mem_usage": "13.86MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:05.058Z"}
+{"cpu_perc": "5.73%", "mem_perc": "12.89%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:05.058Z"}
+{"cpu_perc": "5.14%", "mem_perc": "0.71%", "mem_usage": "27.85MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:05.058Z"}
+{"cpu_perc": "6.03%", "mem_perc": "1.41%", "mem_usage": "55.04MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:05.058Z"}
+{"cpu_perc": "10.98%", "mem_perc": "0.36%", "mem_usage": "14.24MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:07.159Z"}
+{"cpu_perc": "15.43%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:07.160Z"}
+{"cpu_perc": "0.70%", "mem_perc": "0.70%", "mem_usage": "27.43MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:07.160Z"}
+{"cpu_perc": "0.18%", "mem_perc": "1.39%", "mem_usage": "54.29MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:07.160Z"}
+{"containers": {"api": {"current": 529694720, "peak": 596881408}, "db": {"current": 94294016, "peak": 105672704}, "ts-vsd": {"current": 102420480, "peak": 110518272}, "web": {"current": 23232512, "peak": 27602944}}, "sum_current_bytes": 749641728, "type": "memory", "utc": "2026-12-13T12:05:05.982Z"}
+{"cpu_perc": "15.04%", "mem_perc": "0.34%", "mem_usage": "13.23MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:09.217Z"}
+{"cpu_perc": "9.82%", "mem_perc": "12.89%", "mem_usage": "504.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:09.218Z"}
+{"cpu_perc": "6.33%", "mem_perc": "0.71%", "mem_usage": "27.62MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:09.218Z"}
+{"cpu_perc": "30.96%", "mem_perc": "1.41%", "mem_usage": "55.41MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:09.218Z"}
+{"containers": {"api": {"current": 530337792, "peak": 596881408}, "db": {"current": 94601216, "peak": 105672704}, "ts-vsd": {"current": 106721280, "peak": 110518272}, "web": {"current": 22564864, "peak": 27602944}}, "sum_current_bytes": 754225152, "type": "memory", "utc": "2026-12-13T12:05:07.982Z"}
+{"containers": {"api": {"current": 534016000, "peak": 596881408}, "db": {"current": 98492416, "peak": 105672704}, "ts-vsd": {"current": 106438656, "peak": 110518272}, "web": {"current": 27017216, "peak": 27602944}}, "sum_current_bytes": 765964288, "type": "memory", "utc": "2026-12-13T12:05:09.983Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.1MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:11.254Z"}
+{"cpu_perc": "5.26%", "mem_perc": "12.87%", "mem_usage": "504MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:11.254Z"}
+{"cpu_perc": "6.03%", "mem_perc": "0.72%", "mem_usage": "28.05MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:11.254Z"}
+{"cpu_perc": "4.57%", "mem_perc": "1.41%", "mem_usage": "55.32MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:11.254Z"}
+{"containers": {"api": {"current": 533172224, "peak": 596881408}, "db": {"current": 98131968, "peak": 105672704}, "ts-vsd": {"current": 106676224, "peak": 110518272}, "web": {"current": 27389952, "peak": 27602944}}, "sum_current_bytes": 765370368, "type": "memory", "utc": "2026-12-13T12:05:11.983Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "13.96MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:13.296Z"}
+{"cpu_perc": "10.76%", "mem_perc": "13.03%", "mem_usage": "510.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:13.296Z"}
+{"cpu_perc": "5.31%", "mem_perc": "0.72%", "mem_usage": "28.02MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:13.296Z"}
+{"cpu_perc": "5.51%", "mem_perc": "1.41%", "mem_usage": "55.36MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:13.296Z"}
+{"containers": {"api": {"current": 534540288, "peak": 596881408}, "db": {"current": 98246656, "peak": 105672704}, "ts-vsd": {"current": 102912000, "peak": 110518272}, "web": {"current": 26968064, "peak": 27602944}}, "sum_current_bytes": 762667008, "type": "memory", "utc": "2026-12-13T12:05:13.983Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.66MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:15.334Z"}
+{"cpu_perc": "5.62%", "mem_perc": "12.89%", "mem_usage": "504.9MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:15.334Z"}
+{"cpu_perc": "5.39%", "mem_perc": "0.72%", "mem_usage": "28.05MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:15.334Z"}
+{"cpu_perc": "5.18%", "mem_perc": "1.41%", "mem_usage": "55.41MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:15.334Z"}
+{"containers": {"api": {"current": 534151168, "peak": 596881408}, "db": {"current": 94253056, "peak": 105672704}, "ts-vsd": {"current": 106770432, "peak": 110518272}, "web": {"current": 23654400, "peak": 27774976}}, "sum_current_bytes": 758829056, "type": "memory", "utc": "2026-12-13T12:05:15.984Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.18MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:17.378Z"}
+{"cpu_perc": "6.31%", "mem_perc": "12.90%", "mem_usage": "505.1MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:17.378Z"}
+{"cpu_perc": "6.12%", "mem_perc": "0.72%", "mem_usage": "28.07MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:17.378Z"}
+{"cpu_perc": "7.02%", "mem_perc": "1.40%", "mem_usage": "54.82MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:17.378Z"}
+{"containers": {"api": {"current": 534831104, "peak": 596881408}, "db": {"current": 98811904, "peak": 105672704}, "ts-vsd": {"current": 106446848, "peak": 110518272}, "web": {"current": 27508736, "peak": 27774976}}, "sum_current_bytes": 767598592, "type": "memory", "utc": "2026-12-13T12:05:17.984Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.18MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:19.419Z"}
+{"cpu_perc": "2.11%", "mem_perc": "12.89%", "mem_usage": "504.9MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:19.420Z"}
+{"cpu_perc": "4.60%", "mem_perc": "0.71%", "mem_usage": "27.82MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:19.420Z"}
+{"cpu_perc": "22.71%", "mem_perc": "1.42%", "mem_usage": "55.45MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:19.420Z"}
+{"containers": {"api": {"current": 533827584, "peak": 596881408}, "db": {"current": 98410496, "peak": 105672704}, "ts-vsd": {"current": 106274816, "peak": 110518272}, "web": {"current": 26923008, "peak": 27774976}}, "sum_current_bytes": 765435904, "type": "memory", "utc": "2026-12-13T12:05:19.984Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "13.92MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:21.462Z"}
+{"cpu_perc": "1.73%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:21.462Z"}
+{"cpu_perc": "6.23%", "mem_perc": "0.70%", "mem_usage": "27.61MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:21.462Z"}
+{"cpu_perc": "5.91%", "mem_perc": "1.41%", "mem_usage": "55.09MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:21.463Z"}
+{"containers": {"api": {"current": 530526208, "peak": 596881408}, "db": {"current": 94097408, "peak": 105672704}, "ts-vsd": {"current": 106168320, "peak": 110518272}, "web": {"current": 26910720, "peak": 27774976}}, "sum_current_bytes": 757702656, "type": "memory", "utc": "2026-12-13T12:05:21.985Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "13.92MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:23.510Z"}
+{"cpu_perc": "0.29%", "mem_perc": "12.89%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:23.510Z"}
+{"cpu_perc": "7.23%", "mem_perc": "0.70%", "mem_usage": "27.48MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:23.510Z"}
+{"cpu_perc": "7.22%", "mem_perc": "1.41%", "mem_usage": "55.19MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:23.510Z"}
+{"containers": {"api": {"current": 543182848, "peak": 596881408}, "db": {"current": 97734656, "peak": 105672704}, "ts-vsd": {"current": 107094016, "peak": 110518272}, "web": {"current": 26996736, "peak": 27774976}}, "sum_current_bytes": 775008256, "type": "memory", "utc": "2026-12-13T12:05:23.985Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.16MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:25.563Z"}
+{"cpu_perc": "11.29%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:25.563Z"}
+{"cpu_perc": "7.72%", "mem_perc": "0.72%", "mem_usage": "28.34MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:25.563Z"}
+{"cpu_perc": "6.46%", "mem_perc": "1.40%", "mem_usage": "54.89MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:25.563Z"}
+{"containers": {"api": {"current": 529707008, "peak": 596881408}, "db": {"current": 97972224, "peak": 105672704}, "ts-vsd": {"current": 107048960, "peak": 110518272}, "web": {"current": 26947584, "peak": 27774976}}, "sum_current_bytes": 761675776, "type": "memory", "utc": "2026-12-13T12:05:25.986Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.82MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:27.618Z"}
+{"cpu_perc": "0.28%", "mem_perc": "12.87%", "mem_usage": "504MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:27.618Z"}
+{"cpu_perc": "8.00%", "mem_perc": "0.73%", "mem_usage": "28.42MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:27.618Z"}
+{"cpu_perc": "8.29%", "mem_perc": "1.40%", "mem_usage": "55.01MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:27.618Z"}
+{"containers": {"api": {"current": 533618688, "peak": 596881408}, "db": {"current": 98635776, "peak": 105672704}, "ts-vsd": {"current": 106725376, "peak": 110518272}, "web": {"current": 27283456, "peak": 27774976}}, "sum_current_bytes": 766263296, "type": "memory", "utc": "2026-12-13T12:05:27.986Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.66MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:29.653Z"}
+{"cpu_perc": "0.34%", "mem_perc": "12.89%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:29.654Z"}
+{"cpu_perc": "3.75%", "mem_perc": "0.72%", "mem_usage": "28.27MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:29.654Z"}
+{"cpu_perc": "15.09%", "mem_perc": "1.41%", "mem_usage": "55.08MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:29.654Z"}
+{"containers": {"api": {"current": 533241856, "peak": 596881408}, "db": {"current": 94244864, "peak": 105672704}, "ts-vsd": {"current": 106639360, "peak": 110518272}, "web": {"current": 27426816, "peak": 27774976}}, "sum_current_bytes": 761552896, "type": "memory", "utc": "2026-12-13T12:05:29.986Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.26MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:31.695Z"}
+{"cpu_perc": "0.28%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:31.695Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.71%", "mem_usage": "27.85MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:31.695Z"}
+{"cpu_perc": "5.62%", "mem_perc": "1.41%", "mem_usage": "55.13MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:31.695Z"}
+{"containers": {"api": {"current": 533671936, "peak": 596881408}, "db": {"current": 94318592, "peak": 105672704}, "ts-vsd": {"current": 106496000, "peak": 110518272}, "web": {"current": 27312128, "peak": 27774976}}, "sum_current_bytes": 761798656, "type": "memory", "utc": "2026-12-13T12:05:31.987Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.13MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:33.733Z"}
+{"cpu_perc": "0.19%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:33.733Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.72%", "mem_usage": "28.02MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:33.733Z"}
+{"cpu_perc": "5.00%", "mem_perc": "1.41%", "mem_usage": "55.17MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:33.733Z"}
+{"containers": {"api": {"current": 533164032, "peak": 596881408}, "db": {"current": 98058240, "peak": 105672704}, "ts-vsd": {"current": 103538688, "peak": 110518272}, "web": {"current": 26861568, "peak": 27774976}}, "sum_current_bytes": 761622528, "type": "memory", "utc": "2026-12-13T12:05:33.987Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.54MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:35.776Z"}
+{"cpu_perc": "43.19%", "mem_perc": "12.89%", "mem_usage": "504.9MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:35.776Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.72%", "mem_usage": "28.38MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:35.776Z"}
+{"cpu_perc": "7.75%", "mem_perc": "1.42%", "mem_usage": "55.52MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:35.776Z"}
+{"containers": {"api": {"current": 533766144, "peak": 596881408}, "db": {"current": 98091008, "peak": 105672704}, "ts-vsd": {"current": 107147264, "peak": 110518272}, "web": {"current": 26836992, "peak": 27774976}}, "sum_current_bytes": 765841408, "type": "memory", "utc": "2026-12-13T12:05:35.987Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.89MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:37.823Z"}
+{"cpu_perc": "0.69%", "mem_perc": "12.87%", "mem_usage": "504MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:37.823Z"}
+{"cpu_perc": "0.02%", "mem_perc": "0.72%", "mem_usage": "28.25MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:37.823Z"}
+{"cpu_perc": "4.84%", "mem_perc": "1.41%", "mem_usage": "55.26MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:37.823Z"}
+{"containers": {"api": {"current": 533377024, "peak": 596881408}, "db": {"current": 97574912, "peak": 105672704}, "ts-vsd": {"current": 106553344, "peak": 110518272}, "web": {"current": 27127808, "peak": 27774976}}, "sum_current_bytes": 764633088, "type": "memory", "utc": "2026-12-13T12:05:37.988Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.37%", "mem_usage": "14.41MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:39.883Z"}
+{"cpu_perc": "0.38%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:39.884Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.72%", "mem_usage": "28.04MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:39.885Z"}
+{"cpu_perc": "17.58%", "mem_perc": "1.41%", "mem_usage": "55.1MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:39.885Z"}
+{"containers": {"api": {"current": 533176320, "peak": 596881408}, "db": {"current": 94232576, "peak": 105672704}, "ts-vsd": {"current": 106811392, "peak": 110518272}, "web": {"current": 27164672, "peak": 27774976}}, "sum_current_bytes": 761384960, "type": "memory", "utc": "2026-12-13T12:05:39.988Z"}
+{"cpu_perc": "0.11%", "mem_perc": "0.36%", "mem_usage": "14.12MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:41.907Z"}
+{"cpu_perc": "0.28%", "mem_perc": "12.87%", "mem_usage": "503.9MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:41.907Z"}
+{"cpu_perc": "0.21%", "mem_perc": "0.72%", "mem_usage": "28.21MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:41.907Z"}
+{"cpu_perc": "5.25%", "mem_perc": "1.41%", "mem_usage": "55.19MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:41.907Z"}
+{"containers": {"api": {"current": 533651456, "peak": 596881408}, "db": {"current": 97607680, "peak": 105672704}, "ts-vsd": {"current": 106520576, "peak": 110518272}, "web": {"current": 26660864, "peak": 27774976}}, "sum_current_bytes": 764440576, "type": "memory", "utc": "2026-12-13T12:05:41.988Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.77MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:43.946Z"}
+{"cpu_perc": "0.29%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:43.946Z"}
+{"cpu_perc": "0.05%", "mem_perc": "0.71%", "mem_usage": "27.83MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:43.946Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.4MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:43.946Z"}
+{"containers": {"api": {"current": 529567744, "peak": 596881408}, "db": {"current": 94220288, "peak": 105672704}, "ts-vsd": {"current": 106983424, "peak": 110518272}, "web": {"current": 27107328, "peak": 27774976}}, "sum_current_bytes": 757878784, "type": "memory", "utc": "2026-12-13T12:05:43.989Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.68MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:45.989Z"}
+{"cpu_perc": "39.38%", "mem_perc": "12.89%", "mem_usage": "505MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:45.989Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.73%", "mem_usage": "28.45MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:45.989Z"}
+{"cpu_perc": "2.45%", "mem_perc": "1.41%", "mem_usage": "55.1MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:45.989Z"}
+{"containers": {"api": {"current": 530317312, "peak": 596881408}, "db": {"current": 94498816, "peak": 105672704}, "ts-vsd": {"current": 103292928, "peak": 110518272}, "web": {"current": 23056384, "peak": 27774976}}, "sum_current_bytes": 751165440, "type": "memory", "utc": "2026-12-13T12:05:45.990Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.89MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:48.032Z"}
+{"cpu_perc": "0.27%", "mem_perc": "12.87%", "mem_usage": "504.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:48.032Z"}
+{"cpu_perc": "0.06%", "mem_perc": "0.72%", "mem_usage": "28.13MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:48.032Z"}
+{"cpu_perc": "6.61%", "mem_perc": "1.40%", "mem_usage": "54.86MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:48.032Z"}
+{"containers": {"api": {"current": 533962752, "peak": 596881408}, "db": {"current": 97939456, "peak": 105672704}, "ts-vsd": {"current": 106528768, "peak": 110518272}, "web": {"current": 26791936, "peak": 27774976}}, "sum_current_bytes": 765222912, "type": "memory", "utc": "2026-12-13T12:05:47.990Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.63MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:50.101Z"}
+{"cpu_perc": "0.28%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:50.101Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.71%", "mem_usage": "27.88MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:50.102Z"}
+{"cpu_perc": "14.51%", "mem_perc": "1.40%", "mem_usage": "55MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:50.102Z"}
+{"containers": {"api": {"current": 534216704, "peak": 596881408}, "db": {"current": 98152448, "peak": 105672704}, "ts-vsd": {"current": 106254336, "peak": 110518272}, "web": {"current": 27156480, "peak": 27774976}}, "sum_current_bytes": 765779968, "type": "memory", "utc": "2026-12-13T12:05:49.990Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "13.94MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:52.131Z"}
+{"cpu_perc": "0.23%", "mem_perc": "12.87%", "mem_usage": "504MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:52.131Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.71%", "mem_usage": "27.67MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:52.131Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "54.92MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:52.131Z"}
+{"containers": {"api": {"current": 533950464, "peak": 596881408}, "db": {"current": 98054144, "peak": 105672704}, "ts-vsd": {"current": 106733568, "peak": 110518272}, "web": {"current": 26689536, "peak": 27774976}}, "sum_current_bytes": 765427712, "type": "memory", "utc": "2026-12-13T12:05:51.991Z"}
+{"cpu_perc": "3.20%", "mem_perc": "0.47%", "mem_usage": "18.23MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:54.165Z"}
+{"cpu_perc": "0.24%", "mem_perc": "12.89%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:54.165Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.72%", "mem_usage": "28.09MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:54.165Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.41%", "mem_usage": "55.25MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:54.165Z"}
+{"containers": {"api": {"current": 533794816, "peak": 596881408}, "db": {"current": 98320384, "peak": 105672704}, "ts-vsd": {"current": 106409984, "peak": 110518272}, "web": {"current": 22900736, "peak": 27774976}}, "sum_current_bytes": 761425920, "type": "memory", "utc": "2026-12-13T12:05:53.991Z"}
+{"cpu_perc": "3.22%", "mem_perc": "0.45%", "mem_usage": "17.46MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:56.204Z"}
+{"cpu_perc": "43.47%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:56.204Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.72%", "mem_usage": "28.28MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:56.204Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.41%", "mem_usage": "55.14MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:56.204Z"}
+{"containers": {"api": {"current": 534155264, "peak": 596881408}, "db": {"current": 98119680, "peak": 105672704}, "ts-vsd": {"current": 106057728, "peak": 110518272}, "web": {"current": 26238976, "peak": 27774976}}, "sum_current_bytes": 764571648, "type": "memory", "utc": "2026-12-13T12:05:55.991Z"}
+{"cpu_perc": "4.97%", "mem_perc": "0.36%", "mem_usage": "14.29MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:05:58.256Z"}
+{"cpu_perc": "0.25%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:05:58.256Z"}
+{"cpu_perc": "0.08%", "mem_perc": "0.71%", "mem_usage": "27.73MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:05:58.256Z"}
+{"cpu_perc": "0.01%", "mem_perc": "1.41%", "mem_usage": "55.16MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:05:58.256Z"}
+{"containers": {"api": {"current": 534061056, "peak": 596881408}, "db": {"current": 97648640, "peak": 105672704}, "ts-vsd": {"current": 106401792, "peak": 110518272}, "web": {"current": 26841088, "peak": 27774976}}, "sum_current_bytes": 764952576, "type": "memory", "utc": "2026-12-13T12:05:57.991Z"}
+{"cpu_perc": "6.53%", "mem_perc": "0.37%", "mem_usage": "14.3MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:00.279Z"}
+{"cpu_perc": "0.20%", "mem_perc": "12.87%", "mem_usage": "504MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:00.279Z"}
+{"cpu_perc": "0.05%", "mem_perc": "0.70%", "mem_usage": "27.6MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:00.279Z"}
+{"cpu_perc": "9.57%", "mem_perc": "1.40%", "mem_usage": "55.01MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:00.279Z"}
+{"containers": {"api": {"current": 534175744, "peak": 596881408}, "db": {"current": 97927168, "peak": 105672704}, "ts-vsd": {"current": 106668032, "peak": 110518272}, "web": {"current": 23511040, "peak": 27774976}}, "sum_current_bytes": 762281984, "type": "memory", "utc": "2026-12-13T12:05:59.992Z"}
+{"cpu_perc": "7.02%", "mem_perc": "0.38%", "mem_usage": "14.9MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:02.322Z"}
+{"cpu_perc": "0.27%", "mem_perc": "12.87%", "mem_usage": "504.1MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:02.322Z"}
+{"cpu_perc": "0.04%", "mem_perc": "0.71%", "mem_usage": "27.95MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:02.322Z"}
+{"cpu_perc": "0.01%", "mem_perc": "1.39%", "mem_usage": "54.55MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:02.323Z"}
+{"containers": {"api": {"current": 533958656, "peak": 596881408}, "db": {"current": 98590720, "peak": 105672704}, "ts-vsd": {"current": 106872832, "peak": 110518272}, "web": {"current": 27549696, "peak": 27774976}}, "sum_current_bytes": 766971904, "type": "memory", "utc": "2026-12-13T12:06:01.992Z"}
+{"cpu_perc": "4.91%", "mem_perc": "0.36%", "mem_usage": "14.22MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:04.361Z"}
+{"cpu_perc": "0.20%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:04.361Z"}
+{"cpu_perc": "0.03%", "mem_perc": "0.71%", "mem_usage": "27.71MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:04.361Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.41%", "mem_usage": "55.22MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:04.361Z"}
+{"containers": {"api": {"current": 533561344, "peak": 596881408}, "db": {"current": 98516992, "peak": 105672704}, "ts-vsd": {"current": 106610688, "peak": 110518272}, "web": {"current": 27357184, "peak": 27774976}}, "sum_current_bytes": 766046208, "type": "memory", "utc": "2026-12-13T12:06:03.992Z"}
+{"cpu_perc": "9.56%", "mem_perc": "0.35%", "mem_usage": "13.89MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:06.411Z"}
+{"cpu_perc": "29.21%", "mem_perc": "13.12%", "mem_usage": "514MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:06.411Z"}
+{"cpu_perc": "0.05%", "mem_perc": "0.71%", "mem_usage": "27.91MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:06.411Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "54.66MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:06.411Z"}
+{"containers": {"api": {"current": 545468416, "peak": 596881408}, "db": {"current": 98471936, "peak": 105672704}, "ts-vsd": {"current": 106749952, "peak": 110518272}, "web": {"current": 26845184, "peak": 27774976}}, "sum_current_bytes": 777535488, "type": "memory", "utc": "2026-12-13T12:06:05.993Z"}
+{"cpu_perc": "5.54%", "mem_perc": "0.36%", "mem_usage": "14.01MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:08.438Z"}
+{"cpu_perc": "4.99%", "mem_perc": "13.00%", "mem_usage": "509MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:08.439Z"}
+{"cpu_perc": "0.04%", "mem_perc": "0.71%", "mem_usage": "27.73MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:08.439Z"}
+{"cpu_perc": "0.64%", "mem_perc": "1.40%", "mem_usage": "54.8MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:08.439Z"}
+{"containers": {"api": {"current": 533798912, "peak": 596881408}, "db": {"current": 98570240, "peak": 105672704}, "ts-vsd": {"current": 106582016, "peak": 110518272}, "web": {"current": 27144192, "peak": 27774976}}, "sum_current_bytes": 766095360, "type": "memory", "utc": "2026-12-13T12:06:07.993Z"}
+{"cpu_perc": "5.38%", "mem_perc": "0.36%", "mem_usage": "14.07MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:10.480Z"}
+{"cpu_perc": "5.49%", "mem_perc": "12.89%", "mem_usage": "505MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:10.480Z"}
+{"cpu_perc": "0.04%", "mem_perc": "0.70%", "mem_usage": "27.46MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:10.481Z"}
+{"cpu_perc": "11.77%", "mem_perc": "1.41%", "mem_usage": "55.12MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:10.481Z"}
+{"containers": {"api": {"current": 533733376, "peak": 596881408}, "db": {"current": 98578432, "peak": 105672704}, "ts-vsd": {"current": 106336256, "peak": 110518272}, "web": {"current": 26619904, "peak": 27774976}}, "sum_current_bytes": 765267968, "type": "memory", "utc": "2026-12-13T12:06:09.993Z"}
+{"cpu_perc": "5.02%", "mem_perc": "0.38%", "mem_usage": "14.82MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:12.508Z"}
+{"cpu_perc": "5.57%", "mem_perc": "12.89%", "mem_usage": "504.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:12.508Z"}
+{"cpu_perc": "0.06%", "mem_perc": "0.70%", "mem_usage": "27.42MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:12.508Z"}
+{"cpu_perc": "0.01%", "mem_perc": "1.38%", "mem_usage": "53.99MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:12.508Z"}
+{"containers": {"api": {"current": 534085632, "peak": 596881408}, "db": {"current": 98787328, "peak": 105672704}, "ts-vsd": {"current": 106999808, "peak": 110518272}, "web": {"current": 27414528, "peak": 27774976}}, "sum_current_bytes": 767287296, "type": "memory", "utc": "2026-12-13T12:06:11.994Z"}
+{"cpu_perc": "4.89%", "mem_perc": "0.38%", "mem_usage": "15.08MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:14.546Z"}
+{"cpu_perc": "5.30%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:14.546Z"}
+{"cpu_perc": "0.07%", "mem_perc": "0.71%", "mem_usage": "27.64MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:14.546Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "54.94MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:14.546Z"}
+{"containers": {"api": {"current": 533225472, "peak": 596881408}, "db": {"current": 97935360, "peak": 105672704}, "ts-vsd": {"current": 102797312, "peak": 110518272}, "web": {"current": 27480064, "peak": 27774976}}, "sum_current_bytes": 761438208, "type": "memory", "utc": "2026-12-13T12:06:13.994Z"}
+{"cpu_perc": "6.25%", "mem_perc": "0.36%", "mem_usage": "14.12MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:16.591Z"}
+{"cpu_perc": "5.61%", "mem_perc": "12.89%", "mem_usage": "504.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:16.591Z"}
+{"cpu_perc": "0.04%", "mem_perc": "0.72%", "mem_usage": "28.22MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:16.591Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "54.86MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:16.591Z"}
+{"containers": {"api": {"current": 533979136, "peak": 596881408}, "db": {"current": 94203904, "peak": 105672704}, "ts-vsd": {"current": 103403520, "peak": 110518272}, "web": {"current": 27058176, "peak": 27774976}}, "sum_current_bytes": 758644736, "type": "memory", "utc": "2026-12-13T12:06:15.995Z"}
+{"cpu_perc": "5.77%", "mem_perc": "0.36%", "mem_usage": "14.18MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:18.621Z"}
+{"cpu_perc": "5.94%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:18.622Z"}
+{"cpu_perc": "2.29%", "mem_perc": "0.81%", "mem_usage": "31.68MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:18.622Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.38%", "mem_usage": "54.11MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:18.622Z"}
+{"containers": {"api": {"current": 533569536, "peak": 596881408}, "db": {"current": 97894400, "peak": 105672704}, "ts-vsd": {"current": 103432192, "peak": 110518272}, "web": {"current": 26734592, "peak": 27774976}}, "sum_current_bytes": 761630720, "type": "memory", "utc": "2026-12-13T12:06:17.995Z"}
+{"cpu_perc": "4.99%", "mem_perc": "0.36%", "mem_usage": "14.07MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:20.653Z"}
+{"cpu_perc": "6.25%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:20.653Z"}
+{"cpu_perc": "3.22%", "mem_perc": "0.82%", "mem_usage": "32.18MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:20.653Z"}
+{"cpu_perc": "12.28%", "mem_perc": "1.41%", "mem_usage": "55.21MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:20.653Z"}
+{"containers": {"api": {"current": 533364736, "peak": 596881408}, "db": {"current": 98492416, "peak": 105672704}, "ts-vsd": {"current": 102567936, "peak": 110518272}, "web": {"current": 27377664, "peak": 27774976}}, "sum_current_bytes": 761802752, "type": "memory", "utc": "2026-12-13T12:06:19.995Z"}
+{"cpu_perc": "5.10%", "mem_perc": "0.38%", "mem_usage": "15.07MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:22.693Z"}
+{"cpu_perc": "6.58%", "mem_perc": "12.89%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:22.694Z"}
+{"cpu_perc": "3.34%", "mem_perc": "0.81%", "mem_usage": "31.83MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:22.694Z"}
+{"cpu_perc": "0.01%", "mem_perc": "1.40%", "mem_usage": "54.7MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:22.694Z"}
+{"containers": {"api": {"current": 529866752, "peak": 596881408}, "db": {"current": 98148352, "peak": 105672704}, "ts-vsd": {"current": 103092224, "peak": 110518272}, "web": {"current": 27684864, "peak": 27922432}}, "sum_current_bytes": 758792192, "type": "memory", "utc": "2026-12-13T12:06:21.995Z"}
+{"cpu_perc": "5.25%", "mem_perc": "0.37%", "mem_usage": "14.52MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:24.730Z"}
+{"cpu_perc": "6.61%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:24.730Z"}
+{"cpu_perc": "4.41%", "mem_perc": "0.81%", "mem_usage": "31.84MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:24.730Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "54.75MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:24.730Z"}
+{"containers": {"api": {"current": 533725184, "peak": 596881408}, "db": {"current": 97894400, "peak": 105672704}, "ts-vsd": {"current": 102830080, "peak": 110518272}, "web": {"current": 27557888, "peak": 27922432}}, "sum_current_bytes": 762007552, "type": "memory", "utc": "2026-12-13T12:06:23.996Z"}
+{"cpu_perc": "9.00%", "mem_perc": "0.37%", "mem_usage": "14.36MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:26.761Z"}
+{"cpu_perc": "6.21%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:26.761Z"}
+{"cpu_perc": "5.29%", "mem_perc": "0.73%", "mem_usage": "28.45MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:26.761Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.52MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:26.761Z"}
+{"containers": {"api": {"current": 533221376, "peak": 596881408}, "db": {"current": 98299904, "peak": 105672704}, "ts-vsd": {"current": 106405888, "peak": 110518272}, "web": {"current": 27381760, "peak": 27922432}}, "sum_current_bytes": 765308928, "type": "memory", "utc": "2026-12-13T12:06:25.996Z"}
+{"cpu_perc": "5.12%", "mem_perc": "0.36%", "mem_usage": "13.94MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:28.830Z"}
+{"cpu_perc": "7.35%", "mem_perc": "12.89%", "mem_usage": "504.8MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:28.830Z"}
+{"cpu_perc": "8.18%", "mem_perc": "0.74%", "mem_usage": "28.82MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:28.830Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.43MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:28.830Z"}
+{"containers": {"api": {"current": 530223104, "peak": 596881408}, "db": {"current": 98189312, "peak": 105672704}, "ts-vsd": {"current": 106737664, "peak": 110518272}, "web": {"current": 27418624, "peak": 27942912}}, "sum_current_bytes": 762568704, "type": "memory", "utc": "2026-12-13T12:06:27.997Z"}
+{"cpu_perc": "9.35%", "mem_perc": "0.36%", "mem_usage": "13.93MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:30.864Z"}
+{"cpu_perc": "8.44%", "mem_perc": "12.89%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:30.864Z"}
+{"cpu_perc": "0.09%", "mem_perc": "0.70%", "mem_usage": "27.48MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:30.864Z"}
+{"cpu_perc": "16.25%", "mem_perc": "1.41%", "mem_usage": "55.08MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:30.865Z"}
+{"containers": {"api": {"current": 533704704, "peak": 596881408}, "db": {"current": 97542144, "peak": 105672704}, "ts-vsd": {"current": 103227392, "peak": 110518272}, "web": {"current": 26161152, "peak": 27942912}}, "sum_current_bytes": 760635392, "type": "memory", "utc": "2026-12-13T12:06:29.997Z"}
+{"cpu_perc": "5.26%", "mem_perc": "0.36%", "mem_usage": "14.06MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:32.907Z"}
+{"cpu_perc": "5.41%", "mem_perc": "12.88%", "mem_usage": "504.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:32.907Z"}
+{"cpu_perc": "4.95%", "mem_perc": "0.71%", "mem_usage": "27.91MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:32.907Z"}
+{"cpu_perc": "6.22%", "mem_perc": "1.42%", "mem_usage": "55.74MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:32.907Z"}
+{"containers": {"api": {"current": 533778432, "peak": 596881408}, "db": {"current": 98463744, "peak": 105672704}, "ts-vsd": {"current": 106754048, "peak": 110518272}, "web": {"current": 26689536, "peak": 27942912}}, "sum_current_bytes": 765685760, "type": "memory", "utc": "2026-12-13T12:06:31.997Z"}
+{"containers": {"api": {"current": 533413888, "peak": 596881408}, "db": {"current": 97640448, "peak": 105672704}, "ts-vsd": {"current": 106426368, "peak": 110518272}, "web": {"current": 23863296, "peak": 27942912}}, "sum_current_bytes": 761344000, "type": "memory", "utc": "2026-12-13T12:06:33.997Z"}
+{"cpu_perc": "8.06%", "mem_perc": "0.36%", "mem_usage": "14.05MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:34.946Z"}
+{"cpu_perc": "4.96%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:34.946Z"}
+{"cpu_perc": "5.90%", "mem_perc": "0.71%", "mem_usage": "27.85MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:34.946Z"}
+{"cpu_perc": "6.50%", "mem_perc": "1.40%", "mem_usage": "54.78MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:34.946Z"}
+{"cpu_perc": "12.74%", "mem_perc": "0.36%", "mem_usage": "14.16MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:36.999Z"}
+{"cpu_perc": "7.67%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:37.000Z"}
+{"cpu_perc": "7.43%", "mem_perc": "0.71%", "mem_usage": "27.87MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:37.000Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.38%", "mem_usage": "54.24MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:37.000Z"}
+{"containers": {"api": {"current": 533970944, "peak": 596881408}, "db": {"current": 94945280, "peak": 105672704}, "ts-vsd": {"current": 106237952, "peak": 110518272}, "web": {"current": 23605248, "peak": 27942912}}, "sum_current_bytes": 758759424, "type": "memory", "utc": "2026-12-13T12:06:35.998Z"}
+{"containers": {"api": {"current": 533630976, "peak": 596881408}, "db": {"current": 94560256, "peak": 105672704}, "ts-vsd": {"current": 106577920, "peak": 110518272}, "web": {"current": 26886144, "peak": 27942912}}, "sum_current_bytes": 761655296, "type": "memory", "utc": "2026-12-13T12:06:37.998Z"}
+{"cpu_perc": "7.03%", "mem_perc": "0.37%", "mem_usage": "14.68MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:39.042Z"}
+{"cpu_perc": "51.36%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:39.043Z"}
+{"cpu_perc": "5.82%", "mem_perc": "0.71%", "mem_usage": "27.79MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:39.043Z"}
+{"cpu_perc": "6.57%", "mem_perc": "1.41%", "mem_usage": "55.41MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:39.043Z"}
+{"cpu_perc": "5.99%", "mem_perc": "0.36%", "mem_usage": "14.26MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:41.112Z"}
+{"cpu_perc": "7.10%", "mem_perc": "12.88%", "mem_usage": "504.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:41.112Z"}
+{"cpu_perc": "6.61%", "mem_perc": "0.71%", "mem_usage": "27.96MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:41.112Z"}
+{"cpu_perc": "29.06%", "mem_perc": "1.46%", "mem_usage": "57.09MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:41.112Z"}
+{"containers": {"api": {"current": 529743872, "peak": 596881408}, "db": {"current": 95723520, "peak": 105672704}, "ts-vsd": {"current": 106156032, "peak": 110518272}, "web": {"current": 23695360, "peak": 27942912}}, "sum_current_bytes": 755318784, "type": "memory", "utc": "2026-12-13T12:06:39.998Z"}
+{"containers": {"api": {"current": 533458944, "peak": 596881408}, "db": {"current": 97583104, "peak": 105672704}, "ts-vsd": {"current": 106782720, "peak": 110518272}, "web": {"current": 27058176, "peak": 27942912}}, "sum_current_bytes": 764882944, "type": "memory", "utc": "2026-12-13T12:06:41.999Z"}
+{"cpu_perc": "5.58%", "mem_perc": "0.36%", "mem_usage": "13.98MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:43.158Z"}
+{"cpu_perc": "5.68%", "mem_perc": "12.87%", "mem_usage": "504.1MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:43.158Z"}
+{"cpu_perc": "6.38%", "mem_perc": "0.72%", "mem_usage": "28.32MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:43.158Z"}
+{"cpu_perc": "5.73%", "mem_perc": "1.41%", "mem_usage": "55.04MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:43.158Z"}
+{"cpu_perc": "20.41%", "mem_perc": "0.37%", "mem_usage": "14.31MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:45.244Z"}
+{"cpu_perc": "11.00%", "mem_perc": "12.89%", "mem_usage": "505MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:45.246Z"}
+{"cpu_perc": "0.08%", "mem_perc": "0.72%", "mem_usage": "28.05MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:45.248Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.40%", "mem_usage": "54.89MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:45.249Z"}
+{"containers": {"api": {"current": 530292736, "peak": 596881408}, "db": {"current": 94666752, "peak": 105672704}, "ts-vsd": {"current": 103198720, "peak": 110518272}, "web": {"current": 23883776, "peak": 27942912}}, "sum_current_bytes": 752041984, "type": "memory", "utc": "2026-12-13T12:06:44.000Z"}
+{"containers": {"api": {"current": 533499904, "peak": 596881408}, "db": {"current": 94519296, "peak": 105672704}, "ts-vsd": {"current": 106119168, "peak": 110518272}, "web": {"current": 23486464, "peak": 27942912}}, "sum_current_bytes": 757624832, "type": "memory", "utc": "2026-12-13T12:06:46.043Z"}
+{"cpu_perc": "13.48%", "mem_perc": "0.36%", "mem_usage": "14.04MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:47.321Z"}
+{"cpu_perc": "8.36%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:47.321Z"}
+{"cpu_perc": "5.81%", "mem_perc": "0.71%", "mem_usage": "27.81MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:47.321Z"}
+{"cpu_perc": "30.98%", "mem_perc": "1.41%", "mem_usage": "55.09MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:47.322Z"}
+{"cpu_perc": "8.44%", "mem_perc": "0.38%", "mem_usage": "14.72MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:49.383Z"}
+{"cpu_perc": "97.81%", "mem_perc": "13.21%", "mem_usage": "517.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:49.383Z"}
+{"cpu_perc": "8.38%", "mem_perc": "0.71%", "mem_usage": "27.89MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:49.383Z"}
+{"cpu_perc": "7.67%", "mem_perc": "1.41%", "mem_usage": "55.29MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:49.383Z"}
+{"containers": {"api": {"current": 540516352, "peak": 596881408}, "db": {"current": 97505280, "peak": 105672704}, "ts-vsd": {"current": 102637568, "peak": 110518272}, "web": {"current": 23867392, "peak": 27942912}}, "sum_current_bytes": 764526592, "type": "memory", "utc": "2026-12-13T12:06:48.043Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "14.02MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:51.520Z"}
+{"cpu_perc": "15.45%", "mem_perc": "12.88%", "mem_usage": "504.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:51.520Z"}
+{"cpu_perc": "14.58%", "mem_perc": "0.70%", "mem_usage": "27.49MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:51.520Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.39%", "mem_usage": "54.52MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:51.520Z"}
+{"containers": {"api": {"current": 529829888, "peak": 596881408}, "db": {"current": 94703616, "peak": 105672704}, "ts-vsd": {"current": 102465536, "peak": 110518272}, "web": {"current": 27394048, "peak": 27942912}}, "sum_current_bytes": 754393088, "type": "memory", "utc": "2026-12-13T12:06:50.044Z"}
+{"containers": {"api": {"current": 533950464, "peak": 596881408}, "db": {"current": 98414592, "peak": 105672704}, "ts-vsd": {"current": 106078208, "peak": 110518272}, "web": {"current": 23334912, "peak": 27942912}}, "sum_current_bytes": 761778176, "type": "memory", "utc": "2026-12-13T12:06:52.180Z"}
+{"cpu_perc": "4.21%", "mem_perc": "0.36%", "mem_usage": "14.02MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:53.520Z"}
+{"cpu_perc": "6.12%", "mem_perc": "12.88%", "mem_usage": "504.4MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:53.520Z"}
+{"cpu_perc": "5.70%", "mem_perc": "0.70%", "mem_usage": "27.6MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:53.520Z"}
+{"cpu_perc": "6.21%", "mem_perc": "1.41%", "mem_usage": "55.24MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:53.521Z"}
+{"containers": {"api": {"current": 533528576, "peak": 596881408}, "db": {"current": 97460224, "peak": 105672704}, "ts-vsd": {"current": 106180608, "peak": 110518272}, "web": {"current": 27017216, "peak": 27942912}}, "sum_current_bytes": 764186624, "type": "memory", "utc": "2026-12-13T12:06:54.180Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.38%", "mem_usage": "14.71MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:55.556Z"}
+{"cpu_perc": "7.04%", "mem_perc": "12.87%", "mem_usage": "504.2MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:55.556Z"}
+{"cpu_perc": "5.24%", "mem_perc": "0.71%", "mem_usage": "27.66MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:55.557Z"}
+{"cpu_perc": "5.23%", "mem_perc": "1.40%", "mem_usage": "54.8MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:55.557Z"}
+{"containers": {"api": {"current": 533352448, "peak": 596881408}, "db": {"current": 98267136, "peak": 105672704}, "ts-vsd": {"current": 106147840, "peak": 110518272}, "web": {"current": 27484160, "peak": 27959296}}, "sum_current_bytes": 765251584, "type": "memory", "utc": "2026-12-13T12:06:56.180Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.37%", "mem_usage": "14.35MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:57.601Z"}
+{"cpu_perc": "7.22%", "mem_perc": "12.87%", "mem_usage": "503.9MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:57.601Z"}
+{"cpu_perc": "7.02%", "mem_perc": "0.70%", "mem_usage": "27.57MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:57.601Z"}
+{"cpu_perc": "22.91%", "mem_perc": "1.42%", "mem_usage": "55.64MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:57.601Z"}
+{"containers": {"api": {"current": 533762048, "peak": 596881408}, "db": {"current": 98283520, "peak": 105672704}, "ts-vsd": {"current": 105865216, "peak": 110518272}, "web": {"current": 23646208, "peak": 27959296}}, "sum_current_bytes": 761556992, "type": "memory", "utc": "2026-12-13T12:06:58.181Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.36%", "mem_usage": "13.91MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:06:59.645Z"}
+{"cpu_perc": "26.03%", "mem_perc": "13.14%", "mem_usage": "514.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:06:59.645Z"}
+{"cpu_perc": "7.15%", "mem_perc": "0.71%", "mem_usage": "27.67MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:06:59.645Z"}
+{"cpu_perc": "10.31%", "mem_perc": "1.40%", "mem_usage": "54.65MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:06:59.645Z"}
+{"containers": {"api": {"current": 533565440, "peak": 596881408}, "db": {"current": 94048256, "peak": 105672704}, "ts-vsd": {"current": 106262528, "peak": 110518272}, "web": {"current": 26939392, "peak": 27959296}}, "sum_current_bytes": 760815616, "type": "memory", "utc": "2026-12-13T12:07:00.181Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.85MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:07:01.695Z"}
+{"cpu_perc": "2.84%", "mem_perc": "12.88%", "mem_usage": "504.3MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:07:01.695Z"}
+{"cpu_perc": "7.03%", "mem_perc": "0.70%", "mem_usage": "27.47MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:07:01.695Z"}
+{"cpu_perc": "6.58%", "mem_perc": "1.40%", "mem_usage": "54.79MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:07:01.695Z"}
+{"containers": {"api": {"current": 529965056, "peak": 596881408}, "db": {"current": 98394112, "peak": 105672704}, "ts-vsd": {"current": 106106880, "peak": 110518272}, "web": {"current": 23281664, "peak": 27959296}}, "sum_current_bytes": 757747712, "type": "memory", "utc": "2026-12-13T12:07:02.181Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.86MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:07:03.747Z"}
+{"cpu_perc": "0.37%", "mem_perc": "12.87%", "mem_usage": "504.2MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:07:03.747Z"}
+{"cpu_perc": "5.24%", "mem_perc": "0.71%", "mem_usage": "27.82MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:07:03.747Z"}
+{"cpu_perc": "5.59%", "mem_perc": "1.42%", "mem_usage": "55.56MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:07:03.747Z"}
+{"containers": {"api": {"current": 533843968, "peak": 596881408}, "db": {"current": 98119680, "peak": 105672704}, "ts-vsd": {"current": 105947136, "peak": 110518272}, "web": {"current": 26812416, "peak": 27959296}}, "sum_current_bytes": 764723200, "type": "memory", "utc": "2026-12-13T12:07:04.182Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.65MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:07:05.797Z"}
+{"cpu_perc": "0.54%", "mem_perc": "12.89%", "mem_usage": "505.1MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:07:05.797Z"}
+{"cpu_perc": "7.52%", "mem_perc": "0.70%", "mem_usage": "27.54MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:07:05.797Z"}
+{"cpu_perc": "6.36%", "mem_perc": "1.41%", "mem_usage": "55.13MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:07:05.797Z"}
+{"containers": {"api": {"current": 534200320, "peak": 596881408}, "db": {"current": 94117888, "peak": 105672704}, "ts-vsd": {"current": 105984000, "peak": 110518272}, "web": {"current": 23076864, "peak": 27959296}}, "sum_current_bytes": 757379072, "type": "memory", "utc": "2026-12-13T12:07:06.182Z"}
+{"cpu_perc": "0.00%", "mem_perc": "0.35%", "mem_usage": "13.63MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T12:07:07.844Z"}
+{"cpu_perc": "0.22%", "mem_perc": "12.88%", "mem_usage": "504.5MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T12:07:07.844Z"}
+{"cpu_perc": "5.97%", "mem_perc": "0.69%", "mem_usage": "27.07MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T12:07:07.844Z"}
+{"cpu_perc": "15.51%", "mem_perc": "1.41%", "mem_usage": "55.37MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T12:07:07.844Z"}
+{"error": "docker stats failed: ", "type": "stats_error", "utc": "2026-12-13T12:07:08.058Z"}
+{"ended_utc": "2026-12-13T12:07:08.059Z", "type": "end"}

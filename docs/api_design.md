@@ -1001,18 +1001,18 @@ All values come from config (`configs/api.yaml`, written in Stage 17), never fro
 | `formats` | Accepted extensions | `wav`, `flac`, `mp3` | Mock; **open decision 2** |
 | `max_size_bytes` | Upload size cap | 20,971,520 (20 MB) | Mock; **open decision 2** |
 | `max_duration_s` | Recording duration cap | 60 | Mock; **open decision 2**. Above 61 the API refuses to start (D63: at most 30 stored windows, section 7) |
-| `max_decoded_samples` | Decoded-size cap (channels × frames) | 10,485,760 | = `max_size_bytes` / 2 at 20 MB; set by the Q1 decision (P4); D71 (8), proposed |
+| `max_decoded_samples` | Decoded-size cap (channels × frames) | 10,485,760 | = `max_size_bytes` / 2 at 20 MB; confirmed by D75 from P4 U7 (D71 (8)) |
 | `audio_deletion` | Deletion statement shown on S2 | "Deleted when processing finishes" | Depends on **open decision 4** |
-| `analysis_timeout_s` | How long the API waits for the analyzer | 30 | Proposal |
-| `analysis_workers` | K: analysis worker processes per API process | 2 | Mock, not measured; replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3)) |
-| `analysis_retry_after_s` | `Retry-After` on a full pool; at most `analysis_timeout_s` | 30 | Mock, not measured; replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3)) |
-| `analysis_worker_start_timeout_s` | How long one worker may take to build its analyzer | 20 | Measured in P1 (see the P1 log entry) |
-| `live_sessions_max` | L: concurrent live sessions (section 4.9, D53 (2)) | 1 | Mock, not measured; P4 part 2 decision (D53 (3), NFR-15) |
-| `live_max_message_bytes` | Largest binary audio message on `/live` (D53 (6)) | 65,536 | Proposed; P4 decision (D53 (3), NFR-15) |
-| `live_window_backlog` | Complete windows a live session may have waiting for a worker | 2 | Proposed until the P4 decision (D53 (3), NFR-15) |
-| `live_idle_timeout_s` | Time without audio before a live session ends | 30 | Proposed until the P4 decision (D53 (3), NFR-15) |
-| `live_max_session_s` | Longest live session, in stream time | 600 (the longest DEEP-VOICE file) | Proposed until the P4 decision (D53 (3), NFR-15) |
-| `live_sample_rate_min` / `live_sample_rate_max` | Accepted `sample_rate` range in the `start` message | 8,000 / 192,000 | Proposed until the P4 decision (D53 (3), NFR-15) |
+| `analysis_timeout_s` | How long the API waits for the analyzer | 10 | Set by D75 from P4 (`docs/report/p4.md` P4.9); above the rule's 5 s with a stated reason (D48 (6)) |
+| `analysis_workers` | K: analysis worker processes per API process | 2 | Set by D75 from P4 (`docs/report/p4.md` P4.9) |
+| `analysis_retry_after_s` | `Retry-After` on a full pool; at most `analysis_timeout_s` | 5 | Set by D75 from P4 (`docs/report/p4.md` P4.9); equals nginx's own 503 `Retry-After` |
+| `analysis_worker_start_timeout_s` | How long one worker may take to build its analyzer | 40 | Set by D75 from P4 U5 (3 × the slowest production start, 11.8 s, rounded up to 10 s) |
+| `live_sessions_max` | L: concurrent live sessions (section 4.9, D53 (2)) | 3 | Set by D75 from P4 V2 (D53 (3), NFR-15) |
+| `live_max_message_bytes` | Largest binary audio message on `/live` (D53 (6)) | 65,536 | Confirmed by D75 from P4 V4 (D53 (3), NFR-15) |
+| `live_window_backlog` | Complete windows a live session may have waiting for a worker | 2 | Kept by D75 (no P4 measurement targets it) |
+| `live_idle_timeout_s` | Time without audio before a live session ends | 30 | Confirmed by D75 from P4 V6 |
+| `live_max_session_s` | Longest live session, in stream time | 600 (the longest DEEP-VOICE file) | Confirmed by D75 from P4 V5 |
+| `live_sample_rate_min` / `live_sample_rate_max` | Accepted `sample_rate` range in the `start` message | 8,000 / 192,000 | Kept by D75 (no P4 measurement targets it) |
 | `page_size_max` | Largest `page_size` | 50 | Proposal |
 | `note_max_chars` | Longest note | 2,000 | Proposal |
 | `stats_time_zone` | Time zone for counting days | `UTC` | **Open decision 6** |

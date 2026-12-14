@@ -1,0 +1,34 @@
+{"containers": ["api", "db", "ts-vsd", "web"], "label": "U2", "measurement": "host_sample", "project": "vsd", "run_id": "20261213T200623Z-7a600d", "schema_version": 1, "started_utc": "2026-12-13T20:06:23.830Z", "stop_gib": 3.0, "tmpfs_loop": true, "type": "header"}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:23.833Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:24.208Z", "web:/var/cache/nginx": 0}
+{"containers": {"api": {"current": 1174736896, "peak": 1241034752}, "db": {"current": 103514112, "peak": 107950080}, "ts-vsd": {"current": 113995776, "peak": 114003968}, "web": {"current": 23171072, "peak": 26857472}}, "sum_current_bytes": 1415417856, "type": "memory", "utc": "2026-12-13T20:06:23.832Z"}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:24.508Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:24.808Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:25.108Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:25.426Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:25.727Z", "web:/var/cache/nginx": 0}
+{"cpu_perc": "21.02%", "mem_perc": "0.46%", "mem_usage": "17.9MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T20:06:26.093Z"}
+{"cpu_perc": "11.75%", "mem_perc": "15.08%", "mem_usage": "590.7MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T20:06:26.093Z"}
+{"cpu_perc": "0.02%", "mem_perc": "0.57%", "mem_usage": "22.35MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T20:06:26.093Z"}
+{"cpu_perc": "8.20%", "mem_perc": "1.37%", "mem_usage": "53.78MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T20:06:26.094Z"}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:26.045Z", "web:/var/cache/nginx": 0}
+{"containers": {"api": {"current": 1174953984, "peak": 1241034752}, "db": {"current": 103448576, "peak": 107950080}, "ts-vsd": {"current": 113999872, "peak": 114520064}, "web": {"current": 27451392, "peak": 27701248}}, "sum_current_bytes": 1419853824, "type": "memory", "utc": "2026-12-13T20:06:25.832Z"}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:26.365Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:26.665Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:26.974Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:27.274Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:27.574Z", "web:/var/cache/nginx": 0}
+{"cpu_perc": "14.35%", "mem_perc": "0.36%", "mem_usage": "14.07MiB / 3.825GiB", "service": "web", "type": "docker_stats", "utc": "2026-12-13T20:06:28.115Z"}
+{"cpu_perc": "11.73%", "mem_perc": "15.08%", "mem_usage": "590.6MiB / 3.825GiB", "service": "api", "type": "docker_stats", "utc": "2026-12-13T20:06:28.115Z"}
+{"cpu_perc": "0.07%", "mem_perc": "0.59%", "mem_usage": "22.93MiB / 3.825GiB", "service": "ts-vsd", "type": "docker_stats", "utc": "2026-12-13T20:06:28.115Z"}
+{"cpu_perc": "0.00%", "mem_perc": "1.36%", "mem_usage": "53.3MiB / 3.825GiB", "service": "db", "type": "docker_stats", "utc": "2026-12-13T20:06:28.115Z"}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:27.928Z", "web:/var/cache/nginx": 0}
+{"containers": {"api": {"current": 1174421504, "peak": 1241034752}, "db": {"current": 103358464, "peak": 107950080}, "ts-vsd": {"current": 113713152, "peak": 114520064}, "web": {"current": 27369472, "peak": 27701248}}, "sum_current_bytes": 1418862592, "type": "memory", "utc": "2026-12-13T20:06:27.833Z"}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:28.275Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:28.575Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:28.875Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:29.190Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:29.491Z", "web:/var/cache/nginx": 0}
+{"api:/tmp": 0, "type": "tmpfs", "utc": "2026-12-13T20:06:29.793Z", "web:/var/cache/nginx": {"error": "docker exec failed: "}}
+{"error": "docker stats failed: ", "type": "stats_error", "utc": "2026-12-13T20:06:29.966Z"}
+{"ended_utc": "2026-12-13T20:06:29.981Z", "type": "end"}
