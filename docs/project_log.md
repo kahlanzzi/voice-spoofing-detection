@@ -12455,7 +12455,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   `422 recording_too_large`, A7 met); V4 (`1009`); V1 (p95 1.42 s, from its first two windows); V3 (`1013`,
   `retry_after_s` 30); V6 (`4408` 30.2 s after the last audio); C.2 setup B 12:55:23–13:21:54 UTC (one changed
   line, restored byte for byte, `cmp exit 0`); V2 all six levels, p95 ≤ 0.27 s, no `1013`; V5 (`4408` after 300
-  windows). No stop. Exports: 17 of 17 live sessions, 40 of 40 analyses. `loadtest` disabled ("Account loadtest
+  windows). No stop. Exports: 17 of 17 live sessions, 40 of 40 analyses (`…2b1418`; it replaced a first export of 38 of 38,
+  `…811ff7`, from U7 and V2 only, which left out the preflight's two uploads; the first is kept in the evidence). `loadtest` disabled ("Account loadtest
   disabled; 0 session(s) ended."). Figures: `docs/report/p4.md` P4.8.2.
 - **Deviations:** V5 run after V2 and the L restore (decided 12:41 UTC, so that V2 started first); an aborted U7
   start and an aborted V4 sampler start, kept, no measurement; the first U7 host reading of `max_flac` was first
@@ -12469,11 +12470,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ### Entry 336 — P4 decision D75 proposed: capacity values from the load test (2026-12-14)
 
-- **Owner:** Donia Mabrouk (author). **Approval:** all four (D53 (3)). **Scope [doc + config]:** D75 row;
+- **Owner:** Donia Mabrouk (author). **Approval:** all four (D53 (3)). In the PR: Khalil accepted the 10 s timeout
+  and its reason in writing (14 Dec). **Scope [doc + config]:** D75 row;
   ADR 0015 Amended line; `configs/api.yaml` and `configs/api.bundle.yaml` (timeout 10, retry 5, worker start 40,
   L 3); `deploy/nginx.conf` `Retry-After` 5; `deploy/api.Dockerfile` healthcheck start period 70 s (= start
   timeout + 30, `tests/deploy`); `docs/api_design.md` §9; `docs/report/p4.md` P4.7–P4.9; the result files under
-  `docs/audit_evidence/p4/` (45 files, four `SHA256SUMS.txt`, all `OK`).
+  `docs/audit_evidence/p4/` (46 files, four `SHA256SUMS.txt`, all `OK`; part 2's host list starts with a comment
+  line on the superseded export).
 - **Values:** K 2, L 3, `L_MAX` 1.5 s, `analysis_timeout_s` 10, `analysis_retry_after_s` 5,
   `analysis_worker_start_timeout_s` 40, tmpfs unchanged, Q1 bound confirmed, live values confirmed. Two rules
   changed after the results, with reasons (D48 (6)): `L_MAX` (Iheb: covers V1) and `analysis_timeout_s` (Iheb:
