@@ -36,3 +36,14 @@ See the [brief](../../stages/stage16-error-analysis.md) and
 The original score-only exports above are unchanged. H7/D43 were subsequently
 computed from verified F3 train/test cues; the [separate cue evidence](../stage16_for_cues/README.md)
 records the complete run and findings. Stage 16 acceptance is still pending.
+
+
+## Review clarification (15 December 2026)
+
+The `acceptance` field in the preserved `error_report.json` describes the original
+score-only snapshot at `b579fb2`; it predates the later H7/D43 cue analysis and
+Donia's 15 Dec review/teach-back. It is not the current workflow status. Do not
+rewrite the generated JSON or its checksums to update administrative acceptance.
+The later cue results remain in their separate evidence folder, and the actual
+review record is linked from the Stage 16 brief. Base update and revised-head
+acceptance remain pending after #276 merges.

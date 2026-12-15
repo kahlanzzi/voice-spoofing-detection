@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Owner** | Khalil Dridi (D26) |
-| **Reviewer** | Donia Mabrouk; independent D32 teach-back pending |
-| **Status** | FoR computations complete; Donia review and independent D32 pending |
+| **Reviewer** | Donia Mabrouk; independent D32 teach-back recorded 15 Dec |
+| **Status** | Content reviewed; base update and revised-head acceptance pending |
 | **Date** | 2026-12-13 |
 | **Dependency** | Stacked on Stage 15 #276; accepted Stage 11 scores are the data source |
 
@@ -95,7 +95,7 @@ Torch and database suite was not repeated for this FoR component; CI remains a g
 - T5: H5 is a subgroup association check, not proof of how the detector works.
 - T6: displayed-confidence/deferral slices are descriptive in-domain counts; no external-shift conclusion.
 - T7: H7/D43 describe bounded FoR associations; no pipeline cause is inferred.
-- D43 loudness and other-seed rows are computed; content review and independent D32 remain pending.
+- D43 loudness and other-seed rows are computed; content review and independent D32 are recorded below, while the base update and revised-head acceptance remain pending.
 
 ## 7. Questions the professor may ask
 
@@ -107,16 +107,23 @@ Torch and database suite was not repeated for this FoR component; CI remains a g
 6. **Why no per-speaker table?** FoR has no verified speaker metadata. Duplicate groups and fileN tokens cannot substitute for it.
 7. **What did H7/D43 require?** Newly generated, hash-verified F3 silence/RMS metadata and train-only boundaries; they are now computed, with human review pending.
 
-Reviewer record: pending. Author-drafted answers are not an independent D32
-teach-back. Record reviewer, date/time, revision, answers and corrections before acceptance.
+Reviewer record: Donia Mabrouk, 2026-12-15 at 15:00 Tunis, orally and without
+asking the author, on this brief at `810beb7f499f768dddc8c535ce0ebc6280876d2c`.
+She stated that she independently answered all seven section 7 questions and all
+three cue-analysis questions correctly, with no corrections to the brief.
+The topics included saved-score reuse, deferral/error denominators, conditional
+non-deferred accuracy, displayed confidence, H5, absent speaker IDs and H7/D43
+methods/results. This is her reported record, not a verbatim transcript.
+[Direct independent D32 record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/277#issuecomment-7736030435).
+[Content review and remaining revisions](https://github.com/kahlanzzi/voice-spoofing-detection/pull/277#issuecomment-7735989619).
 
 ## 8. Verification
 
 See the [exact commands and input checks](../stage16_error_analysis.md).
 The unit tests use synthetic rows; aggregate evidence tests recheck hashes,
 class totals, slice totals and explicit pending status. No audio is needed.
-FoR computations and their evidence are available. Acceptance remains pending
-content review and independent D32, with unavailable speaker analysis disclosed.
+FoR computations and their evidence are available. Revised-head acceptance and merge remain pending after #276 is accepted and the
+base is updated; unavailable speaker analysis stays disclosed.
 
 ### Cue-analysis review additions
 
@@ -128,6 +135,6 @@ content review and independent D32, with unavailable speaker analysis disclosed.
   and other-seed results; explain why neither association nor non-association
   authorizes a new model, threshold or calibration.
 
-These are questions for the independent reviewer. No assistant-written response
-is recorded as a human teach-back. Review identity, revision, date/time and any
-corrections remain blank until the reviewer supplies them.
+Donia's independent teach-back of these three additions is recorded above. No
+assistant-written response is represented as her verbatim answer; the record
+cites her own direct statement.
