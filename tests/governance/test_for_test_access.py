@@ -39,7 +39,7 @@ What does not count, so existing refusal code passes:
   map in src/audit/common.py, whose keys do not contain "split"). An allow-list of splits that
   leaves "test" out (CACHE_SPLITS) contains no "test" at all.
 - The rule named by an ALLOWED_LINES entry, on its exact line (today only the subscript rule for
-  the Stage 4 split-ratio read ratios["test"]).
+  the Stage 4 split-ratio read and Stage 15 saved-score metadata validation/reporting).
 - Words and path segments that only contain "test" (pytest, tests, testsuite, testing,
   "tests/x.py", "pytest.ini", "data/testing/x"), and docstrings.
 
@@ -82,6 +82,24 @@ ALLOWED_LINES: tuple[tuple[str, str, str, str], ...] = (
         'if not np.isclose(ratios["train"], 0.70) or not np.isclose(ratios["test"], 0.15):',
         "subscript",
         "Stage 4 config check: reads the protocol's test-split ratio from configs/split.yaml, no clip",
+    ),
+    (
+        "src/evaluation/stage15_report.py",
+        '_require(run["dataset"] == "for" and run["split"] == "test" and',
+        "compare",
+        "D31/D41 Stage 15: validates the accepted saved-score report identity; no inference or audio access",
+    ),
+    (
+        "src/evaluation/stage15_report.py",
+        'rows = [row for row in csv.DictReader(handle) if row["split"] == "test"]',
+        "compare",
+        "D31/D41 Stage 15: filters committed F2 manifest metadata to verify saved clip membership; no audio access",
+    ),
+    (
+        "src/evaluation/stage15_report.py",
+        'return {"schema_version": 1, "dataset": "for", "split": "test", "stage": 15,',
+        "dict",
+        "D31/D41 Stage 15: labels aggregate report provenance, not a request to score the test split",
     ),
 )
 
@@ -433,7 +451,35 @@ def test_allowed_lines_are_pinned():
             "subscript",
             "Stage 4 config check: reads the protocol's test-split ratio from configs/split.yaml, no clip",
         ),
+        (
+            "src/evaluation/stage15_report.py",
+            '_require(run["dataset"] == "for" and run["split"] == "test" and',
+            "compare",
+            "D31/D41 Stage 15: validates the accepted saved-score report identity; no inference or audio access",
+        ),
+        (
+            "src/evaluation/stage15_report.py",
+            'rows = [row for row in csv.DictReader(handle) if row["split"] == "test"]',
+            "compare",
+            "D31/D41 Stage 15: filters committed F2 manifest metadata to verify saved clip membership; no audio access",
+        ),
+        (
+            "src/evaluation/stage15_report.py",
+            'return {"schema_version": 1, "dataset": "for", "split": "test", "stage": 15,',
+            "dict",
+            "D31/D41 Stage 15: labels aggregate report provenance, not a request to score the test split",
+        ),
     )
+
+
+def test_stage15_metadata_exemptions_do_not_allow_scoring():
+    rel = "src/evaluation/stage15_report.py"
+    text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+    assert not is_allowed(rel)  # No file-wide exemption.
+    assert file_hits(rel, text) == []
+    caught = file_hits(rel, text + '\nload(split="test")\n')
+    assert len(caught) == 1
+    assert ": keyword: " in caught[0]
 
 
 def test_allowed_lines_still_exist():

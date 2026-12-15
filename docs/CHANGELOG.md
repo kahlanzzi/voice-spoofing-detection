@@ -16,6 +16,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ### Added
 - `docs/releases.md`: the production release record and tag types; PRs merged by their authors listed in one entry; the backup-location departure (ADR 0020 point 6) and the D68 (6) note (Entry 343).
+- Stage 15 FoR-only calibration analysis from accepted saved scores: reliability/ECE, frozen-band summaries and aggregate evidence; Donia's content review and independent D32 record linked, revised-head acceptance pending. No external analysis under D74 (Entry ??; assigned at merge).
 - Stage 14 v2 H9 observation, D32 brief and report draft from committed small evidence; computed H9 awaits results review and teach-back (Entry 341).
 - P4 part 1 (uploads) measured on the production host on `v0.2.0`, two windows, no stop; results in the team Drive, committed with the P4 decision (Entry 334).
 - Part E §E.3 and the Stage 18 usability closeout record: preparation and four participants [stated by Malak], no usable task or SUS results, D55 (4) unmet, and the 14 Dec all-four no-repeat decision (Entry 337).

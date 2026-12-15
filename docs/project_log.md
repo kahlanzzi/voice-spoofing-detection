@@ -11420,6 +11420,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Stage 15 (#276): content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
+
 - [ ] D55 (4) usability evidence remains unmet: Malak stated sessions occurred, but no reliable outcomes or SUS answers were recorded; the team closed the activity without results on 14 Dec and agreed not to repeat before the freeze (Entry 337; Part E §E.3).
 
 - [ ] L2 local real-bundle follow-up (Entry 332): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.
@@ -12627,11 +12629,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW.** Iheb or Khalil confirms the stated values; a reviewer merges. Acceptance of the
   screens is separate (Malak's checklist).
 
+### Entry ?? — Stage 15 calibration analysis from accepted FoR scores (2026-12-13)
+
+- **Owner:** Khalil; review Donia. **Scope [doc]:** Protocol section 10 / FR-18, D31/D41/D45 stored-score reuse, and D74's prohibition on further external analysis. Entry number is assigned at merge. The 15 Dec content review and independent D32 record are linked below; final revised-head acceptance and merge remain pending.
+- **Inputs [verified]:** inputs came from Khalil's Google Drive. Only the accepted `cnn-v1-seed0.csv/.json` and `crnn-v2-seed1.csv/.json` were downloaded outside Git. Their SHA-256 values match the committed accepted Stage 11 metrics reports; exact F2 test IDs, labels and speaker groups match. Frozen policies and stored verdicts were checked. Stored p was kept unchanged; supplemental recalculation permits eight float64 epsilons of absolute platform drift and records the observed maximum.
+- **Work:** added a ten-equal-width-bin reliability/ECE calculation, strict accepted-input reader and aggregate report/PNG/SVG exporter. The clean analysis commit is `a3957bb` (full SHA in `docs/audit_evidence/stage15_for/calibration_report.json`). Dependencies are isolated in `requirements-stage15.txt`; training/API pins and frozen rules are unchanged. The brief, reproduction guide and Stage 19 report draft are linked from their indexes.
+- **Results [verified, pending review]:** on 2,658 FoR test clips (1,338 FAKE, 1,320 REAL), v1 ECE before/after = 0.11468262962027524 / 0.004383263167511791; v2 = 0.0053739022528898435 / 0.004917162219020879. Frozen-band deferrals = 273 / 2,658 and 275 / 2,658. These are descriptive in-domain point estimates, not an external comparison. A separate standard-library CSV calculation reproduced ECE within 1e-14 and exactly reproduced deferral counts.
+- **Evidence:** `docs/audit_evidence/stage15_for/` contains aggregate JSON, bins CSV, Markdown, two PNG/SVG figures and their SHA-256 list. No per-clip scores, audio, checkpoint or secret is committed. D74 incident evidence, registry and outputs were not accessed or changed. H3 remains not established; external RQ4 is unavailable. No new model inference or test-split scoring was performed.
+- **Checks [verified]:** initial full Linux/PostgreSQL 18.7 / CPU Torch run at `23c84d2`: `3 failed, 3337 passed, 1 skipped, 1 warning in 998.94s`. The three failures were a test subprocess stub leaking into Matplotlib's first font lookup (two tests) and the FoR AST guard flagging metadata comparisons/report labels (one test). The stub now replaces only the reporter's dependency. Three exact-line metadata exceptions are added for review, with no file-wide exemption and a regression test rejecting new scoring calls. Fresh Linux verification of all affected Stage 15, score-format and governance tests at `86b7ce9`: `325 passed in 3.80s`; local: `325 passed in 4.68s`. The original full-suite failure log and JUnit XML remain outside Git under the task verification folder. The full suite was not repeated after these test-only fixes; required remote CI remains a merge gate. Documentation links, task-file token scan and final diff whitespace checks passed. No Python formatter/linter is configured for this change.
+- **AI assistance:** OpenAI Codex implemented and tested the reporter, verified accepted FoR inputs and generated the review artifacts. **Review update (15 Dec):** Donia reviewed the input hashes, all four ECE values, checksums, tests and governance scope at `f967e1a` ([review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#pullrequestreview-6351592302)). Her independent D32 teach-back was completed orally at 14:05 Tunis, without the author, on that brief revision: all seven topics answered; no brief corrections ([record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#issuecomment-7735929365)). The requested negligible-v2-change wording and pending-entry note are corrected. Latest main `61dc061` was merged without rewriting published commits, preserving main's Current status header and numbered Entries 338/339. Integration checks: `325 passed in 5.53s` (Stage 15, clip-score and complete governance tests); full API/Torch/PostgreSQL suite not repeated for this documentation-only integration. **Gate:** revised-head review, green CI and reviewer merge; Stage 15 is not yet closed.
+
 ## Current status — updated 2026-12-15 (through Entry 342)
 
 **Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
 F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind
 Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak's checklist, in progress.
+
+**Stage 15 (#276):** FoR calibration analysis reviewed at `f967e1a`; Donia's independent D32 teach-back recorded on 15 Dec. Requested wording and integration corrections are prepared; final revision review, CI and reviewer merge remain. No external result is accepted.
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
