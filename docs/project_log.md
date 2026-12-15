@@ -11395,14 +11395,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   254; checked with `grep -c '^### Entry 59 '` → 2).
 - **Open items:** the two L1 items that were built, merged and deployed are ticked, with their evidence; the L1
   contract-review item stays open with its status updated. The F5 swap deploy item is ticked.
-- **D70 (4) deviation, own-voice uploads [stated by Iheb]:** two recordings of Iheb's own voice were uploaded to
-  production: the D11 phone test (Sat 12 Dec, `v0.2.0` deploy) and E11's ≥2 s file (Sun 13 Dec, `v0.3.0` deploy).
-  E11's came from Claude's deploy step, which wrongly asked for "~5 s of your voice"; D70 (4) allows only generated
-  audio in production. No other real-voice upload [stated by Iheb]. The audio was not stored (in-memory upload folder
-  only, D71 (6), per Donia's proposal); the two analysis records (verdict, scores, request ID, account) remain and hold
-  no audio. Iheb is the speaker and consents to the records staying. Team decision (all four, by Thu 17 Dec): (a) keep
-  the two records and record the deviation, or (b) delete them. Donia proposed (a); Iheb votes (a); Khalil and Malak
-  to answer. From now on only the eSpeak demo clips or `tools/loadtest` generated audio are used in production.
+- **D70 (4) deviation, real-voice uploads to production [stated by Iheb unless marked]:**
+  - Sat 12 Dec, D11 (`v0.2.0` deploy): a phone recording of Iheb's own voice, `req_082557fa0dc4463e87625c2d04f692fa`,
+    stored (verdict authentic; also seen in the 12 Dec restore test, runbook Part D). The same check uploaded a 1.4 s
+    MP3, `req_196aa87898564d6985cb8e16a7aebe0c`, refused with `no_speech` and not stored (API log, pasted by Khalil);
+    Iheb does not remember what it was.
+  - Sun 13 Dec, E11 (`v0.3.0` deploy): a recording of Iheb's own voice of at least 2 s, asked for by Claude's deploy
+    step ("~5 s of your voice"), which was wrong: D70 (4) allows only generated audio in production. Runbook E11
+    records that it "gave a result" and that a ~1 s recording showed "No speech was found" [stated by Iheb]; no request
+    ID was written down for either, and Iheb does not remember what the ~1 s file was. History, checked by Iheb on
+    15 Dec, shows no analysis between 22:12 on 13 Dec and 12:12 on 14 Dec, so no stored record of the E11 upload is
+    found. The difference between the stated result and History is not resolved here.
+  - Audio: not stored (in-memory upload folder only, D71 (6)). The stored record holds verdict, scores, request ID
+    and account, no audio. Iheb is the speaker and consents to it staying.
+  - Decision: **(a) keep the records and record the deviation**, chosen by all four (proposed by Donia; Iheb, Khalil
+    and Malak in writing, 15 Dec). Recording it does not make the uploads compliant with D70 (4) (Malak); the records
+    remain under D71's normal deletion rule. From now on only the eSpeak demo clips or `tools/loadtest` generated
+    audio are used in production.
 - **AI assistance:** Claude (chat) drafted these edits, the script that applies them and this entry; AI does
   not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.
