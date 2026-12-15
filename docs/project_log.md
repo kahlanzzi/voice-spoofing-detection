@@ -12669,9 +12669,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Dependency / gate:** do not rebase or retarget yet. After #276 is accepted/merged, incorporate its accepted revision and main's numbered Entries 338/339 and Current status, retarget #277 to main and rerun affected checks/CI. Donia's final revised-head approval and reviewer merge remain required. Stage 16 is not closed.
 - **AI assistance:** OpenAI Codex recorded the direct reviews and prepared text-only corrections. No data, metadata generation, inference or saved-score analysis was repeated; no external/incident artifacts accessed. Entry number assigned at merge.
 
+### Entry ?? — Stage 16 integrated after Stage 15 merge (2026-12-15)
+
+- **Owner:** Khalil. Stage 15 #276 merged as `15ad3689cb32164671a452246537471863cbb4df`; this revision incorporates that main commit without rewriting published history. Both stages' records and main's numbered headings are preserved.
+- **Gate:** GitHub base-change API returned 403; human must change #277's base from the Stage 15 branch to main. Donia's final revised-head review, entry numbering, required CI and reviewer merge remain. No stage closure is asserted.
+- **AI assistance:** Codex prepared the documentation/integration and affected synthetic checks. No scientific run, metadata generation or score analysis repeated; generated evidence unchanged.
+
 ## Current status — updated 2026-12-15 (through Entry 342)
 
-**Stage 16 (#277):** computations reviewed and independent D32 recorded on 15 Dec. Latest published #276 revision incorporated; acceptance/merge of #276, retargeting to main and final review/CI still required. No external result is accepted.
+**Stage 16 (#277):** computations reviewed and independent D32 recorded on 15 Dec. Merged #276 revision `15ad368` incorporated; retargeting #277 to main and final review/CI still required. No external result is accepted.
 
 **Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
 F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind

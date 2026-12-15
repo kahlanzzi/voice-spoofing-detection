@@ -4,9 +4,9 @@
 |---|---|
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewer** | Donia Mabrouk; independent D32 teach-back recorded 15 Dec |
-| **Status** | Content reviewed; base update and revised-head acceptance pending |
+| **Status** | Content reviewed; merged Stage 15 incorporated; final review/CI pending |
 | **Date** | 2026-12-13 |
-| **Dependency** | Stacked on Stage 15 #276; accepted Stage 11 scores are the data source |
+| **Dependency** | Stage 15 #276 merged at `15ad368`; accepted Stage 11 scores are the data source |
 
 ## 1. In one paragraph
 
@@ -122,8 +122,8 @@ methods/results. This is her reported record, not a verbatim transcript.
 See the [exact commands and input checks](../stage16_error_analysis.md).
 The unit tests use synthetic rows; aggregate evidence tests recheck hashes,
 class totals, slice totals and explicit pending status. No audio is needed.
-FoR computations and their evidence are available. Revised-head acceptance and merge remain pending after #276 is accepted and the
-base is updated; unavailable speaker analysis stays disclosed.
+FoR computations and their evidence are available. Revised-head acceptance and merge remain pending after the PR base is changed
+to main and required CI passes; unavailable speaker analysis stays disclosed.
 
 ### Cue-analysis review additions
 
