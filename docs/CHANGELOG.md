@@ -15,6 +15,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 13 brief: remove the invalid H8 interpretation and distinguish author-confirmed responses from the pending independent D32 reviewer teach-back (Entry 326).
 
 ### Added
+- `docs/releases.md`: the production release record and tag types; PRs merged by their authors listed in one entry; the backup-location departure (ADR 0020 point 6) and the D68 (6) note (Entry 343).
 - Stage 15 FoR-only calibration analysis from accepted saved scores: reliability/ECE, frozen-band summaries and aggregate evidence; Donia's content review and independent D32 record linked, revised-head acceptance pending. No external analysis under D74 (Entry ??; assigned at merge).
 - Stage 14 v2 H9 observation, D32 brief and report draft from committed small evidence; computed H9 awaits results review and teach-back (Entry 341).
 - P4 part 1 (uploads) measured on the production host on `v0.2.0`, two windows, no stop; results in the team Drive, committed with the P4 decision (Entry 334).
