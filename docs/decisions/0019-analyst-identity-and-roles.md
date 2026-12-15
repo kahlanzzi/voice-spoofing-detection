@@ -44,7 +44,9 @@ parts of [ADR 0011](0011-analyst-sign-in-sessions.md); sessions unchanged.
    staging, accounts stay test accounts with test addresses (D54 (8), SRS v4.1 NFR-20); the first
    Administrator is created by the admin command. The production emails are personal data stored on the
    hosting machine: the D54 hosting amendment (in progress, Iheb) must cover them in its data section (who can
-   access them, deletion).
+   access them, deletion). (Note 2026-12-15, Entry 343: no D54 hosting amendment was written; D70 (5) and D71 replaced it, and
+   ADR 0020 point 6 is the data section. While D68 is designed, not shipped (D69 (2)), no production
+   email is stored.)
 7. The threat model (§10.1) and the §4.8 contract are updated in this decision's implementation PR, reviewed
    before merge; the threat model records that the Administrator knows each password they set; new endpoints:
    `GET/POST /api/members`, `PATCH /api/members/{id}` (role, enabled), `POST /api/members/{id}/password`,
@@ -84,7 +86,7 @@ created by an administrator on the server (D47); D68 is reported as designed, no
 
 - The Administrator knows each password they set; the threat model records this.
 - The production emails are personal data stored on the hosting machine; the D54 hosting amendment (in
-  progress, Iheb) must cover them. On staging, accounts stay test accounts with test addresses.
+  progress, Iheb) must cover them (see the note under point 6). On staging, accounts stay test accounts with test addresses.
 - The cut line is likely to apply; in that case sign-in stays D47 (username) and D68 is reported as designed,
   not shipped.
 
