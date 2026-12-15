@@ -1,0 +1,2 @@
+# Keep the generated aggregate export hashes stable across platforms.
+* -text

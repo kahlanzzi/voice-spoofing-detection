@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "cnn-v1-seed0": "SciPy rho, train cutoffs, quartile counts and H7 counts independently match",
+    "crnn-v2-seed1": "SciPy rho, train cutoffs, quartile counts and H7 counts independently match",
+    "baseline-v1": "SciPy rho, train cutoffs, quartile counts and H7 counts independently match"
+  },
+  "metadata_rows": 15062,
+  "report_sha256": "d41df2e1a585090a96f1159856aa0bca2cb89560c83b5a9d786112402fa72d82",
+  "metadata_sha256": "0ed26080ce099fef021feb76c21cade78c7dc79faa2f32caf831d99e95135ba0",
+  "both_exit_codes": 0,
+  "all_downloaded_checksums_match": true,
+  "review_status": "pending human review",
+  "H7_independent_vectorized_bootstrap": {
+    "groups_all_singletons_verified": true,
+    "n_resamples": 2000,
+    "seed": 2026,
+    "ci_low": -0.0033004664102773912,
+    "ci_high": 0.014829334281845023,
+    "matches": true
+  }
+}

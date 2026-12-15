@@ -101,6 +101,12 @@ ALLOWED_LINES: tuple[tuple[str, str, str, str], ...] = (
         "dict",
         "D31/D41 Stage 15: labels aggregate report provenance, not a request to score the test split",
     ),
+    (
+        "src/evaluation/for_cue_metadata.py",
+        'rows = [r for r in csv.DictReader(handle) if r["split"] in ("train", "test")]',
+        "compare",
+        "D43/H7: exact frozen FoR train/test rows for F3 shortcut_stats; no model or feature cache",
+    ),
 )
 
 _CLI = re.compile(r"--split(?:\s+|\s*=\s*)[\"']?test\b(?![-\w])", re.IGNORECASE)
@@ -469,6 +475,12 @@ def test_allowed_lines_are_pinned():
             "dict",
             "D31/D41 Stage 15: labels aggregate report provenance, not a request to score the test split",
         ),
+        (
+            "src/evaluation/for_cue_metadata.py",
+            'rows = [r for r in csv.DictReader(handle) if r["split"] in ("train", "test")]',
+            "compare",
+            "D43/H7: exact frozen FoR train/test rows for F3 shortcut_stats; no model or feature cache",
+        ),
     )
 
 
@@ -546,3 +558,11 @@ def test_allowed_and_scanned_prefixes():
     assert not is_scanned("docs/evaluation_harness.md")
     assert not is_scanned("srcx/a.py")
     assert not is_allowed("src/evaluation/run_registry.py")
+
+
+def test_stage16_cue_scope_does_not_allow_inference():
+    rel = "src/evaluation/for_cue_metadata.py"
+    text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+    assert not is_allowed(rel)
+    assert file_hits(rel, text) == []
+    assert len(file_hits(rel, text + '\nscore(split="test")\n')) == 1

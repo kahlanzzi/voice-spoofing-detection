@@ -1,0 +1,640 @@
+{
+  "acceptance": "computed, awaiting Donia review and independent D32 teach-back",
+  "analysis_commit": "eb649805c5715db23a35e904308813239c148469",
+  "dataset": "for",
+  "metadata": {
+    "config_sha256": "7bd35bfdcb9270dd55ea9e73449c7bf6c6a359a80335b2551c0c89dde77c8630",
+    "csv_sha256": "0ed26080ce099fef021feb76c21cade78c7dc79faa2f32caf831d99e95135ba0",
+    "dataset": "for",
+    "every_audio_hash_verified": true,
+    "f3_implementation_commit": "6e1718547756ef04744ce0b3b1b73bb839920052",
+    "generator_commit": "16aee086bf0f4d922c67dd5bf2954703865a2d4d",
+    "manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+    "profile_fingerprint": "5b4f5849a9bb63f9016dd79969ff5bfb9e37006acbff1e26bbfee4ee2bad68f2",
+    "provenance_sha256": "657536ea7f4a93f678565e150052b5039cc1647512dd48be151bdd1a14205180",
+    "rows": 15062,
+    "runtime": {
+      "librosa": "1.0.0",
+      "llvmlite": "0.50.0",
+      "numba": "0.68.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "scipy": "1.18.1",
+      "soundfile": "0.14.0",
+      "soxr": "1.1.0"
+    },
+    "schema_version": 1,
+    "scope": "F3 waveform cues only; no model inference or persisted waveforms/features",
+    "shortcut_stats_source_sha256": "d1b8e6bb5448da1df7def8a30b4f5faaa222b52c00e113d7fa88dca688b13356",
+    "splits": [
+      "train",
+      "test"
+    ],
+    "test_rows": 2658,
+    "train_rows": 12404
+  },
+  "models": {
+    "baseline-v1": {
+      "D43_loudness": {
+        "FAKE": {
+          "quartiles": {
+            "boundaries": [
+              -16.450167183593305,
+              -15.082286355062699,
+              -13.644284600070618
+            ],
+            "duplicate_boundaries": false,
+            "rows": [
+              {
+                "forced_fake_rate": 0.9930795847750865,
+                "median_score": 1.2780379648410685,
+                "n": 289,
+                "quartile": 1
+              },
+              {
+                "forced_fake_rate": 0.9970845481049563,
+                "median_score": 1.3440451616495783,
+                "n": 343,
+                "quartile": 2
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 1.3773902395320243,
+                "n": 346,
+                "quartile": 3
+              },
+              {
+                "forced_fake_rate": 0.9944444444444445,
+                "median_score": 1.2762305718868971,
+                "n": 360,
+                "quartile": 4
+              }
+            ],
+            "test_n": 1338,
+            "ties": "value equal to a boundary enters the lower quartile; empty bins retained",
+            "train_n": 6244
+          },
+          "spearman": {
+            "association": false,
+            "ci": {
+              "confidence": 0.95,
+              "estimate": -0.0032125483258230126,
+              "high": 0.050694605877181435,
+              "low": -0.058654259493357674,
+              "n_invalid": 0,
+              "n_resamples": 2000
+            },
+            "estimate": -0.0032125483258230126,
+            "n": 1338,
+            "n_groups": 1338,
+            "status": "computed"
+          }
+        },
+        "REAL": {
+          "quartiles": {
+            "boundaries": [
+              -18.33297560983293,
+              -16.695754032347644,
+              -15.115294613222217
+            ],
+            "duplicate_boundaries": false,
+            "rows": [
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -1.43218963136019,
+                "n": 316,
+                "quartile": 1
+              },
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -1.4178953391073192,
+                "n": 370,
+                "quartile": 2
+              },
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -1.3925582258987326,
+                "n": 312,
+                "quartile": 3
+              },
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -1.254498626908514,
+                "n": 322,
+                "quartile": 4
+              }
+            ],
+            "test_n": 1320,
+            "ties": "value equal to a boundary enters the lower quartile; empty bins retained",
+            "train_n": 6160
+          },
+          "spearman": {
+            "association": true,
+            "ci": {
+              "confidence": 0.95,
+              "estimate": 0.11783132440857795,
+              "high": 0.16956902997676607,
+              "low": 0.06534882143856156,
+              "n_invalid": 0,
+              "n_resamples": 2000
+            },
+            "estimate": 0.11783132440857795,
+            "n": 1320,
+            "n_groups": 1320,
+            "status": "computed"
+          }
+        }
+      },
+      "D43_primary": true,
+      "H7_silence": {
+        "FAKE_other_score": "baseline raw margin (p not applicable)",
+        "FAKE_other_spearman": {
+          "association": false,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": -0.10598928641382702,
+            "high": 0.047586078135677196,
+            "low": -0.2538506465711322,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": -0.10598928641382702,
+          "n": 199,
+          "n_groups": 199,
+          "status": "computed"
+        },
+        "bottom": {
+          "false_synthetic": 0,
+          "n": 612,
+          "rate": 0.0
+        },
+        "ci": {
+          "confidence": 0.95,
+          "estimate": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        },
+        "criterion_met_descriptively": false,
+        "estimate": 0.0,
+        "outcome": "descriptive only",
+        "q25": 0.0,
+        "q75": 0.050000000000000044,
+        "status": "computed",
+        "test_real_n": 1320,
+        "ties": "bottom <= q25; top >= q75; overlapping cutoffs are not estimable",
+        "top": {
+          "false_synthetic": 0,
+          "n": 341,
+          "rate": 0.0
+        },
+        "train_real_n": 6160
+      },
+      "inputs": {
+        "csv_sha256": "b950437b91d8864400f51b8bffd9acde519f6d535a920e0855e73a10b1d3b826",
+        "manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+        "model_id": "baseline-v1",
+        "run_id": "d5306a55a77d4e9c85d237d959e3dbae",
+        "sidecar_sha256": "56ffd0d4e333f1ef76d8bf5b25b6a957b8cfecbfd79720a5011b0c5ca8461e3e"
+      },
+      "threshold": 0.13285804202427817
+    },
+    "cnn-v1-seed0": {
+      "D43_loudness": {
+        "FAKE": {
+          "quartiles": {
+            "boundaries": [
+              -16.450167183593305,
+              -15.082286355062699,
+              -13.644284600070618
+            ],
+            "duplicate_boundaries": false,
+            "rows": [
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 3.094390392303467,
+                "n": 289,
+                "quartile": 1
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 2.0516889095306396,
+                "n": 343,
+                "quartile": 2
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 2.3461649417877197,
+                "n": 346,
+                "quartile": 3
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 1.9530851244926453,
+                "n": 360,
+                "quartile": 4
+              }
+            ],
+            "test_n": 1338,
+            "ties": "value equal to a boundary enters the lower quartile; empty bins retained",
+            "train_n": 6244
+          },
+          "spearman": {
+            "association": true,
+            "ci": {
+              "confidence": 0.95,
+              "estimate": -0.09870206787495034,
+              "high": -0.046137331853660014,
+              "low": -0.1513725393447641,
+              "n_invalid": 0,
+              "n_resamples": 2000
+            },
+            "estimate": -0.09870206787495034,
+            "n": 1338,
+            "n_groups": 1338,
+            "status": "computed"
+          }
+        },
+        "REAL": {
+          "quartiles": {
+            "boundaries": [
+              -18.33297560983293,
+              -16.695754032347644,
+              -15.115294613222217
+            ],
+            "duplicate_boundaries": false,
+            "rows": [
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -14.440209865570068,
+                "n": 316,
+                "quartile": 1
+              },
+              {
+                "forced_fake_rate": 0.002702702702702703,
+                "median_score": -14.261139392852783,
+                "n": 370,
+                "quartile": 2
+              },
+              {
+                "forced_fake_rate": 0.003205128205128205,
+                "median_score": -13.736578464508057,
+                "n": 312,
+                "quartile": 3
+              },
+              {
+                "forced_fake_rate": 0.003105590062111801,
+                "median_score": -12.40689754486084,
+                "n": 322,
+                "quartile": 4
+              }
+            ],
+            "test_n": 1320,
+            "ties": "value equal to a boundary enters the lower quartile; empty bins retained",
+            "train_n": 6160
+          },
+          "spearman": {
+            "association": true,
+            "ci": {
+              "confidence": 0.95,
+              "estimate": 0.3324778739815775,
+              "high": 0.38153661216882834,
+              "low": 0.2852065140133729,
+              "n_invalid": 0,
+              "n_resamples": 2000
+            },
+            "estimate": 0.3324778739815775,
+            "n": 1320,
+            "n_groups": 1320,
+            "status": "computed"
+          }
+        }
+      },
+      "D43_primary": true,
+      "H7_silence": {
+        "FAKE_other_score": "calibrated p",
+        "FAKE_other_spearman": {
+          "association": false,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": 0.0915631132952917,
+            "high": 0.22821924561323148,
+            "low": -0.04739511208871353,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": 0.0915631132952917,
+          "n": 199,
+          "n_groups": 199,
+          "status": "computed"
+        },
+        "bottom": {
+          "false_synthetic": 1,
+          "n": 612,
+          "rate": 0.0016339869281045752
+        },
+        "ci": {
+          "confidence": 0.95,
+          "estimate": 0.004231115711191612,
+          "high": 0.014829334281845023,
+          "low": -0.0033004664102773912,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        },
+        "estimate": 0.004231115711191612,
+        "outcome": "not supported",
+        "q25": 0.0,
+        "q75": 0.050000000000000044,
+        "status": "computed",
+        "test_real_n": 1320,
+        "ties": "bottom <= q25; top >= q75; overlapping cutoffs are not estimable",
+        "top": {
+          "false_synthetic": 2,
+          "n": 341,
+          "rate": 0.005865102639296188
+        },
+        "train_real_n": 6160
+      },
+      "inputs": {
+        "accepted_metrics_sha256": "28b458020f35d7e411f30d369e9afe982a59ddb5f530ce854e5fd94cf89c79ae",
+        "calibration_check_atol": 1.7763568394002505e-15,
+        "calibration_max_abs_delta": 1.3877787807814457e-17,
+        "csv_sha256": "2bc638e46100c577bb79166cd3fc99d1bc3220b166be67aaf3b1134d9d97d81c",
+        "manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+        "model_id": "cnn-v1-seed0",
+        "policy_sha256": "a74f1f512b2e7c527df5f34e56acaf5fbe2ceb58071e3d46a441cc2f3f4966c1",
+        "run_id": "d5306a55a77d4e9c85d237d959e3dbae",
+        "sidecar_sha256": "b67c3c83d19363b7cfbc4e841f48d783369b839e064c479c4f94709092805c36",
+        "source_commit": "8219562b9dd97762a38d61171f48577798853dad"
+      },
+      "threshold": 0.6333105553100875
+    },
+    "crnn-v2-seed1": {
+      "D43_loudness": {
+        "FAKE": {
+          "quartiles": {
+            "boundaries": [
+              -16.450167183593305,
+              -15.082286355062699,
+              -13.644284600070618
+            ],
+            "duplicate_boundaries": false,
+            "rows": [
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 8.768475532531738,
+                "n": 289,
+                "quartile": 1
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 8.39768123626709,
+                "n": 343,
+                "quartile": 2
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 8.431680679321289,
+                "n": 346,
+                "quartile": 3
+              },
+              {
+                "forced_fake_rate": 1.0,
+                "median_score": 8.775472164154053,
+                "n": 360,
+                "quartile": 4
+              }
+            ],
+            "test_n": 1338,
+            "ties": "value equal to a boundary enters the lower quartile; empty bins retained",
+            "train_n": 6244
+          },
+          "spearman": {
+            "association": false,
+            "ci": {
+              "confidence": 0.95,
+              "estimate": 0.008807925714140533,
+              "high": 0.06052694478426677,
+              "low": -0.04427560074859256,
+              "n_invalid": 0,
+              "n_resamples": 2000
+            },
+            "estimate": 0.008807925714140533,
+            "n": 1338,
+            "n_groups": 1338,
+            "status": "computed"
+          }
+        },
+        "REAL": {
+          "quartiles": {
+            "boundaries": [
+              -18.33297560983293,
+              -16.695754032347644,
+              -15.115294613222217
+            ],
+            "duplicate_boundaries": false,
+            "rows": [
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -8.293397903442383,
+                "n": 316,
+                "quartile": 1
+              },
+              {
+                "forced_fake_rate": 0.0,
+                "median_score": -7.991200923919678,
+                "n": 370,
+                "quartile": 2
+              },
+              {
+                "forced_fake_rate": 0.00641025641025641,
+                "median_score": -7.597336530685425,
+                "n": 312,
+                "quartile": 3
+              },
+              {
+                "forced_fake_rate": 0.012422360248447204,
+                "median_score": -7.345903396606445,
+                "n": 322,
+                "quartile": 4
+              }
+            ],
+            "test_n": 1320,
+            "ties": "value equal to a boundary enters the lower quartile; empty bins retained",
+            "train_n": 6160
+          },
+          "spearman": {
+            "association": true,
+            "ci": {
+              "confidence": 0.95,
+              "estimate": 0.24986010666902356,
+              "high": 0.3015764735032915,
+              "low": 0.19927997280068827,
+              "n_invalid": 0,
+              "n_resamples": 2000
+            },
+            "estimate": 0.24986010666902356,
+            "n": 1320,
+            "n_groups": 1320,
+            "status": "computed"
+          }
+        }
+      },
+      "D43_primary": false,
+      "H7_silence": {
+        "FAKE_other_score": "calibrated p",
+        "FAKE_other_spearman": {
+          "association": false,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": 0.028557466824671016,
+            "high": 0.17343890509260568,
+            "low": -0.11622229546683413,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": 0.028557466824671016,
+          "n": 199,
+          "n_groups": 199,
+          "status": "computed"
+        },
+        "bottom": {
+          "false_synthetic": 2,
+          "n": 612,
+          "rate": 0.0032679738562091504
+        },
+        "ci": {
+          "confidence": 0.95,
+          "estimate": 0.0025971287830870373,
+          "high": 0.012435009954858849,
+          "low": -0.005480542499546616,
+          "n_invalid": 0,
+          "n_resamples": 2000
+        },
+        "criterion_met_descriptively": false,
+        "estimate": 0.0025971287830870373,
+        "outcome": "descriptive only",
+        "q25": 0.0,
+        "q75": 0.050000000000000044,
+        "status": "computed",
+        "test_real_n": 1320,
+        "ties": "bottom <= q25; top >= q75; overlapping cutoffs are not estimable",
+        "top": {
+          "false_synthetic": 2,
+          "n": 341,
+          "rate": 0.005865102639296188
+        },
+        "train_real_n": 6160
+      },
+      "inputs": {
+        "accepted_metrics_sha256": "e5dacb00779edf0acf37500805d5e250be4c1a8a062bbc6a5efef6b5b9891750",
+        "calibration_check_atol": 1.7763568394002505e-15,
+        "calibration_max_abs_delta": 2.220446049250313e-16,
+        "csv_sha256": "5b3ce57e9ed45162d4b02aeb77b5fc4fe2326cd7c3fa2034a9b544c7dd9d5614",
+        "manifest_sha256": "badfe948fb7b833357783dd18be00f6bb36253cf8699dc4c4beb4df2b07706f8",
+        "model_id": "crnn-v2-seed1",
+        "policy_sha256": "acd9ed07c870572586a594b059e9acd9d83e7059a446e6c44c43b7173a2cf908",
+        "run_id": "2f296c2913e547238046ab3b46482c93",
+        "sidecar_sha256": "8ac62128234ce837df821654f300083340061041ac74019f684725b0964bec43",
+        "source_commit": "534935fc4828cc1f16cdfdcd6c9fa5727e884623"
+      },
+      "threshold": 0.5691620221947037
+    }
+  },
+  "other_v1_seeds": {
+    "cnn-v1-seed1": {
+      "descriptive_raw_only": {
+        "FAKE": {
+          "association": true,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": 0.21390615436881757,
+            "high": 0.26345915565855993,
+            "low": 0.1634084883448473,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": 0.21390615436881757,
+          "n": 1338,
+          "n_groups": 1338,
+          "status": "computed"
+        },
+        "REAL": {
+          "association": true,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": 0.3246788583911137,
+            "high": 0.3776858767108013,
+            "low": 0.26991063968566814,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": 0.3246788583911137,
+          "n": 1320,
+          "n_groups": 1320,
+          "status": "computed"
+        }
+      },
+      "inputs": {
+        "csv_sha256": "165d299c4744b200978b8f8faccb9e8d2e456184350f4289608f473d488c6473",
+        "sidecar_sha256": "4bc24e3c847c402d9777cdc335a54ffe967375cd0e4640722207f730223b1448"
+      }
+    },
+    "cnn-v1-seed2": {
+      "descriptive_raw_only": {
+        "FAKE": {
+          "association": true,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": -0.052982769037574526,
+            "high": -0.002142791562238234,
+            "low": -0.10235797668860347,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": -0.052982769037574526,
+          "n": 1338,
+          "n_groups": 1338,
+          "status": "computed"
+        },
+        "REAL": {
+          "association": true,
+          "ci": {
+            "confidence": 0.95,
+            "estimate": 0.26208122492724273,
+            "high": 0.3143310803038104,
+            "low": 0.20870247359752264,
+            "n_invalid": 0,
+            "n_resamples": 2000
+          },
+          "estimate": 0.26208122492724273,
+          "n": 1320,
+          "n_groups": 1320,
+          "status": "computed"
+        }
+      },
+      "inputs": {
+        "csv_sha256": "6b498c88012711d4cf5f41af65ae07f24b97908b320dcc1f4e1e90f47ac0470c",
+        "sidecar_sha256": "7465a9de41c96c25bb5d852375493953416ec447f8c82f5cfd02a9e82fbeda8c"
+      }
+    }
+  },
+  "rules": {
+    "D43": "four primary intervals: v1 bundle and baseline x REAL/FAKE; all reported; no multiplicity correction; association only",
+    "H7": "v1 only; top-bottom REAL false-synthetic >= .05 and CI low > 0; baseline/v2 descriptive",
+    "bootstrap": "D14-group 2000 resamples, seed 2026, 95% percentile; invalid draws counted",
+    "missing_speakers": "FoR lacks verified speaker IDs; D14 groups are duplicate clusters",
+    "scope": "no model inference, audio read, refit, new decision threshold or external result",
+    "train_only": "all silence/RMS quartiles determined from train; ties enter lower RMS bin",
+    "v2": "descriptive only"
+  },
+  "runtime": {
+    "numpy": "2.5.3",
+    "python": "3.13.18"
+  },
+  "schema_version": 1,
+  "stage": 16
+}

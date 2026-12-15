@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Added
+- Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
+
 ### Fixed
 - nginx (ADR 0020 points 7 and 12): at most 4 uploads buffered at once (the 5th gets 503 with Retry-After); sign-in limited per visitor from the Funnel sidecar's X-Forwarded-For, plus a global backstop; neutral 429 text (Entry 331).
 - Live capture test worklet mock declares its asynchronous return type, so the delayed-load regression compiles in a clean TypeScript build (PR #279).
@@ -23,6 +26,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Opt-in loopback-only real-bundle Live Check browser verification with generated microphone input, private disposable credentials, preserved check evidence and explicit remaining acceptance limits.
 - P4 part 2 tools: live sessions V1–V6 over `/api/live` (`tools/loadtest/live.py`), the `live_*` values in the host config and `host.py export-live`, with tests against a scripted `/api/live` (Entry 330).
 - Report Part E §E.2.2 Overview written from the Overview entries; E.3 Usability writer set to Donia (Entry 329).
+- Stage 16 partial FoR error analysis from accepted Stage 11 v1/v2/baseline scores: subgroup, displayed-confidence and deferral counts, accepted H5 source, aggregate evidence and draft brief/report. H7/D43 await F3 metadata; no external analysis or stage closeout (Stage 16 Entry ??).
 - Stage 18 D67 sign-in layout: desktop introduction and form, narrow-screen brand and form, with the existing D47 session behavior (Entry 328).
 - Stage 14 v1 report source links for D46 CPU scoring, the four-person H6 approval and the official CNN claim (Entry 327).
 - Stage 14 v2 D73 session evidence: the preserved claim completed once, with small reports, registry and hashes; H9 remains pending results review and D32 teach-back (Entry 324).
