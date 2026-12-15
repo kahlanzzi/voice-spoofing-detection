@@ -11369,7 +11369,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry ?? — Part E records: releases, self-merges, backup location, D68 (6) note (2026-12-15)
+### Entry 342 — Part E records: releases, self-merges, backup location, D68 (6) note (2026-12-15)
 
 - **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/part-e-records`. **Scope [doc]:** records only; no
   code, configuration, model or deploy change.
