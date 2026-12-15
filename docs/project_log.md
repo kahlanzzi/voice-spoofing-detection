@@ -12565,7 +12565,64 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** OpenAI Codex drafted the text and checked the figures against the committed JSON reports. A teammate must review sources and interpretation before acceptance or merge.
 - **Gate:** **WAITING FOR REVIEW** — Donia reviews the result and report as the Stage 14 consumer; an independent reviewer completes D32 teach-back and records brief acceptance. CI and branch update are required before a reviewer merges.
 
-## Current status — updated 2026-12-14 (through Entry 341)
+### Entry 342 — `v0.3.1` released and deployed to production with D75 values (2026-12-14)
+
+- **Owner:** Donia Mabrouk (record). Deploy: Khalil (host) and Iheb (client checks). **Scope [doc]:** record of the
+  release, the deploy and its checks; no code or configuration in the repository changed.
+- **Release [stated by Khalil and Iheb]:** tag `v0.3.1` → `0a6269e` (#283 merged). Release run #4 first stopped at
+  `verify` because the tag preceded CI #702's publish job (nothing was promoted); after CI went green with publish
+  (run 49319522913), the re-run (run 49320545037) was approved by Donia as the `production` environment reviewer and
+  completed. `vsd-api:v0.3.1` = `sha256:d57cb11e765bb25f5b6844245fc2797aaffea254bea8e3c23ed58a5cb2d59f0d`,
+  `vsd-web:v0.3.1` = `sha256:4e43a20de9c5404e270236b525ced0108c57c1c84ee3f7cb4b5cc7d360502c38`, the digests CI pushed
+  for `0a6269e`. Lesson: tag only after CI on `main` is green.
+- **Deploy [stated by Khalil and Iheb]:** Khalil ran Iheb's deploy steps v3 (sha256 `f021afc34ab34d5c290678adc37f6b88fbf02f02fb97e688d2f407b7ca895d65`)
+  and the addendum with Donia's checks (sha256 `ad0174666eed36fbc889a90bc131a0afe61d0a8c4bd2f2df8b621eb65d1a2c7e`,
+  checked against the file by Claude), F1–F12. F8b: the running `api` and `web` images carry the release digests above.
+  F8c: the API reads `/etc/vsd/api.yaml` with `analysis_timeout_s: 10`, `analysis_retry_after_s: 5`,
+  `analysis_worker_start_timeout_s: 40`, `live_sessions_max: 3`, `analysis_workers: 2`, `max_decoded_samples: 10485760`
+  (D75). Compose network `10.254.81.0/24`, Funnel sidecar at `.10` (#280). F11: health 200; `/api/status` ready, no
+  mock, bundle `64d7464e…ba484`; one upload, `req_aa9e48803f364eb897837a86a6f5fb4c`, 201 at 16:23:03 UTC; a live
+  session over `wss` (ready, `is_mock` false, final 2/2, close 1000). P2: Donia read `/api/status` on 15 Dec with the
+  same values [stated by Donia].
+- **Behaviour checks F11b (#280) [verified against `deploy/nginx.conf` by Claude from the raw outputs]:**
+  (1) **passed.** 20 sign-ins with a new username each (17:39 UTC): 7 × 401 within 6 s, then 429 with a 401 about
+  every 6 s, the per-visitor limit (10/min, burst 5); the 429s are nginx's, since no username reached the API's
+  5-failure lock. Another network: Donia's sign-in from her home connection returned 200 at 17:50:51 UTC while Iheb's
+  laptop got 429 at 17:50:46 and 17:50:56; Iheb matched his 40 requests to the log one by one. Two other lines in that
+  window, a 401 at 17:50:37 UTC and a 200 at 17:51:29 UTC, are unattributed. Earlier runs with one username
+  (`p4-nobody`, not an account) hit the API's lock and do not count; their 15-minute lock expired.
+  (2) **passed.** Forged `X-Forwarded-For` 203.0.113.1–20 (17:41 UTC): the same 6–7 then one-per-6-s pattern, so the
+  forged values counted as one visitor; separate visitors would have shown the global backstop's ~11 then one per 2 s.
+  (3) **not passed; known limitation.** 5 parallel maximum uploads (run `20261214T165230Z-e22774`, sha256
+  `d76527848b3d28fdd55ccf98ad9357996f87d26bfa8e84a1b9ab75dfed95d433`): nginx's log and the client agree on all 11
+  requests: exactly one 503 in the first wave, before the body was read; 6 × 503, all with Retry-After 5; 3 × 201;
+  no 504; no API full-pool 503. The 4-slot limit works as designed. Two client requests ended in network errors with
+  the path at about 4 Mbit/s in total (four maximum WAVs of about 20.9 MB in about 170 s): a retry that did not connect
+  within the tool's 10 s connect timeout (it never reached nginx), and an admitted upload that ended at the tool's
+  120 s read timeout. nginx logged that upload as 408 after 172.2 s, 60 s after it last received body data (nginx's
+  default `client_body_timeout`); it never reached the API. [Inferred from the timings, not observed:] the body was
+  still arriving when the tool gave up, and Funnel kept the connection to nginx open after the client closed.
+  **Known limitation:** on a slow client link behind Funnel, a client that disappears mid-upload can hold an upload
+  slot until nginx's body timeout. **Not repeated:** no faster link was available on 14 Dec, and a re-run on the same
+  line would not distinguish the cause (Iheb; agreed by Donia). **Post-freeze decision:** `client_body_timeout`, a
+  §6-shaped 408, and whether to repeat (3) from a faster link.
+- **Test account and records [stated by Khalil and Iheb]:** `loadtest` was enabled only for F11b (3), disabled, re-enabled
+  for the cancelled re-run (its preflight signed in at 17:08:15 UTC and made one short upload,
+  `req_27036e79beba4e95a2b87700349880f1`, 201 at 17:08:32 UTC), and disabled again ("1 session(s) ended", that
+  preflight's session). Records left in production: F11's upload, the 3 U2 uploads, the preflight's upload, and
+  failure-only sign-in records for made-up usernames. Only generated audio and test accounts were used (D70 (4)).
+- **Backup [stated by Khalil]:** post-deploy `vsd-backup-20261214-1816-post-v031.dump.gpg`, `pg_dump` and `gpg` exit 0,
+  19,697 bytes, 2 recipients, uploaded to the `vsd-backups` Drive folder.
+- **AI assistance:** Claude (chat) checked the release workflow, the deploy addendum and every F11b output against the
+  repository and drafted this entry; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW.** Iheb or Khalil confirms the stated values; a reviewer merges. Acceptance of the
+  screens is separate (Malak's checklist).
+
+## Current status — updated 2026-12-15 (through Entry 342)
+
+**Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
+F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind
+Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak's checklist, in progress.
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
