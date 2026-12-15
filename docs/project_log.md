@@ -11369,6 +11369,38 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry ?? — Part E records: releases, self-merges, backup location, D68 (6) note (2026-12-15)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/part-e-records`. **Scope [doc]:** records only; no
+  code, configuration, model or deploy change.
+- **Releases:** new `docs/releases.md`, one row per production release (`v0.1.0`–`v0.3.1`): tag type, commit,
+  what it carries, images, deploy window and checks, linked from `docs/README.md`. The tag types differ
+  (`v0.1.0` annotated, later tags lightweight); the file says so, so that the difference is not read as a
+  mistake. It is not a decision.
+- **PRs merged by their authors, one list** [verified from the merge commits on `main`; approvals as cited]:
+  - #207 (F5 swap; Iheb): merged by Iheb, 3 Dec 12:05, `4fee79a` (= `v0.2.0`). Approved by Donia (3 Dec, 10:37 UTC) before the merge (`gh pr view 207`).
+  - #233 (Stage 13 procedure; Khalil): merged by Khalil, 6 Dec 18:14, `237b8cf`. Approvals as Entry 306.
+  - #236 (L1; Iheb): merged by Iheb, 6 Dec 19:51, `b5d14ba` (Entry 309).
+  - #242 (D72; Iheb): merged by Iheb, 8 Dec 15:52Z, `7e62bdd`, before its approvals (Entry 303).
+  - #245 (D72 record; Iheb): merged by Iheb, 8 Dec 16:27Z, before Malak's approval (Entry 309).
+  - #267 (Part E skeleton; Iheb): merged by Iheb, 12 Dec 17:30, `021295a`, without a review, after the 8 Dec
+    rule (Entry 338).
+  Since 8 Dec a reviewer merges the author's PRs (Entry 309); #267 is the one break of that rule.
+- **Backups:** ADR 0020 point 6 says the dumps go to the team shared Drive; they are kept in Iheb's own Drive.
+  Recorded there as a departure, not a change of the decision.
+- **D68 (6):** ADR 0019 and D68's row pointed to "the D54 hosting amendment (in progress, Iheb)". It was never
+  written: D70 (5) and D71 replaced it, and ADR 0020 point 6 is the data section. A dated note says so; the
+  approved text is not changed.
+- **Report rule:** `docs/report/README.md` rule 1 adds Entry 59 to the numbers used twice (Entries 59, 236, 250,
+  254; checked with `grep -c '^### Entry 59 '` → 2).
+- **Open items:** the two L1 items that were built, merged and deployed are ticked, with their evidence; the L1
+  contract-review item stays open with its status updated. The F5 swap deploy item is ticked.
+- **AI assistance:** Claude (chat) drafted these edits, the script that applies them and this entry; AI does
+  not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.
+
+---
+
 ## Open items
 
 - [ ] D55 (4) usability evidence remains unmet: Malak stated sessions occurred, but no reliable outcomes or SUS answers were recorded; the team closed the activity without results on 14 Dec and agreed not to repeat before the freeze (Entry 337; Part E §E.3).
@@ -11409,7 +11441,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Hand-over (D66 condition 4): Iheb and Khalil verified their own F5 copies and reported the expected manifest SHA-256 (`64d7464e…`) on 2026-12-01 (Entry 250). Iheb's API swap is tracked separately.
 - [x] D63 API implementation merged in PR #202 (Entry 256).
 - [x] API swap F4 → F5 (D48 (5)), built on the merged D63 implementation in the D69 (6) order. Merged in PR #207 (Entry 261).
-- [ ] F5 swap deploy (Entry 261): release v0.2.0 (D63, F5, schema 0002); in a Khalil window (target Sun 6 Dec): backup, fill vsd-bundle, production api.yaml analyzer: bundle, mock-row count (docs/setup.md, Production bundle). Owner Iheb.
+- [x] F5 swap deploy (Entry 261): release v0.2.0 (D63, F5, schema 0002); in a Khalil window (target Sun 6 Dec): backup, fill vsd-bundle, production api.yaml analyzer: bundle, mock-row count (docs/setup.md, Production bundle). Owner Iheb. Done: `v0.2.0` deployed Sat 12 Dec, runbook Part D passed [stated by Iheb] (`docs/releases.md`).
 
 **Track P P4 tools (Entry 255)**
 - [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
@@ -11429,13 +11461,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open. (built in L1, Entry 296; merged in #236, `b5d14ba`, by its author, Entry 309; in production since `v0.3.0`, 13 Dec)
 - [ ] L1 open: a client that sends a few bytes just inside `live_idle_timeout_s` holds an admission slot for long; no wall-clock cap in L1, stream time only (Entry 296, Q2).
 - [ ] L1 open: a live record write that hangs in the database delays the API process exit (worker thread; the lifespan logs and cancels it after `database_timeout_s`) (Entry 296).
 - [ ] L1 open: `live_sessions_max` (L) is counted per API process; the stack runs one uvicorn process. More processes would each admit L (Entry 296).
-- [ ] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283). (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [x] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283). (built in L1, Entry 296; merged in #236, `b5d14ba`, by its author, Entry 309; in production since `v0.3.0`, 13 Dec; `deploy/api.Dockerfile` CMD)
 - [ ] L1 deploy: keep uvicorn's `--ws-max-size` (default 16,777,216) at or above `live_max_message_bytes`, so the API's own `message_too_large` check runs (Entry 283).
-- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 296; merged in #236, `b5d14ba`, by its author, Entry 309; in production since `v0.3.0`, 13 Dec; `tests/api/test_api_live_handshake.py::test_a_foreign_origin_is_403_even_with_a_valid_session`)
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response. (L1, Entry 296: nginx upgrade headers and the 401 denial response verified; CSP and same-origin wss: proven: CI `e2e` passed on `052771d`; the AudioWorklet same-origin file stays with L2)
 - [ ] Stage 14 v2 tests (tests/evaluation/test_stage14_v2_check.py, _run.py, _timing.py, _report.py) import torch with no skip guard, so a no-torch run fails at collection; owner Malak (asked 6 Dec). PR #238 guarded _check, _run and _timing; _report.py, and the v1 test_robustness.py and test_stage14_run.py, still fail at collection without torch (Entry 299); proposed fix after the official v2 run.
 

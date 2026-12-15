@@ -18,7 +18,7 @@ converted to the final format at Stage 19.
 
 1. **Every number has a source.** Cite the evidence file (path under `docs/audit_evidence/` unless
    stated), the results page, or the log entry. No number from memory. A log entry is cited by
-   number and title where the number is used twice (Entries 236, 250, 254).
+   number and title where the number is used twice (Entries 59, 236, 250, 254).
 2. **Every choice has its reason and its decision number** (D-number or ADR).
 3. **Say what kind of result it is.** Validation, FoR test (in-domain) or external. Hypotheses and
    inferences are labelled as such in the text.
