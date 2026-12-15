@@ -1,6 +1,6 @@
 # Stage 14 v2 — FoR test robustness observation
 
-**Status:** computed by the stored-score reporter; Donia passed the stored-evidence review on 12 December 2026. Results review and the independent D32 teach-back are pending, so H9 is **not accepted**.
+**Status:** H9 accepted for the predeclared FoR comparison after Donia's [results review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736237952) and [independent D32 teach-back](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736592901) on 15 December 2026; seven answers, no corrections, brief accepted.
 **Official code commit:** `56e041e021dc894ae6647b7b335e852ad8de837f`.
 **Sources:** [H9 report](../audit_evidence/stage14_v2/h9_report.json), [v2 run report](../audit_evidence/stage14_v2/bundle-v2/run_report.json), [v2 metrics](../audit_evidence/stage14_v2/bundle-v2/metrics_report.json), [v1 evidence](../audit_evidence/stage14_v1/README.md), [hash ledger](../audit_evidence/stage14_v2/SHA256SUMS.txt).
 
@@ -17,7 +17,7 @@ H9 (D50) asks whether the frozen F5 `crnn-v2-seed1` has at least **0.05 absolute
 | Paired 95% interval | [0.1312755231, 0.1665463836] |
 | Invalid resamples | 0 of 2,000 |
 
-The [generated H9 report](../audit_evidence/stage14_v2/h9_report.json) records `h9_supported: true`: its computed gain exceeds 0.05 and its paired lower bound is positive. This is the reporter's output **pending results review and D32 acceptance**. It is a comparison under one predeclared condition, not a claim about deployment or external data. V1's family label is `training_family_not_assumed`; v2's is `unseen_training_family` in the report.
+The [generated H9 report](../audit_evidence/stage14_v2/h9_report.json) records `h9_supported: true`: its computed gain exceeds 0.05 and its paired lower bound is positive. Donia accepted the figures and this limited interpretation in her [results review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736237952), then accepted the brief in her [D32 teach-back](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736592901). The 2,658 D14 groups correspond to 2,658 clips, so this group bootstrap is equivalent to a per-clip bootstrap for this comparison. It covers one predeclared FoR condition, not deployment or external data. V1's family label is `training_family_not_assumed`; v2's is `unseen_training_family` in the report.
 
 For F5 alone, the [v2 metrics report](../audit_evidence/stage14_v2/bundle-v2/metrics_report.json) records clean EER 0.0015151515 and 10 dB noise EER 0.0825757576, an increase of 0.0810606061 with a paired 95% interval [0.0707866723, 0.0923486885]. That clean-to-degraded description does not replace H9's **between-model, degraded-score** comparison. The other eight condition metrics are preserved in the same metrics report.
 
