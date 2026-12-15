@@ -1,0 +1,10 @@
+{"files": ["max_wav", "bound_mono_wav", "bound_flac", "max_flac"], "measurement": "host_u7", "project": "vsd", "run_id": "20261214T121347Z-077aab", "schema_version": 1, "started_utc": "2026-12-14T12:13:47.989Z", "type": "header"}
+{"file": "max_wav", "type": "workers_before", "utc": "2026-12-14T12:14:03.378Z", "workers": [{"pid": 60, "vmhwm_kb": 389648, "vmrss_kb": 389648}, {"pid": 61, "vmhwm_kb": 389916, "vmrss_kb": 389916}]}
+{"file": "max_wav", "max_vmhwm_kb": 431944, "type": "workers_after", "utc": "2026-12-14T12:17:58.133Z", "workers": [{"pid": 60, "vmhwm_kb": 431944, "vmrss_kb": 391368}, {"pid": 61, "vmhwm_kb": 389916, "vmrss_kb": 389916}]}
+{"file": "bound_mono_wav", "type": "workers_before", "utc": "2026-12-14T12:18:05.804Z", "workers": [{"pid": 60, "vmhwm_kb": 389496, "vmrss_kb": 389496}, {"pid": 61, "vmhwm_kb": 389908, "vmrss_kb": 389908}]}
+{"file": "bound_mono_wav", "max_vmhwm_kb": 431896, "type": "workers_after", "utc": "2026-12-14T12:19:19.983Z", "workers": [{"pid": 60, "vmhwm_kb": 431896, "vmrss_kb": 391216}, {"pid": 61, "vmhwm_kb": 389908, "vmrss_kb": 389908}]}
+{"file": "bound_flac", "type": "workers_before", "utc": "2026-12-14T12:19:27.009Z", "workers": [{"pid": 60, "vmhwm_kb": 390712, "vmrss_kb": 390712}, {"pid": 61, "vmhwm_kb": 390712, "vmrss_kb": 390712}]}
+{"file": "bound_flac", "max_vmhwm_kb": 433744, "type": "workers_after", "utc": "2026-12-14T12:20:54.554Z", "workers": [{"pid": 60, "vmhwm_kb": 433744, "vmrss_kb": 392852}, {"pid": 61, "vmhwm_kb": 390712, "vmrss_kb": 390712}]}
+{"file": "max_flac", "type": "workers_before", "utc": "2026-12-14T12:21:02.606Z", "workers": [{"pid": 60, "vmhwm_kb": 390764, "vmrss_kb": 390764}, {"pid": 61, "vmhwm_kb": 389476, "vmrss_kb": 389476}]}
+{"file": "max_flac", "max_vmhwm_kb": 390764, "type": "workers_after", "utc": "2026-12-14T12:22:56.531Z", "workers": [{"pid": 60, "vmhwm_kb": 390764, "vmrss_kb": 390764}, {"pid": 61, "vmhwm_kb": 389476, "vmrss_kb": 389476}]}
+{"ended_utc": "2026-12-14T12:22:56.534Z", "type": "end"}

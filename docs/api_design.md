@@ -502,7 +502,10 @@ Sessions are stored in the database (`session` table, section 7).
 - **Rate limit (nginx):** nginx limits `POST /api/session` per client IP (`signin_rate_per_minute`,
   `signin_burst`, with `nodelay`: requests within the burst are answered at once, not queued) and
   answers over-limit requests itself with `429 too_many_requests` in the section 6 shape. `GET` and
-  `DELETE /api/session` are not limited. The IP stays in nginx memory only; the API never sees or stores it (§1). nginx
+  `DELETE /api/session` are not limited. Behind the production Funnel sidecar, the client IP is the address
+  Tailscale puts in `X-Forwarded-For`, trusted only from the sidecar's fixed address (ADR 0020 point 7). A
+  second, global limit (30 per minute, burst 10, the same for every address together) bounds sign-in
+  whatever the address. The IP stays in nginx memory only; the API never sees or stores it (§1). nginx
   stops floods before they reach argon2, and lockout stops slow guessing against one account. In
   production the API runs only behind nginx. In development there is no IP limit, and lockout
   still applies.
@@ -837,7 +840,7 @@ Every error uses one shape:
 | `access_denied` | 403 | Correct password but account disabled; or signed in, not allowed (section 4.8) | S1 Access denied |
 | `invalid_credentials` | 401 | Unknown username or wrong password, same body for both (section 4.8) | S1 Invalid credentials |
 | `account_locked` | 429 | Username locked after failed sign-ins (section 4.8) | S1 Temporarily locked |
-| `too_many_requests` | 429 | nginx per-IP rate limit on `POST /api/session` (section 4.8) | S1 Sign-in service unavailable |
+| `too_many_requests` | 429 | nginx rate limit on `POST /api/session`, per IP or global (section 4.8) | S1 Sign-in service unavailable |
 | `sign_in_unavailable` | 503 | Account store cannot be read or written | S1 Sign-in service unavailable |
 | `origin_not_allowed` | 403 | Missing or other `Origin` on a request that changes data (section 4.8) | none (the app is same-origin) |
 | `not_found` | 404 | Unknown request ID or route | S8 Unknown request ID |
@@ -864,7 +867,8 @@ Rules:
   its proxy timeouts above `analysis_timeout_s`, so the API's codes reach the app first. nginx answers
   itself only in these cases, in this shape with `request_id: null` and no `X-Request-ID` header:
   `413 file_too_large` (body above its own limit), `503 analysis_unavailable` (API not reachable or
-  silent past the proxy timeout; with `Retry-After` equal to `analysis_retry_after_s`), `429 too_many_requests` (`POST /api/session` rate limit) and
+  silent past the proxy timeout, or all 4 upload slots of `POST /api/analyses` in use; with `Retry-After` equal to
+  `analysis_retry_after_s`), `429 too_many_requests` (`POST /api/session` rate limit) and
   `404 not_found` (a path it does not route, section 2).
 
 ## 7. Storage
@@ -997,18 +1001,18 @@ All values come from config (`configs/api.yaml`, written in Stage 17), never fro
 | `formats` | Accepted extensions | `wav`, `flac`, `mp3` | Mock; **open decision 2** |
 | `max_size_bytes` | Upload size cap | 20,971,520 (20 MB) | Mock; **open decision 2** |
 | `max_duration_s` | Recording duration cap | 60 | Mock; **open decision 2**. Above 61 the API refuses to start (D63: at most 30 stored windows, section 7) |
-| `max_decoded_samples` | Decoded-size cap (channels × frames) | 10,485,760 | = `max_size_bytes` / 2 at 20 MB; set by the Q1 decision (P4); D71 (8), proposed |
+| `max_decoded_samples` | Decoded-size cap (channels × frames) | 10,485,760 | = `max_size_bytes` / 2 at 20 MB; confirmed by D75 from P4 U7 (D71 (8)) |
 | `audio_deletion` | Deletion statement shown on S2 | "Deleted when processing finishes" | Depends on **open decision 4** |
-| `analysis_timeout_s` | How long the API waits for the analyzer | 30 | Proposal |
-| `analysis_workers` | K: analysis worker processes per API process | 2 | Mock, not measured; replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3)) |
-| `analysis_retry_after_s` | `Retry-After` on a full pool; at most `analysis_timeout_s` | 30 | Mock, not measured; replaced by the P4 load-test decision on the production host, before production acceptance (D70), with the real bundle (D53 (3)) |
-| `analysis_worker_start_timeout_s` | How long one worker may take to build its analyzer | 20 | Measured in P1 (see the P1 log entry) |
-| `live_sessions_max` | L: concurrent live sessions (section 4.9, D53 (2)) | 1 | Mock, not measured; P4 part 2 decision (D53 (3), NFR-15) |
-| `live_max_message_bytes` | Largest binary audio message on `/live` (D53 (6)) | 65,536 | Proposed; P4 decision (D53 (3), NFR-15) |
-| `live_window_backlog` | Complete windows a live session may have waiting for a worker | 2 | Proposed until the P4 decision (D53 (3), NFR-15) |
-| `live_idle_timeout_s` | Time without audio before a live session ends | 30 | Proposed until the P4 decision (D53 (3), NFR-15) |
-| `live_max_session_s` | Longest live session, in stream time | 600 (the longest DEEP-VOICE file) | Proposed until the P4 decision (D53 (3), NFR-15) |
-| `live_sample_rate_min` / `live_sample_rate_max` | Accepted `sample_rate` range in the `start` message | 8,000 / 192,000 | Proposed until the P4 decision (D53 (3), NFR-15) |
+| `analysis_timeout_s` | How long the API waits for the analyzer | 10 | Set by D75 from P4 (`docs/report/p4.md` P4.9); above the rule's 5 s with a stated reason (D48 (6)) |
+| `analysis_workers` | K: analysis worker processes per API process | 2 | Set by D75 from P4 (`docs/report/p4.md` P4.9) |
+| `analysis_retry_after_s` | `Retry-After` on a full pool; at most `analysis_timeout_s` | 5 | Set by D75 from P4 (`docs/report/p4.md` P4.9); equals nginx's own 503 `Retry-After` |
+| `analysis_worker_start_timeout_s` | How long one worker may take to build its analyzer | 40 | Set by D75 from P4 U5 (3 × the slowest production start, 11.8 s, rounded up to 10 s) |
+| `live_sessions_max` | L: concurrent live sessions (section 4.9, D53 (2)) | 3 | Set by D75 from P4 V2 (D53 (3), NFR-15) |
+| `live_max_message_bytes` | Largest binary audio message on `/live` (D53 (6)) | 65,536 | Confirmed by D75 from P4 V4 (D53 (3), NFR-15) |
+| `live_window_backlog` | Complete windows a live session may have waiting for a worker | 2 | Kept by D75 (no P4 measurement targets it) |
+| `live_idle_timeout_s` | Time without audio before a live session ends | 30 | Confirmed by D75 from P4 V6 |
+| `live_max_session_s` | Longest live session, in stream time | 600 (the longest DEEP-VOICE file) | Confirmed by D75 from P4 V5 |
+| `live_sample_rate_min` / `live_sample_rate_max` | Accepted `sample_rate` range in the `start` message | 8,000 / 192,000 | Kept by D75 (no P4 measurement targets it) |
 | `page_size_max` | Largest `page_size` | 50 | Proposal |
 | `note_max_chars` | Longest note | 2,000 | Proposal |
 | `stats_time_zone` | Time zone for counting days | `UTC` | **Open decision 6** |

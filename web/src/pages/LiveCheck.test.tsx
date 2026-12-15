@@ -47,7 +47,7 @@ describe('Live Check page', () => {
     }
     render(<LiveCheck />)
     expect(screen.getByText('Listening')).toBeTruthy()
-    expect(screen.getAllByText('Authentic')).toHaveLength(2)
+    expect(screen.getAllByText('Likely authentic')).toHaveLength(2)
     expect(screen.getByText('No speech')).toBeTruthy()
     expect(screen.getByText('1 of 3 kept windows received.')).toBeTruthy()
     const list = screen.getByRole('list')
@@ -65,4 +65,25 @@ describe('Live Check page', () => {
     expect(screen.queryByText('Synthetic')).toBeNull()
     expect(screen.getByRole('button', { name: 'Start another check' })).toBeTruthy()
   })
+})
+
+
+it.each([
+  ['authentic', 'Likely authentic', 'LOW'],
+  ['uncertain', 'Cannot decide', 'MEDIUM'],
+  ['synthetic', 'Likely synthetic', 'HIGH'],
+] as const)('uses shared D67 wording and an icon for %s server labels', (prediction, label, risk) => {
+  live.view = {
+    phase: 'complete', message: 'Complete', ready: null, trend: null,
+    windows: [{ index: 0, start_s: 0, end_s: 2, p: .5, label: prediction }],
+    runningResult: { spoof_probability: .5, confidence: .5, prediction, risk_level: risk },
+  }
+  render(<LiveCheck />)
+  const labels = screen.getAllByText(label)
+  expect(labels).toHaveLength(2)
+  for (const element of labels) {
+    const badge = element.closest('.verdict-tag, .live-window-label')
+    expect(badge?.querySelector('svg[aria-hidden="true"]')).toBeTruthy()
+  }
+  expect(screen.queryByText(/^(Authentic|Synthetic|Uncertain)$/)).toBeNull()
 })

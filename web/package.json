@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "test": "vitest",
     "test:e2e": "node e2e/run.ts chromium",
-    "test:e2e:firefox": "node e2e/run.ts firefox"
+    "test:e2e:firefox": "node e2e/run.ts firefox",
+    "test:live-real": "node e2e/live-real.ts"
   },
   "dependencies": {
     "react": "19.3.1",

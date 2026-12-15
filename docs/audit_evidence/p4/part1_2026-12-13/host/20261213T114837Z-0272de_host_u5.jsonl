@@ -1,0 +1,7 @@
+{"measurement": "host_u5", "project": "vsd", "restarts": 5, "run_id": "20261213T114837Z-0272de", "schema_version": 1, "started_utc": "2026-12-13T11:48:37.534Z", "type": "header"}
+{"index": 0, "restarted_utc": "2026-12-13T11:48:37.534Z", "start_seconds": 11.823683, "type": "start"}
+{"index": 1, "restarted_utc": "2026-12-13T11:49:10.877Z", "start_seconds": 6.035488, "type": "start"}
+{"index": 2, "restarted_utc": "2026-12-13T11:49:35.344Z", "start_seconds": 6.159168, "type": "start"}
+{"index": 3, "restarted_utc": "2026-12-13T11:49:59.565Z", "start_seconds": 5.644677, "type": "start"}
+{"index": 4, "restarted_utc": "2026-12-13T11:50:23.926Z", "start_seconds": 5.460243, "type": "start"}
+{"ended_utc": "2026-12-13T11:50:47.923Z", "type": "end"}

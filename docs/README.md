@@ -72,7 +72,9 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | [results/](results/) | Recorded baseline/CNN validation and risk-policy results, linked to immutable evidence | new approved results are recorded |
 | [audit_evidence/](audit_evidence/) | Machine-generated evidence behind every audit number | the audit is re-run |
 | [results/stage14_v1.md](results/stage14_v1.md) | Stage 14 v1 observed FoR robustness results, pending team review | team review accepts the results |
+| [results/stage14_v2.md](results/stage14_v2.md) | Stage 14 v2 computed H9 observation; results review and D32 teach-back pending | team review accepts the result |
 | [stages/stage14-v1-robustness.md](stages/stage14-v1-robustness.md) | Draft Stage 14 v1 hand-off and verification guide | stage review accepts the brief |
+| [stages/stage14-v2-robustness.md](stages/stage14-v2-robustness.md) | Stage 14 v2 hand-off and verification guide; acceptance pending | D32 teach-back accepts the brief |
 
 ## Midterm and course deliverables
 

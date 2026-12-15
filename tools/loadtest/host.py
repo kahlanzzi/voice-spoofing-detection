@@ -1,11 +1,12 @@
-"""Host script for P4 part 1 (brief "What the tools/loadtest PR must contain", 2). Runs on the production host, in
-the WSL Ubuntu shell, from the repo folder, with the standard library only:
+"""Host script for P4 parts 1 and 2 (brief "What the tools/loadtest PR must contain", 2). Runs on the production
+host, in the WSL Ubuntu shell, from the repo folder, with the standard library only:
 
     python3 tools/loadtest/host.py config  --project vsd --host-label "Khalil PC" --out ~/p4/host_config.json
     python3 tools/loadtest/host.py sample  --project vsd --out ~/p4 [--tmpfs]     # during every client run
     python3 tools/loadtest/host.py u5      --project vsd --out ~/p4               # quiet host, before U1
     python3 tools/loadtest/host.py u7      --project vsd --out ~/p4 --files ...  # with the client's u7
     python3 tools/loadtest/host.py export-purge --project vsd --out ~/p4 <client result files>
+    python3 tools/loadtest/host.py export-live  --project vsd --out ~/p4 <client V1-V6 files>     # part 2
 
 It reads only container memory, CPU, tmpfs use, worker memory, start log lines and the config values below. It
 never prints environment variables or .env, and never reads audio. Containers are found by their Compose labels,
@@ -37,10 +38,16 @@ CONFIG_KEYS = ("analysis_workers", "analysis_timeout_s", "analysis_retry_after_s
 START_WAITING = "Waiting for application startup"
 START_COMPLETE = "Application startup complete"
 
+# Part 2 (L1): recorded when the deployed API has them, null otherwise. v0.2.0 (part 1) has no live_* keys, so
+# they are read with a default: the same host.py works on both stacks.
+LIVE_CONFIG_KEYS = ("live_sessions_max", "live_max_message_bytes", "live_window_backlog", "live_idle_timeout_s",
+                    "live_max_session_s", "live_sample_rate_min", "live_sample_rate_max")
+LIVE_SESSION_ID = re.compile(r"live_[0-9a-f]{32}")
 # Runs inside the api container (python there): only the config values P4 records, never a secret.
 _CONFIG_SNIPPET = (
     "import json; from api.config import load_api_config; c = load_api_config(); "
-    f"print(json.dumps({{k: getattr(c, k) for k in {CONFIG_KEYS!r}}}))"
+    f"print(json.dumps({{**{{k: getattr(c, k) for k in {CONFIG_KEYS!r}}}, "
+    f"**{{k: getattr(c, k, None) for k in {LIVE_CONFIG_KEYS!r}}}}}))"
 )
 # Runs inside the api container: the analysis workers (spawned by multiprocessing) and their memory.
 _WORKERS_SNIPPET = r"""
@@ -348,6 +355,63 @@ def cmd_export_purge(args) -> int:
     return 0 if left == "0" else 1
 
 
+LIVE_COLUMNS = ("session_id", "started_at", "ended_at", "end_reason", "sample_rate", "windows_total",
+                "windows_kept", "latency_p50_ms", "latency_p95_ms", "latency_max_ms", "is_mock",
+                "bundle_manifest_sha256")
+LIVE_INTS = {"sample_rate", "windows_total", "windows_kept", "latency_p50_ms", "latency_p95_ms", "latency_max_ms"}
+
+
+def live_session_ids(paths: list[Path]) -> list[str]:
+    """The live_ session IDs of every session that reached ready in the client result files (validated before
+    any SQL, like request_ids)."""
+    ids = []
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if r.get("type") == "session" and r.get("session_id") is not None:
+                sid = r["session_id"]
+                if not isinstance(sid, str) or not LIVE_SESSION_ID.fullmatch(sid):
+                    raise SystemExit(f"{path}: malformed session_id {sid!r}")
+                ids.append(sid)
+    return sorted(set(ids))
+
+
+def cmd_export_live(args) -> int:
+    """Part 2: export the server's own record of each load-test live session (schema 0003: end reason, window
+    counts, latency p50/p95/max in ms), to compare with the client's window latencies (brief "Part 2"). Export
+    only: rows are kept, nothing is deleted (run sheet G7)."""
+    ids = live_session_ids(args.files)
+    if not ids:
+        raise SystemExit("no live session IDs in the given files")
+    db = containers(args.project).get("db")
+    if not db:
+        raise SystemExit("no running db container")
+    in_list = ",".join(f"'{sid}'" for sid in ids)  # each ID matched live_[0-9a-f]{32} above
+    rows = psql(db, f"SELECT {', '.join(LIVE_COLUMNS)} FROM live_session WHERE session_id IN ({in_list}) "
+                    "ORDER BY session_id")
+    out = Output(args.out, "live_session", {"project": args.project, "source_files": [p.name for p in args.files],
+                                            "session_ids": len(ids)})
+    found = 0
+    for line in rows.splitlines():
+        values = line.split("|")
+        record = {"type": "live_session"}
+        for column, value in zip(LIVE_COLUMNS, values, strict=True):
+            if value == "":
+                record[column] = None  # psql -At prints NULL as an empty field
+            elif column in LIVE_INTS:
+                record[column] = int(value)
+            elif column == "is_mock":
+                record[column] = value == "t"
+            else:
+                record[column] = value
+        out.write(record)
+        found += 1
+    out.write({"type": "export_count", "found": found, "expected": len(ids)})
+    out.close()
+    print(f"exported {found} of {len(ids)} live sessions")
+    return 0 if found == len(ids) else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 tools/loadtest/host.py", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -376,13 +440,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--export-only", action="store_true")
     p.add_argument("files", nargs="+", type=Path, help="the client's result files of this part")
+    p = common(sub.add_parser("export-live"))
+    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("files", nargs="+", type=Path, help="the client's V1-V6 result files")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     return {"config": cmd_config, "sample": cmd_sample, "u5": cmd_u5, "u7": cmd_u7,
-            "export-purge": cmd_export_purge}[args.command](args)
+            "export-purge": cmd_export_purge, "export-live": cmd_export_live}[args.command](args)
 
 
 if __name__ == "__main__":

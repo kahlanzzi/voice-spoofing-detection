@@ -4,8 +4,8 @@
 |---|---|
 | **Stage** | 15 — calibration analysis |
 | **Owner** | Khalil Dridi (D26) |
-| **Reviewer** | Donia Mabrouk; independent D32 teach-back pending |
-| **Status** | In review: computation complete, not accepted |
+| **Reviewer** | Donia Mabrouk; independent D32 teach-back recorded 15 Dec |
+| **Status** | Content reviewed; revised-head acceptance and merge pending |
 | **Date** | 2026-12-13 |
 | **Source** | Clean analysis commit `a3957bb`; full SHA in the evidence JSON |
 
@@ -73,7 +73,7 @@ empty bins, invalid inputs, tampering, wrong runs, calibration drift and export.
 - The ≤10% deferral target was fitted on val-B, not guaranteed on the test split.
 - Baseline SVM scores are not probabilities; other seeds lack a frozen policy. Their ECE is N/A.
 - This does not repeat Stage 11 inference or Stage 16 subgroup/speaker analysis.
-- Content review and independent D32 teach-back have not occurred; these are review artifacts.
+- Content review and independent D32 teach-back are recorded below; revised-head acceptance and merge remain pending.
 
 ## 7. Questions the professor may ask
 
@@ -85,9 +85,15 @@ empty bins, invalid inputs, tampering, wrong runs, calibration drift and export.
 6. **Does lower FoR ECE establish H3?** No. H3 concerns external shift; D74 leaves it not established.
 7. **Why omit baseline ECE?** Its uncalibrated SVM score is not P(spoof); inventing a conversion would introduce a new fitted rule.
 
-Reviewer record: pending. Record reviewer, date/time, brief revision, independent
-answers and corrections before acceptance; these author-drafted answers are not
-evidence that a reviewer performed the teach-back.
+Reviewer record: Donia Mabrouk, 2026-12-15 at 14:05 Tunis, orally and without
+asking the author, on this brief at `f967e1ad6c4ec6528ee45128f037aef42f90ac3b`.
+Donia stated that she independently answered all seven section 7 questions:
+ECE definition; before/after; included rows; p=1 and empty bins; test deferral
+above 10%; why FoR ECE does not establish H3; and why baseline ECE is unavailable.
+Corrections to the brief: none. This records her reported teach-back, not a
+verbatim transcript or newly authored answers. [Direct reviewer record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#issuecomment-7735929365).
+[Content review and requested revisions](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#pullrequestreview-6351592302).
+Revised-head acceptance and merge remain pending.
 
 ## 8. How to verify or reproduce it
 

@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+import yaml
+
 from api.config import load_api_config
 from api.intake import body_limit
 
@@ -171,10 +173,14 @@ def test_api_errors_are_not_intercepted():
 
 def test_error_pages_cover_only_nginx_own_answers():
     codes = {int(a) for n in SERVER.find("error_page") for a in n.args if a.isdigit()}
-    assert codes == {404, 413, 429, 502, 504}  # never 500 or 503: those come from the API unchanged
+    # Never 500: it comes from the API unchanged. 503 is nginx's own upload-slot refusal only: with
+    # proxy_intercept_errors off, the API's own 503 (with its request ID) still passes unchanged.
+    assert codes == {404, 413, 429, 502, 503, 504}
     assert not [n for n in ROOT.walk() if n.name == "error_page" and n not in SERVER.find("error_page")]
     (gateway,) = [n for n in SERVER.find("error_page") if "502" in n.args]
     assert gateway.args == ["502", "504", "=503", "@unavailable"]
+    (slots,) = [n for n in SERVER.find("error_page") if n.args[0] == "503"]
+    assert slots.args == ["503", "@unavailable"]
 
 
 def test_nginx_answers_use_the_section6_shape_and_codes():
@@ -217,20 +223,93 @@ def test_body_limit_and_timeouts_sit_above_the_api_limits():
 
 # Sign-in rate limit (§4.8, §9)
 
+MAPS = {n.args[1]: n for n in HTTP.find("map")}
+
+
 def test_rate_limit_keys_only_post_by_client_address():
-    (mapping,) = HTTP.find("map")
+    assert set(MAPS) == {"$signin_limit_key", "$signin_all_key", "$upload_slot_key"}
+    mapping = MAPS["$signin_limit_key"]
     assert mapping.args == ["$request_method", "$signin_limit_key"]
     assert {n.name: n.args for n in mapping.children} == {"POST": ["$binary_remote_addr"], "default": [""]}
-    (zone,) = HTTP.find("limit_req_zone")
-    assert zone.args == ["$signin_limit_key", "zone=signin:1m", "rate=10r/m"]
+    zones = {n.args[1].split(":")[0]: n.args for n in HTTP.find("limit_req_zone")}
+    assert zones["zone=signin"] == ["$signin_limit_key", "zone=signin:1m", "rate=10r/m"]
     assert HTTP.find("limit_req_status")[0].args == ["429"]
+
+
+def test_sign_in_backstop_is_one_constant_key_for_post_only():
+    # ADR 0020 points 7 and 12: a limit that does not depend on the address.
+    mapping = MAPS["$signin_all_key"]
+    assert mapping.args == ["$request_method", "$signin_all_key"]
+    assert {n.name: n.args for n in mapping.children} == {"POST": ["signin"], "default": [""]}
+    zones = {n.args[1].split(":")[0]: n.args for n in HTTP.find("limit_req_zone")}
+    assert set(zones) == {"zone=signin", "zone=signin_all"}
+    assert zones["zone=signin_all"] == ["$signin_all_key", "zone=signin_all:1m", "rate=30r/m"]
 
 
 def test_rate_limit_applies_only_to_the_session_route_with_burst_and_nodelay():
     limited = [loc for loc, node in LOCATIONS.items() if node.find("limit_req")]
     assert limited == ["= /api/session"]
-    assert LOCATIONS["= /api/session"].find("limit_req")[0].args == ["zone=signin", "burst=5", "nodelay"]
+    assert [n.args for n in LOCATIONS["= /api/session"].find("limit_req")] == [
+        ["zone=signin", "burst=5", "nodelay"], ["zone=signin_all", "burst=10", "nodelay"]]
     assert [n for n in ROOT.walk() if n.name == "limit_req"] == LOCATIONS["= /api/session"].find("limit_req")
+
+
+# Upload slots (ADR 0020 point 12)
+
+def test_upload_slots_count_post_only_with_a_constant_key():
+    mapping = MAPS["$upload_slot_key"]
+    assert mapping.args == ["$request_method", "$upload_slot_key"]
+    assert {n.name: n.args for n in mapping.children} == {"POST": ["uploads"], "default": [""]}
+    (zone,) = HTTP.find("limit_conn_zone")
+    assert zone.args == ["$upload_slot_key", "zone=uploads:1m"]
+    assert resolve("/api/analyses") == "= /api/analyses"
+    assert resolve("/api/analyses/req_" + "0" * 32) == "/api/"  # a saved result is not an upload
+    limited = [loc for loc, node in LOCATIONS.items() if node.find("limit_conn")]
+    assert limited == ["= /api/analyses"]
+    assert [n for n in ROOT.walk() if n.name == "limit_conn"] == LOCATIONS["= /api/analyses"].find("limit_conn")
+
+
+def test_a_full_upload_slot_set_answers_nginx_own_503_with_retry_after():
+    uploads = LOCATIONS["= /api/analyses"]
+    assert uploads.find("limit_conn_status")[0].args == ["503"]
+    targets = {n.args[-1] for n in SERVER.find("error_page") if "503" in n.args}
+    assert targets == {"@unavailable"}  # the one Retry-After (test_only_the_unavailable_answer_sets_retry_after)
+
+
+def test_upload_slots_times_body_limit_fit_the_nginx_tmpfs():
+    (slots,) = LOCATIONS["= /api/analyses"].find("limit_conn")
+    (limit,) = SERVER.find("client_max_body_size")
+    compose = yaml.safe_load((REPO / "docker-compose.yml").read_text(encoding="utf-8"))
+    (entry,) = [t for t in compose["services"]["web"]["tmpfs"] if t.split(":", 1)[0] == "/var/cache/nginx"]
+    match = re.search(r"size=(\d+)([kmg]?)(?:,|$)", entry)
+    tmpfs = int(match.group(1)) * UNITS[match.group(2)]
+    assert slots.args[0] == "uploads"
+    assert int(slots.args[1]) * size_bytes(limit.args[0]) <= tmpfs
+
+
+# Visitor address from the sidecar (ADR 0020 point 7, check C1)
+
+def test_real_ip_comes_only_from_x_forwarded_for_on_the_sidecar_address():
+    assert [n.args for n in SERVER.find("real_ip_header")] == [["X-Forwarded-For"]]
+    assert [n.args for n in SERVER.find("real_ip_recursive")] == [["off"]]
+    (trusted,) = SERVER.find("set_real_ip_from")
+    assert re.fullmatch(r"\d+\.\d+\.\d+\.\d+", trusted.args[0])  # one address, never a network
+    everywhere = [n for n in ROOT.walk() if n.name.startswith(("real_ip", "set_real_ip"))]
+    assert everywhere == [n for n in SERVER.children if n.name.startswith(("real_ip", "set_real_ip"))]
+    prod = yaml.load((REPO / "docker-compose.prod.yml").read_text(encoding="utf-8"),  # noqa: S506
+                     Loader=_ResetLoader)
+    sidecar = prod["services"]["ts-vsd"]["networks"]["default"]["ipv4_address"]
+    assert trusted.args[0] == sidecar
+    (subnet,) = prod["networks"]["default"]["ipam"]["config"]
+    network, bits = subnet["subnet"].split("/")
+    assert network.rsplit(".", 1)[0] == sidecar.rsplit(".", 1)[0] and bits == "24"
+
+
+class _ResetLoader(yaml.SafeLoader):
+    """Compose's !reset tag, read as its plain value (tests/deploy/test_deploy_prod.py has the full loader)."""
+
+
+_ResetLoader.add_constructor("!reset", lambda loader, node: None)
 
 
 # No client address (§1, §7)
@@ -305,7 +384,7 @@ def test_live_idle_timeout_is_below_the_proxy_read_timeout():
 def test_only_api_paths_are_proxied_and_root_redirects_to_analyze():
     proxied = {loc: node.find("proxy_pass")[0].args for loc, node in LOCATIONS.items() if node.find("proxy_pass")}
     assert proxied == {"= /api/session": ["http://api:8000"], "= /api/live": ["http://api:8000"],
-                       "/api/": ["http://api:8000"]}
+                       "= /api/analyses": ["http://api:8000"], "/api/": ["http://api:8000"]}
     assert LOCATIONS["= /"].find("return")[0].args == ["302", "/analyze"]
     assert SERVER.find("absolute_redirect")[0].args == ["off"]  # Location: /analyze, not http://localhost:80/...
     assert LOCATIONS["/"].find("return")[0].args == ["404"]
@@ -315,7 +394,10 @@ def test_api_blocks_gain_only_the_security_headers():
     def rest(loc):
         return [(n.name, n.args) for n in LOCATIONS[loc].children if n.name != "add_header"]
     assert rest("= /api/session") == [("limit_req", ["zone=signin", "burst=5", "nodelay"]),
+                                      ("limit_req", ["zone=signin_all", "burst=10", "nodelay"]),
                                       ("proxy_pass", ["http://api:8000"])]
+    assert rest("= /api/analyses") == [("limit_conn", ["uploads", "4"]), ("limit_conn_status", ["503"]),
+                                       ("proxy_pass", ["http://api:8000"])]
     assert rest("/api/") == [("proxy_pass", ["http://api:8000"])]
     # /api/live: everything of /api/ plus the upgrade (HTTP/1.1, the repeated server headers, Upgrade, Connection).
     assert [entry for entry in rest("= /api/live") if entry[0] not in ("proxy_http_version", "proxy_set_header")] == \

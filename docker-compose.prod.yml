@@ -49,6 +49,17 @@ services:
     depends_on: [web]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped
+    networks:
+      default:
+        ipv4_address: 10.254.81.10   # nginx trusts X-Forwarded-For only from this address (deploy/nginx.conf, ADR 0020 point 7)
+
+# A fixed subnet, so the sidecar's address above is fixed (ADR 0020 point 7). Outside Docker's default address
+# pools (172.17.0.0/12, 192.168.0.0/16) and Tailscale's 100.64.0.0/10.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.254.81.0/24
 
 volumes:
   vsd-prod-config:
