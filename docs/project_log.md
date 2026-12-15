@@ -11434,7 +11434,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
 
-- [ ] Stage 14 v1 report draft (Entries 315, 327): Donia's content review checked the figures and requested the D46 (1), H6 approval and claim sources; this follow-up adds them for review. Add v2/H9 only after its results review and D32 acceptance.
+- [x] Stage 14 report source and result gates (Entries 315, 327, 341, 344 provisional): the v1 section carries Donia's requested D46 (1), H6 approval and claim sources; the v2 section carries H9 after Donia's results review and independent D32 brief acceptance on #285. The report remains subject to normal PR review and merge.
 - [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
@@ -11557,7 +11557,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Stage 14 v1 D32 teach-back and brief acceptance (Entry 269): Donia answers the brief's questions without Malak's help; record the outcome before closing the v1 part of Stage 14.
 - [x] Stage 14 v2 read-only preflight (Entry 267): merged in PR #212 with required CI green. It makes no claim and accesses no FoR test audio.
 - [x] Stage 14 v2 D73 session (Entries 310, 319, 324): Malak scored the preserved 8 Dec claim once on 12 Dec with R1/R5/R6 at `56e041e`; Donia's written registry-writer confirmation preceded R1. Registry line 10 completes the same run. No new claim or retry.
-- [ ] Stage 14 v2 results review and D32 teach-back (Entries 324, 341): Donia passed the stored-file review and the small evidence is committed. The H9 observation, v2 brief and report section are drafted for review. The reporter's H9 flag is computed, not accepted, until both human gates pass; per-clip scores remain on Drive.
+- [x] Stage 14 v2 results review and D32 teach-back (Entries 324, 341, 344 provisional): Donia accepted the predeclared FoR H9 figures and interpretation in her [results review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736237952), then independently answered all seven brief questions and accepted it with no corrections in her [D32 teach-back](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736592901) on 15 Dec. Per-clip scores remain on Drive; no external Stage 13 result is implied.
 - [x] D64 (Entries 189, 201–202, 205; approved, PR #140): the whole recipe was regenerated once on
   the reviewed Colab 2026.10 T4 runtime; exactly the 1,330 reverberation hashes changed and the
   old/new evidence is committed. The selection-set materialization and training-half cache remain
@@ -12677,6 +12677,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** GitHub base-change API returned 403; human must change #277's base from the Stage 15 branch to main. Donia's final revised-head review, entry numbering, required CI and reviewer merge remain. No stage closure is asserted.
 - **AI assistance:** Codex prepared the documentation/integration and affected synthetic checks. No scientific run, metadata generation or score analysis repeated; generated evidence unchanged.
 
+### Entry 344 — Stage 14 v2 results review, D32 acceptance and closeout (2026-12-15; number provisional)
+
+- **Owner:** Malak Ben Salem (D26). **Scope [doc]:** close the Stage 14 v2 FoR result and brief after human review; no new scoring, registry write, model or threshold change.
+- **Evidence and review [verified]:** the committed H9 report gives F4 EER 0.2325757576, F5 EER 0.0825757576 and paired gain 0.1500, 95% interval [0.1312755231, 0.1665463836]. Donia [accepted the figures and limited interpretation](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736237952), then [answered the seven D32 questions independently](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736592901) with no corrections and accepted the brief. GitHub records the D32 comment at 2026-12-15 13:29:14 UTC (14:29:14 Tunis); its body retains a time placeholder.
+- **Outcome:** H9 is supported and accepted for the one predeclared FoR test comparison under D50. The result does not isolate augmentation, establish deployed performance or supply an external Stage 13 result under D74. The once-only claim and per-clip score files remain unchanged.
+- **What changed:** updated the v2 result, D32 brief, Stage 14 report, indexes, Open items, Current status and changelog to cite the two human review records. Entry number is provisional while open PRs reserve preceding numbers.
+- **AI assistance:** OpenAI Codex drafted the closeout text and checked the figures against the committed H9 report and the linked review comments. Human review and required CI remain the merge gate.
+
 ### Entry 345 — Part E FoR and external-evidence limitation (2026-12-15)
 
 - **Owner:** Malak Ben Salem (draft); Iheb Zemzemi owns and reviews Part E §E.6. **Scope [doc]:** one limitation paragraph and its sources; no model, API, production, or registry change.
@@ -12710,7 +12718,7 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 
 **Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
 
-**D73 approved (Entries 310, 319, 324):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. H9 is computed, not accepted, until results review and D32 teach-back.
+**D73 approved (Entries 310, 319, 324):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. Donia later accepted the H9 FoR result and D32 brief on #285.
 
 **Production and P4 (Entries 304, 318, 321, 334):** `v0.2.0` deployed Sat 12 Dec [stated by Iheb]; P4 part 1 ran on it Sun 13 in two windows, every planned step, no stop (Entry 334). `v0.3.0` deployed Sun 13, 22:31–23:05 Tunis, runbook Part E E1–E12 pass [stated by Iheb]. P4 part 2 ran Mon 14 on `v0.3.0` (Entry 335). The P4 decision D75 is proposed (Entry 336), by the rules on `main` before any run (#252, Entry 318). #279 (Entries 332–333) numbered here by merge order.
 
@@ -12723,11 +12731,11 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
 
-**Stage 14 v2 (Entries 299–300, 310, 319, 324, 341):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. The H9 observation, brief and report section are drafted from committed small evidence; H9 is computed but not accepted until results review and independent D32 teach-back.
+**Stage 14 v2 (Entries 299–300, 310, 319, 324, 341, 344 provisional):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. Donia accepted the H9 FoR result and D32 brief on #285, with no corrections; the closeout cites both comments. H9 remains limited to the predeclared FoR condition, and Stage 13 has no accepted external result under D74.
 
 **Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
 
-**Stage 14 report (Entries 315, 327):** the v1 guarded method, H6 observation and limitations are drafted from accepted evidence. Donia checked the figures and requested three explicit source links; this follow-up supplies them for review. V2/H9 remains unreported until its result is reviewed and accepted under D32.
+**Stage 14 report (Entries 315, 327, 341, 344 provisional):** v1 H6 and v2 H9 sections now cite their accepted FoR evidence and human reviews. The v2 H9 result is supported under its predeclared rule, with no external or causal claim.
 
 **Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
