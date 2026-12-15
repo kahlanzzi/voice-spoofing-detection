@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Added
+- Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
+
 ### Fixed
 - nginx (ADR 0020 points 7 and 12): at most 4 uploads buffered at once (the 5th gets 503 with Retry-After); sign-in limited per visitor from the Funnel sidecar's X-Forwarded-For, plus a global backstop; neutral 429 text (Entry 331).
 - Live capture test worklet mock declares its asynchronous return type, so the delayed-load regression compiles in a clean TypeScript build (PR #279).
@@ -17,12 +20,14 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ### Added
 - Part E §E.6 records the FoR-only evidence limit, invalid external run, and explicitly informal synthetic-voice observations (Entry 345).
 - `docs/releases.md`: the production release record and tag types; PRs merged by their authors listed in one entry; the backup-location departure (ADR 0020 point 6) and the D68 (6) note (Entry 343).
+- Stage 15 FoR-only calibration analysis from accepted saved scores: reliability/ECE, frozen-band summaries and aggregate evidence; Donia's content review and independent D32 record linked, revised-head acceptance pending. No external analysis under D74 (Entry ??; assigned at merge).
 - Stage 14 v2 H9 observation, D32 brief and report draft from committed small evidence; computed H9 awaits results review and teach-back (Entry 341).
 - P4 part 1 (uploads) measured on the production host on `v0.2.0`, two windows, no stop; results in the team Drive, committed with the P4 decision (Entry 334).
 - Part E §E.3 and the Stage 18 usability closeout record: preparation and four participants [stated by Malak], no usable task or SUS results, D55 (4) unmet, and the 14 Dec all-four no-repeat decision (Entry 337).
 - Opt-in loopback-only real-bundle Live Check browser verification with generated microphone input, private disposable credentials, preserved check evidence and explicit remaining acceptance limits.
 - P4 part 2 tools: live sessions V1–V6 over `/api/live` (`tools/loadtest/live.py`), the `live_*` values in the host config and `host.py export-live`, with tests against a scripted `/api/live` (Entry 330).
 - Report Part E §E.2.2 Overview written from the Overview entries; E.3 Usability writer set to Donia (Entry 329).
+- Stage 16 partial FoR error analysis from accepted Stage 11 v1/v2/baseline scores: subgroup, displayed-confidence and deferral counts, accepted H5 source, aggregate evidence and draft brief/report. H7/D43 await F3 metadata; no external analysis or stage closeout (Stage 16 Entry ??).
 - Stage 18 D67 sign-in layout: desktop introduction and form, narrow-screen brand and form, with the existing D47 session behavior (Entry 328).
 - Stage 14 v1 report source links for D46 CPU scoring, the four-person H6 approval and the official CNN claim (Entry 327).
 - Stage 14 v2 D73 session evidence: the preserved claim completed once, with small reports, registry and hashes; H9 remains pending results review and D32 teach-back (Entry 324).

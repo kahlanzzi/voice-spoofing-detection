@@ -84,8 +84,8 @@ flowchart LR
 | Track V Model v2 (V1–V5) | Donia (lead); V1 Malak | [`trackV-model-v2.md`](trackV-model-v2.md) | draft (in review, Entry 289); the v2 FoR test run is §9 of the Stage 11 brief (accepted) |
 | 13 DEEP-VOICE external run | Khalil | [`stage13-external-run.md`](stage13-external-run.md) | draft preparation; run and closing evidence pending |
 | 14 Robustness | Malak | v1: [`stage14-v1-robustness.md`](stage14-v1-robustness.md); v2: [`stage14-v2-robustness.md`](stage14-v2-robustness.md) | v1 accepted (D32 teach-back: Donia alone, without the author, 2026-12-05; Entry 274); v2 brief drafted, H9 computed, results review and D32 teach-back pending |
-| 15 Calibration analysis | Khalil | `stage15-calibration.md` | after the stage closes |
-| 16 Error analysis | Khalil | `stage16-error-analysis.md` | after the stage closes |
+| 15 Calibration analysis | Khalil | [stage15-calibration.md](stage15-calibration.md) | FoR analysis reviewed; Donia's independent D32 teach-back recorded 15 Dec; revised-head acceptance and merge pending; external analysis unavailable under D74 |
+| 16 Error analysis | Khalil | [stage16-error-analysis.md](stage16-error-analysis.md) | FoR/H7/D43 computed; Donia review and independent D32 recorded; accepted base integration and revised-head approval/merge pending |
 | 17 API | Iheb | `stage17-api.md` | after the stage closes |
 | 18 Dashboard | Iheb | `stage18-dashboard.md` | after the stage closes |
 | 19 Tests, docs, delivery | Iheb + all | `stage19-delivery.md` | after the stage closes |
