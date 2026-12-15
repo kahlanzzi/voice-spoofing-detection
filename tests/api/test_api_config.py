@@ -13,11 +13,11 @@ SECTION_9 = {
     "max_duration_s": 60,
     "max_decoded_samples": 10_485_760,
     "audio_deletion": "Deleted when processing finishes",
-    "analysis_timeout_s": 30,
+    "analysis_timeout_s": 10,
     "analysis_workers": 2,
-    "analysis_retry_after_s": 30,
-    "analysis_worker_start_timeout_s": 20,
-    "live_sessions_max": 1,
+    "analysis_retry_after_s": 5,
+    "analysis_worker_start_timeout_s": 40,
+    "live_sessions_max": 3,
     "live_max_message_bytes": 65_536,
     "live_window_backlog": 2,
     "live_idle_timeout_s": 30,
@@ -220,7 +220,7 @@ def test_a_duration_allowing_more_than_30_windows_is_refused_citing_d63(tmp_path
 
 LIVE_KEYS = ("live_sessions_max", "live_max_message_bytes", "live_window_backlog", "live_idle_timeout_s",
              "live_max_session_s", "live_sample_rate_min", "live_sample_rate_max")
-LIVE_VALUES = (1, 65_536, 2, 30, 600, 8_000, 192_000)
+LIVE_VALUES = (3, 65_536, 2, 30, 600, 8_000, 192_000)  # D75 (P4): L = 3; the other live values confirmed
 
 
 @pytest.mark.parametrize("name", ["api.yaml", "api.bundle.yaml"])

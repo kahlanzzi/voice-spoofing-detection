@@ -19,6 +19,7 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | File | What goes here | Update when… |
 |---|---|---|
 | [setup.md](setup.md) | Full steps to run the project locally and in Colab | the setup steps change |
+| [releases.md](releases.md) | Production releases: tag, commit, images, deploy window and checks | a release is tagged or deployed |
 | [architecture.md](architecture.md) | Summary of the SDD: components, data flow, diagram | the structure changes |
 | [stages/](stages/) | Stage briefs (D32): one short explanation per closed stage, from `stages/TEMPLATE.md` | a stage closes |
 | [report/](report/) | Final report sections (Stage 19), one file per owner's part, written from the stage briefs; writing rules in `report/README.md` | an owner drafts or revises a section |
@@ -73,7 +74,9 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | [results/](results/) | Recorded baseline/CNN validation and risk-policy results, linked to immutable evidence | new approved results are recorded |
 | [audit_evidence/](audit_evidence/) | Machine-generated evidence behind every audit number | the audit is re-run |
 | [results/stage14_v1.md](results/stage14_v1.md) | Stage 14 v1 observed FoR robustness results, pending team review | team review accepts the results |
+| [results/stage14_v2.md](results/stage14_v2.md) | Stage 14 v2 computed H9 observation; results review and D32 teach-back pending | team review accepts the result |
 | [stages/stage14-v1-robustness.md](stages/stage14-v1-robustness.md) | Draft Stage 14 v1 hand-off and verification guide | stage review accepts the brief |
+| [stages/stage14-v2-robustness.md](stages/stage14-v2-robustness.md) | Stage 14 v2 hand-off and verification guide; acceptance pending | D32 teach-back accepts the brief |
 
 ## Midterm and course deliverables
 

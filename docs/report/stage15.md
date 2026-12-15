@@ -1,6 +1,6 @@
 # Stage 15 — Calibration on accepted FoR outputs
 
-Draft for Donia's review; not yet accepted under D32.
+Reviewed by Donia on 15 Dec; independent D32 teach-back recorded in the brief. Revised-head acceptance and merge pending.
 
 Calibration was examined on the accepted internal FoR test outputs for the
 frozen deployment seeds, CNN v1 seed 0 and CRNN v2 seed 1. Each set contained
@@ -27,7 +27,9 @@ The [v1](../audit_evidence/stage15_for/reliability_v1.svg) and
 the [CSV](../audit_evidence/stage15_for/reliability_bins.csv) preserves all bin
 statistics. ECE decreased after the frozen calibration for both models on this
 in-domain set. These are descriptive point estimates, without a significance
-claim or a model-selection conclusion.
+claim or a model-selection conclusion. For v2, the change (about -0.00046) is
+negligible: v2 was already well calibrated on this FoR test set before the
+frozen calibration was applied.
 
 The uncertain band remained the one fitted on val-B. Its ≤10% target applied
 to the fit split and did not guarantee a ≤10% test deferral rate. The JSON

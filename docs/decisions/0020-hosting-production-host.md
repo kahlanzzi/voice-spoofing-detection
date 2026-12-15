@@ -159,6 +159,9 @@ Short form in the register row; details here, with the same numbers.
      the Tailscale node and its keys.
    - Backups: `pg_dump`, encrypted, to the team shared Drive, at the end of each window and before each deploy
      (team decision, 30 Nov); a tested restore before production acceptance (proposed).
+     **Departure (recorded 2026-12-15, Entry 343):** the encrypted dumps are kept in Iheb's own Google
+     Drive (`vsd-backups`), shared with the uploader (Khalil uploads each dump there), not in the team shared Drive. Reason: Iheb wanted to control who can access the encrypted dumps. The
+     30 Nov decision is not changed; this records what was done.
    - Deletion: after grades are published, data and volumes on the PC are deleted; Iheb checks the deletion
      (team decision, 30 Nov). Method: remove the project, its named volumes, `.env`, dumps, the bundle copy, the
      sidecar node and the tailnet credentials.
@@ -176,9 +179,13 @@ Short form in the register row; details here, with the same numbers.
    can block sign-in for all. The 30 Nov results (Funnel test) fit this: spoofed `X-Forwarded-For` did not escape
    the limit, and the phone signing in right after the laptop got 429 shows only one refill (one request per
    6 s), not a per-visitor limit.
-   - Fix [proposed]: the fix PR makes nginx take the client address from the sidecar's forwarding header only
-     for connections from the sidecar (`set_real_ip_from` limited to it). Whether the sidecar sets that header
-     for Funnel traffic: TBD-CHECKS.
+   - Fix (built, Entry 331): nginx takes the client address from `X-Forwarded-For` only on connections from
+     the sidecar's fixed address (`set_real_ip_from`, one address on a fixed Compose subnet in
+     `docker-compose.prod.yml`; `real_ip_recursive off`); `X-Real-IP` is never used. Check C1 (12 Dec, a
+     throwaway Funnel node with the same Tailscale image): Funnel sets `X-Forwarded-For` to the visitor's real
+     address and replaces a forged value or chain; `X-Real-IP` passes through unchanged; `Forwarded` is not
+     received [verified by Iheb]. A global backstop zone (30 per minute, burst 10) bounds sign-in whatever the
+     address (point 12). The 429 text no longer says "from this address".
    - The sidecar's last 30 log lines held no public visitor IPs (Funnel test); what its client sends to
      Tailscale (connection logs by default, with an opt-out [doc, read 2026-11-25]) was not checked: TBD-CHECKS.
    Reason: D47 relies on the per-IP limit.
@@ -249,6 +256,10 @@ Short form in the register row; details here, with the same numbers.
     limit that does not depend on the client address; the shared sign-in bucket is part of the same fix. Such
     a limit bounds memory; one visitor can still use it up. Reason: both are reachable without an account once
     Funnel is on.
+    - Fix (built, Entry 331): at most 4 `POST /api/analyses` at once for everyone together (`limit_conn`, a
+      constant key), so nginx buffers at most 4 x 22 MB = 88 MB in the 96 MB tmpfs (a test checks slots x body
+      <= tmpfs); the 5th gets nginx's own `503 analysis_unavailable` with `Retry-After` before its body is read.
+      Sign-in: point 7's fix. One visitor can still occupy the 4 slots, as accepted above.
 
 ## Funnel test (30 Nov 2026)
 

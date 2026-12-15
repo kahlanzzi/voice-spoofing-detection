@@ -28,7 +28,7 @@
 .live-metrics div { border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-3); min-width: 0; }
 .live-metrics dt { color: var(--muted); font-size: var(--fs-xs); }
 .live-metrics dd { margin: var(--sp-1) 0 0; font-size: var(--fs-md); font-weight: 600; overflow-wrap: anywhere; }
-.verdict-tag, .live-window-label { display: inline-flex; align-items: center; border-radius: var(--r-pill); padding: 4px 10px; font-size: var(--fs-xs); font-weight: 600; }
+.verdict-tag, .live-window-label { display: inline-flex; align-items: center; gap: var(--sp-1); border-radius: var(--r-pill); padding: 4px 10px; font-size: var(--fs-xs); font-weight: 600; }
 .verdict-authentic { color: var(--auth-fg); background: var(--auth-bg); }
 .verdict-uncertain { color: var(--unc-fg); background: var(--unc-bg); }
 .verdict-synthetic { color: var(--syn-fg); background: var(--syn-bg); }
@@ -45,3 +45,5 @@
   .live-controls, .live-result, .live-timeline { padding: var(--sp-4); }
   .live-window-list li { grid-template-columns: 25px 62px minmax(80px, 1fr) 54px; gap: var(--sp-1); padding: var(--sp-2) var(--sp-1); }
 }
+
+.verdict-tag svg, .live-window-label svg { flex-shrink: 0; }

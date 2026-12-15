@@ -10,7 +10,7 @@ converted to the final format at Stage 19.
 | [stage16.md](stage16.md) | Stage 16 — FoR subgroup, confidence and deferral errors | Khalil | [stage16-error-analysis.md](../stages/stage16-error-analysis.md) | Partial draft; H7/D43 metadata, results and independent review pending |
 | [stage15.md](stage15.md) | Stage 15 — FoR calibration and descriptive deferral | Khalil | [stage15-calibration.md](../stages/stage15-calibration.md) | Draft; Donia review and independent D32 teach-back pending; H3 not established (D74) |
 | [part-b.md](part-b.md) | Part B — FoR split, F2 manifests, F3 preprocessing (Stages 4–6) | Malak | [stage04](../stages/stage04-split.md) … [stage06](../stages/stage06-preprocessing.md) | B.0–B.4 drafted; review pending |
-| [stage14.md](stage14.md) | Stage 14 — FoR robustness (v1; v2 after its guarded run) | Malak | [stage14-v1](../stages/stage14-v1-robustness.md) | v1 drafted; v2 pending |
+| [stage14.md](stage14.md) | Stage 14 — FoR robustness (v1 and v2/H9) | Malak | [stage14-v1](../stages/stage14-v1-robustness.md), [stage14-v2](../stages/stage14-v2-robustness.md) | v1 drafted from accepted results; v2 drafted from computed H9 pending review and D32 |
 | [part-c.md](part-c.md) | Part C — v1 model pipeline (Stages 7–12, F4) | Donia | [stage07](../stages/stage07-baseline.md) … [stage12](../stages/stage12-bundle-freeze.md) | C.0–C.7 drafted |
 | [track-v.md](track-v.md) | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | V.0–V.6 drafted |
 | [p4.md](p4.md) | P4 — load test and limits (D53 (3)) | Donia | Execution Plan v3.0 §12 P4; [`tools/loadtest/README.md`](../../tools/loadtest/README.md) | P4.0–P4.6 (method) drafted; runs, results and decision to come |
@@ -20,7 +20,7 @@ converted to the final format at Stage 19.
 
 1. **Every number has a source.** Cite the evidence file (path under `docs/audit_evidence/` unless
    stated), the results page, or the log entry. No number from memory. A log entry is cited by
-   number and title where the number is used twice (Entries 236, 250, 254).
+   number and title where the number is used twice (Entries 59, 236, 250, 254).
 2. **Every choice has its reason and its decision number** (D-number or ADR).
 3. **Say what kind of result it is.** Validation, FoR test (in-domain) or external. Hypotheses and
    inferences are labelled as such in the text.

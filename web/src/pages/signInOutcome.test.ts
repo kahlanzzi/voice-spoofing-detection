@@ -43,7 +43,7 @@ describe('the four S1 errors', () => {
 describe('everything else is unavailable, never a wrong password', () => {
   // nginx's own answers, verbatim from deploy/nginx.conf lines 113, 127 and 134.
   it.each([
-    [429, '{"error":{"code":"too_many_requests","message":"Too many sign-in attempts from this address; try again later.","request_id":null}}\n'],
+    [429, '{"error":{"code":"too_many_requests","message":"Too many sign-in attempts; try again later.","request_id":null}}\n'],
     [503, '{"error":{"code":"analysis_unavailable","message":"The analysis service is unavailable.","request_id":null}}\n'],
     [404, '{"error":{"code":"not_found","message":"The requested resource was not found.","request_id":null}}\n'],
   ])('nginx %i', async (status, raw) => {

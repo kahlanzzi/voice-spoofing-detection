@@ -2,6 +2,7 @@
 
 - **Status:** Approved (all four; PR #111, 2026-11-10)
 - **Amended:** D70 (approved 2026-11-26, PR #171; the professor's staging request withdrawn in writing): staging removed; two environments, dev and production; load test on the production host before production acceptance.
+- **Amended:** D75 (approved 2026-12-14, PR #283): K, L, `L_MAX`, the analysis timeouts and the live values set from the P4 load test on the production host (`docs/report/p4.md` P4.9).
 - **Date:** 2026-11-09
 - **Register:** D53, D54
 - **Deciders:** Iheb Zemzemi (Part E owner), Donia Mabrouk (author), Malak Ben Salem, Khalil Dridi

@@ -57,7 +57,7 @@ const COPY = {
   unavailable: 'Sign-in is temporarily unavailable. Try again in a few minutes.',
 }
 const NGINX_429 =
-  '{"error":{"code":"too_many_requests","message":"Too many sign-in attempts from this address; try again later.","request_id":null}}\n'
+  '{"error":{"code":"too_many_requests","message":"Too many sign-in attempts; try again later.","request_id":null}}\n'
 const NGINX_503 = '{"error":{"code":"analysis_unavailable","message":"The analysis service is unavailable.","request_id":null}}\n'
 
 let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>

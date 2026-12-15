@@ -63,7 +63,7 @@ class FakeCapture {
 class FakeAudioContext {
   sampleRate = 48000
   destination = {}
-  audioWorklet = { addModule: vi.fn(async () => undefined) }
+  audioWorklet = { addModule: vi.fn(async (): Promise<void> => undefined) }
   close = vi.fn(async () => undefined)
   resume = vi.fn(async () => undefined)
   createMediaStreamSource = vi.fn(() => ({ connect: vi.fn(), disconnect: vi.fn() }))
@@ -140,4 +140,76 @@ describe('useLiveSession', () => {
     expect(screen.queryByText(/internal path/)).toBeNull()
     expect(screen.queryByText(/spoof_probability/i)).toBeNull()
   })
+})
+
+
+it('reports denied microphone permission without opening a live socket', async () => {
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockRejectedValue(new DOMException('Denied', 'NotAllowedError'))
+  render(<Harness />)
+  await act(async () => { screen.getByRole('button', { name: 'Start' }).click() })
+  await waitFor(() => expect(screen.getByText('error')).toBeTruthy())
+  expect(screen.getByText('Microphone access was denied. Allow microphone access and try again.')).toBeTruthy()
+  expect(sockets.current).toBeNull()
+})
+
+it('releases microphone and worklet after an abnormal socket close', async () => {
+  const track = { onended: null, stop: vi.fn() }
+  const closed = vi.fn(async () => undefined)
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValue({ getTracks: () => [track], getAudioTracks: () => [track] } as unknown as MediaStream)
+  vi.stubGlobal('AudioContext', class extends FakeAudioContext { close = closed })
+  render(<Harness />)
+  await act(async () => { screen.getByRole('button', { name: 'Start' }).click() })
+  await waitFor(() => expect(screen.getByText('listening')).toBeTruthy())
+  act(() => sockets.current?.close(1013))
+  expect(screen.getByText('error')).toBeTruthy()
+  expect(screen.getByText('The live service is busy or unavailable. No final result is available.')).toBeTruthy()
+  expect(track.stop).toHaveBeenCalledOnce()
+  expect(closed).toHaveBeenCalledOnce()
+  expect(captures.current?.port.onmessage).toBeNull()
+})
+
+it('releases active capture and the socket on route unmount', async () => {
+  const track = { onended: null, stop: vi.fn() }
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValue({ getTracks: () => [track], getAudioTracks: () => [track] } as unknown as MediaStream)
+  const { unmount } = render(<Harness />)
+  await act(async () => { screen.getByRole('button', { name: 'Start' }).click() })
+  await waitFor(() => expect(screen.getByText('listening')).toBeTruthy())
+  const socket = sockets.current
+  unmount()
+  expect(track.stop).toHaveBeenCalledOnce()
+  expect(socket?.readyState).toBe(3)
+  expect(captures.current?.port.onmessage).toBeNull()
+})
+
+it('does not restart capture if the worklet loads after Stop', async () => {
+  let finishModule!: () => void
+  const track = { onended: null, stop: vi.fn() }
+  const closed = vi.fn(async () => undefined)
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValue({ getTracks: () => [track], getAudioTracks: () => [track] } as unknown as MediaStream)
+  vi.stubGlobal('AudioContext', class extends FakeAudioContext {
+    close = closed
+    audioWorklet = { addModule: vi.fn(() => new Promise<void>((resolve) => { finishModule = resolve })) }
+  })
+  render(<Harness />)
+  await act(async () => { screen.getByRole('button', { name: 'Start' }).click() })
+  await waitFor(() => expect(finishModule).toBeTypeOf('function'))
+  act(() => screen.getByRole('button', { name: 'Stop' }).click())
+  await act(async () => finishModule())
+  expect(track.stop).toHaveBeenCalledOnce()
+  expect(closed).toHaveBeenCalledOnce()
+  expect(sockets.current).toBeNull()
+})
+
+it('flushes and finalizes completed windows when the microphone device ends', async () => {
+  const track = { onended: null as (() => void) | null, stop: vi.fn() }
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValue({ getTracks: () => [track], getAudioTracks: () => [track] } as unknown as MediaStream)
+  render(<Harness />)
+  await act(async () => { screen.getByRole('button', { name: 'Start' }).click() })
+  await waitFor(() => expect(screen.getByText('listening')).toBeTruthy())
+  act(() => track.onended?.())
+  expect(sockets.current?.sent.at(-1)).toBe(JSON.stringify({ type: 'stop' }))
+  expect(track.stop).toHaveBeenCalledOnce()
+  await act(async () => sockets.current?.message({ type: 'final', session_id: liveId, windows_total: 0, windows_kept: 0, running_result: null }))
+  expect(screen.getByText('complete')).toBeTruthy()
+  expect(screen.getByText('The microphone disconnected. Finalizing completed windows.')).toBeTruthy()
 })

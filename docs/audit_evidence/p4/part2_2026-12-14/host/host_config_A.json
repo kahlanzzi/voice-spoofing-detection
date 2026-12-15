@@ -1,0 +1,60 @@
+{
+  "config": {
+    "analysis_retry_after_s": 30,
+    "analysis_timeout_s": 30,
+    "analysis_worker_start_timeout_s": 20,
+    "analysis_workers": 2,
+    "analyzer": "bundle",
+    "bundle_manifest_sha256": "64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484",
+    "formats": [
+      "wav",
+      "flac",
+      "mp3"
+    ],
+    "live_idle_timeout_s": 30,
+    "live_max_message_bytes": 65536,
+    "live_max_session_s": 600,
+    "live_sample_rate_max": 192000,
+    "live_sample_rate_min": 8000,
+    "live_sessions_max": 1,
+    "live_window_backlog": 2,
+    "max_duration_s": 60,
+    "max_size_bytes": 20971520
+  },
+  "created_utc": "2026-12-14T11:58:31.407Z",
+  "host_label": "Khalil PC",
+  "images": {
+    "api": {
+      "image": "ghcr.io/kahlanzzi/vsd-api:v0.3.0",
+      "image_id": "sha256:bf9074238df41c3da766a4d1d8a08cca1cb63cba5b0cf453e6292c6db6cbab13"
+    },
+    "db": {
+      "image": "postgres:18.7-trixie@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc",
+      "image_id": "sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc"
+    },
+    "ts-vsd": {
+      "image": "tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4",
+      "image_id": "sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4"
+    },
+    "web": {
+      "image": "ghcr.io/kahlanzzi/vsd-web:v0.3.0",
+      "image_id": "sha256:717bf56b02a95824425e6ece5dcd2858d78ac47854fce2f2c5e947e23e8e7694"
+    }
+  },
+  "project": "vsd",
+  "tmpfs": {
+    "api": {
+      "/tmp": "size=96m,mode=1777",
+      "/var/cache/numba": "size=32m,uid=10001,gid=10001,mode=0700"
+    },
+    "db": {
+      "/tmp": "",
+      "/var/run/postgresql": ""
+    },
+    "ts-vsd": {},
+    "web": {
+      "/var/cache/nginx": "size=96m"
+    }
+  },
+  "type": "host_config"
+}
