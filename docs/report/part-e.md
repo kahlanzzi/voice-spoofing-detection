@@ -216,4 +216,17 @@ rule D70 (4); nginx buffering and the sign-in limit behind Funnel, ADR 0020 poin
 
 ## E.6 Limitations
 
-*To be written by Iheb.*
+The detector has in-domain FoR test evidence only (Stage 11,
+[Part C §C.5](part-c.md#c5-stage-11--the-for-test-run-v1) and [Track V](track-v.md)). There is no
+accepted external result: D74 / [ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
+declared the Stage 13 DEEP-VOICE run invalid, so H2 and H8 are not established. Performance on unseen
+speech generators is therefore unknown. Informal observations illustrate this limit without measuring
+it: an eSpeak NG synthetic clip received "Likely authentic voice" in the usability pre-test (project
+log Entry 337), and Donia reported that her own phone recording and a voice made using Claude both
+received "Likely authentic voice" in an informal production check on 15 Dec (project log Entry 345).
+These individual observations are not an accuracy evaluation. The personal-voice upload departed
+from D70 (4); its record disposition remains a separate team decision. The product must not be
+presented as detecting AI-generated voices in general. Evaluation on modern generators and training
+data that represents them are future work under a separately approved protocol.
+
+*Iheb to complete the remaining Part E limitations.*

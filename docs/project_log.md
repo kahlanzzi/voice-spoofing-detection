@@ -11422,6 +11422,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - [ ] D55 (4) usability evidence remains unmet: Malak stated sessions occurred, but no reliable outcomes or SUS answers were recorded; the team closed the activity without results on 14 Dec and agreed not to repeat before the freeze (Entry 337; Part E §E.3).
 
+- [ ] D70 (4): record and decide the disposition of Donia's 15 Dec personal-voice production upload separately from the already recorded Iheb uploads (Entries 343, 345). No informal verdict is an accuracy result.
+
 - [ ] L2 local real-bundle follow-up (Entry 332): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.
 
 - [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
@@ -12627,7 +12629,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW.** Iheb or Khalil confirms the stated values; a reviewer merges. Acceptance of the
   screens is separate (Malak's checklist).
 
-## Current status — updated 2026-12-15 (through Entry 342)
+### Entry 345 — Part E FoR and external-evidence limitation (2026-12-15)
+
+- **Owner:** Malak Ben Salem (draft); Iheb Zemzemi owns and reviews Part E §E.6. **Scope [doc]:** one limitation paragraph and its sources; no model, API, production, or registry change.
+- **Established evidence [doc]:** Stage 11 / Part C and Track V report FoR test results in-domain. D74 / ADR 0021 invalidated the Stage 13 DEEP-VOICE run: no external result is accepted and H2/H8 are not established. Entry 337 records that an eSpeak NG synthetic clip received "Likely authentic voice" in the usability pre-test; this is descriptive, not an evaluation.
+- **Informal observation [stated by Donia to Malak, 15 Dec]:** at about 15:00 Tunis, Donia uploaded her own voice recorded on her phone and a voice she made using Claude to production. She reported that both received "Likely authentic voice". No numerical performance, sample-based conclusion, or model-generalisation claim follows from these two checks. The personal-voice upload departed from D70 (4); its analysis-record disposition is pending a separate team decision. Donia said she consents as the speaker of her own recording. No audio is added to Git.
+- **What changed:** Part E §E.6 states the FoR-only evidence limit and labels both synthetic-voice observations as informal. Iheb agreed to review the paragraph as Part E's writer [stated by Malak].
+- **AI assistance:** OpenAI Codex drafted the report paragraph and this entry from the cited documents and team messages. Iheb checks the wording and sources; AI does not approve or merge.
+- **Gate:** waiting for Iheb's review and CI. The D70 (4) record decision is outside this PR.
+
+## Current status — updated 2026-12-15 (through Entry 345)
 
 **Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
 F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind
@@ -12638,6 +12649,8 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 **P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
 
 **Part E (Entries 329, 337):** E.2.2 Overview written (#278). Malak wrote E.3 Usability from the prepared kit and pre-test record; Malak stated that four participants took part, but no reliable session record or SUS answers exist. No usability result is reported, D55 (4) remains unmet, and the team decided on 14 Dec not to repeat before the freeze.
+
+**Part E limitation (Entry 345):** §E.6 now distinguishes in-domain FoR evidence, the invalid Stage 13 external run, and informal synthetic-voice observations. Iheb reviews the paragraph; Donia's personal-voice production upload remains a D70 (4) deviation awaiting its own record decision.
 
 **D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
 
