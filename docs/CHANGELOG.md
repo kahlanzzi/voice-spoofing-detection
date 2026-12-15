@@ -19,6 +19,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ### Added
 - Stage 14 v2 H9 FoR result and D32 brief accepted after Donia's results review and independent teach-back on #285; report and status closeout (Entry 344, provisional).
+- Part E §E.6 records the FoR-only evidence limit, invalid external run, and explicitly informal synthetic-voice observations (Entry 345).
 - `docs/releases.md`: the production release record and tag types; PRs merged by their authors listed in one entry; the backup-location departure (ADR 0020 point 6) and the D68 (6) note (Entry 343).
 - Stage 15 FoR-only calibration analysis from accepted saved scores: reliability/ECE, frozen-band summaries and aggregate evidence; Donia's content review and independent D32 record linked, revised-head acceptance pending. No external analysis under D74 (Entry ??; assigned at merge).
 - Stage 14 v2 H9 observation, D32 brief and report draft from committed small evidence; computed H9 awaits results review and teach-back (Entry 341).
