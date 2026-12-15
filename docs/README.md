@@ -19,6 +19,7 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | File | What goes here | Update when… |
 |---|---|---|
 | [setup.md](setup.md) | Full steps to run the project locally and in Colab | the setup steps change |
+| [releases.md](releases.md) | Production releases: tag, commit, images, deploy window and checks | a release is tagged or deployed |
 | [architecture.md](architecture.md) | Summary of the SDD: components, data flow, diagram | the structure changes |
 | [stages/](stages/) | Stage briefs (D32): one short explanation per closed stage, from `stages/TEMPLATE.md` | a stage closes |
 | [report/](report/) | Final report sections (Stage 19), one file per owner's part, written from the stage briefs; writing rules in `report/README.md` | an owner drafts or revises a section |
@@ -48,6 +49,8 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | [clip_scores.md](clip_scores.md) | Per-clip score files (Stage 11, D41/D45): CSV + sidecar format, applicability per model role, FoR test-split access guard | the score format or the guard changes |
 | [stage11_run.md](stage11_run.md) | Stage 11 runner (D46): the one FoR test run in two phases (claim: checks, registry claim, evidence; score: features and scores twice, per-clip files) and its val-A/val-B dry run | the Stage 11 run procedure changes |
 | [stage11_report.md](stage11_report.md) | Stage 11 metrics report (D57): integrity checks on the stored run files, D4 metrics per model and subgroup, clustered CIs, H1, H5 and seed rows, JSON + Markdown | the Stage 11 reporting conventions change |
+| [stage15_calibration.md](stage15_calibration.md) | Offline Stage 15 calibration from accepted FoR saved scores: ten-bin ECE, reliability diagrams, frozen-band summaries and provenance; no external analysis (D74) | reporting conventions change |
+| [stage16_error_analysis.md](stage16_error_analysis.md) | Stage 16 saved FoR score diagnostics: subgroups, confidence and deferral; H7/D43 cue metadata and analysis pending | reporting conventions or remaining evidence change |
 | [speaker_analysis.md](speaker_analysis.md) / [speaker_average.md](speaker_average.md) | Per-speaker metrics and speaker-average conventions | reporting implementation changes |
 | [synthetic_reporting.md](synthetic_reporting.md) | Synthetic integration and discrimination checks; not real model evaluation | synthetic checks change |
 | [model_bundle.md](model_bundle.md) | ModelBundle (Stage 12): format, verifying loader, tests | the bundle format changes |

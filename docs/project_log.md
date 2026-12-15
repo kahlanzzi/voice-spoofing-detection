@@ -11369,7 +11369,60 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
+### Entry 343 — Part E records: releases, self-merges, backup location, D68 (6) note (2026-12-15)
+
+- **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/part-e-records`. **Scope [doc]:** records only; no
+  code, configuration, model or deploy change.
+- **Releases:** new `docs/releases.md`, one row per production release (`v0.1.0`–`v0.3.1`): tag type, commit,
+  what it carries, images, deploy window and checks, linked from `docs/README.md`. The tag types differ
+  (`v0.1.0` annotated, later tags lightweight); the file says so, so that the difference is not read as a
+  mistake. It is not a decision.
+- **PRs merged by their authors, one list** [verified from the merge commits on `main`; approvals as cited]:
+  - #207 (F5 swap; Iheb): merged by Iheb, 3 Dec 12:05, `4fee79a` (= `v0.2.0`). Approved by Donia (3 Dec, 10:37 UTC) before the merge (`gh pr view 207`).
+  - #233 (Stage 13 procedure; Khalil): merged by Khalil, 6 Dec 18:14, `237b8cf`. Approvals as Entry 306.
+  - #236 (L1; Iheb): merged by Iheb, 6 Dec 19:51, `b5d14ba` (Entry 309).
+  - #242 (D72; Iheb): merged by Iheb, 8 Dec 15:52Z, `7e62bdd`, before its approvals (Entry 303).
+  - #245 (D72 record; Iheb): merged by Iheb, 8 Dec 16:27Z, before Malak's approval (Entry 309).
+  - #267 (Part E skeleton; Iheb): merged by Iheb, 12 Dec 17:30, `021295a`, without a review, after the 8 Dec
+    rule (Entry 338).
+  Since 8 Dec a reviewer merges the author's PRs (Entry 309); #267 is the one break of that rule.
+- **Backups:** ADR 0020 point 6 says the dumps go to the team shared Drive; they are kept in Iheb's own Drive.
+  Recorded there as a departure, not a change of the decision.
+- **D68 (6):** ADR 0019 and D68's row pointed to "the D54 hosting amendment (in progress, Iheb)". It was never
+  written: D70 (5) and D71 replaced it, and ADR 0020 point 6 is the data section. A dated note says so; the
+  approved text is not changed.
+- **Report rule:** `docs/report/README.md` rule 1 adds Entry 59 to the numbers used twice (Entries 59, 236, 250,
+  254; checked with `grep -c '^### Entry 59 '` → 2).
+- **Open items:** the two L1 items that were built, merged and deployed are ticked, with their evidence; the L1
+  contract-review item stays open with its status updated. The F5 swap deploy item is ticked.
+- **D70 (4) deviation, real-voice uploads to production [stated by Iheb unless marked]:**
+  - Sat 12 Dec, D11 (`v0.2.0` deploy): a phone recording of Iheb's own voice, `req_082557fa0dc4463e87625c2d04f692fa`,
+    stored (verdict authentic; also seen in the 12 Dec restore test, runbook Part D). The same check uploaded a 1.4 s
+    MP3, `req_196aa87898564d6985cb8e16a7aebe0c`, refused with `no_speech` and not stored (API log, pasted by Khalil);
+    Iheb does not remember what it was.
+  - Sun 13 Dec, E11 (`v0.3.0` deploy): a recording of Iheb's own voice of at least 2 s, asked for by Claude's deploy
+    step ("~5 s of your voice"), which was wrong: D70 (4) allows only generated audio in production. Runbook E11
+    records that it "gave a result" and that a ~1 s recording showed "No speech was found" [stated by Iheb]; no request
+    ID was written down for either, and Iheb does not remember what the ~1 s file was. History, checked by Iheb on
+    15 Dec, shows no analysis between 22:12 on 13 Dec and 12:12 on 14 Dec, so no stored record of the E11 upload is
+    found. The difference between the stated result and History is not resolved here.
+  - Audio: not stored (in-memory upload folder only, D71 (6)). The stored record holds verdict, scores, request ID
+    and account, no audio. Iheb is the speaker and consents to it staying.
+  - Decision: **(a) keep the records and record the deviation**, chosen by all four (proposed by Donia; Iheb, Khalil
+    and Malak in writing, 15 Dec). Recording it does not make the uploads compliant with D70 (4) (Malak); the records
+    remain under D71's normal deletion rule. From now on only the eSpeak demo clips or `tools/loadtest` generated
+    audio are used in production.
+- **AI assistance:** Claude (chat) drafted these edits, the script that applies them and this entry; AI does
+  not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.
+
+---
+
 ## Open items
+
+- [ ] Stage 16 (#277): Donia's content review and independent D32 recorded; accepted #276/main integration, revised-head approval, numbering and green CI remain required before merge.
+
+- [ ] Stage 15 (#276): content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
 
 - [ ] D55 (4) usability evidence remains unmet: Malak stated sessions occurred, but no reliable outcomes or SUS answers were recorded; the team closed the activity without results on 14 Dec and agreed not to repeat before the freeze (Entry 337; Part E §E.3).
 
@@ -11409,7 +11462,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Hand-over (D66 condition 4): Iheb and Khalil verified their own F5 copies and reported the expected manifest SHA-256 (`64d7464e…`) on 2026-12-01 (Entry 250). Iheb's API swap is tracked separately.
 - [x] D63 API implementation merged in PR #202 (Entry 256).
 - [x] API swap F4 → F5 (D48 (5)), built on the merged D63 implementation in the D69 (6) order. Merged in PR #207 (Entry 261).
-- [ ] F5 swap deploy (Entry 261): release v0.2.0 (D63, F5, schema 0002); in a Khalil window (target Sun 6 Dec): backup, fill vsd-bundle, production api.yaml analyzer: bundle, mock-row count (docs/setup.md, Production bundle). Owner Iheb.
+- [x] F5 swap deploy (Entry 261): release v0.2.0 (D63, F5, schema 0002); in a Khalil window (target Sun 6 Dec): backup, fill vsd-bundle, production api.yaml analyzer: bundle, mock-row count (docs/setup.md, Production bundle). Owner Iheb. Done: `v0.2.0` deployed Sat 12 Dec, runbook Part D passed [stated by Iheb] (`docs/releases.md`).
 
 **Track P P4 tools (Entry 255)**
 - [ ] Review of `tools/loadtest/` by Iheb (D69 (5)); his answers to the 9 brief comments (purge, audio, part 2 PR, U5/U7 on the host, nginx labels, upload speed).
@@ -11429,13 +11482,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - [x] Review by Iheb (merged #187); the notebook 10 run of 1 Dec showed section 7 with PostgreSQL 18.7 and the AASIST reference, and 0 skips (Entry 245).
 
 **`/api/live` contract (Entry 236, PR #181)**
-- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [ ] L1 contract review: consumer findings recorded in `docs/live_contract_review.md` (Entries 273, 284); Iheb/decision-owner responses to L1-R1/R2/R3, human acceptance and L1 implementation checks remain open. (built in L1, Entry 296; merged in #236, `b5d14ba`, by its author, Entry 309; in production since `v0.3.0`, 13 Dec)
 - [ ] L1 open: a client that sends a few bytes just inside `live_idle_timeout_s` holds an admission slot for long; no wall-clock cap in L1, stream time only (Entry 296, Q2).
 - [ ] L1 open: a live record write that hangs in the database delays the API process exit (worker thread; the lifespan logs and cancels it after `database_timeout_s`) (Entry 296).
 - [ ] L1 open: `live_sessions_max` (L) is counted per API process; the stack runs one uvicorn process. More processes would each admit L (Entry 296).
-- [ ] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283). (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [x] L1 deploy: uvicorn with `--ws websockets-sansio` set explicitly (legacy `--ws websockets` is deprecated) (Entry 283). (built in L1, Entry 296; merged in #236, `b5d14ba`, by its author, Entry 309; in production since `v0.3.0`, 13 Dec; `deploy/api.Dockerfile` CMD)
 - [ ] L1 deploy: keep uvicorn's `--ws-max-size` (default 16,777,216) at or above `live_max_message_bytes`, so the API's own `message_too_large` check runs (Entry 283).
-- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 296; in review: Khalil for the contract, Donia for nginx)
+- [ ] L1: run the Origin and session checks on the WebSocket handshake before `accept` (`docs/api_design.md` §4.9; `api/session_guard.py:92`, `:124`), with a test that a foreign `Origin` is refused. (built in L1, Entry 296; merged in #236, `b5d14ba`, by its author, Entry 309; in production since `v0.3.0`, 13 Dec; `tests/api/test_api_live_handshake.py::test_a_foreign_origin_is_403_even_with_a_valid_session`)
 - [ ] Before L1 acceptance, verify the three [to verify in L1] notes of §4.9 (nginx upgrade headers, CSP and same-origin wss:, AudioWorklet module as a same-origin file) and whether the ASGI server supports a 401 denial response. (L1, Entry 296: nginx upgrade headers and the 401 denial response verified; CSP and same-origin wss: proven: CI `e2e` passed on `052771d`; the AudioWorklet same-origin file stays with L2)
 - [ ] Stage 14 v2 tests (tests/evaluation/test_stage14_v2_check.py, _run.py, _timing.py, _report.py) import torch with no skip guard, so a no-torch run fails at collection; owner Malak (asked 6 Dec). PR #238 guarded _check, _run and _timing; _report.py, and the v1 test_robustness.py and test_stage14_run.py, still fail at collection without torch (Entry 299); proposed fix after the official v2 run.
 
@@ -12525,6 +12578,103 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** OpenAI Codex drafted the text and checked the figures against the committed JSON reports. A teammate must review sources and interpretation before acceptance or merge.
 - **Gate:** **WAITING FOR REVIEW** — Donia reviews the result and report as the Stage 14 consumer; an independent reviewer completes D32 teach-back and records brief acceptance. CI and branch update are required before a reviewer merges.
 
+### Entry 342 — `v0.3.1` released and deployed to production with D75 values (2026-12-14)
+
+- **Owner:** Donia Mabrouk (record). Deploy: Khalil (host) and Iheb (client checks). **Scope [doc]:** record of the
+  release, the deploy and its checks; no code or configuration in the repository changed.
+- **Release [stated by Khalil and Iheb]:** tag `v0.3.1` → `0a6269e` (#283 merged). Release run #4 first stopped at
+  `verify` because the tag preceded CI #702's publish job (nothing was promoted); after CI went green with publish
+  (run 49319522913), the re-run (run 49320545037) was approved by Donia as the `production` environment reviewer and
+  completed. `vsd-api:v0.3.1` = `sha256:d57cb11e765bb25f5b6844245fc2797aaffea254bea8e3c23ed58a5cb2d59f0d`,
+  `vsd-web:v0.3.1` = `sha256:4e43a20de9c5404e270236b525ced0108c57c1c84ee3f7cb4b5cc7d360502c38`, the digests CI pushed
+  for `0a6269e`. Lesson: tag only after CI on `main` is green.
+- **Deploy [stated by Khalil and Iheb]:** Khalil ran Iheb's deploy steps v3 (sha256 `f021afc34ab34d5c290678adc37f6b88fbf02f02fb97e688d2f407b7ca895d65`)
+  and the addendum with Donia's checks (sha256 `ad0174666eed36fbc889a90bc131a0afe61d0a8c4bd2f2df8b621eb65d1a2c7e`,
+  checked against the file by Claude), F1–F12. F8b: the running `api` and `web` images carry the release digests above.
+  F8c: the API reads `/etc/vsd/api.yaml` with `analysis_timeout_s: 10`, `analysis_retry_after_s: 5`,
+  `analysis_worker_start_timeout_s: 40`, `live_sessions_max: 3`, `analysis_workers: 2`, `max_decoded_samples: 10485760`
+  (D75). Compose network `10.254.81.0/24`, Funnel sidecar at `.10` (#280). F11: health 200; `/api/status` ready, no
+  mock, bundle `64d7464e…ba484`; one upload, `req_aa9e48803f364eb897837a86a6f5fb4c`, 201 at 16:23:03 UTC; a live
+  session over `wss` (ready, `is_mock` false, final 2/2, close 1000). P2: Donia read `/api/status` on 15 Dec with the
+  same values [stated by Donia].
+- **Behaviour checks F11b (#280) [verified against `deploy/nginx.conf` by Claude from the raw outputs]:**
+  (1) **passed.** 20 sign-ins with a new username each (17:39 UTC): 7 × 401 within 6 s, then 429 with a 401 about
+  every 6 s, the per-visitor limit (10/min, burst 5); the 429s are nginx's, since no username reached the API's
+  5-failure lock. Another network: Donia's sign-in from her home connection returned 200 at 17:50:51 UTC while Iheb's
+  laptop got 429 at 17:50:46 and 17:50:56; Iheb matched his 40 requests to the log one by one. Two other lines in that
+  window, a 401 at 17:50:37 UTC and a 200 at 17:51:29 UTC, are unattributed. Earlier runs with one username
+  (`p4-nobody`, not an account) hit the API's lock and do not count; their 15-minute lock expired.
+  (2) **passed.** Forged `X-Forwarded-For` 203.0.113.1–20 (17:41 UTC): the same 6–7 then one-per-6-s pattern, so the
+  forged values counted as one visitor; separate visitors would have shown the global backstop's ~11 then one per 2 s.
+  (3) **not passed; known limitation.** 5 parallel maximum uploads (run `20261214T165230Z-e22774`, sha256
+  `d76527848b3d28fdd55ccf98ad9357996f87d26bfa8e84a1b9ab75dfed95d433`): nginx's log and the client agree on all 11
+  requests: exactly one 503 in the first wave, before the body was read; 6 × 503, all with Retry-After 5; 3 × 201;
+  no 504; no API full-pool 503. The 4-slot limit works as designed. Two client requests ended in network errors with
+  the path at about 4 Mbit/s in total (four maximum WAVs of about 20.9 MB in about 170 s): a retry that did not connect
+  within the tool's 10 s connect timeout (it never reached nginx), and an admitted upload that ended at the tool's
+  120 s read timeout. nginx logged that upload as 408 after 172.2 s, 60 s after it last received body data (nginx's
+  default `client_body_timeout`); it never reached the API. [Inferred from the timings, not observed:] the body was
+  still arriving when the tool gave up, and Funnel kept the connection to nginx open after the client closed.
+  **Known limitation:** on a slow client link behind Funnel, a client that disappears mid-upload can hold an upload
+  slot until nginx's body timeout. **Not repeated:** no faster link was available on 14 Dec, and a re-run on the same
+  line would not distinguish the cause (Iheb; agreed by Donia). **Post-freeze decision:** `client_body_timeout`, a
+  §6-shaped 408, and whether to repeat (3) from a faster link.
+- **Test account and records [stated by Khalil and Iheb]:** `loadtest` was enabled only for F11b (3), disabled, re-enabled
+  for the cancelled re-run (its preflight signed in at 17:08:15 UTC and made one short upload,
+  `req_27036e79beba4e95a2b87700349880f1`, 201 at 17:08:32 UTC), and disabled again ("1 session(s) ended", that
+  preflight's session). Records left in production: F11's upload, the 3 U2 uploads, the preflight's upload, and
+  failure-only sign-in records for made-up usernames. Only generated audio and test accounts were used (D70 (4)).
+- **Backup [stated by Khalil]:** post-deploy `vsd-backup-20261214-1816-post-v031.dump.gpg`, `pg_dump` and `gpg` exit 0,
+  19,697 bytes, 2 recipients, uploaded to the `vsd-backups` Drive folder.
+- **AI assistance:** Claude (chat) checked the release workflow, the deploy addendum and every F11b output against the
+  repository and drafted this entry; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW.** Iheb or Khalil confirms the stated values; a reviewer merges. Acceptance of the
+  screens is separate (Malak's checklist).
+
+### Entry ?? — Stage 15 calibration analysis from accepted FoR scores (2026-12-13)
+
+- **Owner:** Khalil; review Donia. **Scope [doc]:** Protocol section 10 / FR-18, D31/D41/D45 stored-score reuse, and D74's prohibition on further external analysis. Entry number is assigned at merge. The 15 Dec content review and independent D32 record are linked below; final revised-head acceptance and merge remain pending.
+- **Inputs [verified]:** inputs came from Khalil's Google Drive. Only the accepted `cnn-v1-seed0.csv/.json` and `crnn-v2-seed1.csv/.json` were downloaded outside Git. Their SHA-256 values match the committed accepted Stage 11 metrics reports; exact F2 test IDs, labels and speaker groups match. Frozen policies and stored verdicts were checked. Stored p was kept unchanged; supplemental recalculation permits eight float64 epsilons of absolute platform drift and records the observed maximum.
+- **Work:** added a ten-equal-width-bin reliability/ECE calculation, strict accepted-input reader and aggregate report/PNG/SVG exporter. The clean analysis commit is `a3957bb` (full SHA in `docs/audit_evidence/stage15_for/calibration_report.json`). Dependencies are isolated in `requirements-stage15.txt`; training/API pins and frozen rules are unchanged. The brief, reproduction guide and Stage 19 report draft are linked from their indexes.
+- **Results [verified, pending review]:** on 2,658 FoR test clips (1,338 FAKE, 1,320 REAL), v1 ECE before/after = 0.11468262962027524 / 0.004383263167511791; v2 = 0.0053739022528898435 / 0.004917162219020879. Frozen-band deferrals = 273 / 2,658 and 275 / 2,658. These are descriptive in-domain point estimates, not an external comparison. A separate standard-library CSV calculation reproduced ECE within 1e-14 and exactly reproduced deferral counts.
+- **Evidence:** `docs/audit_evidence/stage15_for/` contains aggregate JSON, bins CSV, Markdown, two PNG/SVG figures and their SHA-256 list. No per-clip scores, audio, checkpoint or secret is committed. D74 incident evidence, registry and outputs were not accessed or changed. H3 remains not established; external RQ4 is unavailable. No new model inference or test-split scoring was performed.
+- **Checks [verified]:** initial full Linux/PostgreSQL 18.7 / CPU Torch run at `23c84d2`: `3 failed, 3337 passed, 1 skipped, 1 warning in 998.94s`. The three failures were a test subprocess stub leaking into Matplotlib's first font lookup (two tests) and the FoR AST guard flagging metadata comparisons/report labels (one test). The stub now replaces only the reporter's dependency. Three exact-line metadata exceptions are added for review, with no file-wide exemption and a regression test rejecting new scoring calls. Fresh Linux verification of all affected Stage 15, score-format and governance tests at `86b7ce9`: `325 passed in 3.80s`; local: `325 passed in 4.68s`. The original full-suite failure log and JUnit XML remain outside Git under the task verification folder. The full suite was not repeated after these test-only fixes; required remote CI remains a merge gate. Documentation links, task-file token scan and final diff whitespace checks passed. No Python formatter/linter is configured for this change.
+- **AI assistance:** OpenAI Codex implemented and tested the reporter, verified accepted FoR inputs and generated the review artifacts. **Review update (15 Dec):** Donia reviewed the input hashes, all four ECE values, checksums, tests and governance scope at `f967e1a` ([review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#pullrequestreview-6351592302)). Her independent D32 teach-back was completed orally at 14:05 Tunis, without the author, on that brief revision: all seven topics answered; no brief corrections ([record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#issuecomment-7735929365)). The requested negligible-v2-change wording and pending-entry note are corrected. Latest main `61dc061` was merged without rewriting published commits, preserving main's Current status header and numbered Entries 338/339. Integration checks: `325 passed in 5.53s` (Stage 15, clip-score and complete governance tests); full API/Torch/PostgreSQL suite not repeated for this documentation-only integration. **Gate:** revised-head review, green CI and reviewer merge; Stage 15 is not yet closed.
+
+### Entry ?? — Stage 16 FoR saved-score diagnostics; cue analyses pending (2026-12-13)
+
+- **Owner:** Khalil; review Donia. **Scope [doc]:** Protocol §10, D31/D41 saved-score reuse, H5, H7 and D43, with D74 prohibiting external score/audio analysis. This is a separate stacked branch based on Stage 15 #276 at `f967e1a`, not a continuation of commits on that waiting branch. The entry number is assigned at merge; no existing history is renumbered.
+- **Inputs [verified]:** reused the hash-verified accepted Stage 11 `cnn-v1-seed0` and `crnn-v2-seed1` CSV/sidecar pairs outside Git. Inputs came from Khalil's Google Drive; downloaded only the accepted `baseline-v1` pair additionally, outside Git, and checked both hashes against the accepted v1 metrics report. Baseline row IDs, labels, D14 groups, run identity and frozen D29 predictions match. F2 subgroups are joined to the already verified rows.
+- **Work:** added strict error-counting and report modules with synthetic/integrity/export tests. Separates all-row forced-binary mistakes from non-deferred mistakes and abstention. Confidence slicing uses FR-06 displayed confidence in fixed bins, never to reconstruct a verdict. Baseline confidence is N/A. Added aggregate exports, guide, partial brief and Stage 19 draft; no source CSVs or per-clip outputs are committed.
+- **Results [verified, pending review]:** source `docs/audit_evidence/stage16_for/error_report.json`, clean analysis commit `b579fb2` (full SHA in JSON). On 2,658 FoR test clips: CNN v1 has 3 forced false-synthetic / 0 false-authentic errors and 273 deferrals; CRNN v2 has 6 / 0 and 275; baseline has 0 / 5 and no deferral. Wrong non-deferred counts are 0 / 2,385, 0 / 2,383 and 5 / 2,658, respectively. These are descriptive observations, not a superiority test or perfect recognition claim. V1 H5 is reused from the accepted Stage 11 report: not supported; difference 0, 95% CI [0, 0]. V2 subgroup observations are descriptive only.
+- **Missing inputs:** the shared Stage 6 folder contains aggregate shortcut summaries, not per-clip F3 silence/RMS measurements. Malak's metadata/provenance has been requested; the user expects her response tonight [stated]. H7 and D43 have no result and cannot be replaced by aggregate AUCs. FoR speaker analysis is unavailable (dataset audit §2): fileN and near-duplicate groups are not speaker IDs. Threat limits T1–T7 are stated in the report.
+- **Checks [verified]:** related Stage 16, saved-score, calibration and complete governance suites: `348 passed in 7.58s` locally, `348 passed in 4.04s` in a fresh Linux container at `1327d7d`. New modules need no additional dependencies, GPU or database. The full repository/API/Torch suite was not rerun for this partial score-only component; required CI remains a merge gate. Metadata, audio, models, feature caches, external scores, registry and incident artifacts were not accessed for inference or changed. Only the frozen F2 manifest and accepted reports/policies/scores were read.
+- **AI assistance:** OpenAI Codex implemented/tested the diagnostics, verified inputs and generated the aggregate evidence and draft documents. **Gate:** partial work only; WAITING FOR METADATA AND HUMAN REVIEW. Keep this PR based on #276 while it is pending; after #276 merges, incorporate its accepted revision, retarget to main and recheck CI before reviewer merge. No Stage 16 closeout is claimed.
+
+### Entry ?? — Stage 16 frozen-F3 FoR metadata and H7/D43 completed for review (2026-12-13)
+
+- **Owner:** Khalil; reviewer Donia. **Scope [doc]:** H7 and approved D43 explicitly require frozen Stage 6 shortcut measurements on F3 waveforms. Malak confirmed that Stage 6 saved aggregate outputs only; no Stage 1 proxy was used. This follow-up continues #277, stacked on #276; no old entry or export is overwritten. Number is assigned at merge.
+- **Metadata [verified]:** clean generator `16aee086bf0f4d922c67dd5bf2954703865a2d4d`, Colab CPU 2026.10/Python 3.13.18, dk account. Frozen waveform module and shortcut function matched implementation `6e17185`; config `7bd35bfd…c8630`, profile `5b4f5849…68f2` and F2 `badfe948…06f8` matched. All 15,062 train/test audio hashes passed before decoding. No model inference, generated-waveform cache, or validation-split cue extraction occurred. The single-line FoR guard exemption is limited to this selection and has a regression test rejecting added scoring requests.
+- **Preservation [verified]:** metadata CSV `0ed26080ce099fef021feb76c21cade78c7dc79faa2f32caf831d99e95135ba0`; original provenance `657536ea7f4a93f678565e150052b5039cc1647512dd48be151bdd1a14205180`. Saved/re-hashed before analysis. [Drive folder](https://drive.google.com/drive/folders/1MW_lpKIt2-WzRsV0axYDzXMlLnEEnF58) and outside-Git local backup hold metadata, exact command arrays, source hashes, UTC start/end, boot ID, raw logs and executed notebook. Both commands exited 0. Raw FoR source extraction was temporary Colab storage; no generated F3 waveforms/features were persisted.
+- **Analysis [verified, not accepted]:** clean `eb649805c5715db23a35e904308813239c148469`, accepted Stage 11 score hashes only, no new inference. H7 v1 top 2/341 vs bottom 1/612 REAL false-synthetic: difference 0.4231 percentage points, 95% D14 bootstrap CI [-0.3300, 1.4829] points: not supported. All four D43 primary exploratory intervals, class-specific train-quartile tables, v2 and other-seed descriptive results are preserved in [cue evidence](audit_evidence/stage16_for_cues/README.md); report SHA `d41df2e1a585090a96f1159856aa0bca2cb89560c83b5a9d786112402fa72d82`. Correlation is not causation, and no decision/model/threshold changed. D74: no external audio, scores, registry or incident artifacts were accessed or analyzed.
+- **Verification [verified]:** Colab related Stage 15/16, score-format and complete governance tests: `371 passed in 11.75s`; independent SciPy coefficients, train cutoffs, quartile/H7 counts and separate vectorized H7 bootstrap matched. Downloaded metadata/report checksums matched. Two additional synthetic invalid-cluster/pairing regression cases passed locally with the bootstrap suite (`30 passed in 2.76s`); final affected Stage 15/16 and complete governance suite: `373 passed in 4.36s` locally. Full API/Torch/PostgreSQL suite was not repeated; required remote CI remains a gate. Exact packages are in provenance; no requirements were changed.
+- **AI assistance:** OpenAI Codex implemented/tested the exporter/statistics/report integration, ran the authorized FoR-only cue generation and saved-score analyses, preserved/verified outputs and drafted report/brief. **Gate:** WAITING FOR HUMAN REVIEW AND INDEPENDENT D32; unavailable speaker identities remain a limitation, not an invented result. Stage 16 is not accepted or closed.
+
+### Entry ?? — Stage 16 review and independent D32 record (2026-12-15)
+
+- **Owner:** Khalil. Donia reviewed the own commits at `810beb7`: error/deferral counts, H5/H7/D43 methods and results, exact-line governance exception, both evidence checksum sets and 91 tests ([direct review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/277#issuecomment-7735989619)).
+- **Independent D32:** Donia reported the oral teach-back on 15 Dec at 15:00 Tunis, without the author, on `810beb7`: all seven brief questions and three cue questions answered correctly; no brief corrections ([direct record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/277#issuecomment-7736030435)). The brief records this statement, not invented verbatim answers.
+- **Checks [verified]:** affected Stage 15/16, clip-score and complete governance tests: `360 passed in 4.53s`; both generated-evidence checksum sets unchanged; local links and diff whitespace checked. Full API/Torch/PostgreSQL suite not repeated for text-only changes.
+- **Requested documentation:** explain that `error_report.json`'s acceptance field predates the cue analysis; preserve its generated bytes/checksums. Replace the personal email in the Stage 16 input log with Khalil's Google Drive.
+- **Dependency / gate:** do not rebase or retarget yet. After #276 is accepted/merged, incorporate its accepted revision and main's numbered Entries 338/339 and Current status, retarget #277 to main and rerun affected checks/CI. Donia's final revised-head approval and reviewer merge remain required. Stage 16 is not closed.
+- **AI assistance:** OpenAI Codex recorded the direct reviews and prepared text-only corrections. No data, metadata generation, inference or saved-score analysis was repeated; no external/incident artifacts accessed. Entry number assigned at merge.
+
+### Entry ?? — Stage 16 integrated after Stage 15 merge (2026-12-15)
+
+- **Owner:** Khalil. Stage 15 #276 merged as `15ad3689cb32164671a452246537471863cbb4df`; this revision incorporates that main commit without rewriting published history. Both stages' records and main's numbered headings are preserved.
+- **Gate:** GitHub base-change API returned 403; human must change #277's base from the Stage 15 branch to main. Donia's final revised-head review, entry numbering, required CI and reviewer merge remain. No stage closure is asserted.
+- **AI assistance:** Codex prepared the documentation/integration and affected synthetic checks. No scientific run, metadata generation or score analysis repeated; generated evidence unchanged.
+
 ### Entry 344 — Stage 14 v2 results review, D32 acceptance and closeout (2026-12-15; number provisional)
 
 - **Owner:** Malak Ben Salem (D26). **Scope [doc]:** close the Stage 14 v2 FoR result and brief after human review; no new scoring, registry write, model or threshold change.
@@ -12533,7 +12683,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **What changed:** updated the v2 result, D32 brief, Stage 14 report, indexes, Open items, Current status and changelog to cite the two human review records. Entry number is provisional while open PRs reserve preceding numbers.
 - **AI assistance:** OpenAI Codex drafted the closeout text and checked the figures against the committed H9 report and the linked review comments. Human review and required CI remain the merge gate.
 
-## Current status — updated 2026-12-15 (through Entry 344, provisional)
+## Current status — updated 2026-12-15 (through Entry 342)
+
+**Stage 16 (#277):** computations reviewed and independent D32 recorded on 15 Dec. Merged #276 revision `15ad368` incorporated; retargeting #277 to main and final review/CI still required. No external result is accepted.
+
+**Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
+F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind
+Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak's checklist, in progress.
+
+**Stage 15 (#276):** FoR calibration analysis reviewed at `f967e1a`; Donia's independent D32 teach-back recorded on 15 Dec. Requested wording and integration corrections are prepared; final revision review, CI and reviewer merge remain. No external result is accepted.
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
