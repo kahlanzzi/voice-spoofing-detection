@@ -11369,7 +11369,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ---
 
-### Entry 342 — Part E records: releases, self-merges, backup location, D68 (6) note (2026-12-15)
+### Entry 343 — Part E records: releases, self-merges, backup location, D68 (6) note (2026-12-15)
 
 - **Owner:** Iheb Zemzemi (Part E, D26). **Branch:** `docs/part-e-records`. **Scope [doc]:** records only; no
   code, configuration, model or deploy change.
@@ -11395,6 +11395,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   254; checked with `grep -c '^### Entry 59 '` → 2).
 - **Open items:** the two L1 items that were built, merged and deployed are ticked, with their evidence; the L1
   contract-review item stays open with its status updated. The F5 swap deploy item is ticked.
+- **D70 (4) deviation, own-voice uploads [stated by Iheb]:** two recordings of Iheb's own voice were uploaded to
+  production: the D11 phone test (Sat 12 Dec, `v0.2.0` deploy) and E11's ≥2 s file (Sun 13 Dec, `v0.3.0` deploy).
+  E11's came from Claude's deploy step, which wrongly asked for "~5 s of your voice"; D70 (4) allows only generated
+  audio in production. No other real-voice upload [stated by Iheb]. The audio was not stored (in-memory upload folder
+  only, D71 (6), per Donia's proposal); the two analysis records (verdict, scores, request ID, account) remain and hold
+  no audio. Iheb is the speaker and consents to the records staying. Team decision (all four, by Thu 17 Dec): (a) keep
+  the two records and record the deviation, or (b) delete them. Donia proposed (a); Iheb votes (a); Khalil and Malak
+  to answer. From now on only the eSpeak demo clips or `tools/loadtest` generated audio are used in production.
 - **AI assistance:** Claude (chat) drafted these edits, the script that applies them and this entry; AI does
   not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Donia or Khalil). A reviewer merges.

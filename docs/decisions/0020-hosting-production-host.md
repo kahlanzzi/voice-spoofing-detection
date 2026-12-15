@@ -159,7 +159,7 @@ Short form in the register row; details here, with the same numbers.
      the Tailscale node and its keys.
    - Backups: `pg_dump`, encrypted, to the team shared Drive, at the end of each window and before each deploy
      (team decision, 30 Nov); a tested restore before production acceptance (proposed).
-     **Departure (recorded 2026-12-15, Entry 342):** the encrypted dumps are kept in Iheb's own Google
+     **Departure (recorded 2026-12-15, Entry 343):** the encrypted dumps are kept in Iheb's own Google
      Drive (`vsd-backups`), shared with the uploader (Khalil uploads each dump there), not in the team shared Drive. Reason: Iheb wanted to control who can access the encrypted dumps. The
      30 Nov decision is not changed; this records what was done.
    - Deletion: after grades are published, data and volumes on the PC are deleted; Iheb checks the deletion
