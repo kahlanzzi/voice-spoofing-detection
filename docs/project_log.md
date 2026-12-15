@@ -12739,7 +12739,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW** by Iheb and Khalil (P4 reviewers); the reviewer assigns the entry number before
   merging.
 
-## Current status — updated 2026-12-17 (through Entry 352)
+### Entry 354 — Stage 13 conditional brief reviews and D74 text corrections (2026-12-15)
+
+- **Owner / scope:** Khalil. Documentation only, from the three direct reviewer comments on #273 at `61dc061`: [Malak](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7734164883), [Iheb](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7736209201), [Donia](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7736209487). Their acceptances are conditional on the requested corrections; none is represented as a D32 teach-back or run authorization.
+- **Corrections:** replace the brief's H8 EER/difference/interval/supported flags with its already recorded preserved report path and digest; label section 6 historical D52 val-B work and section 8's original run-preparation wording superseded; clarify the original date/schedule, add secrets to the forbidden-commit list, and cite D48 (5) for deployment. Original incident files remain unchanged and were not opened.
+- **Review evidence:** add the three direct comment links and conditions to the brief. No independent Stage 13 D32 reviewer has been assigned or recorded; no final all-four acceptance of the corrected revision is claimed.
+- **Checks [verified]:** `202 passed in 2.57s` (complete governance); relative documentation links resolve; diff whitespace and changed-file scope checked. Full API/Torch/PostgreSQL suite not rerun for text-only corrections. No inference, external audio, saved-score analysis, registry access or incident-artifact read.
+- **AI assistance:** OpenAI Codex read the decision and direct reviews, corrected the brief, checked documentation and drafted this record. **Gate:** reviewers check this corrected revision, record independent D32 and acceptance, then a separately reviewed administrative closeout. Stage 13 stays open, invalid, with no accepted external result. Entry 353 (P4) was numbered first in merge order.
+
+## Current status — updated 2026-12-17 (through Entry 354)
 
 **Stage 16 (#277, Entries 345–348):** merged 15 Dec (`9fdb61c`) after Donia's review and independent D32 record; H5 and H7 not supported, D43 associations stated. FoR only; no external result is accepted.
 

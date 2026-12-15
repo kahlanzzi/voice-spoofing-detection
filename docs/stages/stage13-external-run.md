@@ -331,6 +331,23 @@ Stage 13 remains open and gated.
 4. **Can the run be repeated?** No. Do not rerun or access DEEP-VOICE audio again.
 5. **What must the final report say?** There is no accepted external result; H2 and H8 are not established; disclose the approval/recording deviation.
 
+### Disposition brief review records (15 December 2026)
+
+These are conditional acceptances of the brief at
+`61dc06167881d47a82a5359132a68d76f7ad34cb`, not session approvals or
+independent D32 teach-backs. The requested textual corrections are prepared in
+this follow-up; the reviewers must verify them before administrative closure.
+
+| Reviewer | Direct record | Required corrections / remaining gate |
+|---|---|---|
+| Malak Ben Salem | [Brief review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7734164883) | Accepted subject to replacing section 6's stale proposed-disposition heading with historical D52 context; approved disposition remains in section 9. |
+| Iheb Zemzemi (`kahlanzzi`) | [Brief review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7736209201) | Accepted subject to removing H8 values/flags and marking section 8's original procedure historical; editorial corrections also applied. |
+| Donia Mabrouk | [Brief review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7736209487) | Accepted subject to removing H8 values/flags, relabelling section 6 and clarifying historical dates; independent D32 still unassigned. |
+| Khalil Dridi | Author of this correction branch | No new direct brief-acceptance statement is inferred from authorship or earlier incident votes. |
+
+No final all-four acceptance of this corrected revision is claimed. The independent
+reviewer D32 record below and final administrative closeout remain pending.
+
 ### Independent reviewer D32 teach-back — pending
 
 A reviewer other than Khalil must answer all seven section 7 questions without asking the
