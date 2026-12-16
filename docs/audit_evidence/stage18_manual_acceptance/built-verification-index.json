@@ -1,0 +1,40 @@
+{
+  "source_commit": "e4c0b03c758b8d358d7796c23b6705cce96faea2",
+  "scope": "Production Vite dist with unchanged emitted CSS/JS; synthetic API and timeline fixture; no audio/model/API integration claim",
+  "dist_files": [
+    {
+      "file": "index.html",
+      "sha256": "60dce2c70495b48e80bdbffd6bd1e8dab30e84bf4ba8e7bac3a6e1616b737ed2",
+      "bytes": 410
+    },
+    {
+      "file": "assets/index-CQKdfwpe.js",
+      "sha256": "c5c421163c1059c9f1a750f65ae1c1feb9cb1b0768a4ed953f518f7b722bc80f",
+      "bytes": 445771
+    },
+    {
+      "file": "assets/index-Cu-d5_wD.css",
+      "sha256": "2b54b015f67e87708159399f06a7cf1e1ee1d2d274f41929e3032ce152f1fc33",
+      "bytes": 48462
+    },
+    {
+      "file": "assets/pcm-capture-worklet-Be28EnPe.js",
+      "sha256": "50de42d34b456feebe97b1eecc02e02ea1947192cebc17c5d12e166a772f6c11",
+      "bytes": 1601
+    }
+  ],
+  "evidence_files": [
+    {
+      "file": "built-results.json",
+      "sha256": "3fedfbf8d5a0ae7c2af8e38663cbe0b39c2630e6ced43cf2e41a8c84ac725738"
+    },
+    {
+      "file": "built-dark-930.png",
+      "sha256": "cf6d8f976b29c07fc038d1a67225d51e25abb5ce8ab906e78308013d184cbf25"
+    },
+    {
+      "file": "built-light-930.png",
+      "sha256": "02c14449450ac331eb4b3d358df52cf9f221d3510c8b04136765afd383c75cfb"
+    }
+  ]
+}

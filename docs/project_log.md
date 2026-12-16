@@ -12699,6 +12699,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Scope:** D67/D51/D52 layout only; container-based rows prevent clipped scores. No server, capture or decision-policy change.
 - **Evidence:** [manual acceptance record](audit_evidence/stage18_manual_acceptance/README.md); original manual source and new layout tests distinguished, raw personal media preserved outside Git with selected hashes.
 - **Checks [verified]:** 12 layout tests passed (3.3s); 20 app-shell fixture checks passed; 61 Vitest files / 1720 tests passed; TypeScript, lint and build passed; governance `204 passed in 2.86s`. Backend suite not repeated; required CI remains a gate.
+- **Built-frontend check [verified]:** production Vite assets served unchanged on temporary loopback server; 20 theme/viewport geometry checks passed without CSS override. Synthetic API and timeline fixtures only; screenshots and hashes in the linked record. Existing Docker stack untouched.
 - **Follow-up:** user confirms automatic spoken results; unplug and reconnect screenshots show stopped/no-verdict and recovered/completed states respectively. These remain qualified manual observations, not instrumented hardware checks.
 - **Open:** production/Funnel and team acceptance. Automatic phase announcements and exact spoken text were not separately captured. No stage closeout. Docker CLI sandbox access blocked; local HTTP health available.
 - **AI assistance:** Codex implemented the CSS/test and drafted the record. Number assigned at merge. **WAITING FOR HUMAN REVIEW.**

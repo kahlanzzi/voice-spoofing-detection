@@ -25,6 +25,12 @@ The manual Narrator screenshot exposed partially clipped timeline scores. The ol
 
 The fix is based on main `57280c6`. Twelve actual-CSS browser geometry tests pass across light/dark themes and 220–600px panel widths (`12 passed (3.3s)`). Before the fix, 220/260px panels overflowed to 293px. A separate local app-shell check passed 20 theme/viewport combinations (390–1440px), using deterministic timeline rows and a test-browser CSS response override. This verifies layout, not a deployed build or another microphone run.
 
+## Production-built frontend layout follow-up
+
+The unchanged Vite production build was served on a temporary loopback HTTP server. Twenty light/dark viewport checks at 390, 720, 900, 901, 930, 944, 960, 1024, 1280 and 1440px passed without a CSS response override. No timeline score clipping or document horizontal overflow was detected. [Results](built-results.json), [build/evidence hashes](built-verification-index.json), [dark narrow desktop](built-dark-930.png) and [light narrow desktop](built-light-930.png) are preserved.
+
+API responses and timeline rows were explicit synthetic fixtures. This verifies the emitted frontend layout, not microphone behavior on a rebuilt API stack, actual API status or production deployment. The temporary server and browser were closed; the existing Docker stack was not changed. Its old-layout screenshots are not evidence that this fix was deployed there.
+
 ## Checks and limits
 
 - TypeScript forced build, ESLint and production Vite build passed.
