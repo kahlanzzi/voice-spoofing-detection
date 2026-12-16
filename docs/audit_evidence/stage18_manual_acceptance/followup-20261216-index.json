@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-16T14:54:24.438252+00:00",
+  "scope": "Follow-up local manual observations; no stage acceptance or deployed-fix claim",
+  "files": [
+    {
+      "file": "human-observations.jsonl",
+      "sha256": "b0a041de3e1750eb883afd06df008006210eb4e1151fb6ffc7cfd00b01258859",
+      "bytes": 9313
+    },
+    {
+      "file": "10-followup-signin-user.png",
+      "sha256": "467a6998067c341e95c3ba705fff1c4395eaab23332e76e7e3fe536591c0b689",
+      "bytes": 79479
+    },
+    {
+      "file": "11-microphone-unplug-user.png",
+      "sha256": "5dc9c337e851c179e822383646eec66351275c459b64e2980b118475f429109e",
+      "bytes": 56098
+    },
+    {
+      "file": "12-microphone-reconnected-user.png",
+      "sha256": "333a739536dff3ba0ce858f0c4cd7fb724993382db3d3882054aaae0001e763e",
+      "bytes": 101934
+    }
+  ]
+}

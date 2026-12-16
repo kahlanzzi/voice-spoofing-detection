@@ -12699,7 +12699,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Scope:** D67/D51/D52 layout only; container-based rows prevent clipped scores. No server, capture or decision-policy change.
 - **Evidence:** [manual acceptance record](audit_evidence/stage18_manual_acceptance/README.md); original manual source and new layout tests distinguished, raw personal media preserved outside Git with selected hashes.
 - **Checks [verified]:** 12 layout tests passed (3.3s); 20 app-shell fixture checks passed; 61 Vitest files / 1720 tests passed; TypeScript, lint and build passed; governance `204 passed in 2.86s`. Backend suite not repeated; required CI remains a gate.
-- **Open:** dynamic spoken updates, device removal, production/Funnel and team acceptance. No stage closeout. Docker CLI sandbox access blocked; local HTTP health available.
+- **Follow-up:** user confirms automatic spoken results; unplug and reconnect screenshots show stopped/no-verdict and recovered/completed states respectively. These remain qualified manual observations, not instrumented hardware checks.
+- **Open:** production/Funnel and team acceptance. Automatic phase announcements and exact spoken text were not separately captured. No stage closeout. Docker CLI sandbox access blocked; local HTTP health available.
 - **AI assistance:** Codex implemented the CSS/test and drafted the record. Number assigned at merge. **WAITING FOR HUMAN REVIEW.**
 
 ## Current status — updated 2026-12-15 (through Entry 345)
@@ -13000,7 +13001,7 @@ T4; Entry 215 records the result and closes the blocker.
 **Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
 (Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
 
-**L2 Live Check (#272; local follow-up Entry 332):** implementation is merged; local F5 browser verification and the D67 verdict badge correction are prepared for review. Generated-signal checks pass on the isolated stack with verified F5 and pinned tools. Local microphone, denial, zoom and user-reported keyboard/Narrator/navigation observations are in the [manual follow-up](audit_evidence/stage18_manual_acceptance/README.md). Dynamic spoken updates, device removal, production/Funnel and team acceptance remain open. This is not P4 or model-accuracy evidence.
+**L2 Live Check (#272; local follow-up Entry 332):** implementation is merged; local F5 browser verification and the D67 verdict badge correction are prepared for review. Generated-signal checks pass on the isolated stack with verified F5 and pinned tools. Local microphone, denial, zoom and user-reported keyboard/Narrator/navigation observations are in the [manual follow-up](audit_evidence/stage18_manual_acceptance/README.md). Automatic spoken results and unplug/reconnect recovery are now recorded as qualified user observations. Production/Funnel and team acceptance remain open. This is not P4 or model-accuracy evidence.
 
 **What is next:**
 1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then

@@ -14,7 +14,10 @@ Raw screenshots, browser logs and the original personal screen recording remain 
 - Completion screenshot: server completion and nine processed windows. Sampled video frames show the browser capture indicator while listening and its absence after completion; exact release latency was not measured. Video audio was not reviewed.
 - Chrome menu screenshot confirms 200% zoom; captured controls and wrapped text remain readable. This is limited to the pictured regions.
 - Khalil reported keyboard controls worked, Narrator read controls when pressing Tab, and capture stopped after navigating away. These are user-reported observations, not automated physical-device assertions.
-- Dynamic spoken status/result announcements, physical-device removal, production/Funnel behavior and team acceptance remain unverified.
+- Follow-up on 16 Dec: Khalil confirmed Narrator read results automatically while he was silent, without navigation. The initial "nothing" reply is retained in the raw log; this clarification supersedes treating it as an application failure. Exact spoken wording and automatic phase announcements were not independently captured.
+- After the guided microphone unplug check, Khalil reported it stopped. The screenshot shows Complete, one No speech window and no verdict because more speech was needed. After reconnecting and starting another check, the next screenshot shows Complete, five windows and the final server-result notice. These are user-reported hardware actions supported by screenshots, not instrumented track or latency measurements.
+- [Follow-up hashes](followup-20261216-index.json) identify the newer observation-log snapshot and screenshots retained outside Git. The original evidence index records the earlier snapshot; it is not a hash of the subsequently appended log.
+- Production/Funnel behavior and team acceptance remain unverified. No complete accessibility-conformance claim is made.
 
 ## Narrow-panel correction
 
