@@ -1,0 +1,30 @@
+{
+  "evidence_location": "Local evidence directory live-manual-acceptance-20261215; raw personal media not committed",
+  "files": [
+    {
+      "file": "human-observations.jsonl",
+      "sha256": "a28017d55dd3d85c30f4efd4712b39cb154306b1aeefef0089ef5cec307aa6f7",
+      "bytes": 6007
+    },
+    {
+      "file": "04-video-indicator-review.json",
+      "sha256": "3af7db791533a107db4c831e132d2e68d0c0ee306efdbfffe884028d8ddb0b3d",
+      "bytes": 1472
+    },
+    {
+      "file": "layout-regression-results.json",
+      "sha256": "573ab65daae7ce9f485930cec0cea889f0a294334e07826654720bd8acf75c50",
+      "bytes": 15984
+    },
+    {
+      "file": "timeline-after-app-css/results.json",
+      "sha256": "5d5753aeb29d28db0e35c7b0a5e2d3fbe881db68ca1afda302a86da7ea9662c2",
+      "bytes": 3790
+    },
+    {
+      "file": "bundle-verification-corrected.log",
+      "sha256": "7e4ffa488511c68cc9b73cbdda68cae1eed0b01b3ec8c9a1d1943e1998eba313",
+      "bytes": 126
+    }
+  ]
+}

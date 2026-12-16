@@ -12,6 +12,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
 
 ### Fixed
+- Live Check timeline keeps scores and labels visible in narrow desktop panels; browser geometry regression and qualified local manual acceptance evidence added.
 - nginx (ADR 0020 points 7 and 12): at most 4 uploads buffered at once (the 5th gets 503 with Retry-After); sign-in limited per visitor from the Funnel sidecar's X-Forwarded-For, plus a global backstop; neutral 429 text (Entry 331).
 - Live capture test worklet mock declares its asynchronous return type, so the delayed-load regression compiles in a clean TypeScript build (PR #279).
 - Live Check uses the shared decision-support verdict wording and D67 verdict icons in its running result and window timeline; server values are unchanged.
