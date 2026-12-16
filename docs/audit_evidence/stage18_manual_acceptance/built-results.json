@@ -1,0 +1,185 @@
+{
+  "scope": "Production Vite dist served unchanged on temporary loopback HTTP server; API responses and timeline rows are synthetic fixtures. No CSS override, microphone, real API or inference. Built layout verification only.",
+  "results": [
+    {
+      "theme": "light",
+      "viewport": 390,
+      "width": 324,
+      "scroll": 324,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 720,
+      "width": 638,
+      "scroll": 638,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 900,
+      "width": 554,
+      "scroll": 554,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 901,
+      "width": 271,
+      "scroll": 271,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 930,
+      "width": 300,
+      "scroll": 300,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 944,
+      "width": 314,
+      "scroll": 314,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 960,
+      "width": 330,
+      "scroll": 330,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 1024,
+      "width": 394,
+      "scroll": 394,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 1280,
+      "width": 563,
+      "scroll": 563,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "viewport": 1440,
+      "width": 665,
+      "scroll": 665,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 390,
+      "width": 324,
+      "scroll": 324,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 720,
+      "width": 638,
+      "scroll": 638,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 900,
+      "width": 554,
+      "scroll": 554,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 901,
+      "width": 271,
+      "scroll": 271,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 930,
+      "width": 300,
+      "scroll": 300,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 944,
+      "width": 314,
+      "scroll": 314,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 960,
+      "width": 330,
+      "scroll": 330,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 1024,
+      "width": 394,
+      "scroll": 394,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 1280,
+      "width": 563,
+      "scroll": 563,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "viewport": 1440,
+      "width": 665,
+      "scroll": 665,
+      "score_clipped": false,
+      "page_overflow": false,
+      "passed": true
+    }
+  ]
+}

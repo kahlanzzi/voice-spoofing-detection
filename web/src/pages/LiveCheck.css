@@ -20,6 +20,7 @@
 .live-limits { margin: 0; max-width: 44ch; }
 .live-results { display: grid; gap: var(--sp-5); min-width: 0; }
 .live-result, .live-timeline { display: grid; gap: var(--sp-3); }
+.live-timeline { container: live-timeline / inline-size; min-width: 0; }
 .live-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
 .live-card-head .kicker { margin: 0 0 var(--sp-1); }
 .live-empty-result { color: var(--muted); margin: 0; font-size: var(--fs-sm); }
@@ -47,3 +48,12 @@
 }
 
 .verdict-tag svg, .live-window-label svg { flex-shrink: 0; }
+
+/* The results panel can be narrow even while the desktop rail is visible. */
+@container live-timeline (max-width: 340px) {
+  .live-window-list li { grid-template-columns: 25px minmax(0, 1fr) max-content; gap: var(--sp-1) var(--sp-2); }
+  .live-window-index { grid-column: 1; grid-row: 1 / span 2; }
+  .live-window-time { grid-column: 2; grid-row: 1; }
+  .live-window-label { grid-column: 2; grid-row: 2; min-width: 0; overflow-wrap: anywhere; }
+  .live-window-score { grid-column: 3; grid-row: 1 / span 2; }
+}
