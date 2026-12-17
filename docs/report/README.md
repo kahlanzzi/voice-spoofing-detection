@@ -7,6 +7,7 @@ converted to the final format at Stage 19.
 
 | File | Sections | Owner | Source briefs | Status |
 |---|---|---|---|---|
+| [stage13.md](stage13.md) | Stage 13 — invalid-run disposition | Khalil | [Stage 13](../stages/stage13-external-run.md) | D74 disposition; independent D32 accepted; administrative closeout under review |
 | [stage16.md](stage16.md) | Stage 16 — FoR subgroup, confidence and deferral errors | Khalil | [stage16-error-analysis.md](../stages/stage16-error-analysis.md) | Partial draft; H7/D43 metadata, results and independent review pending |
 | [stage15.md](stage15.md) | Stage 15 — FoR calibration and descriptive deferral | Khalil | [stage15-calibration.md](../stages/stage15-calibration.md) | Draft; Donia review and independent D32 teach-back pending; H3 not established (D74) |
 | [part-b.md](part-b.md) | Part B — FoR split, F2 manifests, F3 preprocessing (Stages 4–6) | Malak | [stage04](../stages/stage04-split.md) … [stage06](../stages/stage06-preprocessing.md) | B.0–B.4 drafted; review pending |
