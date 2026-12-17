@@ -12747,14 +12747,30 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** `202 passed in 2.57s` (complete governance); relative documentation links resolve; diff whitespace and changed-file scope checked. Full API/Torch/PostgreSQL suite not rerun for text-only corrections. No inference, external audio, saved-score analysis, registry access or incident-artifact read.
 - **AI assistance:** OpenAI Codex read the decision and direct reviews, corrected the brief, checked documentation and drafted this record. **Gate:** reviewers check this corrected revision, record independent D32 and acceptance, then a separately reviewed administrative closeout. Stage 13 stays open, invalid, with no accepted external result. Entry 353 (P4) was numbered first in merge order.
 
-### Entry ?? — Part E Analyze, Result, History and Live Check report sections (2026-12-17)
+### Entry 355 — Part E Analyze, Result, History and Live Check report sections (2026-12-17)
 
 - **Owner / scope:** Khalil. Drafted E.2.3, E.2.4 and E.2.6 from D63, D67, D52 and the stage evidence. No code or production changes.
 - **Evidence:** Entries 280 and 282 distinguish interface fixtures and real-stack checks; Entries 332 and 351 distinguish isolated F5 and qualified manual observations. Production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
-- **AI assistance:** Codex drafted the sections from the committed sources. Human review remains required. Number assigned at merge.
-## Current status — updated 2026-12-17 (through Entry 354)
+- **AI assistance:** Codex drafted the sections from the committed sources. Human review remains required. Numbered 355 in merge order.
+### Entry 356 — Track V report: Khalil's review; H8 status under D74 and the seed-noise qualification (2026-12-17)
 
-**Part E (Entry ??):** E.2.3, E.2.4 and E.2.6 drafted for review; production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
+- **Owner:** Donia Mabrouk (Track V lead). **Branch:** `docs/trackv-report-d74-review`. **Scope [doc]:**
+  `docs/report/track-v.md` only (V.0, V.5 hand-over, V.6.1, V.6.2, V.6.4); no result, figure or decision changed.
+- **Review [stated by Khalil, 17 Dec, team message]:** the selection and F5 identity agree with the committed
+  evidence. He asked that V.0, V.6.2 and V.6.4 state that H8 is not established under D74, and that V.6.1 qualify
+  the seed-noise inference because the other candidates have no replicate seeds.
+- **What changed:** V.0, the V.5 hand-over, V.6.2 and V.6.4 now say that H8 was not established (invalid external
+  run, no accepted result, no rerun, D74) and that only H9 (Stage 14) compares v1 and v2. No H8 or H9 figure is
+  added (rule 4). V.6.1 states that the "unlikely to be seed noise" inference assumes the other candidates' seed
+  spread is like `crnn`'s, which was not measured.
+- **AI assistance:** Claude (chat) drafted the wording from Khalil's review and D74; AI does not approve, push or
+  merge.
+- **Gate:** **WAITING FOR REVIEW** by Khalil (Track V reviewer, D26), who confirms his review here; entry number 356 is
+  the next free number after #294 (355); the reviewer confirms it before merging.
+
+## Current status — updated 2026-12-17 (through Entry 356)
+
+**Part E (Entry 355):** E.2.3, E.2.4 and E.2.6 drafted for review; production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
 
 **Stage 16 (#277, Entries 345–348):** merged 15 Dec (`9fdb61c`) after Donia's review and independent D32 record; H5 and H7 not supported, D43 associations stated. FoR only; no external result is accepted.
 
