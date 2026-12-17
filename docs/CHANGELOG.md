@@ -9,6 +9,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
+- P4 report P4.10–P4.11: the D75 values in production on `v0.3.1`, the F11b checks and the limitations shown by the results (Entry ??; assigned at merge).
 - Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
 
 ### Fixed
