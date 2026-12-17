@@ -11432,7 +11432,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
 
-- [ ] Stage 13 (Entry 326): review the D74 wording correction; record an independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
+- [ ] Stage 13 (Entry 354): record the independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
 
 - [x] Stage 14 report source and result gates (Entries 315, 327, 341, 344 provisional): the v1 section carries Donia's requested D46 (1), H6 approval and claim sources; the v2 section carries H9 after Donia's results review and independent D32 brief acceptance on #285. The report remains subject to normal PR review and merge.
 - [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
@@ -12725,7 +12725,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   drafted this change; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Iheb or Khalil confirms 344–352 are still free). A reviewer merges.
 
-### Entry ?? — P4 report: production values and limitations of the results (P4.10–P4.11) (2026-12-17)
+### Entry 353 — P4 report: production values and limitations of the results (P4.10–P4.11) (2026-12-17)
 
 - **Owner:** Donia Mabrouk (P4 owner). **Branch:** `docs/p4-report-production-limitations`. **Scope [doc]:** report
   text only (`docs/report/p4.md` P4.10–P4.11, its status and sources lines; the P4 row of `docs/report/README.md`);
