@@ -12725,6 +12725,20 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   drafted this change; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW** (Iheb or Khalil confirms 344–352 are still free). A reviewer merges.
 
+### Entry ?? — P4 report: production values and limitations of the results (P4.10–P4.11) (2026-12-17)
+
+- **Owner:** Donia Mabrouk (P4 owner). **Branch:** `docs/p4-report-production-limitations`. **Scope [doc]:** report
+  text only (`docs/report/p4.md` P4.10–P4.11, its status and sources lines; the P4 row of `docs/report/README.md`);
+  no measurement, value, decision or configuration changed.
+- **What changed:** P4.10 records the D75 values running in production on `v0.3.1` and the F11b behaviour checks
+  (Entry 342, times as corrected in Entry 352). P4.11 adds the limitations shown by the results: K rests on memory,
+  the client link, the unexplained `ConnectTimeout`s, the slow first live windows, the two values changed after the
+  results, host events, recorded deviations and the slow-client upload slot. Every figure is taken from D75 or
+  Entries 334, 335 and 342; nothing new is measured.
+- **AI assistance:** Claude (chat) drafted the sections from those records; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** by Iheb and Khalil (P4 reviewers); the reviewer assigns the entry number before
+  merging.
+
 ## Current status — updated 2026-12-17 (through Entry 352)
 
 **Stage 16 (#277, Entries 345–348):** merged 15 Dec (`9fdb61c`) after Donia's review and independent D32 record; H5 and H7 not supported, D43 associations stated. FoR only; no external result is accepted.
