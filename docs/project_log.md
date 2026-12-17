@@ -12775,7 +12775,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Boundary:** D74 / ADR 0021 remains in force. H2/H8 are not established; no external result, rerun, further DEEP-VOICE access or saved-score analysis. Preserve incident evidence unchanged.
 - **AI assistance:** Codex linked the published record and drafted the documentation. Final brief and administrative acceptance require human review.
 
-## Current status — updated 2026-12-17 (through Entry 357)
+### Entry 358 — Stage 19 Khalil report status audit (2026-12-17)
+
+- **Scope:** Reconciled the Stage 13, 15 and 16 report index and report review labels with merged PRs #296, #276 and #277.
+- **Evidence:** Entries 344–348 and 357; independent D32 records remain linked in the briefs. D74 leaves H2/H3/H8 unestablished and permits no external rerun or saved-score analysis.
+- **AI assistance:** Codex compared the report status text with the merged records and drafted the corrections. Human review remains required.
+
+## Current status — updated 2026-12-17 (through Entry 358)
 
 **Part E (Entry 355):** E.2.3, E.2.4 and E.2.6 drafted for review; production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
 
@@ -12809,7 +12815,7 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs without the live task; with the deploys and P4 part 1 on Sat 12 and Sun 13, it uses the fallback slot Mon 14, 13:00–15:00, outside the P4 part 2 window (Entries 302, 303, 321).
 
-**Stage 13 (Entries 294, 306–307, 311, 316–317, 326, 354, 357):** the 8 Dec claim/report and incident artifacts remain preserved; the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. D74 is now approved and recorded in #266: the run is invalid, no external result is accepted, H2/H8 are not established, and there will be no rerun, further DEEP-VOICE access or saved-score analysis. Donia accepted the independent D32 teach-back on 17 Dec at 0084803 (#289); her record and answers are linked in the brief. Administrative closeout awaits reviewed merge. No external result is accepted.
+**Stage 13 (Entries 294, 306–307, 311, 316–317, 326, 354, 357):** the 8 Dec claim/report and incident artifacts remain preserved; the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. D74 is now approved and recorded in #266: the run is invalid, no external result is accepted, H2/H8 are not established, and there will be no rerun, further DEEP-VOICE access or saved-score analysis. Donia accepted the independent D32 teach-back on 17 Dec at 0084803 (#289); her record and answers are linked in the brief. Administrative closeout was recorded in #296. No external result is accepted.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.

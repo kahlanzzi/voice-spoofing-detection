@@ -1,6 +1,6 @@
 # Stage 15 — Calibration on accepted FoR outputs
 
-Reviewed by Donia on 15 Dec; independent D32 teach-back recorded in the brief. Revised-head acceptance and merge pending.
+Reviewed by Donia on 15 Dec; independent D32 teach-back recorded in the brief. Merged in #276 (Entry 344).
 
 Calibration was examined on the accepted internal FoR test outputs for the
 frozen deployment seeds, CNN v1 seed 0 and CRNN v2 seed 1. Each set contained
@@ -42,5 +42,5 @@ invalid external run's scores. Consequently, **H3 was not established**, and the
 external deferral-under-shift comparison for RQ4 was unavailable. No external
 score, audio or incident artifact was accessed for this analysis.
 
-The [brief](../stages/stage15-calibration.md) gives the remaining review gate and
+The [brief](../stages/stage15-calibration.md) records the review evidence and
 limitations; the [guide](../stage15_calibration.md) gives reproduction steps.
