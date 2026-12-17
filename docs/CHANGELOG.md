@@ -9,6 +9,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Changed
+- Align Stage 13, 15 and 16 report status labels with merged reviews (Entry 358).
+
+### Changed
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
