@@ -13,6 +13,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
 
 ### Fixed
+- Track V report: after Khalil's review, H8 is stated as not established under D74 (V.0, V.5, V.6.2, V.6.4) and the V.6.1 seed-noise inference is qualified (Entry 355).
 - Live Check timeline keeps scores and labels visible in narrow desktop panels; browser geometry regression and qualified local manual acceptance evidence added (Entry 351).
 - Stage 13 brief applies the three reviewers' D74 corrections: replaces H8 comparisons with the preserved report identity, labels D52/run-preparation history, and retains the pending independent D32 gate.
 - nginx (ADR 0020 points 7 and 12): at most 4 uploads buffered at once (the 5th gets 503 with Retry-After); sign-in limited per visitor from the Funnel sidecar's X-Forwarded-For, plus a global backstop; neutral 429 text (Entry 331).
