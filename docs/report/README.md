@@ -7,9 +7,9 @@ converted to the final format at Stage 19.
 
 | File | Sections | Owner | Source briefs | Status |
 |---|---|---|---|---|
-| [stage13.md](stage13.md) | Stage 13 — invalid-run disposition | Khalil | [Stage 13](../stages/stage13-external-run.md) | D74 disposition; independent D32 accepted; administrative closeout under review |
-| [stage16.md](stage16.md) | Stage 16 — FoR subgroup, confidence and deferral errors | Khalil | [stage16-error-analysis.md](../stages/stage16-error-analysis.md) | Partial draft; H7/D43 metadata, results and independent review pending |
-| [stage15.md](stage15.md) | Stage 15 — FoR calibration and descriptive deferral | Khalil | [stage15-calibration.md](../stages/stage15-calibration.md) | Draft; Donia review and independent D32 teach-back pending; H3 not established (D74) |
+| [stage13.md](stage13.md) | Stage 13 — invalid-run disposition | Khalil | [Stage 13](../stages/stage13-external-run.md) | D74 invalid-run disposition; independent D32 and administrative closeout recorded in #296 |
+| [stage16.md](stage16.md) | Stage 16 — FoR subgroup, confidence and deferral errors | Khalil | [stage16-error-analysis.md](../stages/stage16-error-analysis.md) | FoR H5/H7 and descriptive D43 reported; Donia review and D32 recorded in #277 |
+| [stage15.md](stage15.md) | Stage 15 — FoR calibration and descriptive deferral | Khalil | [stage15-calibration.md](../stages/stage15-calibration.md) | FoR calibration reviewed and merged in #276; independent D32 recorded; H3 not established (D74) |
 | [part-b.md](part-b.md) | Part B — FoR split, F2 manifests, F3 preprocessing (Stages 4–6) | Malak | [stage04](../stages/stage04-split.md) … [stage06](../stages/stage06-preprocessing.md) | B.0–B.4 drafted; review pending |
 | [stage14.md](stage14.md) | Stage 14 — FoR robustness (v1 and v2/H9) | Malak | [stage14-v1](../stages/stage14-v1-robustness.md), [stage14-v2](../stages/stage14-v2-robustness.md) | v1 drafted from accepted results; v2 drafted from computed H9 pending review and D32 |
 | [part-c.md](part-c.md) | Part C — v1 model pipeline (Stages 7–12, F4) | Donia | [stage07](../stages/stage07-baseline.md) … [stage12](../stages/stage12-bundle-freeze.md) | C.0–C.7 drafted |
