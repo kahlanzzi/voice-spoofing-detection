@@ -1,4 +1,4 @@
-# Stage 16 — Error analysis on accepted FoR scores (review draft)
+# Stage 16 — Error analysis on accepted FoR scores
 
 The score-only analysis used the accepted Stage 11 outputs for CNN v1 seed 0,
 CRNN v2 seed 1 and baseline-v1. All three represented the same 2,658 FoR test
@@ -44,7 +44,7 @@ speaker identities (dataset audit §2).
 
 ## Frozen-F3 silence and loudness diagnostics
 
-[verified, pending human review] The missing per-clip cues were generated on
+[verified] The missing per-clip cues were generated on
 2026-12-13 using the unchanged F3 waveform/shortcut functions, pinned profile
 and every F2 audio hash. Only FoR train/test waveforms were read, no model was
 run. The metadata has 12,404 train and 2,658 test rows. Metadata, full command
@@ -127,7 +127,7 @@ The present work is computationally complete for the available FoR questions;
 speaker analysis remains unavailable because FoR has no verified speaker IDs.
 T7 gains a bounded silence/loudness association diagnostic, not a causal pipeline
 finding. D74 still excludes every external-data conclusion. Donia's content
-review and named independent D32 teach-back remain required before acceptance.
+review and independent D32 teach-back were recorded before #277 merged (Entries 345–348).
 
 The [brief](../stages/stage16-error-analysis.md) and
 [guide](../stage16_error_analysis.md) record conventions and reproduction steps.
