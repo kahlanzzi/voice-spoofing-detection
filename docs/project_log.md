@@ -11432,7 +11432,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 - [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
 
-- [ ] Stage 13 (Entry 354): review this administrative closeout and confirm final brief acceptance. Donia's independent D32 record is linked in the brief.
+- [ ] Stage 13 (Entry 354): record the independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
 
 - [x] Stage 14 report source and result gates (Entries 315, 327, 341, 344 provisional): the v1 section carries Donia's requested D46 (1), H6 approval and claim sources; the v2 section carries H9 after Donia's results review and independent D32 brief acceptance on #285. The report remains subject to normal PR review and merge.
 - [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
@@ -12747,13 +12747,37 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** `202 passed in 2.57s` (complete governance); relative documentation links resolve; diff whitespace and changed-file scope checked. Full API/Torch/PostgreSQL suite not rerun for text-only corrections. No inference, external audio, saved-score analysis, registry access or incident-artifact read.
 - **AI assistance:** OpenAI Codex read the decision and direct reviews, corrected the brief, checked documentation and drafted this record. **Gate:** reviewers check this corrected revision, record independent D32 and acceptance, then a separately reviewed administrative closeout. Stage 13 stays open, invalid, with no accepted external result. Entry 353 (P4) was numbered first in merge order.
 
-### Entry ?? — Stage 13 administrative closeout proposed (2026-12-17)
+### Entry 355 — Part E Analyze, Result, History and Live Check report sections (2026-12-17)
+
+- **Owner / scope:** Khalil. Drafted E.2.3, E.2.4 and E.2.6 from D63, D67, D52 and the stage evidence. No code or production changes.
+- **Evidence:** Entries 280 and 282 distinguish interface fixtures and real-stack checks; Entries 332 and 351 distinguish isolated F5 and qualified manual observations. Production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
+- **AI assistance:** Codex drafted the sections from the committed sources. Human review remains required. Numbered 355 in merge order.
+### Entry 356 — Track V report: Khalil's review; H8 status under D74 and the seed-noise qualification (2026-12-17)
+
+- **Owner:** Donia Mabrouk (Track V lead). **Branch:** `docs/trackv-report-d74-review`. **Scope [doc]:**
+  `docs/report/track-v.md` only (V.0, V.5 hand-over, V.6.1, V.6.2, V.6.4); no result, figure or decision changed.
+- **Review [stated by Khalil, 17 Dec, team message]:** the selection and F5 identity agree with the committed
+  evidence. He asked that V.0, V.6.2 and V.6.4 state that H8 is not established under D74, and that V.6.1 qualify
+  the seed-noise inference because the other candidates have no replicate seeds.
+- **What changed:** V.0, the V.5 hand-over, V.6.2 and V.6.4 now say that H8 was not established (invalid external
+  run, no accepted result, no rerun, D74) and that only H9 (Stage 14) compares v1 and v2. No H8 or H9 figure is
+  added (rule 4). V.6.1 states that the "unlikely to be seed noise" inference assumes the other candidates' seed
+  spread is like `crnn`'s, which was not measured.
+- **AI assistance:** Claude (chat) drafted the wording from Khalil's review and D74; AI does not approve, push or
+  merge.
+- **Gate:** **WAITING FOR REVIEW** by Khalil (Track V reviewer, D26), who confirms his review here; entry number 356 is
+  the next free number after #294 (355); the reviewer confirms it before merging.
+
+### Entry 357 — Stage 13 administrative closeout proposed (2026-12-17)
 
 - **Owner / scope:** Khalil. Record Donia's independent D32 teach-back and prepare administrative closeout of the invalid run.
 - **Evidence:** [Donia's D32 record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809447746) and [answers](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809486786) cover revision 0084803, 17 Dec 15:00 Tunis, no corrections, accepted. #289 merged the brief corrections.
 - **Boundary:** D74 / ADR 0021 remains in force. H2/H8 are not established; no external result, rerun, further DEEP-VOICE access or saved-score analysis. Preserve incident evidence unchanged.
 - **AI assistance:** Codex linked the published record and drafted the documentation. Final brief and administrative acceptance require human review.
-## Current status — updated 2026-12-17 (through Entry 354)
+
+## Current status — updated 2026-12-17 (through Entry 357)
+
+**Part E (Entry 355):** E.2.3, E.2.4 and E.2.6 drafted for review; production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
 
 **Stage 16 (#277, Entries 345–348):** merged 15 Dec (`9fdb61c`) after Donia's review and independent D32 record; H5 and H7 not supported, D43 associations stated. FoR only; no external result is accepted.
 
@@ -12785,7 +12809,7 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 
 **D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs without the live task; with the deploys and P4 part 1 on Sat 12 and Sun 13, it uses the fallback slot Mon 14, 13:00–15:00, outside the P4 part 2 window (Entries 302, 303, 321).
 
-**Stage 13 (Entries 294, 306–307, 311, 316–317, 326, 354, ??):** the 8 Dec claim/report and incident artifacts remain preserved; the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. D74 is now approved and recorded in #266: the run is invalid, no external result is accepted, H2/H8 are not established, and there will be no rerun, further DEEP-VOICE access or saved-score analysis. Donia accepted the independent D32 teach-back on 17 Dec at 0084803 (#289); her record and answers are linked in the brief. Administrative closeout awaits reviewed merge. No external result is accepted.
+**Stage 13 (Entries 294, 306–307, 311, 316–317, 326, 354, 357):** the 8 Dec claim/report and incident artifacts remain preserved; the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. D74 is now approved and recorded in #266: the run is invalid, no external result is accepted, H2/H8 are not established, and there will be no rerun, further DEEP-VOICE access or saved-score analysis. Donia accepted the independent D32 teach-back on 17 Dec at 0084803 (#289); her record and answers are linked in the brief. Administrative closeout awaits reviewed merge. No external result is accepted.
 
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.

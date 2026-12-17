@@ -362,6 +362,7 @@ are linked separately. The author-confirmed responses above remain historical pr
 | Section 7 answers 1–7 | [Donia's answers](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809486786) |
 | Corrections | None reported |
 | Acceptance | [Accepted by Donia](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809447746) |
+
 ## 8. How to verify
 
 From the repository root with its documented test dependencies, run synthetic checks only:

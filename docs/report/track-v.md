@@ -49,7 +49,8 @@ data would choose the model it is meant to judge.
 
 All results below are **validation** results, except §V.4.3, which is the **FoR test, in-domain**.
 Whether v2 generalizes better than v1 is tested in other parts (H8 at Stage 13, H9 at Stage 14), and
-their results are not reported here (rule 4 of `docs/report/README.md`).
+their results are not reported here (rule 4 of `docs/report/README.md`). H8 was not established: the
+Stage 13 external run was declared invalid, with no accepted external result and no rerun (D74).
 
 ---
 
@@ -279,7 +280,8 @@ in F4.
 
 **Hand-over.** Iheb (the API) and Khalil (the external run) each verified their own copy and got
 `F5 verify OK` (Entry 250, PR #196). Iheb then replaced F4 with F5 in the API (PR #207, Entry 261),
-as D48 (5) requires. F4 remains the v1 model set for the external evaluation.
+as D48 (5) requires. F4 remained the v1 model set for the external evaluation, which has no accepted
+result under D74.
 
 ---
 
@@ -291,8 +293,9 @@ as D48 (5) requires. F4 remains the v1 model set for the external evaluation.
   model. It is a validation result, not a test or external result.
 - **One run per candidate.** The losing candidates have no seed variation of their own. The three
   `crnn` seeds spread from 1.92% to 2.13%, less than the gap to `cnn-aug` (2.91%) and `aasist`
-  (4.46%), so the order is unlikely to be seed noise (inference); but it remains one pre-declared run
-  per candidate, not a tuned comparison.
+  (4.46%). If the other candidates' seed spread is similar, the order is unlikely to be seed noise
+  (inference); their spread was not measured and could be larger, so this is not shown. It remains
+  one pre-declared run per candidate, not a tuned comparison.
 - **The ranking depends on equal weights.** M weighs the five conditions equally, as D49 fixed before
   training. With other weights `aasist`, best on noise and narrowband, could rank differently; no other
   weighting is reported, because choosing one after seeing the table would be choosing the winner.
@@ -305,7 +308,9 @@ as D48 (5) requires. F4 remains the v1 model set for the external evaluation.
 The v2 test EERs are one or two clips, like v1's (§C.5.4), and the intervals overlap fully. Under
 option A, no v1–v2 difference on FoR is reported as a finding. Whether augmentation and the temporal
 model help on other recordings is the question of H8 (DEEP-VOICE) and on unseen noise of H9 (Stage
-14). Track V built the model those tests need; it does not answer them.
+14). H8 was not established under D74 (invalid external run, no accepted result, no rerun), so there is
+no external evidence for v1 or v2; H9 is reported in Stage 14. Track V built the model those tests
+need; it does not answer them.
 
 ### V.6.3 The uncertain band, again uneven
 
@@ -326,4 +331,5 @@ synthetic.
   `risk-v2` ran on one member's account because the GPU was refused to the others (Entry 245). Neither
   changed a rule or a result.
 - **No v1 score on S.** v1 was never scored on the selection set, so S cannot say how much
-  augmentation helped compared with v1. That comparison is left to H8 and H9 by design.
+  augmentation helped compared with v1. That comparison was left to H8 and H9 by design; with H8 not
+  established (D74), only H9 compares them, on FoR with unseen noise (Stage 14).
