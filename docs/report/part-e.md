@@ -223,7 +223,7 @@ declared the Stage 13 DEEP-VOICE run invalid, so H2 and H8 are not established. 
 speech generators is therefore unknown. Informal observations illustrate this limit without measuring
 it: an eSpeak NG synthetic clip received "Likely authentic voice" in the usability pre-test (project
 log Entry 337), and Donia reported that her own phone recording and a voice made using Claude both
-received "Likely authentic voice" in an informal production check on 15 Dec (project log Entry 345).
+received "Likely authentic voice" in an informal production check on 15 Dec (project log Entry 350).
 These individual observations are not an accuracy evaluation. The personal-voice upload departed
 from D70 (4); its record disposition remains a separate team decision. The product must not be
 presented as detecting AI-generated voices in general. Evaluation on modern generators and training
