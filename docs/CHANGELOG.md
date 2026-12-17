@@ -9,11 +9,12 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 ## [Unreleased]
 
 ### Added
-- P4 report P4.10–P4.11: the D75 values in production on `v0.3.1`, the F11b checks and the limitations shown by the results (Entry ??; assigned at merge).
+- P4 report P4.10–P4.11: the D75 values in production on `v0.3.1`, the F11b checks and the limitations shown by the results (Entry 353).
 - Stage 16 frozen-F3 FoR cue export and hash-bound H7/D43 analysis, with train-only quartiles, D14 intervals, preserved Colab evidence and report/brief for independent review; no model inference or external data access.
 
 ### Fixed
 - Live Check timeline keeps scores and labels visible in narrow desktop panels; browser geometry regression and qualified local manual acceptance evidence added (Entry 351).
+- Stage 13 brief applies the three reviewers' D74 corrections: replaces H8 comparisons with the preserved report identity, labels D52/run-preparation history, and retains the pending independent D32 gate.
 - nginx (ADR 0020 points 7 and 12): at most 4 uploads buffered at once (the 5th gets 503 with Retry-After); sign-in limited per visitor from the Funnel sidecar's X-Forwarded-For, plus a global backstop; neutral 429 text (Entry 331).
 - Live capture test worklet mock declares its asynchronous return type, so the delayed-load regression compiles in a clean TypeScript build (PR #279).
 - Live Check uses the shared decision-support verdict wording and D67 verdict icons in its running result and window timeline; server values are unchanged.

@@ -6,7 +6,7 @@
 | **Owner** | Khalil Dridi (D26) |
 | **Reviewers** | All four team members |
 | **Status** | D74 approved 2026-12-12: invalid run, no accepted external result; administrative closure pending all-four disposition brief review and independent reviewer teach-back and its acceptance |
-| **Date** | 2026-12-02 |
+| **Date** | Original brief: 2026-12-02; review corrections: 2026-12-15 |
 | **Related PRs** | #133, #138, #147, #149, #197, #200, #205, #206, #207, #249, #259, #266, #269 |
 
 ## 1. In one paragraph
@@ -74,7 +74,8 @@ defines the durability and failure requirements.
   source-speaker clustering. Baseline raw scores are not calibrated probabilities.
 - **D35/D36/D48:** one claim for the dataset across all model sets; one stored-score file per model.
   F5 deadline: **4 December 2026, 23:59 Africa/Tunis**. A different run ID or directory never permits
-  another external run. The plan targets the joint run for 5–6 December.
+  another external run. The original plan scheduled 5–6 December; the 8 December
+  run is now invalid under D74, with no accepted external result.
 - **D58:** baseline MFCC reproduction and exact-runtime evidence precede the claim.
 - **D52:** prepare the descriptive live warm-up analysis on simulated val-B calls; retain the
   approved three-kept-window warm-up rule. Report external end-of-call accuracy using D34.
@@ -111,7 +112,7 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
   This proves approved-target visibility and probe persistence only; it does not satisfy D58's T4
   runtime gate or authorize the external run.
 - [verified, Drive bytes] A scoring session and its claim/report/score digests are summarized in §5.1 and `docs/audit_evidence/stage13/20261208-run-incident.md`. The saved invocation records `official_run_approved: false`; exact-session approvals are not linked in the operator checklist. Treat this as a governance incident, not retroactive authorization. The claim is preserved; no rerun or additional audio access is allowed.
-- [verified from merged decision record] D74 / ADR 0021 is approved and its approval/status update merged in #266. The 8 December run is invalid; no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE audio access or analysis of saved scores is authorized. Khalil confirmed on 2026-12-12 that he understood and approved the D32 responses below; the wording was assistant-drafted and he authorized its use, so it is not presented as verbatim user-authored wording. All-four disposition-brief review and independent reviewer teach-back and its acceptance remain open before final administrative closeout. Do not commit raw audio, score CSVs or model files.
+- [verified from merged decision record] D74 / ADR 0021 is approved and its approval/status update merged in #266. The 8 December run is invalid; no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE audio access or analysis of saved scores is authorized. Khalil confirmed on 2026-12-12 that he understood and approved the D32 responses below; the wording was assistant-drafted and he authorized its use, so it is not presented as verbatim user-authored wording. All-four disposition-brief review and independent reviewer teach-back and its acceptance remain open before final administrative closeout. Do not commit raw audio, score CSVs, model files or secrets.
 - [verified from merged records] PR #197 merged the D48 model-set guard: `prepare_guarded_run`
   refuses a v1-only setup because F5 froze before the cutoff, and its regression test confirms
   refusal occurs before D58 checks or claim creation. The full dependency-inclusive Linux suite
@@ -142,17 +143,24 @@ new measurements from this preparation. Sources: [Protocol](../experimental_prot
 - Report counts: 14,960 complete windows; 1,275 filter-dropped windows; 1,303,255 dropped samples. All 64 expected files (56 FAKE, 8 REAL) and all eight speakers were evaluable.
 
 
-### Incident metrics recorded before D74 [not accepted; no further analysis]
+### Preserved incident report identity (not accepted research evidence)
 
-The primary filtered H8 comparison reports v1 EER `0.3665525019`, v2 EER `0.4924154026`, v1-minus-v2 `-0.1258629007`, 95% interval `[-0.2294478976, -0.0094638687]`, with `supported: false`. The unfiltered H8 comparison is also `supported: false`. These saved numbers and flags are incident evidence only. Under D74, H8 is not established; no model-performance conclusion is drawn from this invalid run. They do not authorize changing the frozen model set or deployment rule.
+The report remains preserved at
+`output/00e15c3e29cd499fa1bf38371039bb20/report.json`, SHA-256
+`f497a15d78e2d884380c2ba0a0f9b6e692c33e975ef286ddab40647932d1be1a`,
+as recorded above. No H8 EER values, differences, confidence intervals or supported
+flags are reproduced here. Under approved D74, H2 and H8 are not established;
+the report is incident evidence only and must not be accessed or analyzed further.
+No pooled D4 reporting or H2 comparison is performed. Brief review, independent
+reviewer teach-back and acceptance remain prerequisites for administrative closure.
+This documentation correction did not access the report or other incident artifacts.
 
-The saved files and numerical comparison above are preserved solely as part of the incident record; they are not accepted research results. Under approved D74, no further analysis of those files is permitted. No pooled D4 reporting or H2 comparison is performed. The all-four disposition brief review and independent reviewer teach-back and its acceptance remain pending. No audio access or rescore is part of this review.
+## 6. Historical D52 val-B warm-up preparation and evidence
 
+The D52 content below records separate FoR val-B work. The approved Stage 13
+invalid-run disposition is in section 9; this section grants no external access.
 
-
-## 6. Proposed disposition
-
-### Stage 13 disposition status
+### D52 implementation and sampling convention
 
 `src/evaluation/live_warmup.py` consumes fifteen ordered 2-second slots for one simulated
 30-second call. Each slot is a calibrated probability or `None` for a D17-rejected window.
@@ -323,6 +331,23 @@ Stage 13 remains open and gated.
 4. **Can the run be repeated?** No. Do not rerun or access DEEP-VOICE audio again.
 5. **What must the final report say?** There is no accepted external result; H2 and H8 are not established; disclose the approval/recording deviation.
 
+### Disposition brief review records (15 December 2026)
+
+These are conditional acceptances of the brief at
+`61dc06167881d47a82a5359132a68d76f7ad34cb`, not session approvals or
+independent D32 teach-backs. The requested textual corrections are prepared in
+this follow-up; the reviewers must verify them before administrative closure.
+
+| Reviewer | Direct record | Required corrections / remaining gate |
+|---|---|---|
+| Malak Ben Salem | [Brief review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7734164883) | Accepted subject to replacing section 6's stale proposed-disposition heading with historical D52 context; approved disposition remains in section 9. |
+| Iheb Zemzemi (`kahlanzzi`) | [Brief review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7736209201) | Accepted subject to removing H8 values/flags and marking section 8's original procedure historical; editorial corrections also applied. |
+| Donia Mabrouk | [Brief review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/273#issuecomment-7736209487) | Accepted subject to removing H8 values/flags, relabelling section 6 and clarifying historical dates; independent D32 still unassigned. |
+| Khalil Dridi | Author of this correction branch | No new direct brief-acceptance statement is inferred from authorship or earlier incident votes. |
+
+No final all-four acceptance of this corrected revision is claimed. The independent
+reviewer D32 record below and final administrative closeout remain pending.
+
 ### Independent reviewer D32 teach-back — pending
 
 A reviewer other than Khalil must answer all seven section 7 questions without asking the
@@ -351,9 +376,12 @@ git diff --check
 
 [doc] Record actual pass/skip/failure output, Python/dependency versions and tested commit in the
 PR. Follow [setup](../setup.md) for Torch and PostgreSQL requirements; skipped groups are not passes.
-Use the [operator review checklist](stage13-operator-review.md) to prepare the exact invocation,
-config, paths and run-session evidence for the four reviewers. Subsequent verification uses stored
-outputs. A failure after the claim goes to the team for review.
+The [operator review checklist](stage13-operator-review.md) records the superseded
+original run-preparation procedure: it required the exact invocation, configuration,
+paths and same-session evidence for four reviewers before the claim. It is historical
+context only. Approved D74 prohibits another run, further external audio access and
+any analysis of preserved external outputs; section 8 authorizes synthetic code checks
+only. Administrative review uses the decision and review records, not the saved scores.
 
 The checklist's [session rule](stage13-operator-review.md#41-session-rule--procedure-approvals-recorded-revision-check-open)
 separates fixed inputs from explicitly listed session-dependent fields. It never substitutes for
@@ -372,9 +400,9 @@ records the approved disposition. Approval does not by itself close Stage 13; th
 | External CNN/baseline, shift and file-level comparisons | Unavailable as accepted evidence |
 | Original claim and outputs | Preserved unchanged as incident evidence |
 | Rerun, audio access, further score analysis | Prohibited by approved D74; preserve the incident artifacts unchanged |
-| F5 deployment and accepted FoR evidence | Continue under their existing decisions |
+| F5 deployment and accepted FoR evidence | Continue under their existing decisions; F5 deployment follows D48 (5) |
 
-Scope note: sections 1–5.1 preserve the intended method and incident record. Older references to external reporting, pooled D4/H2 or Stage 15/16 use of these scores do not authorize that work; approved D74 governs. The disputed run has no accepted external outputs.
+Scope note: sections 1–5.1 and the original run-preparation wording in section 8 preserve historical method and incident context. Older references to external reporting, pooled D4/H2 or Stage 15/16 use of these scores do not authorize that work; approved D74 governs. The disputed run has no accepted external outputs.
 
 The original scoring procedure in sections 1–4 documents the intended experiment, and section
 5.1 retains the incident record. Neither supplies an accepted external result.
