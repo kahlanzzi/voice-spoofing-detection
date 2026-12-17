@@ -132,11 +132,30 @@ PR #228 by its reviewer, Malak (Entries 287, 292).
 
 ### E.2.3 Analyse and Result
 
-*To be written by Khalil.*
+The Analyze screen used the authenticated upload path and showed the server's notice. It identified a
+recording by request ID and displayed the selected-file state before submission. The interface did not
+offer a simulated success path. The Result screen used a shared decision board for authentic, uncertain
+and synthetic verdicts. It displayed the server's risk and explanation, recommended actions and
+request metadata. Confidence stayed in Technical details. The score board used the returned
+`spoof_probability`, threshold, uncertain band and policy provenance; it did not infer probability
+from confidence. The nonlinear scale was labelled and had a text equivalent. Ordered windows came
+from the detail response. No-speech windows contributed no score, and unavailable legacy fields were
+shown as unavailable. These choices followed D63 and D67 and kept the result a decision aid without
+asserting identity or fraud. Sources were [HANDOFF-v3 §3](../design/HANDOFF-v3.md),
+[API design §5](../api_design.md) and project log Entry 280. The real-stack browser run used a mock
+analyzer for interface fixtures and passed 80 checks (Entry 282); those checks did not measure accuracy.
 
 ### E.2.4 History
 
-*To be written by Khalil.*
+History used the paged `GET /api/analyses` response for rows, counts and totals. It supported
+request-ID search, verdict and date filters, and note presence. The URL retained the filters and page;
+Back restored the scroll position. Rows showed the request ID, timestamp with its timezone, verdict,
+risk and note presence. Narrow layouts retained the fields in labelled rows. A result link loaded
+the detail view for windows and note controls. The existing note endpoint handled changes and
+unsaved edits retained a leave warning. D67 and ADR 0018 selected this design; the note-presence
+filter was added to support the review workflow. Sources were [HANDOFF-v3 §3.3](../design/HANDOFF-v3.md),
+[API design §4.4–4.6](../api_design.md) and project log Entries 280 and 282. The real-stack checks
+covered note saving and URL and scroll restoration with fixture results.
 
 ### E.2.5 Flagged reviews
 
@@ -144,7 +163,21 @@ PR #228 by its reviewer, Malak (Entries 287, 292).
 
 ### E.2.6 Live check (L2)
 
-*To be written by Khalil.*
+Live Check required an explicit consent acknowledgement before microphone capture. It streamed
+mono PCM to the L1 WebSocket and displayed the server's ordered window updates and final result.
+The client read limits from the ready message. Under D52, no-speech windows remained visible and
+did not contribute to the running mean; the server withheld a verdict until enough speech windows
+had been kept. Stop ended capture and displayed the final server response or an error. The interface
+used D67 verdict words and icons and kept scores visible in narrow panels. The notice explained
+that the result could not establish identity or prove fraud. Sources were [API design §4.9](../api_design.md),
+[HANDOFF-v3 §3.4](../design/HANDOFF-v3.md) and project log Entries 332 and 351.
+
+The isolated local check used the verified F5 bundle with a generated microphone signal (Entry 332).
+The later manual record qualified the permission-denial, zoom, keyboard, spoken-result and
+unplug/reconnect observations. Exact spoken wording and automatic phase announcements were not
+independently captured. [Local acceptance evidence](../audit_evidence/stage18_manual_acceptance/README.md)
+records the limits. Production/Funnel verification and team acceptance remained open. The live
+screen had no usability evidence under D72 (3); the usability script excluded the live task.
 
 ### E.2.7 Administration
 
