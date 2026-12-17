@@ -12633,7 +12633,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW.** Iheb or Khalil confirms the stated values; a reviewer merges. Acceptance of the
   screens is separate (Malak's checklist).
 
-### Entry ?? — Stage 15 calibration analysis from accepted FoR scores (2026-12-13)
+### Entry 344 — Stage 15 calibration analysis from accepted FoR scores (2026-12-13)
 
 - **Owner:** Khalil; review Donia. **Scope [doc]:** Protocol section 10 / FR-18, D31/D41/D45 stored-score reuse, and D74's prohibition on further external analysis. Entry number is assigned at merge. The 15 Dec content review and independent D32 record are linked below; final revised-head acceptance and merge remain pending.
 - **Inputs [verified]:** inputs came from Khalil's Google Drive. Only the accepted `cnn-v1-seed0.csv/.json` and `crnn-v2-seed1.csv/.json` were downloaded outside Git. Their SHA-256 values match the committed accepted Stage 11 metrics reports; exact F2 test IDs, labels and speaker groups match. Frozen policies and stored verdicts were checked. Stored p was kept unchanged; supplemental recalculation permits eight float64 epsilons of absolute platform drift and records the observed maximum.
@@ -12643,7 +12643,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** initial full Linux/PostgreSQL 18.7 / CPU Torch run at `23c84d2`: `3 failed, 3337 passed, 1 skipped, 1 warning in 998.94s`. The three failures were a test subprocess stub leaking into Matplotlib's first font lookup (two tests) and the FoR AST guard flagging metadata comparisons/report labels (one test). The stub now replaces only the reporter's dependency. Three exact-line metadata exceptions are added for review, with no file-wide exemption and a regression test rejecting new scoring calls. Fresh Linux verification of all affected Stage 15, score-format and governance tests at `86b7ce9`: `325 passed in 3.80s`; local: `325 passed in 4.68s`. The original full-suite failure log and JUnit XML remain outside Git under the task verification folder. The full suite was not repeated after these test-only fixes; required remote CI remains a merge gate. Documentation links, task-file token scan and final diff whitespace checks passed. No Python formatter/linter is configured for this change.
 - **AI assistance:** OpenAI Codex implemented and tested the reporter, verified accepted FoR inputs and generated the review artifacts. **Review update (15 Dec):** Donia reviewed the input hashes, all four ECE values, checksums, tests and governance scope at `f967e1a` ([review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#pullrequestreview-6351592302)). Her independent D32 teach-back was completed orally at 14:05 Tunis, without the author, on that brief revision: all seven topics answered; no brief corrections ([record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/276#issuecomment-7735929365)). The requested negligible-v2-change wording and pending-entry note are corrected. Latest main `61dc061` was merged without rewriting published commits, preserving main's Current status header and numbered Entries 338/339. Integration checks: `325 passed in 5.53s` (Stage 15, clip-score and complete governance tests); full API/Torch/PostgreSQL suite not repeated for this documentation-only integration. **Gate:** revised-head review, green CI and reviewer merge; Stage 15 is not yet closed.
 
-### Entry ?? — Stage 16 FoR saved-score diagnostics; cue analyses pending (2026-12-13)
+### Entry 345 — Stage 16 FoR saved-score diagnostics; cue analyses pending (2026-12-13)
 
 - **Owner:** Khalil; review Donia. **Scope [doc]:** Protocol §10, D31/D41 saved-score reuse, H5, H7 and D43, with D74 prohibiting external score/audio analysis. This is a separate stacked branch based on Stage 15 #276 at `f967e1a`, not a continuation of commits on that waiting branch. The entry number is assigned at merge; no existing history is renumbered.
 - **Inputs [verified]:** reused the hash-verified accepted Stage 11 `cnn-v1-seed0` and `crnn-v2-seed1` CSV/sidecar pairs outside Git. Inputs came from Khalil's Google Drive; downloaded only the accepted `baseline-v1` pair additionally, outside Git, and checked both hashes against the accepted v1 metrics report. Baseline row IDs, labels, D14 groups, run identity and frozen D29 predictions match. F2 subgroups are joined to the already verified rows.
@@ -12653,7 +12653,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Checks [verified]:** related Stage 16, saved-score, calibration and complete governance suites: `348 passed in 7.58s` locally, `348 passed in 4.04s` in a fresh Linux container at `1327d7d`. New modules need no additional dependencies, GPU or database. The full repository/API/Torch suite was not rerun for this partial score-only component; required CI remains a merge gate. Metadata, audio, models, feature caches, external scores, registry and incident artifacts were not accessed for inference or changed. Only the frozen F2 manifest and accepted reports/policies/scores were read.
 - **AI assistance:** OpenAI Codex implemented/tested the diagnostics, verified inputs and generated the aggregate evidence and draft documents. **Gate:** partial work only; WAITING FOR METADATA AND HUMAN REVIEW. Keep this PR based on #276 while it is pending; after #276 merges, incorporate its accepted revision, retarget to main and recheck CI before reviewer merge. No Stage 16 closeout is claimed.
 
-### Entry ?? — Stage 16 frozen-F3 FoR metadata and H7/D43 completed for review (2026-12-13)
+### Entry 346 — Stage 16 frozen-F3 FoR metadata and H7/D43 completed for review (2026-12-13)
 
 - **Owner:** Khalil; reviewer Donia. **Scope [doc]:** H7 and approved D43 explicitly require frozen Stage 6 shortcut measurements on F3 waveforms. Malak confirmed that Stage 6 saved aggregate outputs only; no Stage 1 proxy was used. This follow-up continues #277, stacked on #276; no old entry or export is overwritten. Number is assigned at merge.
 - **Metadata [verified]:** clean generator `16aee086bf0f4d922c67dd5bf2954703865a2d4d`, Colab CPU 2026.10/Python 3.13.18, dk account. Frozen waveform module and shortcut function matched implementation `6e17185`; config `7bd35bfd…c8630`, profile `5b4f5849…68f2` and F2 `badfe948…06f8` matched. All 15,062 train/test audio hashes passed before decoding. No model inference, generated-waveform cache, or validation-split cue extraction occurred. The single-line FoR guard exemption is limited to this selection and has a regression test rejecting added scoring requests.
@@ -12662,7 +12662,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Verification [verified]:** Colab related Stage 15/16, score-format and complete governance tests: `371 passed in 11.75s`; independent SciPy coefficients, train cutoffs, quartile/H7 counts and separate vectorized H7 bootstrap matched. Downloaded metadata/report checksums matched. Two additional synthetic invalid-cluster/pairing regression cases passed locally with the bootstrap suite (`30 passed in 2.76s`); final affected Stage 15/16 and complete governance suite: `373 passed in 4.36s` locally. Full API/Torch/PostgreSQL suite was not repeated; required remote CI remains a gate. Exact packages are in provenance; no requirements were changed.
 - **AI assistance:** OpenAI Codex implemented/tested the exporter/statistics/report integration, ran the authorized FoR-only cue generation and saved-score analyses, preserved/verified outputs and drafted report/brief. **Gate:** WAITING FOR HUMAN REVIEW AND INDEPENDENT D32; unavailable speaker identities remain a limitation, not an invented result. Stage 16 is not accepted or closed.
 
-### Entry ?? — Stage 16 review and independent D32 record (2026-12-15)
+### Entry 347 — Stage 16 review and independent D32 record (2026-12-15)
 
 - **Owner:** Khalil. Donia reviewed the own commits at `810beb7`: error/deferral counts, H5/H7/D43 methods and results, exact-line governance exception, both evidence checksum sets and 91 tests ([direct review](https://github.com/kahlanzzi/voice-spoofing-detection/pull/277#issuecomment-7735989619)).
 - **Independent D32:** Donia reported the oral teach-back on 15 Dec at 15:00 Tunis, without the author, on `810beb7`: all seven brief questions and three cue questions answered correctly; no brief corrections ([direct record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/277#issuecomment-7736030435)). The brief records this statement, not invented verbatim answers.
@@ -12671,13 +12671,13 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Dependency / gate:** do not rebase or retarget yet. After #276 is accepted/merged, incorporate its accepted revision and main's numbered Entries 338/339 and Current status, retarget #277 to main and rerun affected checks/CI. Donia's final revised-head approval and reviewer merge remain required. Stage 16 is not closed.
 - **AI assistance:** OpenAI Codex recorded the direct reviews and prepared text-only corrections. No data, metadata generation, inference or saved-score analysis was repeated; no external/incident artifacts accessed. Entry number assigned at merge.
 
-### Entry ?? — Stage 16 integrated after Stage 15 merge (2026-12-15)
+### Entry 348 — Stage 16 integrated after Stage 15 merge (2026-12-15)
 
 - **Owner:** Khalil. Stage 15 #276 merged as `15ad3689cb32164671a452246537471863cbb4df`; this revision incorporates that main commit without rewriting published history. Both stages' records and main's numbered headings are preserved.
 - **Gate:** GitHub base-change API returned 403; human must change #277's base from the Stage 15 branch to main. Donia's final revised-head review, entry numbering, required CI and reviewer merge remain. No stage closure is asserted.
 - **AI assistance:** Codex prepared the documentation/integration and affected synthetic checks. No scientific run, metadata generation or score analysis repeated; generated evidence unchanged.
 
-### Entry 344 — Stage 14 v2 results review, D32 acceptance and closeout (2026-12-15; number provisional)
+### Entry 349 — Stage 14 v2 results review, D32 acceptance and closeout (2026-12-15)
 
 - **Owner:** Malak Ben Salem (D26). **Scope [doc]:** close the Stage 14 v2 FoR result and brief after human review; no new scoring, registry write, model or threshold change.
 - **Evidence and review [verified]:** the committed H9 report gives F4 EER 0.2325757576, F5 EER 0.0825757576 and paired gain 0.1500, 95% interval [0.1312755231, 0.1665463836]. Donia [accepted the figures and limited interpretation](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736237952), then [answered the seven D32 questions independently](https://github.com/kahlanzzi/voice-spoofing-detection/pull/285#issuecomment-7736592901) with no corrections and accepted the brief. GitHub records the D32 comment at 2026-12-15 13:29:14 UTC (14:29:14 Tunis); its body retains a time placeholder.
@@ -12685,7 +12685,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **What changed:** updated the v2 result, D32 brief, Stage 14 report, indexes, Open items, Current status and changelog to cite the two human review records. Entry number is provisional while open PRs reserve preceding numbers.
 - **AI assistance:** OpenAI Codex drafted the closeout text and checked the figures against the committed H9 report and the linked review comments. Human review and required CI remain the merge gate.
 
-### Entry 345 — Part E FoR and external-evidence limitation (2026-12-15)
+### Entry 350 — Part E FoR and external-evidence limitation (2026-12-15)
 
 - **Owner:** Malak Ben Salem (draft); Iheb Zemzemi owns and reviews Part E §E.6. **Scope [doc]:** one limitation paragraph and its sources; no model, API, production, or registry change.
 - **Established evidence [doc]:** Stage 11 / Part C and Track V report FoR test results in-domain. D74 / ADR 0021 invalidated the Stage 13 DEEP-VOICE run: no external result is accepted and H2/H8 are not established. Entry 337 records that an eSpeak NG synthetic clip received "Likely authentic voice" in the usability pre-test; this is descriptive, not an evaluation.
@@ -12694,7 +12694,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance:** OpenAI Codex drafted the report paragraph and this entry from the cited documents and team messages. Iheb checks the wording and sources; AI does not approve or merge.
 - **Gate:** waiting for Iheb's review and CI. The D70 (4) record decision is outside this PR.
 
-### Entry ?? — L2 manual acceptance evidence and narrow timeline correction (2026-12-16)
+### Entry 351 — L2 manual acceptance evidence and narrow timeline correction (2026-12-16)
 
 - **Scope:** D67/D51/D52 layout only; container-based rows prevent clipped scores. No server, capture or decision-policy change.
 - **Evidence:** [manual acceptance record](audit_evidence/stage18_manual_acceptance/README.md); original manual source and new layout tests distinguished, raw personal media preserved outside Git with selected hashes.
@@ -12704,15 +12704,36 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Open:** production/Funnel and team acceptance. Automatic phase announcements and exact spoken text were not separately captured. No stage closeout. Docker CLI sandbox access blocked; local HTTP health available.
 - **AI assistance:** Codex implemented the CSS/test and drafted the record. Number assigned at merge. **WAITING FOR HUMAN REVIEW.**
 
-## Current status — updated 2026-12-15 (through Entry 345)
+### Entry 352 — Entries 344–351 numbered after merge; correction to Entry 342 (2026-12-17)
 
-**Stage 16 (#277):** computations reviewed and independent D32 recorded on 15 Dec. Merged #276 revision `15ad368` incorporated; retargeting #277 to main and final review/CI still required. No external result is accepted.
+- **Owner:** Donia Mabrouk. **Branch:** `docs/number-entries-344-352`. **Scope [doc]:** entry numbers, one Part E
+  citation, the entry numbers in five Current status lines and this record; the text of the numbered entries is
+  unchanged. Log entries are append-only (l. 12), so Entry 342 is corrected here, not edited.
+- **Numbering [verified on `main` `7831319`]:** #276 (merged 15 Dec 16:19, `15ad368`), #277 (16:46, `9fdb61c`), #288
+  (17:34, `c402676`), #290 (19:13, `57280c6`) and #291 (16 Dec 16:24, `7831319`) reached `main` with "Entry ??", a
+  provisional number or a number already due to an earlier merge. By merge order: Stage 15 → **344**; Stage 16's four
+  entries → **345–348**; the Stage 14 v2 closeout, provisional 344 → **349**; the Part E §E.6 limitation, merged as
+  345 → **350** (its citation in `docs/report/part-e.md` follows); the L2 manual acceptance record → **351**. The
+  CHANGELOG lines follow. #276, #277 and #290 were merged by Donia and #291 by Malak without assigning the number
+  first; this entry records that.
+- **Correction to Entry 342 [stated by Iheb, 15 Dec]:** in F11b (1) and (2), "17:39 UTC" and "17:41 UTC" were Tunis
+  times from Iheb's laptop clock: read **16:39 UTC** and **16:41 UTC**. The 17:50 times from Khalil's log are UTC and
+  stand. The 401 at 17:50:37 UTC and the 200 at 17:51:29 UTC, written as unattributed, came from **Iheb's laptop
+  browser**. Results are unchanged: F11b (1) and (2) passed.
+- **Open:** Khalil's Stage 13 corrections PR takes the next number at merge (353 on).
+- **AI assistance:** Claude (chat) found the unnumbered entries and their merge commits on a clone of `main` and
+  drafted this change; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW** (Iheb or Khalil confirms 344–352 are still free). A reviewer merges.
+
+## Current status — updated 2026-12-17 (through Entry 352)
+
+**Stage 16 (#277, Entries 345–348):** merged 15 Dec (`9fdb61c`) after Donia's review and independent D32 record; H5 and H7 not supported, D43 associations stated. FoR only; no external result is accepted.
 
 **Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
 F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind
 Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak's checklist, in progress.
 
-**Stage 15 (#276):** FoR calibration analysis reviewed at `f967e1a`; Donia's independent D32 teach-back recorded on 15 Dec. Requested wording and integration corrections are prepared; final revision review, CI and reviewer merge remain. No external result is accepted.
+**Stage 15 (#276, Entry 344):** merged 15 Dec (`15ad368`) after Donia's review and independent D32 teach-back; FoR-only ECE and frozen-band summaries. No external result is accepted.
 
 **P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
 
@@ -12720,7 +12741,7 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 
 **Part E (Entries 329, 337):** E.2.2 Overview written (#278). Malak wrote E.3 Usability from the prepared kit and pre-test record; Malak stated that four participants took part, but no reliable session record or SUS answers exist. No usability result is reported, D55 (4) remains unmet, and the team decided on 14 Dec not to repeat before the freeze.
 
-**Part E limitation (Entry 345):** §E.6 now distinguishes in-domain FoR evidence, the invalid Stage 13 external run, and informal synthetic-voice observations. Iheb reviews the paragraph; Donia's personal-voice production upload remains a D70 (4) deviation awaiting its own record decision.
+**Part E limitation (Entry 350):** §E.6 now distinguishes in-domain FoR evidence, the invalid Stage 13 external run, and informal synthetic-voice observations. Iheb reviews the paragraph; Donia's personal-voice production upload remains a D70 (4) deviation awaiting its own record decision.
 
 **D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
 
@@ -12741,11 +12762,11 @@ Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak
 **UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
 D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
 
-**Stage 14 v2 (Entries 299–300, 310, 319, 324, 341, 344 provisional):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. Donia accepted the H9 FoR result and D32 brief on #285, with no corrections; the closeout cites both comments. H9 remains limited to the predeclared FoR condition, and Stage 13 has no accepted external result under D74.
+**Stage 14 v2 (Entries 299–300, 310, 319, 324, 341, 349):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. Donia accepted the H9 FoR result and D32 brief on #285, with no corrections; the closeout cites both comments. H9 remains limited to the predeclared FoR condition, and Stage 13 has no accepted external result under D74.
 
 **Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
 
-**Stage 14 report (Entries 315, 327, 341, 344 provisional):** v1 H6 and v2 H9 sections now cite their accepted FoR evidence and human reviews. The v2 H9 result is supported under its predeclared rule, with no external or causal claim.
+**Stage 14 report (Entries 315, 327, 341, 349):** v1 H6 and v2 H9 sections now cite their accepted FoR evidence and human reviews. The v2 H9 result is supported under its predeclared rule, with no external or causal claim.
 
 **Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
 paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
