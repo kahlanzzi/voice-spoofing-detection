@@ -346,22 +346,22 @@ this follow-up; the reviewers must verify them before administrative closure.
 | Khalil Dridi | Author of this correction branch | No new direct brief-acceptance statement is inferred from authorship or earlier incident votes. |
 
 No final all-four acceptance of this corrected revision is claimed. The independent
-reviewer D32 record below and final administrative closeout remain pending.
+reviewer D32 record is below; final administrative closeout remains pending.
 
-### Independent reviewer D32 teach-back — pending
+### Independent reviewer D32 teach-back — accepted
 
-A reviewer other than Khalil must answer all seven section 7 questions without asking the
-author. Record the actual reviewer, date/time, reviewed revision, answers, corrections and
-acceptance link here before marking D32 complete. The five author-confirmed responses above
-are preparation only; no independent teach-back is claimed.
+[Donia's independent record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809447746)
+states that she answered the section 7 questions face to face without the author or AI help.
+[Her seven answers](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809486786)
+are linked separately. The author-confirmed responses above remain historical preparation.
 
 | Required evidence | Actual record |
 |---|---|
-| Reviewer name | Pending designation |
-| Date/time and reviewed commit | Not recorded |
-| Independent answers to section 7 questions 1–7 | Not recorded |
-| Corrections and their resolution | Not recorded |
-| Acceptance and source link | Pending |
+| Reviewer | Donia Mabrouk |
+| Date/time and revision | 17 Dec 2026, 15:00 Tunis; `0084803` |
+| Section 7 answers 1–7 | [Donia's answers](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809486786) |
+| Corrections | None reported |
+| Acceptance | [Accepted by Donia](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809447746) |
 
 ## 8. How to verify
 
@@ -391,7 +391,7 @@ does not authorize another claim or any further DEEP-VOICE access.
 ## 9. Approved invalid-run disposition and administrative closure
 
 [doc] [D74 / ADR 0021](../decisions/0021-stage13-invalid-run-disposition.md)
-records the approved disposition. Approval does not by itself close Stage 13; the all-four brief review and independent reviewer teach-back and its acceptance remain open.
+records the approved disposition. The independent D32 teach-back was accepted by Donia on 17 Dec. The administrative closeout remains subject to review of this record and the brief acceptances.
 
 | Reporting item | Approved disposition |
 |---|---|
@@ -410,9 +410,9 @@ The original scoring procedure in sections 1–4 documents the intended experime
 Closure checklist (record actual evidence; never fill by inference):
 - [x] All four direct approval positions for D74 are recorded on #259; Iheb's approval was posted after #259 merged as a proposal.
 - [x] D74 approval/status update merged in #266; merge commit `cfa2afb66f142ca52133f7a6bdbd52e9b7b99a51`.
-- [ ] All four reviewers complete the disposition brief review and any corrections are recorded.
-- [x] Khalil confirmed on 2026-12-12 that he understood and approved the five D32 responses above. The wording was assistant-drafted and authorized for use; no corrections were requested. This is not the independent reviewer teach-back; D32 remains open.
-- [ ] An independent reviewer answers all seven section 7 questions without the author; reviewer, date/time, revision, answers, corrections and acceptance are recorded above.
+- [ ] Confirm final all-four disposition brief acceptance. #273 recorded three conditional reviews; #289 applied the corrections and Donia approved the revised brief.
+- [x] Khalil confirmed on 2026-12-12 that he understood and approved the five D32 responses above. The wording was assistant-drafted and authorized for use; no corrections were requested. This is not the independent reviewer teach-back; the independent record follows.
+- [x] Donia recorded the independent section 7 teach-back and acceptance at 0084803; evidence is linked above.
 - [ ] After review and D32 acceptance, a final closeout updates the roadmap, current plan status and report to administratively closed without an accepted external result, citing the decision and actual review evidence.
 
-No inference or score processing is needed for this checklist. Until it is complete, Stage 13 remains open and has no accepted external result.
+No inference or score processing is needed. This administrative closeout requires reviewed merge; Stage 13 has no accepted external result.

@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Changed
+- Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
+
 ### Added
 - Part E: Analyze/Result, History and Live Check report sections, including local evidence limits (Entry 355).
 
