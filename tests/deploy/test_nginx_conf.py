@@ -176,7 +176,7 @@ def test_error_pages_cover_only_nginx_own_answers():
     # Never 500: it comes from the API unchanged. 503 is nginx's own upload-slot refusal only: with
     # proxy_intercept_errors off, the API's own 503 (with its request ID) still passes unchanged.
     assert codes == {404, 413, 429, 502, 503, 504}
-    assert not [n for n in ROOT.walk() if n.name == "error_page" and n not in SERVER.find("error_page")]
+    assert [n.args for n in ROOT.walk() if n.name == "error_page" and n not in SERVER.find("error_page")] == [["404", "/__app_not_found"]]
     (gateway,) = [n for n in SERVER.find("error_page") if "502" in n.args]
     assert gateway.args == ["502", "504", "=503", "@unavailable"]
     (slots,) = [n for n in SERVER.find("error_page") if n.args[0] == "503"]
@@ -415,11 +415,19 @@ def test_app_routes_serve_index_html_without_caching():
     assert headers(app)["Cache-Control"] == ["no-cache"]  # no `always`: not on a 404
 
 
-def test_other_paths_are_not_routed_to_the_app():
+def test_unknown_browser_paths_render_the_app_with_404():
     paths = ["/history/foo", "/history/req_" + "0" * 31, "/history/req_" + "A" * 32, "/history/req_" + "0" * 33,
              "/signinx", "/analyze/", "/Analyze", "/live/", "/Live", "/live/extra", "/reviews/", "/Reviews", "/index.html", "/history/", "/docs", "/favicon.ico"]
     for path in paths:
-        assert resolve(path) == "/", path  # the catch-all 404
+        assert resolve(path) == ("= /docs" if path == "/docs" else "/"), path
+    fallback = LOCATIONS["/"]
+    assert fallback.find("return")[0].args == ["404"]
+    assert fallback.find("error_page")[0].args == ["404", "/__app_not_found"]
+    target = LOCATIONS["= /__app_not_found"]
+    assert target.find("internal")
+    assert target.find("root")[0].args == [WEB_ROOT]
+    assert target.find("try_files")[0].args == ["/index.html", "=404"]
+    assert resolve("/api/unknown") == "/api/"
 
 
 def test_assets_are_files_only_and_cached_as_immutable():
@@ -470,9 +478,9 @@ def test_referrer_policy_is_never_no_referrer():
 
 def test_fastapi_docs_routes_are_not_routed():
     for path in ("/docs", "/redoc", "/openapi.json"):
-        matching = [loc for loc in LOCATIONS if not loc.startswith("@")
-                    and (loc == f"= {path}" or (" " not in loc and path.startswith(loc)))]
-        assert matching == ["/"], (path, matching)  # only the catch-all 404
+        location = LOCATIONS[resolve(path)]
+        assert location.find("return")[0].args == ["404"]
+        assert not location.find("proxy_pass") and not location.find("error_page")
 
 
 def test_parser_reads_quotes_escapes_and_comments():
