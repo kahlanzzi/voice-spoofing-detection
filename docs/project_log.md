@@ -12842,7 +12842,28 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   change; AI does not approve, push or merge.
 - **Gate:** merged in #300; Entry 360 is assigned in the acceptance-evidence follow-up PR.
 
-### Entry 361 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
+### Entry 361 — Final submission extras: AI usage log, honesty statement, proposal and plan PDFs, Ruff config, lint cleanup (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-submission-extras`, after the final-deliverables PR.
+  **Scope:** the remaining items of the course's submission checklist.
+- **What changed:** `docs/final/ai-usage-log.md` (tools, counts per month taken by script from this log,
+  standing instructions, how AI outputs are flagged); `docs/final/academic-honesty-statement.md` (text to sign);
+  `docs/reference/Voice_Spoofing_Detection_Project_Proposal.pdf`, exported from the unchanged `.docx` with
+  LibreOffice; `ruff.toml` (midterm rules E4/E7/E9/F, lint only, not a CI gate) and `ruff==0.17.8`; 13 unused
+  imports removed (2 in `src/augmentation/selection_set_build.py`, 11 in tests); the AI reflection §8 records
+  the one ChatGPT use (Entry 339); `docs/final/` README, implementation and refactoring updated. Execution Plan
+  v3.0 at the feature freeze: status table, open items and decisions D71–D75 updated in the Markdown, and the
+  PDF regenerated from it (D69 (4); the 10 Nov baseline stays in the Git history). Entry 360 numbered for #300,
+  which merged with "Entry ??". #300's CI coverage recorded in `docs/final/implementation.md`: 88% of 17,254
+  statements (`api/` 96.9%, `src/` 86.8%, `tools/` 74.6%; 3,417 passed, 3 skipped; run 50378795358).
+- **Checks [verified]:** Ruff findings 70 → 25 (13 fixed; 31 fixture false positives and 1 intentional test key
+  switched off in `ruff.toml` with reasons); the affected tests, governance and deploy tests pass (404 and 112
+  passed); every relative link in the changed files resolves. No logic, value or decision changed.
+- **AI assistance:** Claude (chat) ran Ruff and the tests, counted the log entries and drafted the files; AI
+  does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**; the reviewer assigns the entry number before merging.
+
+### Entry 362 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
 
 - **Owner:** Malak Ben Salem. **Scope [doc]:** the production checklist is transcribed to
   `docs/audit_evidence/v031_acceptance/checklist.md` with all 77 IDs and six UI-failure screenshots.
@@ -12864,7 +12885,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   Malak and a teammate must review the evidence before acceptance.
 - **Gate:** **WAITING FOR HUMAN REVIEW**; no checklist Fail is silently changed to Pass.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 361)
+## Current status — at the feature freeze, 2026-12-18 (through Entry 362)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12877,7 +12898,7 @@ All results are FoR-only.
 
 **Production:** `v0.3.1` (Entry 342) with the D75 values; F11b (1) and (2) passed, (3) not passed (known limitation;
 `client_body_timeout` after the freeze). Host starts and the 13–14 Dec outage: Entry 359. Acceptance: Malak's
-corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 361). Data rule D70 (4):
+corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 362). Data rule D70 (4):
 two deviations recorded and decided (Entries 343, 359).
 
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
@@ -12885,7 +12906,7 @@ E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1�
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
 **Open before submission:** Part E (Iheb; E.2.5 and E.2.8 Malak); checklist fixes and confirmations
-(Entries 359 and 361); final report review and rehearsals. The course documentation merged in #300.
+(Entries 359 and 362); final report review and rehearsals. The course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history
 
