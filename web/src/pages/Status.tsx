@@ -12,7 +12,7 @@
 // The summary has no role (HANDOFF line 143): the region above is what speaks. Not built here: the "Audio and
 // stored data" panel (prototype lines 1202-1205) and failed limits in the summary, both after the MVP (Q8), and the
 // stale-status banner (Open item).
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Banner from '../components/Banner'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
@@ -31,6 +31,8 @@ function PillIcon({ kind }: { kind: PillKind }) {
 }
 
 export default function Status() {
+  const [tab, setTab] = useState<'system' | 'members'>('system')
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const state = useStatus()
   const { checking, result } = state
   const view = statusView(state)
@@ -81,6 +83,28 @@ export default function Status() {
         </div>
       </div>
 
+      <div role="tablist" aria-label="Administration" className="status-tabs">
+        {(['system', 'members'] as const).map((item, index) => (
+          <button key={item} ref={(el) => { tabs.current[index] = el }} type="button" role="tab"
+            id={`admin-tab-${item}`} aria-controls={`admin-panel-${item}`} aria-selected={tab === item}
+            tabIndex={tab === item ? 0 : -1} onClick={() => setTab(item)}
+            onKeyDown={(event) => {
+              const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 :
+                event.key === 'ArrowLeft' || event.key === 'ArrowRight' ? 1 - index : -1
+              if (next < 0) return
+              event.preventDefault()
+              setTab(next === 0 ? 'system' : 'members')
+              tabs.current[next]?.focus()
+            }}>{item === 'system' ? 'System' : 'Members'}</button>
+        ))}
+      </div>
+      {tab === 'members' && (
+        <section role="tabpanel" id="admin-panel-members" aria-labelledby="admin-tab-members" className="panel" tabIndex={0}>
+          <h2>Members</h2>
+          <p>Accounts are created by an administrator on the server.</p>
+        </section>
+      )}
+      <div role="tabpanel" id="admin-panel-system" aria-labelledby="admin-tab-system" hidden={tab !== 'system'} tabIndex={0}>
       <section className={`panel sum sum-${view.summary.kind}`} aria-labelledby="sum-h" aria-busy={loading || undefined}>
         <div className="sum-icon">
           {loading ? <Spinner /> : <Icon name={SUMMARY_ICON[view.summary.kind as Exclude<SummaryKind, 'loading'>]} size={22} />}
@@ -141,6 +165,7 @@ export default function Status() {
         )}
       </section>
 
+      </div>
       <div className="sr" aria-live="polite" aria-atomic="true" id="status-announcer" ref={live} />
     </>
   )

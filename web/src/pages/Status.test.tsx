@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StatusResult, StatusState } from '../status/status'
 import { formatCheckedAt } from '../status/checkedAt'
@@ -236,4 +236,12 @@ describe('no check and no announcement without Check now', () => {
     expect(screen.getByText(/^Last attempt /)).toBeTruthy()
     expect(announcer().childNodes).toHaveLength(0)
   })
+})
+
+it('shows the informational Members tab without requesting accounts', () => {
+  render(<Status />)
+  const members = screen.getByRole('tab', { name: 'Members' })
+  fireEvent.click(members)
+  expect(screen.getByRole('tabpanel', { name: 'Members' }).textContent).toContain('Accounts are created by an administrator on the server.')
+  expect(fetchMock).not.toHaveBeenCalled()
 })
