@@ -11420,22 +11420,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
-- [ ] Stage 16 (#277): Donia's content review and independent D32 recorded; accepted #276/main integration, revised-head approval, numbering and green CI remain required before merge.
+- [x] Stage 16 (#277): merged 15 Dec (Entries 345–348). Donia's content review and independent D32 recorded; accepted #276/main integration, revised-head approval, numbering and green CI remain required before merge.
 
-- [ ] Stage 15 (#276): content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
+- [x] Stage 15 (#276): merged 15 Dec (Entry 344). Content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
 
 - [ ] D55 (4) usability evidence remains unmet: Malak stated sessions occurred, but no reliable outcomes or SUS answers were recorded; the team closed the activity without results on 14 Dec and agreed not to repeat before the freeze (Entry 337; Part E §E.3).
 
-- [ ] D70 (4): record and decide the disposition of Donia's 15 Dec personal-voice production upload separately from the already recorded Iheb uploads (Entries 343, 345). No informal verdict is an accuracy result.
+- [x] D70 (4): decision (a) for Donia's 15 Dec personal-voice production upload, as for Iheb's (Entry 343); recorded in Entry 359. (The cited Entry 345 is Entry 350 after #292.) No informal verdict is an accuracy result.
 
 - [ ] L2 local real-bundle follow-up (Entry 332): review D67 badge correction and opt-in smoke evidence; physical microphone/permission-dialog, spoken screen-reader, manual browser zoom, production/Funnel and team acceptance remain open. The local generated-signal checks are not P4 or model-accuracy evidence.
 
-- [ ] Stage 18 D67 sign-in layout (Entry 328): review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
+- [x] Stage 18 D67 sign-in layout (Entry 328): merged in #275 on 13 Dec; screen acceptance in Malak's checklist (S1–S7 Pass, Entry 359). review the updated desktop/mobile screen and sign-in states, run required CI, and obtain teammate acceptance before merge. The D47 session API is unchanged.
 
-- [ ] Stage 13 (Entry 354): record the independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
+- [x] Stage 13 (Entry 354): Donia's independent D32 recorded on #289 and linked in the brief (Entry 357). Record the independent reviewer's section 7 teach-back, date/time, revision, corrections and acceptance; obtain all-four brief review before administrative closeout.
 
 - [x] Stage 14 report source and result gates (Entries 315, 327, 341, 344 provisional): the v1 section carries Donia's requested D46 (1), H6 approval and claim sources; the v2 section carries H9 after Donia's results review and independent D32 brief acceptance on #285. The report remains subject to normal PR review and merge.
-- [ ] Part B report (Entries 314, 325): Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
+- [x] Part B report (Entries 314, 325): the correction merged in #264 on 12 Dec. Donia completed the source review and accepts the report once the 90-clip/180-comparison correction is reviewed and merged; report sections due Thu 17 Dec.
 - [ ] P4 part 1: `v0.2.0` deploy Thu 10 Dec, part 1 the following morning (option A, agreed 8 Dec); exact times in writing, separate from the `v0.3.0` deploy and the usability sessions (Entry 304).
 
 - [x] Stage 14 v2 no-Torch test collection fix (Entry 298): merged in PR #238 (reviewer Donia).
@@ -12752,6 +12752,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Owner / scope:** Khalil. Drafted E.2.3, E.2.4 and E.2.6 from D63, D67, D52 and the stage evidence. No code or production changes.
 - **Evidence:** Entries 280 and 282 distinguish interface fixtures and real-stack checks; Entries 332 and 351 distinguish isolated F5 and qualified manual observations. Production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
 - **AI assistance:** Codex drafted the sections from the committed sources. Human review remains required. Numbered 355 in merge order.
+
 ### Entry 356 — Track V report: Khalil's review; H8 status under D74 and the seed-noise qualification (2026-12-17)
 
 - **Owner:** Donia Mabrouk (Track V lead). **Branch:** `docs/trackv-report-d74-review`. **Scope [doc]:**
@@ -12781,7 +12782,65 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Evidence:** Entries 344–348 and 357; independent D32 records remain linked in the briefs. D74 leaves H2/H3/H8 unestablished and permits no external rerun or saved-score analysis.
 - **AI assistance:** Codex compared the report status text with the merged records and drafted the corrections. Human review remains required.
 
-## Current status — updated 2026-12-17 (through Entry 358)
+### Entry 359 — Status at the feature freeze; host logs; D70 (4); acceptance checklist (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/status-freeze-2026-12-18`. **Scope [doc]:** a new Current status
+  summary (the earlier notes are kept below it, marked superseded), the stage index rows for Stages 13, 15 and 16,
+  six resolved open items, the P4.11 host bullet, two formatting fixes (a blank line before Entry 356, a duplicate
+  CHANGELOG heading). No code, value, decision or production change.
+- **Host logs [verified by Khalil from the host System log, 17 Dec]:** Windows started at 10:48:59 UTC on Sun 13 Dec
+  and 10:49:28 UTC on Mon 14 Dec (Kernel-General 12, EventLog 6005; Kernel-Boot 20: last shutdown successful).
+  Before Monday's start, Event 1074 records a shutdown at 22:47:36 UTC on Sun 13 Dec requested by `RuntimeBroker.exe`
+  in the signed-in session (reason "Other (Unplanned)"); before Sunday's start the last 1074 is a restart at
+  10:35:16 UTC on Sat 12 Dec. Monday's Windows Update download began at 10:50:16 UTC (Event 44), after startup.
+  No start in the same window on Thu 17 Dec. The cause is not established. This corrects P4.11, which attributed
+  Monday's container start to the Windows Update download. Production was unavailable for about 12 hours from
+  Sunday night; the host is to stay on until submission.
+- **D70 (4), Donia's 15 Dec uploads [stated by Donia]:** for her personal-voice upload and the voice made with
+  Claude, the team chose decision (a), as for Iheb's (Entry 343): keep the analysis records and record the
+  deviation; the rows follow D71's normal deletion rule; recording it does not make the upload compliant. All
+  four agreed in the team chat on 17 Dec.
+- **E.6 (Entry 350) [stated by Donia]:** Iheb reviewed and agreed the §E.6 wording orally.
+- **Demo audio:** the Desktop copy of `espeak_demo_1.wav` used in the 14 Dec pre-test is 375,580 bytes, not the
+  369,814-byte original (SHA-256 `4728f5b7…eb599de6`); the copies used in the sessions (files A and C) were not
+  checked. §E.3 makes no hash claim. On 17 Dec Malak received the original, rebuilt byte-identical from the
+  recorded commands.
+- **`v0.3.1` acceptance checklist [Malak's reviewed checklist v2, 18 Dec]:** 77 rows: 68 Pass, 6 Fail, 2 Blocked,
+  1 not done (Z1). Fails: N9 and H5 (unknown paths show nginx's JSON 404, not the app's Page not found), R7 (time
+  zone shown as "GMT+1", computed, not fixed), O3 (no period switch; the fixed periods are Entry 287 (1)), Y2 (no
+  Members tab, required by D69 (2)), X4 (a hard-coded "Mock values" tag on Analyze). Blocked: R5 (no result with a
+  silent window), F2 (one page of flagged items). P3 is under review: the recorded F11b (3) run did not pass
+  (Entry 342). Starred rows await Iheb's (N1–N12, S2, X3, X5) and Khalil's (F1–F5) confirmation. Proposed, pending
+  team agreement: fixes merged to `main` by PR without a new release; production stays on `v0.3.1`, so these rows
+  stay Fail on production.
+- **AI assistance:** Claude (chat) checked the repository, drafted this change and the wording above from the
+  team's messages and the host logs; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**; the reviewer confirms the entry number before merging.
+
+## Current status — at the feature freeze, 2026-12-18 (through Entry 359)
+
+**Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
+Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
+
+**Research stages:** Stages 0–12 accepted. Track V (v2) complete; its report reviewed by Khalil (Entry 356); the
+brief's D32 row is unchanged in the index. Stage 13: D74 invalid run, no accepted external result, H2/H8 not
+established; independent D32 by Donia (Entry 354); administrative closeout merged in #296 (Entry 357). Stage 14:
+v1 accepted; v2 H9 supported and accepted (Entry 349). Stage 15 (Entry 344) and Stage 16 (Entries 345–348) merged.
+All results are FoR-only.
+
+**Production:** `v0.3.1` (Entry 342) with the D75 values; F11b (1) and (2) passed, (3) not passed (known limitation;
+`client_body_timeout` after the freeze). Host starts and the 13–14 Dec outage: Entry 359. Acceptance: Malak's
+checklist, 68 of 77 Pass (Entry 359). Data rule D70 (4): two deviations recorded and decided (Entries 343, 359).
+
+**Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
+E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
+(Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
+
+**Open before submission:** Part E (Iheb; E.2.5 Malak); checklist fixes and confirmations (Entry 359); course documentation
+(user guide, test coverage figure, methodology, OpenAPI export, AI reflection after 31 Oct); rehearsals.
+
+## Earlier status notes — superseded by the summary above, kept for history
+
 
 **Part E (Entry 355):** E.2.3, E.2.4 and E.2.6 drafted for review; production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
 
