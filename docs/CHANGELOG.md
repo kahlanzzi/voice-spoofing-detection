@@ -15,7 +15,8 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
-- Final course deliverables in `docs/final/` (requirement map, final backlog, methodology, UML index, implementation and coverage, refactoring, documentation index, OpenAPI file), the analyst user guide, line coverage in CI, and a refreshed README and docs index (Entry ??; assigned at merge).
+- AI usage log, academic honesty statement, proposal PDF, Execution Plan PDF at the freeze and `ruff.toml` for the final submission; 13 unused imports removed (Entry ??; assigned at merge).
+- Final course deliverables in `docs/final/` (requirement map, final backlog, methodology, UML index, implementation and coverage, refactoring, documentation index, OpenAPI file), the analyst user guide, line coverage in CI, and a refreshed README and docs index (Entry 360).
 - Status at the feature freeze, host-log findings, the D70 (4) decision for Donia's uploads and the `v0.3.1` acceptance checklist summary (Entry 359).
 - Part E: Analyze/Result, History and Live Check report sections, including local evidence limits (Entry 355).
 - P4 report P4.10–P4.11: the D75 values in production on `v0.3.1`, the F11b checks and the limitations shown by the results (Entry 353).

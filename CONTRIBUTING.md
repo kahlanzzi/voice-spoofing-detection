@@ -115,8 +115,8 @@ silently: see the priority order in `AGENTS.md`.
 ## 10. Code style
 
 - **Python:** PEP 8 naming and layout; type hints on public functions; a module docstring that names the
-  decision or contract it implements; exact pins in `requirements*.txt`; Python 3.13 (D15). No formatter
-  runs in CI; Ruff (rules E4/E7/E9/F) was used for the midterm cleanup and can be run locally.
+  decision or contract it implements; exact pins in `requirements*.txt`; Python 3.13 (D15). Lint with Ruff
+  (`ruff.toml`, rules E4/E7/E9/F): `ruff check src api tools tests`. No formatter, and Ruff is not a CI gate.
 - **TypeScript and React:** `strict` TypeScript; `npm run typecheck` and `npm run lint` (ESLint) must pass
   (the `web` CI job runs both).
 - **Infrastructure:** images pinned by digest; every nginx location includes the security headers; change

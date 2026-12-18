@@ -1,6 +1,4 @@
 """Synthetic metadata validation only; tests never read a speech corpus."""
-import csv
-from pathlib import Path
 import pytest
 from src.evaluation import for_cue_metadata as cues
 
@@ -21,7 +19,6 @@ def test_manifest_change_is_refused_before_audio(tmp_path):
 
 def test_config_change_is_refused(tmp_path):
     # Hash validation should precede loading a modified profile.
-    from src.preprocessing.profile import PreprocessingError
     path = tmp_path / 'bad.yaml'
     path.write_text('schema_version: 99')
     with pytest.raises(ValueError, match='config hash'):

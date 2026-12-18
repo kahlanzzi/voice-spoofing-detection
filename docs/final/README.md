@@ -16,9 +16,23 @@ adds no requirement and changes no decision: the decision register
 | **A. Requirements elicitation** (user stories, acceptance criteria, non-functional requirements, priorities) | [backlog.md](backlog.md): every SRS v4.1 requirement with its MoSCoW priority, user story, acceptance criterion and final status; how AI was used and validated | Met |
 | **B. Methodology** (Agile flavour and why; planning and estimation) | [methodology.md](methodology.md) | Met |
 | **C. Design (UML)**: use-case, class, at least two sequence diagrams, component, deployment; images and source text | [design-uml.md](design-uml.md) → [`../uml/`](../uml/) | Met |
-| **D. Implementation**: style guide, unit and integration tests, coverage, CI on every PR, AI-assisted coding | [implementation.md](implementation.md) | Met; coverage figure from CI |
+| **D. Implementation**: style guide, unit and integration tests, coverage, CI on every PR, AI-assisted coding | [implementation.md](implementation.md) | Met; 88% line coverage in CI |
 | **E. Refactoring and optimization** with before/after metrics | [refactoring.md](refactoring.md) → [`../refactor-optimization-report.md`](../refactor-optimization-report.md) and P4 | Met |
 | **F. Documentation**: README, API docs, developer docs, user guide, AI ethics reflection | [documentation.md](documentation.md) | Met |
+
+## Submission checklist
+
+| Item | Where |
+|---|---|
+| Git repository with commit and PR history | `github.com/kahlanzzi/voice-spoofing-detection` |
+| Project proposal PDF and backlog | [Proposal (PDF)](../reference/Voice_Spoofing_Detection_Project_Proposal.pdf); [final backlog](backlog.md) |
+| UML diagrams, images and sources | [design-uml.md](design-uml.md) |
+| Working code with tests and CI passing | [implementation.md](implementation.md); the CI runs of `main` |
+| Refactor and optimization report with metrics | [refactoring.md](refactoring.md) |
+| Documentation (README, API, developer) | [documentation.md](documentation.md) |
+| AI usage log | [ai-usage-log.md](ai-usage-log.md) |
+| Final presentation slides and recorded demo | Submitted separately by the team |
+| Signed academic honesty statement | [academic-honesty-statement.md](academic-honesty-statement.md) (signed copy submitted separately) |
 
 ## Files in this folder
 
@@ -31,6 +45,8 @@ adds no requirement and changes no decision: the decision register
 | [refactoring.md](refactoring.md) | Refactoring and optimization work with before/after numbers |
 | [documentation.md](documentation.md) | Index of the project documentation by audience |
 | [openapi.json](openapi.json) | OpenAPI 3 description of the HTTP API, generated from the FastAPI app |
+| [ai-usage-log.md](ai-usage-log.md) | AI usage log: tools, counts per month, standing instructions, how AI outputs are flagged |
+| [academic-honesty-statement.md](academic-honesty-statement.md) | The statement each member signs; the signed copy is submitted with the project |
 
 ## What a reviewer should know first
 

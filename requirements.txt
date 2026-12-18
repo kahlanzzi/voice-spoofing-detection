@@ -15,6 +15,7 @@ pytest-cov==7.1.0  # line coverage in CI (PYTEST_ADDOPTS in .github/workflows/ci
 python-dotenv==1.2.4  # uvicorn --env-file .env (VSD_SIGNIN_HMAC_KEY, docs/api_design.md §4.8)
 python-multipart==0.0.32
 PyYAML==6.0.3
+ruff==0.17.8  # lint, rules in ruff.toml (run locally; not a CI gate)
 scikit-learn==1.9.1
 scipy==1.18.1  # direct dependency of the D56 RawBoost-1 FIR implementation
 soundfile==0.14.0
