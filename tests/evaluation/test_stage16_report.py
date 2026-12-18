@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-import numpy as np
 import pytest
 
 from src.evaluation.clip_scores import read_clip_scores, write_clip_scores
