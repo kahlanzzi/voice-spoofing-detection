@@ -102,11 +102,26 @@ It only warns; it never blocks.
 
 ## 8. Issues
 
-Features: one issue per SRS requirement (FR / NFR / PC ID), tagged by part (A–E) and owner (D26),
-grouped under one milestone per stage. Use the issue templates.
+The team tracked work as step cards in the [Execution Plan](docs/reference/Execution_Plan_v3.0.md) and in
+the [project log](docs/project_log.md), not as GitHub issues; the per-requirement issue board planned in
+Phase 1 was not set up. Use an issue (with the templates) for a bug or a question that is not yet a PR.
 
 ## 9. Resolving disagreements
 
 Follow the team charter's conflict rule. Default: discuss, then if still split, the person who owns
 that area decides, and we revisit later. Conflicts between project documents are never resolved
 silently: see the priority order in `AGENTS.md`.
+
+## 10. Code style
+
+- **Python:** PEP 8 naming and layout; type hints on public functions; a module docstring that names the
+  decision or contract it implements; exact pins in `requirements*.txt`; Python 3.13 (D15). No formatter
+  runs in CI; Ruff (rules E4/E7/E9/F) was used for the midterm cleanup and can be run locally.
+- **TypeScript and React:** `strict` TypeScript; `npm run typecheck` and `npm run lint` (ESLint) must pass
+  (the `web` CI job runs both).
+- **Infrastructure:** images pinned by digest; every nginx location includes the security headers; change
+  a config together with its test in `tests/deploy/`.
+- **Tests:** every change comes with tests that use synthetic data only; CI reports line coverage of
+  `src/`, `api/` and `tools/` ([implementation](docs/final/implementation.md)).
+- **Text:** plain English, short sentences, evidence labels `[verified]`, `[doc]`, `[hypothesis]`,
+  `[inference]`.

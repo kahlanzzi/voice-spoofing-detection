@@ -35,6 +35,11 @@ def test_checks_job_runs_the_database_tests_and_never_skips_them():
     assert step(CHECKS, "Run tests")["run"] == "pytest -q"
 
 
+def test_checks_job_reports_line_coverage_of_the_python_packages():
+    addopts = step(CHECKS, "Run tests")["env"]["PYTEST_ADDOPTS"].split()
+    assert {"--cov=src", "--cov=api", "--cov=tools", "--cov-report=term"} <= set(addopts)
+
+
 def test_e2e_job_makes_and_masks_every_stack_secret_per_run():
     run = step(E2E, "Make a per-run sign-in key")["run"]
     for name in ("VSD_SIGNIN_HMAC_KEY", "VSD_DB_PASSWORD", "VSD_DB_APP_PASSWORD"):

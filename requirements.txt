@@ -11,6 +11,7 @@ pandas==3.0.6
 psycopg[binary]==3.3.9  # PostgreSQL store (D53 (4)); binary: libpq bundled, no apt packages
 psycopg-pool==3.3.3
 pytest==9.1.1
+pytest-cov==7.1.0  # line coverage in CI (PYTEST_ADDOPTS in .github/workflows/ci.yml)
 python-dotenv==1.2.4  # uvicorn --env-file .env (VSD_SIGNIN_HMAC_KEY, docs/api_design.md §4.8)
 python-multipart==0.0.32
 PyYAML==6.0.3

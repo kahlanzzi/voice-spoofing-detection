@@ -12817,6 +12817,28 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   team's messages and the host logs; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**; the reviewer confirms the entry number before merging.
 
+### Entry ?? — Final course deliverables (`docs/final/`), user guide, CI coverage and documentation refresh (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-course-deliverables`. **Scope:** the professor's final
+  requirements A–F. New: `docs/final/` (requirement map, final backlog of SRS v4.1 with status and evidence,
+  methodology, UML index, implementation and coverage, refactoring, documentation index, `openapi.json`
+  generated from the FastAPI app) and `docs/user-guide.md`. Updated: root README (status, what the results
+  show, system diagram, run instructions, repository table, structure tree), `docs/README.md`, the AI usage
+  reflection (§8, 1 Nov – 18 Dec), CONTRIBUTING (§8 issues, §10 code style), `docs/setup.md` (coverage),
+  `docs/uml/README.md` (D71 approved; L1-R2 not confirmed).
+- **CI change (team-agreed fix after the freeze, documentation support):** `pytest-cov==7.1.0` in
+  `requirements.txt` and `PYTEST_ADDOPTS` with line coverage of `src/`, `api/` and `tools/` in the `checks`
+  job; the run command stays `pytest -q`; `tests/deploy/test_deploy_ci.py` asserts the coverage options. No
+  product code, value or decision changed.
+- **Checks [verified]:** local run without PyTorch (Python 3.13, PostgreSQL 16): 2,631 passed, 57 skipped,
+  three Stage 14 test files not collected (they import PyTorch without a skip guard, open item); line
+  coverage 61% of 17,254 statements. Governance and deploy tests pass. Every relative link in the changed
+  files resolves (checked by script).
+- **AI assistance:** Claude (chat) checked the repository, ran the tests, drafted the documents and the CI
+  change; AI does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**; the CI coverage figure is copied into `docs/final/implementation.md`
+  before merge; the reviewer assigns the entry number.
+
 ## Current status — at the feature freeze, 2026-12-18 (through Entry 359)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
