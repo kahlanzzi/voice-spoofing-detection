@@ -1,9 +1,10 @@
 # Part E — Product: API, dashboard and production (Stages 17–18)
 
 **Author:** Iheb Zemzemi (Part E owner, D26), who assembles the file · **Section writers:** each
-screen's builder writes its own subsection (owners from `docs/design/HANDOFF-v3.md` §1) ·
-**Reviewers:** Donia Mabrouk, Malak Ben Salem, Khalil Dridi · **Status:** skeleton (headings only),
-12 Dec 2026; sections due Thu 17 Dec · **Sources:** D47, D51–D55, D63, D66–D72 in
+screen's builder writes its own subsection (owners from `docs/design/HANDOFF-v3.md` §1); E.0, E.1,
+E.2.1, E.2.7, E.4 and E.5 written by Donia Mabrouk from the repository, by agreement with Iheb on
+18 Dec 2026, with Iheb as their reviewer · **Reviewers:** Donia Mabrouk, Malak Ben Salem, Khalil Dridi
+· **Status:** written except E.2.5 and E.2.8, 18 Dec 2026 · **Sources:** D47, D51–D55, D63, D66–D72 in
 `docs/decisions/README.md`; ADRs 0014–0020; `docs/api_design.md`; `docs/design/HANDOFF-v3.md`;
 `docs/threat_model.md`; the production runbook (shared document, Parts A–E); the project log (entries
 cited where used). Stages 17 and 18 have no stage brief: these files are the sources.
@@ -13,12 +14,12 @@ cites it and does not repeat it.
 
 | § | Content | Writer | Source |
 |---|---|---|---|
-| E.0 | Introduction: what Part E delivers and the rules fixed first | Iheb | D26, D51–D55, D69, D70 |
-| E.1 | Stage 17 — API | Iheb | `docs/api_design.md` |
+| E.0 | Introduction: what Part E delivers and the rules fixed first | Donia, for Iheb | D26, D51–D55, D69, D70 |
+| E.1 | Stage 17 — API | Donia, for Iheb | `docs/api_design.md` |
 | E.2 | Stage 18 — Dashboard | screen owners | D55, D67; `docs/design/HANDOFF-v3.md` |
 | E.3 | Usability test | Malak | D55 (4), D72 |
-| E.4 | Production | Iheb | D70, D71, ADR 0020; the production runbook |
-| E.5 | Security and data handling | Iheb | `docs/threat_model.md`; D47, D68, D69 (2) |
+| E.4 | Production | Donia, for Iheb | D70, D71, ADR 0020; the production runbook |
+| E.5 | Security and data handling | Donia, for Iheb | `docs/threat_model.md`; D47, D68, D69 (2) |
 | E.6 | Limitations | Iheb | the sections above |
 
 > Writing rules: [README.md](README.md) "Writing rules" (every number has a source; every choice has its
@@ -29,7 +30,22 @@ cites it and does not repeat it.
 
 ## E.0 Introduction
 
-*To be written by Iheb.*
+Part E delivered the product side of the project: an API that served the frozen model bundle (Stage 17),
+a web dashboard for analysts (Stage 18), live analysis from the browser's microphone, and a production
+deployment on which the load test (P4), the usability test (E.3) and production acceptance ran. The
+API only loaded a bundle that the research side had frozen and verified (F4, then F5); it never trained
+or chose a model, and v2 replaced v1 whatever its test results (D48 (5)).
+
+The rules were fixed before the build. D47 set username sign-in with server-side sessions. D51 set
+the live scope: a microphone mode and a `/api/live` endpoint were Must; a Chrome extension was Should
+and was not built (D69 (1)). D52 fixed the live decision rule, D53 the inference infrastructure (CPU,
+a bounded process pool, limits set by a load test), D55 the interface and its usability evidence, and
+D63 the calibrated probability and windows that every result returns. D69 fixed the delivery scope:
+no extension, analyst roles (D68) designed but not shipped, and a feature freeze on Fri 18 Dec 2026.
+D70 kept two environments (dev and production) and a data rule for production; D71 chose the host.
+
+E.0, E.1, E.2.1, E.2.7, E.4 and E.5 were written by Donia from the repository, by agreement with Iheb
+on 18 Dec 2026, and reviewed by Iheb for the facts of his work.
 
 ---
 
@@ -37,27 +53,89 @@ cites it and does not repeat it.
 
 ### E.1.1 Contract and upload intake
 
-*To be written by Iheb* (§4.2–4.3, §6; the decoded-size bound and non-finite samples, D71 (8)).
+The API was specified before it was built, in [`docs/api_design.md`](../api_design.md). Its principles
+were that the API was the only source of verdicts, limits and statistics (the web app computed none);
+that every result carried a decision-support notice; that errors never carried a verdict; and that no
+audio, original file name or IP address was stored (§1).
+
+An upload was one `multipart/form-data` part to `POST /api/analyses`; the server read only the file
+extension and discarded the name (§4.3). The `Origin` and session checks ran first. The upload then
+received its request ID and took one of the K analysis workers before its body was read; if all K
+were busy the answer was `503 analysis_unavailable` with `Retry-After`, and there was no queue. The
+checks then ran in a fixed order: extension (`415`), size streamed to a temporary file (`413`), empty
+file (`422`), decoding with `soundfile` (`422 corrupt_audio`), duration (`422 recording_too_long`),
+decoded size of channels × frames against `max_decoded_samples` (`422 recording_too_large`), and finite
+samples (`422 corrupt_audio`). The last two checks came from D71 (8) and the fix PR (Entry 320): they
+stopped a compressed file that decoded to an oversized array, or one that carried NaN or infinite
+values, before any inference. Production ran with WAV, FLAC and MP3, at most 20 MB and 60 s, and a
+bound of 10,485,760 decoded samples (Entry 342; `configs/api.bundle.yaml`). Size protection had two
+lines: nginx's body limit with a `Content-Length` check, then the streamed check in the handler,
+because the web framework read the whole body before the handler ran (§4.3). Every error used one shape,
+`{error: {code, message, request_id}}`, with a closed list of codes (§6).
 
 ### E.1.2 PostgreSQL and the analysis process pool
 
-*To be written by Iheb* (D53 (2), (4); K and the limits are reported in [p4.md](p4.md)).
+PostgreSQL replaced SQLite for analyses, notes and sessions behind the same repository interface
+(D53 (4); Entry 207, PR #155). The database image was pinned by digest, the API connected as the
+non-superuser `vsd_app`, and the API tests ran against PostgreSQL locally and in CI. Six tables held
+the records, among them `analysis_record`, `analysis_note`, `account` and, with L1, `live_session`
+(§7). Schema files were forward-only and applied at API start under an advisory lock; an API that did
+not know a schema version refused to start (§7).
+
+Analyses ran in a bounded pool of K spawned worker processes (D53 (2); Entry 214, PR #162). A process
+pool, unlike the earlier worker thread, let a timed-out analysis be terminated and its worker replaced
+(Entry 116). The API's temporary storage was sized from K. No message broker was added while one API
+host served the load (D53 (5)). K, the live-session limit L and the timeouts were set by the load test
+and decision D75: K = 2, L = 3, timeouts of 10, 5 and 40 s ([p4.md](p4.md), P4.9).
 
 ### E.1.3 Windowed results (D63)
 
-*To be written by Iheb.*
+Every upload was cut into non-overlapping 2 s windows. Windows that the frozen speech filter dropped
+(D17) kept `p: null` and the label `no_speech` and did not count. The verdict was the frozen threshold
+and uncertain band applied to the unrounded mean of the calibrated probability `p` over the kept
+windows (D34), and the response returned that mean as `spoof_probability`, the threshold, the band,
+the policy provenance and the ordered windows (D63, [ADR 0016](../decisions/0016-calibrated-spoof-probability.md)).
+The rounded `confidence` stayed a separate field. A recording with no kept window returned
+`422 no_speech` and stored nothing. Up to 30 windows were stored per record as JSON (schema 0002), a
+limit that followed from the 60 s maximum (§7). The mock analyzer returned the same keys with these
+values set to `null` (§4.3). D63 reached the API in PR #202 (Entry 256).
 
 ### E.1.4 The deployed model: F5 swap
 
-*To be written by Iheb* (D66, D69 (6)).
+Under D48 (5), the v2 bundle replaced v1 once F5 was frozen and verified. F5 (`bundle-v2`, a `crnn`
+model, manifest SHA-256 `64d7464e…ba484`) was frozen under D66 on 1 Dec 2026. The swap (Entry 261, PR
+#207) let the API serve both `cnn` and `crnn` bundles behind the same analyzer interface, checked that
+the API's `crnn` scores equalled the research scoring function, ran the D63 window tests on both
+architectures, and pinned F5 in the configuration. No endpoint changed. D69 (6) placed the swap before
+live analysis. `v0.2.0` (merge of #207) carried F5 to production on Sat 12 Dec [stated]
+([releases](../releases.md)), and `/api/status` on `v0.3.1` reported `model-v2`, `risk-v2` and the F5
+manifest (Entry 342).
 
 ### E.1.5 Live analysis backend (`/api/live`, L1)
 
-*To be written by Iheb* (D51 (b), D52, D53 (2), (6), D63; §4.9; L1-R2 status).
+Live analysis used a WebSocket, `GET /api/live`, through nginx (D51 (b), [ADR 0014](../decisions/0014-live-analysis.md);
+§4.9; Entry 296, PR #236). The `Origin` and session checks ran on the handshake, before the connection
+was accepted. The browser sent mono 16-bit PCM at its native sample rate; the server applied the frozen
+preprocessing profile, including its resampling, so live audio was prepared as in training (D52 (1)).
+Windows of 2 s were scored in the same worker pool as uploads. The running verdict applied the frozen
+threshold and band to the mean `p` of all kept windows since Start, with no verdict before three kept
+windows (D52 (5), (6)). Audio was processed in memory and never stored or logged; each session left one
+`live_session` record (schema 0003). At most L sessions ran at once, and each message had a size limit
+(D53 (2), (6)). `v0.3.0` carried L1 to production on Sun 13 Dec ([releases](../releases.md)). The
+proposal that a mock analyzer be refused at session start (L1-R2) was not confirmed by Khalil, so it is
+not claimed here (Entry 296 gate; `docs/live_contract_review.md`).
 
 ### E.1.6 Limitations
 
-*To be written by Iheb.*
+- **One host, one API process.** L was counted per process and the stack ran one uvicorn process; more
+  processes would each admit L sessions (open item, Entry 296).
+- **The full pool was not observed in production.** The load test did not show both workers busy at
+  once, so the `503` path rested on the automated tests ([p4.md](p4.md), P4.11).
+- **Slow clients.** On a slow link, an upload could hold one of nginx's four slots until the body
+  timeout (F11b (3), Entry 342); a live client sending a few bytes just inside the idle timeout could
+  hold a session slot (open item, Entry 296).
+- **The analyzer reported what it saw.** The API returned the bundle's verdict for any decodable speech;
+  it had no check for inputs far from the training data (E.6).
 
 ---
 
@@ -65,7 +143,17 @@ cites it and does not repeat it.
 
 ### E.2.1 Design direction and shared rules
 
-*To be written by Iheb* (D55, D65, D67; tokens, accessibility scans, 390 px checks).
+D55 required three design directions, a choice in one meeting, a decision board (the calibrated `p`
+on a 0–1 scale with the frozen threshold and band), a per-window timeline, the live screen, and kept
+the accessibility scans (axe, WCAG 2.0–2.2 A and AA, light and dark) and the 390 px layout checks. The
+team first chose Direction D, a mix of two mockups (D65, [ADR 0017](../decisions/0017-ui-direction-d.md)),
+which set the rule that a verdict colour is never the only signal. On 25 Nov D67 replaced it with Malak's
+VoiceCheck Enterprise prototype, with seven corrections before the build ([ADR 0018](../decisions/0018-ui-direction-enterprise.md)).
+HANDOFF-v3 (#182) assigned each screen to a builder. The shell (#190) provided the design tokens,
+self-hosted fonts, the navigation rail, the breadcrumb and the mobile drawer; at 1440, 1024 and 390 px
+it showed no horizontal scroll, and axe found zero WCAG 2.0/2.1 A/AA and 2.2 AA violations in light and dark (Entry 246). On production, the acceptance checklist recorded the navigation,
+theme, 390 px, zoom, keyboard and screen-reader rows as passed (Entry 359); several were reported by the
+tester rather than captured, and the starred rows awaited a second teammate's confirmation.
 
 ### E.2.2 Overview
 
@@ -181,7 +269,13 @@ screen had no usability evidence under D72 (3); the usability script excluded th
 
 ### E.2.7 Administration
 
-*To be written by Iheb* (System tab; Members note, D69 (2)).
+The System status page (`/status`) read the shared status store and showed whether the service was
+ready for analysis, the state of the analysis and history/statistics checks, and the model, policy and
+preprocessing versions with the full bundle manifest; the acceptance checklist recorded it as passed
+on `v0.3.1` (Entry 359). The page did not poll in the background, so it showed the status as last
+checked. Accounts were created only on the server with `python -m api.admin` (D47). D69 (2) also
+required an informational Members tab stating this; it was not built on `v0.3.1` (checklist row Y2,
+Entry 359).
 
 ### E.2.8 Sign-in
 
@@ -235,15 +329,60 @@ sessions before the feature freeze (all four: Malak, Donia, Iheb, Khalil; Entry 
 
 ## E.4 Production
 
-*To be written by Iheb* (D70, D71: the host, the releases `v0.1.0`–`v0.3.x`, the runbook, backups and
-the restore test, availability; P4 results by reference to [p4.md](p4.md)).
+Production ran on one host with one Compose project (D70, D71, [ADR 0020](../decisions/0020-hosting-production-host.md)).
+D70 removed staging: two environments remained, dev and production. The host was Khalil's PC (Windows 11
+Pro, i5-1235U, 8 GB; WSL2 with 3.8 GiB and no swap) [stated by Khalil, D71 (1)], reached through a
+Tailscale Funnel sidecar on one `*.ts.net` hostname, with no inbound port (D71 (3)). CI built the `api`
+and `web` images once per `main` commit and pushed them to GHCR; production took only a release tag,
+through the GitHub Environment `production` with a required reviewer (D70 (2)). Deploys ran by hand
+from the runbook (Khalil on the host, Iheb's steps); the SSH deploy job of D71 (4) was not built.
+
+| Tag | Content | Deployed (Tunis) | Checks |
+|---|---|---|---|
+| `v0.1.0` | first stack, mock analyzer | not recorded | runbook Parts A–C |
+| `v0.2.0` | F5 served (Entry 261) | Sat 12 Dec [stated] | runbook Part D [stated] |
+| `v0.3.0` | L1 live analysis; decoded-size bound | Sun 13 Dec | runbook Part E, E1–E12 |
+| `v0.3.1` | nginx upload slots and per-visitor sign-in limit; D75 values | Mon 14 Dec | F1–F12; F11b (1)–(2) passed, (3) not |
+
+Source: [releases](../releases.md), which also records the image digests and the rollback rule. The
+deploy check compared the running image digests with the release (F8b) and read the D75 values in the
+running configuration (F8c) (Entry 342). Backups were encrypted `pg_dump` files stored on the team
+Drive, taken around deploys; the one after `v0.3.1` was 19,697 bytes [stated by Khalil, Entry 342].
+Iheb ran a restore test on Sat 12 Dec (Entry 334). The containers restarted on their own after a host
+restart, but the site stayed down until the host's Windows session started (D71 (5)). The host started
+cleanly before both P4 windows, and on 13–14 Dec it was shut down overnight, leaving production
+unavailable for about 12 hours; the cause was not established (Entry 359).
 
 ---
 
 ## E.5 Security and data handling
 
-*To be written by Iheb* (threat model; sign-in and sessions, D47; "D68: designed, not shipped"; data
-rule D70 (4); nginx buffering and the sign-in limit behind Funnel, ADR 0020 points 7 and 12).
+Sign-in followed D47 ([ADR 0011](../decisions/0011-analyst-sign-in-sessions.md)): usernames and argon2id
+password hashes, accounts created only by an administrator, server-side sessions with idle and absolute
+limits and hashed session IDs, an `HttpOnly; Secure; SameSite=Strict; Path=/api` cookie, an `Origin`
+check on every request that changed data, and a per-username lockout. Unknown usernames and wrong
+passwords received the same answer. The accepted risk was that anyone who knew a username could lock that
+analyst out for the lockout period (D47).
+
+Behind Funnel every request reached nginx from the sidecar, so a per-IP limit would have been shared by
+all visitors. #280 (ADR 0020 points 7 and 12, Entry 331) took the client address from `X-Forwarded-For`
+only when it came from the sidecar's fixed address, added a global backstop and limited nginx to four
+buffered uploads. On production, the per-visitor limit and a forged header behaved as designed; the
+five-parallel-upload check did not pass on a slow link and was recorded as a known limitation (F11b,
+Entry 342). nginx added a same-origin Content-Security-Policy, `X-Content-Type-Options: nosniff` and a
+referrer policy, and the framework's documentation pages were not reachable (§2).
+
+No audio, file name or IP address was stored, and live audio stayed in memory (§1, D51). The host
+kept its secrets (the session key and database passwords) in its own `.env`, none in the repository
+(D71 (2)). Until submission, production accepted only synthetic or demo audio and test accounts
+(D70 (4)); two uploads of real voices during checks were recorded and decided by the team (Entries
+343, 359). Analyst roles and email sign-in (D68, [ADR 0019](../decisions/0019-analyst-identity-and-roles.md))
+were designed, not shipped (D69 (2)). The "D68: designed, not shipped" subsection that D69 (2) assigned
+to `docs/threat_model.md` was not written by the freeze, and the threat model's §10 table still
+described sign-in and upload limits as open; the controls above superseded it. The residual risk of
+§10.1 remained: a signed-in user could submit audio repeatedly and read the result, so the detector
+could serve as an oracle for tuning a fake; authentication and rate limits reduced, but did not remove,
+that risk.
 
 ---
 
