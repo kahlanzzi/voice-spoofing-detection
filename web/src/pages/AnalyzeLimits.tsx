@@ -1,7 +1,6 @@
 // The limits block of S2 and of a kept file while limits are not ready (Stage 18 PR A; HANDOFF line 162, prototype
 // lines 871-878). Idle counts as loading (prototype line 873). Failed is one alert, not also an announcement (Q22), and
-// nothing is guessed (HANDOFF line 207). The Mock tag is static: /limits has no mock field, and the values stay mock
-// until open decision 2 (Q6a).
+// nothing is guessed (HANDOFF line 207).
 import type { RefObject } from 'react'
 import Banner from '../components/Banner'
 import Button from '../components/Button'
@@ -62,7 +61,6 @@ export default function AnalyzeLimits({ state, retryFocus }: { state: LimitsStat
         <span>
           Supplied by the service (<span className="mono">GET /limits</span>)
         </span>
-        <span className="tag tag-demo">Mock values · real limits not decided</span>
       </p>
     </>
   )

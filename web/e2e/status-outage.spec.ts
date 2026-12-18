@@ -37,7 +37,7 @@ test('api stopped → Check now → Unavailable, "Last attempt", the rail line t
     expect((await (await down).json()).error.code).toBe('analysis_unavailable')
     await expect(summaryTitle).toHaveText('Unavailable')
     await expect(page.locator('.check-item .state-pill')).toHaveText(['Unreachable', 'Unavailable', 'Unavailable'])
-    await expect(time).toHaveText(/^Last attempt \d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2} GMT\+1$/)
+    await expect(time).toHaveText(/^Last attempt \d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2} UTC\+01:00$/)
     await expect(page.getByText(/^Last checked/)).toHaveCount(0)
     await expect(page.getByText('Technical details')).toHaveCount(0)
     await expect(page.getByText('Mock status values', { exact: true })).toHaveCount(0)

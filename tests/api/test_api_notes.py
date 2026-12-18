@@ -5,9 +5,8 @@ import re
 import pytest
 from fastapi.testclient import TestClient
 
-from api.main import create_app
 from tests.api._pg import config_query
-from tests.api.conftest import ANALYST, HTTPS, audio_bytes, signed_in, signed_in_client
+from tests.api.conftest import ANALYST, HTTPS, audio_bytes, signed_in
 
 SECRET = "note-secret-text-5519"
 INVALID = {"error": {"code": "invalid_request", "message": "The request is not valid.", "request_id": None}}

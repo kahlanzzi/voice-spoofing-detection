@@ -12,13 +12,13 @@ it('uses the prototype line 644 options in the browser zone', () => {
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    timeZoneName: 'shortOffset',
-  }).format(new Date(ISO))
+    timeZoneName: 'longOffset',
+  }).format(new Date(ISO)).replace(/GMT(?:([+-]\d{2}:\d{2}))?/, (_, offset: string | undefined) => `UTC${offset ?? '+00:00'}`)
   expect(formatCheckedAt(ISO)).toBe(expected)
 })
 
 it('is absolute: the date, the time and the offset', () => {
-  expect(formatCheckedAt(ISO)).toMatch(/^\d{1,2} [A-Z][a-z]{2} 2026, \d{2}:\d{2} GMT([+-]\d{1,2}(:\d{2})?)?$/)
+  expect(formatCheckedAt(ISO)).toMatch(/^\d{1,2} [A-Z][a-z]{2} 2026, \d{2}:\d{2} UTC[+-]\d{2}:\d{2}$/)
 })
 
 it('shows a value that is not a date as given', () => {

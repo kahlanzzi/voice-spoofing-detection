@@ -531,6 +531,7 @@ requirements-api.txt
 requirements-cnn.txt
 requirements-stage15.txt
 requirements.txt
+ruff.toml
 scripts/
     check-docs.sh
     setup.sh
