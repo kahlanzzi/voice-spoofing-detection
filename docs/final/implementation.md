@@ -7,7 +7,7 @@
 
 | Area | Rules | Enforced by |
 |---|---|---|
-| Python (`src/`, `api/`, `tools/`, `tests/`) | PEP 8 naming and layout; type hints on public functions; module docstrings that cite the decision or contract they implement; exact dependency pins (`requirements*.txt`); Python 3.13 (D15); no dataset, audio or secret in the repository (`AGENTS.md` hard rules) | Review. Ruff (rules E4/E7/E9/F) was run for the midterm refactor and its findings fixed ([refactoring.md](refactoring.md)); no formatter or linter is configured in CI, because applying one would have reformatted most files during the delivery weeks. It is future work. |
+| Python (`src/`, `api/`, `tools/`, `tests/`) | PEP 8 naming and layout; type hints on public functions; module docstrings that cite the decision or contract they implement; exact dependency pins (`requirements*.txt`); Python 3.13 (D15); no dataset, audio or secret in the repository (`AGENTS.md` hard rules) | [`ruff.toml`](../../ruff.toml): Ruff with the midterm rules (E4/E7/E9/F), lint only, run locally (`ruff check src api tools tests`); 25 findings remain, all style, 24 of them in tests ([refactoring.md](refactoring.md)). No formatter runs, and Ruff is not a CI gate: making it one would have meant reformatting most files during the delivery weeks. |
 | TypeScript and React (`web/`) | TypeScript `strict` mode in every `tsconfig`; ESLint (`web/eslint.config.js`, with its own test); React 19; exact Node version in `web/.nvmrc` | `npm run typecheck`, `npm run lint` in the `web` CI job |
 | Infrastructure (`deploy/`, `docker-compose*.yml`, workflows) | Images and base images pinned by digest; every nginx location carries the security headers | `tests/deploy/` (configuration tested as code) |
 | Text | Plain English, short sentences; evidence labels `[verified]`, `[doc]`, `[hypothesis]`, `[inference]` | Review; `scripts/check-docs.sh` reminder |
@@ -36,10 +36,10 @@ The figure is printed at the end of the job's log.
 
 | Measurement | Environment | Line coverage |
 |---|---|---|
-| CI, this PR | Linux, PostgreSQL 18.7, CPU PyTorch: the full suite | *copied from this PR's `checks` log (TOTAL line) before merge* |
-| Local check, 18 Dec, `main` `d151a71` + this branch | Linux, Python 3.13, PostgreSQL 16, **no PyTorch**: 2,631 passed, 57 skipped; three Stage 14 test files not collected because they import PyTorch without a skip guard (open item) | **61%** of 17,254 statements (`api/` 94.1%, `tools/` 74.6%, `src/` 53.2%) |
+| CI, PR #300 (run 50378795358, 18 Dec) | Linux, Python 3.13.18, PostgreSQL 18.7, CPU PyTorch: the full suite, 3,417 passed, 3 skipped | **88%** of 17,254 statements (2,140 missed): `api/` 96.9%, `src/` 86.8%, `tools/` 74.6% |
+| Local check, 18 Dec, `main` `d151a71` + the #300 branch | Linux, Python 3.13, PostgreSQL 16, **no PyTorch**: 2,631 passed, 57 skipped; three Stage 14 test files not collected because they import PyTorch without a skip guard (open item) | **61%** of 17,254 statements (`api/` 94.1%, `tools/` 74.6%, `src/` 53.2%) |
 
-The local figure is a lower bound: without PyTorch, the CNN, CRNN, training and bundle-scoring tests are
+The CI row is the project figure. The local figure is a lower bound: without PyTorch, the CNN, CRNN, training and bundle-scoring tests are
 skipped. Code that runs only inside the spawned analysis workers is not traced by the default coverage
 settings, so the API figure under-counts the analysis path.
 

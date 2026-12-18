@@ -4,7 +4,7 @@ import threading
 import pytest
 
 import api.repository
-from api.db import Database, IntegrityViolation, StoreError
+from api.db import IntegrityViolation, StoreError
 from api.repository import (COLUMNS, LEGACY_COLUMNS, TABLES, AccountRepository, AnalysisRecord, AnalysisRepository, DuplicateAccount,
                             HistoryQuery, SchemaError, StoredNote, schema_files)
 from tests.api._pg import columns, foreign_keys, query, tables

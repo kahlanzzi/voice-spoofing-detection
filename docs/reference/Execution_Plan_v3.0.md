@@ -5,29 +5,28 @@
 *Execution Plan v3.0: from the midterm to delivery, with model v2, live analysis and production, stage by stage, and who owns what*
 
 - **Team:** Donia Mabrouk · Iheb Zemzemi · Malak Ben Salem · Khalil Dridi
-- **Version / date:** v3.0 · 10 November 2026 (replaces v2.1 and the unadopted v2.2 draft) · **status updated 12 December 2026** (`main` `b1164e3`)
-- **PDF:** `Execution_Plan_v3.0.pdf` is the 10 November baseline; this Markdown is the current plan. The PDF is regenerated once, at the feature freeze (Fri 18 Dec, D69 (4)).
+- **Version / date:** v3.0 · 10 November 2026 (replaces v2.1 and the unadopted v2.2 draft) · **status updated 18 December 2026, at the feature freeze** (`main` `d69f767`)
+- **PDF:** `Execution_Plan_v3.0.pdf` was regenerated from this Markdown at the feature freeze (Fri 18 Dec 2026, D69 (4)); the 10 November baseline PDF stays in the Git history.
 - **Repository:** github.com/kahlanzzi/voice-spoofing-detection
-- **Controlling documents:** Decision register (D1–D74; D74 proposed) › SRS v4.1 › SDD v2.0 (draft for team review) › Protocol v1.0 + addendum › this plan › Proposal
+- **Controlling documents:** Decision register (D1–D75) › SRS v4.1 › SDD v2.0 (draft for team review) › Protocol v1.0 + addendum › this plan › Proposal
 
-### Where we are today (12 December 2026)
+### Where we are at the feature freeze (18 December 2026)
 
 | | Item | Detail |
 |---|---|---|
-| **DONE** | Stages 0–12 | Stage 11 official run once (Entry 161) and closed (Entry 163); F4 `bundle-v1` frozen 12 Nov (`edf4a205…40efc`, D60, Entry 168), hand-over verified by Iheb and Khalil 15 Nov (Entry 174). |
-| **DONE** | Track V (V1–V5) | Search winner `crnn` (log-Mel), bundle seed 1 (Entry 240); risk-v2 (Entry 245); v2 Stage 11 run once on Tue 1 Dec at `534935f` (Entry 248), closed after the D32 teach-back (Entry 254, PR #199); F5 `bundle-v2` (`64d7464e…`) frozen Tue 1 Dec, before the Fri 4 Dec cut-off (Entry 249; D66, PR #195), hand-over verified (Entry 250). |
-| **DONE** | P1 and P2 | P2a PostgreSQL (#155, Entry 207); P2b process pool (#162, Entry 214); P1 F4 bundle in the process pool (#165, Entry 217). |
-| **DONE** | D63 and F5 in the API | D63 windowed upload and schema 0002 (#202, Entry 256); F5 swap (#207, Entry 261); release `v0.2.0` tagged on `4fee79a`. |
-| **DONE** | Decisions | D63 (calibrated p) and D65 (UI Direction D) approved 17 Nov; SRS v4.1 adopted (Entry 206); D67 (VoiceCheck Enterprise, replaces Direction D) and D68 (identity and roles) approved 25 Nov (#167, #168, Entries 219–220); D69 (delivery scope) and D70 (staging removed; the professor's request withdrawn in writing, 25 Nov) approved 26 Nov (#170, #171, Entries 222–223); D71 (production host on Khalil's PC, ADR 0020) and D72 (usability test without the live task) approved by all four on 8 Dec, recorded after merge (#245, #250); D73 (score the existing Stage 14 v2 claim once) approved by all four on 11 Dec, recorded after merge (#253, #262; Entries 310, 319). |
-| **DONE** | Stage 14 v1 run | Official run once on Thu 4 Dec at `579a79e`, after the all-four H6 approval record (#209, Entry 263): both model sets, evidence merged in #211 (Entry 265), `h6_supported: false`. Results review recorded (#214, Entry 269); brief accepted after Donia's D32 teach-back (Entry 274). No rerun (D46 (8)). |
-| **CLOSEOUT** | Stage 13 | D74 / ADR 0021 is approved (#266): invalid run, no accepted external result, H2/H8 not established. No rerun, further DEEP-VOICE access or saved-score analysis. Donia accepted the independent D32 teach-back at 0084803 on 17 Dec ([#289 record](https://github.com/kahlanzzi/voice-spoofing-detection/pull/289#issuecomment-7809447746)). Administrative closeout is subject to reviewed merge. |
-| **NOW** | Stage 14 v2 | Procedure, runner, notebook, H9 reporter and approval record merged (#215–#240; Entries 272–300). Claim `ddd491a5…` created on Tue 8 Dec at `56e041e`, never scored. **D73 approved** (#253, #262; Entries 310, 319): one scoring session of that claim with R1, R5 and R6; run by Malak on Sat 12 Dec, with Donia's registry-writer confirmation before R1; **completed 12:48 UTC**, all nine conditions scored; Donia's evidence review of the stored files passed. H9 computed, not yet accepted: the small-evidence PR, the results review and the D32 teach-back follow. |
-| **NOW** | Production (P3) | Repo side merged (#189, Entries 243–244); host: Khalil's PC (D71, approved 8 Dec). The Mon 7 and Thu 10 `v0.2.0` deploys did not run [to fill: reason, Entry]. **`v0.2.0` deployed Sat 12 Dec, 11:46–13:20 Tunis** (runbook Part D, D1–D12 passed; F5 manifest, model-v2 / risk-v2 / preprocessing-v1, not mock; backups before and after) [stated by Iheb, 12 Dec]; A1 `/api/status` by Donia [to fill: time]. `v0.3.0` (L1 and #244, merged Sat 12 as Entry 320) Sun 13, 14:00–16:00, runbook Part E (E7, E9, E11). |
-| **NOW** | P4 | Part 1 (uploads): no-go on Sat 12 (A1 not met, host on `v0.1.0`); **Sun 13 Dec, 09:00–13:00** on `v0.2.0` and F5 (run sheet v2.3) [to fill: result, Entry]; measurements only. The rule for each value is on `main` before any run (#252, Entry 318). Part 2 tools (V1–V6) in review (#251), merged after part 1; setups A (L = 1) and B (L = 3) agreed. Part 2 Mon 14 – Wed 16, 09:00–13:00, on `v0.3.0`; the P4 decision follows, before production acceptance. |
-| **DONE** | L1 | `/api/live` built end to end (#236, Entry 296); nginx location reviewed through a sandbox nginx in front of the real router (9 Dec, review comment on #236). Follow-ups: the CSP note and the Q1 bound in #244; the `wss:` check through Funnel at the `v0.3.0` deploy. |
-| **NOW** | D67 screens (P5) | Merged: History note filter (#222), Analyze, Result and History (#225; Entries 280–282), Overview (#228, Entry 287), Flagged reviews (#237, Entry 297) with the focus fix (#243). Overview and Flagged reviews: 390 px and keyboard review passed (Entry 308); spoken Narrator review reported (Entry 312); the 200% zoom font gap fixed (#257, Entry 313). Open: team acceptance; Live check screen with L2 (Khalil, target Fri 18 Dec). |
-| **NOW** | Report | Merged: Part B (`part-b.md`; #258, Entry 314), Part C (#230, #234), Track V (#235), Stage 14 v1 (`stage14.md`; #260, Entry 315), P4 method and the rule for each value (`p4.md`; #247, #252; Entries 305, 318). Part E: Iheb's `part-e.md` skeleton (Overview in E.2.2) [to fill: PR]. |
-| **DATE** | Hard dates | F5 froze Tue 1 Dec, before the cut-off. Usability test **Mon 14 Dec, 13:00–15:00** without the live task (D72 fallback; Sat 12 and Sun 13 hold the deploys and P4 part 1); participants not yet booked. Production acceptance follows the P4 decision, so not before Wed 16 Dec. Feature freeze Fri 18 Dec (D69 (4)). Delivery Wed 23 Dec (target). |
+| **DONE** | Stages 0–12 | Stage 11 run once and closed (Entries 161, 163); F4 `bundle-v1` frozen 12 Nov (D60, Entry 168) and handed over (Entry 174). |
+| **DONE** | Track V (V1–V5) | Winner `crnn`, bundle seed 1 (Entry 240); risk-v2 (Entry 245); v2 Stage 11 run once 1 Dec (Entry 248), closed (Entry 254); F5 frozen (D66); F5 swap in the API (#207, Entry 261). |
+| **DONE** | Stage 13 | D74 / ADR 0021: invalid run, no accepted external result, H2/H8 not established, no rerun. Independent D32 by Donia (#289, Entry 354); administrative closeout merged (#296, Entry 357). |
+| **DONE** | Stage 14 | v1 accepted (Entry 274); v2 scored once under D73, H9 supported and accepted (#285, #288; Entry 349). |
+| **DONE** | Stages 15–16 | Merged 15 Dec (#276, #277; Entries 344–348); FoR only. |
+| **DONE** | P4 | Part 1 Sun 13 Dec on `v0.2.0`, part 2 Mon 14 Dec on `v0.3.0`; D75 approved by all four (#283, Entry 336); report P4.0–P4.11 (#293, Entry 353). |
+| **DONE** | Production | `v0.3.1` deployed Mon 14 Dec with the D75 values (Entry 342); F11b (1)–(2) passed, (3) a known limitation; host shut down overnight 13–14 Dec, cause unknown (Entry 359). |
+| **DONE** | L1 and L2 | `/api/live` (#236, Entry 296); Live check screen (#272; Entries 332, 351). |
+| **DONE** | D67 screens | All screens merged; `v0.3.1` acceptance checklist 68 of 77 Pass, 6 Fail, 2 Blocked (Entry 359); agreed fixes go to `main` by PR without a new release. |
+| **NOT MET** | Usability (D55 (4)) | Sessions on 14 Dec; no reliable record kept; closed without results (Entry 337). |
+| **NOW** | Report | On `main`: Parts B and C, Track V, P4, Stages 13–16, Part E §E.2.2–E.2.4, §E.2.6, §E.3, §E.6. In review: Part E §E.0–§E.1, §E.2.1, §E.2.7, §E.4, §E.5 (#299) and §E.2.5, §E.2.8 (Malak). Due Mon 21 Dec, 18:00. |
+| **NOW** | Course deliverables | `docs/final/` (#300, Entry 360); AI usage log, honesty statement, proposal PDF, Ruff config and this PDF (next PR). |
+| **DATE** | Hard dates | Feature freeze Fri 18 Dec (in effect: only fixes, the report and rehearsals); report merged by Mon 21, 18:00; final checks Tue 22; submission Wed 23 Dec. |
 
 ## Contents
 
@@ -405,14 +404,13 @@ Six weeks plus a short buffer. Weeks run Monday to Sunday. Dates are targets the
 | Merge before approval commit | Approval commit on the branch before merge (Section 5.1); record PR otherwise, as #112. |
 | AI-generated errors accepted unchecked | Line-by-line review, real test output, CI with torch; ground truth over self-report. |
 
-## 14. Open items (W6, from 12 Dec)
+## 14. Open items (at the feature freeze, 18 Dec)
 
-1. Donia: P4 part 1 Sun 13 (go/no-go, run, same-day entry); P4 part 2 Mon 14 – Wed 16 and the P4 decision before production acceptance; `p4.md` results and decision and the Overview text (E.2.2) by Thu 17 Dec; reviews: Stage 14 v2 evidence after the D73 session, Part B (Malak's request), Stages 15–16, the UML detector notes (Entry 301); the plan PDF at the freeze (Fri 18).
-2. Malak: the D73 scoring session (started Sat 12), then the stored evidence for review, H9 and the Stage 14 v2 brief; Stage 14 report material.
-3. Khalil: A4–A6 before Sun 09:00; the `v0.3.0` deploy with Iheb Sun 14:00; Stages 15–16 from Sat 12 after 16:00; L2 and the Live check screen by Fri 18 Dec; host windows Sun 13 and Mon 14 – Wed 16, 09:00–13:00.
-4. Iheb: A2/A3 by Sun 08:00; #244 (Q1 bound) merged and `v0.3.0` tagged before Sun 14:00, then Part E with the `wss:` check; #251 merged after part 1; the reason the Thu 10 deploy did not run, for the log; D74 approval (Stage 13); D68 notes by Fri 18 Dec.
-5. All: usability participants (3–5, D55 (4)) for Mon 14, 13:00–15:00, posted by Sun 12:00; Mon 14 sync (merges before approval, report structure); report sections by Thu 17; feature freeze Fri 18 Dec.
-6. Dates still missing: production acceptance (after the P4 decision); the Stage 13 disposition teach-back.
+1. Iheb: review and merge Part E (#299); confirm the starred checklist rows N1–N12, S2, X3, X5.
+2. Malak: the Part E §E.2.5 and §E.2.8 PR and the `v0.3.1` acceptance-evidence PR; P3 and F2 updated in the checklist.
+3. Khalil: the agreed web and nginx fix PRs (to `main`, no release); confirm the starred rows F1–F5; keep the host on until submission.
+4. All: final presentation slides and the recorded demo; the signed academic honesty statement; two rehearsals (Sat 19 – Tue 22).
+5. After the freeze: the `client_body_timeout` and 408 decision for F11b (3).
 
 <!-- pagebreak -->
 
@@ -453,6 +451,11 @@ Authoritative text: `docs/decisions/README.md`. Decisions D1–D25 are summarise
 | D68 | Email sign-in, server-side roles and member management; designed, not shipped (D69 (2)) (amends D47; ADR 0019). |
 | D69 | Delivery scope: extension not built, D68 designed not shipped, feature freeze Fri 18 Dec, no P4 dry run, F5 swap may come before L1 (amends D67, D68). |
 | D70 | Staging removed: dev and production; load test on the production host before acceptance (amends D53, D54; the professor's request withdrawn, 25 Nov). |
+| D71 | Production host: Khalil's PC in fixed windows, one Compose project behind Tailscale Funnel (amends D70 (5); ADR 0020); approved 8 Dec. |
+| D72 | Usability test without the live task (amends D55 (4), D69 (3)); approved 8 Dec. |
+| D73 | Stage 14 v2: score the existing 8 Dec claim once (applies D41, D48 (8)). |
+| D74 | Stage 13 invalid-run disposition: no accepted external result, no rerun (ADR 0021). |
+| D75 | P4 capacity values: K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s (sets D53 (3)). |
 | H7–H9 | Pauses (Stage 16); v2 vs v1 on DEEP-VOICE (Stage 13); unseen white-noise family (Stage 14). |
 
 ## Appendix B — Freeze points and registry claims

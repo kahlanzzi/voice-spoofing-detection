@@ -22,6 +22,21 @@ before and after on the same scope (`api/` and `src/`, 937 tests):
 The report lists further refactoring candidates (feature-cache coupling, long orchestrator functions) that
 the team chose not to change during governed research stages.
 
+## Lint cleanup at the final submission (Ruff, 18 Dec 2026)
+
+Ruff 0.17.8 with the midterm rule set (E4/E7/E9/F) on `src/`, `api/`, `tools/` and `tests/`, now pinned in
+[`ruff.toml`](../../ruff.toml):
+
+| Metric | Before | After |
+|---|---|---|
+| Findings | 70 (src 3, tests 67; api and tools 0) | 25 (src 1, tests 24) |
+| Unused imports (F401) | 13 | 0: removed; the affected tests pass (404 passed) |
+| Pytest fixtures read as redefinitions (F811) | 31 | not reported: switched off for tests in `ruff.toml`, with the reason |
+| Deliberately repeated dict key in a test (F601) | 1 | not reported: switched off for that one file, with the reason |
+| Remaining style findings | — | 9 E402, 8 E702, 5 E741, 2 E731, 1 E701 |
+
+No logic changed; the remaining style findings are left so as not to edit governed code after the freeze.
+
 ## Optimizations after the midterm
 
 | Change | Before | After | Evidence |
@@ -36,9 +51,8 @@ the team chose not to change during governed research stages.
 
 ## What was not optimized, and why
 
-- **No Python formatter or linter was added** after the midterm: applying one would have changed most
-  files during the governed delivery weeks. It is listed as future work in
-  [implementation.md](implementation.md).
+- **No formatter, and Ruff is not a CI gate:** applying either would have changed most files during the
+  governed delivery weeks ([implementation.md](implementation.md)).
 - **The cold start of live analysis** (the slow first windows) was not investigated; `L_MAX` was set to
   cover it (D75 (3), (8)).
 - **GPU inference** was not needed under the D53 (1) rule; the question stays with D53 (1).

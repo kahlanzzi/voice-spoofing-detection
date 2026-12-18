@@ -145,7 +145,9 @@ drafted most stage documentation, each driven by the member who owned the work. 
 diffs line by line, drafted team messages and wrote documentation patches; from December these patches
 were delivered with a SHA-256 and an expected Git tree hash, which the member checked before pushing, so
 what reached GitHub was exactly what had been reviewed. Codex drafted Khalil's Stage 13, 15 and 16
-records and his Part E sections. With Iheb's agreement on 18 Dec, Donia wrote Iheb's Part E sections from
+records and his Part E sections. ChatGPT, not listed in §1, was used once: it drafted the wording of
+five Stage 13 D32 answers that Khalil confirmed (Entry 339). Counts per tool and month are in the
+[AI usage log](final/ai-usage-log.md). With Iheb's agreement on 18 Dec, Donia wrote Iheb's Part E sections from
 the repository with Claude's drafting, and Iheb reviewed them for the facts of his work.
 
 **Human control stayed the same.** AI did not approve, push or merge, and did not run any governed

@@ -11420,6 +11420,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
+  obtain independent confirmations for starred rows and test R5 only with a reviewed
+  synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
+
 - [x] Stage 16 (#277): merged 15 Dec (Entries 345–348). Donia's content review and independent D32 recorded; accepted #276/main integration, revised-head approval, numbering and green CI remain required before merge.
 
 - [x] Stage 15 (#276): merged 15 Dec (Entry 344). Content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
@@ -12817,7 +12821,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   team's messages and the host logs; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**; the reviewer confirms the entry number before merging.
 
-### Entry ?? — Final course deliverables (`docs/final/`), user guide, CI coverage and documentation refresh (2026-12-18)
+### Entry 360 — Final course deliverables (`docs/final/`), user guide, CI coverage and documentation refresh (2026-12-18)
 
 - **Owner:** Donia Mabrouk. **Branch:** `docs/final-course-deliverables`. **Scope:** the professor's final
   requirements A–F. New: `docs/final/` (requirement map, final backlog of SRS v4.1 with status and evidence,
@@ -12836,345 +12840,71 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   files resolves (checked by script).
 - **AI assistance:** Claude (chat) checked the repository, ran the tests, drafted the documents and the CI
   change; AI does not approve, push or merge.
-- **Gate:** **WAITING FOR REVIEW**; the CI coverage figure is copied into `docs/final/implementation.md`
-  before merge; the reviewer assigns the entry number.
+- **Gate:** merged in #300; Entry 360 is assigned in the acceptance-evidence follow-up PR.
 
-### Entry ?? — Stage 18 web acceptance fixes (2026-12-18)
+### Entry 361 — Final submission extras: AI usage log, honesty statement, proposal and plan PDFs, Ruff config, lint cleanup (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-submission-extras`, after the final-deliverables PR.
+  **Scope:** the remaining items of the course's submission checklist.
+- **What changed:** `docs/final/ai-usage-log.md` (tools, counts per month taken by script from this log,
+  standing instructions, how AI outputs are flagged); `docs/final/academic-honesty-statement.md` (text to sign);
+  `docs/reference/Voice_Spoofing_Detection_Project_Proposal.pdf`, exported from the unchanged `.docx` with
+  LibreOffice; `ruff.toml` (midterm rules E4/E7/E9/F, lint only, not a CI gate) and `ruff==0.17.8`; 13 unused
+  imports removed (2 in `src/augmentation/selection_set_build.py`, 11 in tests); the AI reflection §8 records
+  the one ChatGPT use (Entry 339); `docs/final/` README, implementation and refactoring updated. Execution Plan
+  v3.0 at the feature freeze: status table, open items and decisions D71–D75 updated in the Markdown, and the
+  PDF regenerated from it (D69 (4); the 10 Nov baseline stays in the Git history). Entry 360 numbered for #300,
+  which merged with "Entry ??". #300's CI coverage recorded in `docs/final/implementation.md`: 88% of 17,254
+  statements (`api/` 96.9%, `src/` 86.8%, `tools/` 74.6%; 3,417 passed, 3 skipped; run 50378795358).
+- **Checks [verified]:** Ruff findings 70 → 25 (13 fixed; 31 fixture false positives and 1 intentional test key
+  switched off in `ruff.toml` with reasons); the affected tests, governance and deploy tests pass (404 and 112
+  passed); every relative link in the changed files resolves. No logic, value or decision changed.
+- **AI assistance:** Claude (chat) ran Ruff and the tests, counted the log entries and drafted the files; AI
+  does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**; the reviewer assigns the entry number before merging.
+
+### Entry 362 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** the production checklist is transcribed to
+  `docs/audit_evidence/v031_acceptance/checklist.md` with all 77 IDs and six UI-failure screenshots.
+  Screenshot crops remove the signed-in username and the screenshot of R7 omits the request ID;
+  the table redacts request IDs. No audio, credentials, account details, code or production setting
+  is included.
+- **Corrections to Entry 359:** P3 is Fail under the recorded F11b (3) run and known limitation
+  (Entry 342); a later verbal pass had no request IDs, statuses or times. F2 is N/A because only
+  one flagged-review page exists in production and page 2 was not tested. Malak explicitly
+  confirmed the expected outcomes of N12, R10, L6, L10 and the full-flow NVDA check X2 on 18 Dec;
+  these remain labelled as user-reported, not independent observations. R5 remains Blocked pending
+  a reviewed synthetic silent-gap clip. Z1 records the table and hand-off with the P3 evidence
+  exception stated.
+- **Counts [verified from the corrected table]:** 77 rows: 68 Pass, 7 Fail, 1 Blocked, 1 N/A.
+  The seven Fails are P3, N9, H5, R7, O3, Y2 and X4. The six UI findings have screenshots;
+  P3 relies on the F11b (3) team run. These are checklist findings, not new model-accuracy results.
+- **AI assistance:** OpenAI Codex converted the workbook to a table, checked the rows against the
+  recorded observations, cropped screenshots to exclude account details and drafted this entry.
+  Malak and a teammate must review the evidence before acceptance.
+- **Gate:** **WAITING FOR HUMAN REVIEW**; no checklist Fail is silently changed to Pass.
+### Entry 363 — Part E Flagged reviews and Sign-in sections (2026-12-18)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** write §E.2.5 and §E.2.8 in
+  `docs/report/part-e.md` from the implemented screens and their decisions. E.2.5 covers the
+  D67 filtered review queue and its local and production-check limits. E.2.8 covers the D47
+  session flow in the D67 layout, the D69 cut line and the limits of its manual evidence.
+  No code, model result, production setting or usability claim changes.
+- **Sources:** HANDOFF-v3 §§1, 4; API design §§4.4–4.8; Entries 297, 308, 312–313, 328, 342,
+  359 and the v0.3.1 acceptance evidence in PR #301 (under review).
+- **Check:** report source references and `git diff --check`; the full local suite has unrelated
+  collection errors because `torch` and `websockets` are absent from the available Python
+  environment. CI remains the full test gate.
+- **AI assistance:** OpenAI Codex checked the implementation and source entries, drafted the
+  subsections and this entry. Malak and Iheb review the wording before acceptance.
+- **Gate:** **WAITING FOR HUMAN REVIEW** by Iheb, the Part E owner; reviewer merge only.
+
+### Entry 364 — Stage 18 web acceptance fixes (2026-12-18)
 
 - **Owner:** Khalil. **Scope:** X4, Y2 and R7; [production checklist](https://github.com/kahlanzzi/voice-spoofing-detection/pull/301).
 - **Status:** fixed on main, not deployed; production runs v0.3.1. Production failures remain recorded until a production retest. No release or deployment is included.
 - **Review:** Malak or Donia to review the changes and CI. O3, R5 and F2 are unchanged.
 - **AI assistance:** Codex assisted with implementation and tests; human review remains required.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry ??)
-
-**Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
-Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
-
-**Research stages:** Stages 0–12 accepted. Track V (v2) complete; its report reviewed by Khalil (Entry 356); the
-brief's D32 row is unchanged in the index. Stage 13: D74 invalid run, no accepted external result, H2/H8 not
-established; independent D32 by Donia (Entry 354); administrative closeout merged in #296 (Entry 357). Stage 14:
-v1 accepted; v2 H9 supported and accepted (Entry 349). Stage 15 (Entry 344) and Stage 16 (Entries 345–348) merged.
-All results are FoR-only.
-
-**Production:** `v0.3.1` (Entry 342) with the D75 values; F11b (1) and (2) passed, (3) not passed (known limitation;
-`client_body_timeout` after the freeze). Host starts and the 13–14 Dec outage: Entry 359. Acceptance: Malak's
-checklist, 68 of 77 Pass (Entry 359). Data rule D70 (4): two deviations recorded and decided (Entries 343, 359).
-
-**Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
-E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
-(Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
-
-**Open before submission:** Stage 18 web fixes await review and production retest (Entry ??).  Part E (Iheb; E.2.5 Malak); checklist fixes and confirmations (Entry 359); course documentation
-(user guide, test coverage figure, methodology, OpenAPI export, AI reflection after 31 Oct); rehearsals.
-
-## Earlier status notes — superseded by the summary above, kept for history
-
-
-**Part E (Entry 355):** E.2.3, E.2.4 and E.2.6 drafted for review; production/Funnel and team acceptance remain open. D72 (3) excluded the live usability task.
-
-**Stage 16 (#277, Entries 345–348):** merged 15 Dec (`9fdb61c`) after Donia's review and independent D32 record; H5 and H7 not supported, D43 associations stated. FoR only; no external result is accepted.
-
-**Production `v0.3.1` (Entry 342):** deployed Mon 14 Dec with the D75 values; running images equal the release digests;
-F11b (1) and (2) passed, (3) not passed and recorded as a known limitation (client timeout on a slow link behind
-Funnel; post-freeze decision on `client_body_timeout`). Screen acceptance: Malak's checklist, in progress.
-
-**Stage 15 (#276, Entry 344):** merged 15 Dec (`15ad368`) after Donia's review and independent D32 teach-back; FoR-only ECE and frozen-band summaries. No external result is accepted.
-
-**P4 decision (Entries 334–336):** part 1 (`v0.2.0`) and part 2 (`v0.3.0`) ran on the production host with no stop; D75 approved by all four (#283): K 2, L 3, `L_MAX` 1.5 s, timeouts 10 / 5 / 40 s, tmpfs and Q1 unchanged; next `v0.3.1` with the production `api.yaml` rebuilt (E7).
-
-**P4 part 2 tools (Entry 330):** V1–V6 and `host.py export-live`, rebased on `main` `55c3973`; review by Iheb, merge after Sunday's part 1 window, before part 2 (Mon 14).
-
-**Part E (Entries 329, 337):** E.2.2 Overview written (#278). Malak wrote E.3 Usability from the prepared kit and pre-test record; Malak stated that four participants took part, but no reliable session record or SUS answers exist. No usability result is reported, D55 (4) remains unmet, and the team decided on 14 Dec not to repeat before the freeze.
-
-**Part E limitation (Entry 350):** §E.6 now distinguishes in-domain FoR evidence, the invalid Stage 13 external run, and informal synthetic-voice observations. Iheb reviews the paragraph; Donia's personal-voice production upload remains a D70 (4) deviation awaiting its own record decision.
-
-**D67 sign-in (Entry 328):** the new layout is prepared on a review branch, retaining D47 authentication behavior. Local web checks pass; real-stack CI and teammate acceptance are pending.
-
-**Part B (Entries 314, 325):** Donia checked the figures and wording as the Part C consumer (D26). This follow-up corrects the 90-clip/180-comparison wording and cites the Stage 1 audit for class totals; the correction awaits PR review before final acceptance.
-
-**Fix PR (Entry 320):** decoded-size bound (`422 recording_too_large`), non-finite samples (`422 corrupt_audio`), CI actions on Node 24, README volume command, CSP note. Waiting for review; D71 approved (Entry 309).
-
-**D73 approved (Entries 310, 319, 324):** all four approvals are on #253, recorded in #262. Malak's Stage 14 v2 scoring session of the existing claim ran on Sat 12 Dec after Donia's written registry-writer confirmation and completed at 12:48 UTC (registry line 10, `completed`); Donia's evidence review of the stored files passed. The small-evidence PR records the 11:41–12:50 UTC attended session. Donia later accepted the H9 FoR result and D32 brief on #285.
-
-**Production and P4 (Entries 304, 318, 321, 334):** `v0.2.0` deployed Sat 12 Dec [stated by Iheb]; P4 part 1 ran on it Sun 13 in two windows, every planned step, no stop (Entry 334). `v0.3.0` deployed Sun 13, 22:31–23:05 Tunis, runbook Part E E1–E12 pass [stated by Iheb]. P4 part 2 ran Mon 14 on `v0.3.0` (Entry 335). The P4 decision D75 is proposed (Entry 336), by the rules on `main` before any run (#252, Entry 318). #279 (Entries 332–333) numbered here by merge order.
-
-**Stage 13 disposition:** D74 / ADR 0021 is approved by all four direct approval positions recorded on #259; the approval/status update merged in #266. The 8 Dec run is invalid, no external result is accepted, H2/H8 are not established, and the incident artifacts must remain unchanged. No rerun, further DEEP-VOICE access or saved-score analysis is permitted. PR #269 updates the brief. Khalil confirmed on 12 Dec that he understood and approved the five D32 answers; their assistant-drafted provenance is disclosed. All-four brief review and an independent reviewer's section 7 teach-back (identity, date/time, revision, answers, corrections and acceptance; Entry 326) remain open before administrative closure. Khalil's confirmed responses do not satisfy that independent review.
-
-**D71 and D72 (Entry 309):** both approved by all four on 2026-12-08, recorded after merge. D72: the usability test runs without the live task; with the deploys and P4 part 1 on Sat 12 and Sun 13, it uses the fallback slot Mon 14, 13:00–15:00, outside the P4 part 2 window (Entries 302, 303, 321).
-
-**Stage 13 (Entries 294, 306–307, 311, 316–317, 326, 354, 357):** the 8 Dec claim/report and incident artifacts remain preserved; the saved invocation records `official_run_approved: false` and the exact scoring command was not preserved. D74 is now approved and recorded in #266: the run is invalid, no external result is accepted, H2/H8 are not established, and there will be no rerun, further DEEP-VOICE access or saved-score analysis. Donia accepted the independent D32 teach-back on 17 Dec at 0084803 (#289); her record and answers are linked in the brief. Administrative closeout was recorded in #296. No external result is accepted.
-
-**UML alignment (Entry 301):** four sources and matching SVGs updated for D48, D69, D70, proposed
-D71 and built L1. Iheb's deployment/live and Donia's detector review remain before merge.
-
-**Stage 14 v2 (Entries 299–300, 310, 319, 324, 341, 349):** check mode and exact-commit approval preceded D73's one-time score of the preserved claim at `56e041e`. The scoring marker records 11:53:51 UTC on 12 Dec, and the registry completed at 12:48:11 UTC. The run report records `environment_same_as_claim: true`. Donia accepted the H9 FoR result and D32 brief on #285, with no corrections; the closeout cites both comments. H9 remains limited to the predeclared FoR condition, and Stage 13 has no accepted external result under D74.
-
-**Report Part B (Entries 314, 325):** B.0–B.4 is drafted from accepted Stage 4–6 briefs and evidence. Donia's content review found one count description and one citation to correct; this PR applies both. It contains no Stage 13 or Stage 14 result.
-
-**Stage 14 report (Entries 315, 327, 341, 349):** v1 H6 and v2 H9 sections now cite their accepted FoR evidence and human reviews. The v2 H9 result is supported under its predeclared rule, with no external or causal claim.
-
-**Flagged reviews (Entries 297, 308, 312–313):** the synthetic/uncertain pending and reviewed queues, URL filters,
-paging and request-ID detail return path merged in PR #237. The 390 px light/dark and keyboard review
-found a filter focus loss, fixed in PR #243 with a regression test. Malak reported that the spoken Narrator
-check sounded correct on the sample-data view. Local 200% zoom and isolated running-stack empty/filter and
-generated mock-result/note checks are recorded; nginx's missing font route was fixed and verified. Team acceptance remains.
-
-**L1 (Entry 296):** `/api/live` is built end to end on
-`feat/stage17-live-l1-endpoint`: handshake checks, protocol core, window jobs in the pool, schema 0003
-`live_session`, the router, record writes kept through shutdown, the nginx location and an e2e test.
-Gate on `2501806` green (`.venv` 2510 passed, 53 skipped; `vsd-p1` 7 and 153 passed). R2 (mock refused at
-`start`) is proposed for Khalil's confirmation. Approved on `052771d` (Khalil, Donia, Malak);
-a reviewer merges.
-
-**Stage 13 session rule (Entry 294):** proposed fixed/session-dependent review split and
-separate approval records prepared. All-four procedure approval and the D73 question remain
-open. This does not approve a session, a restart or external-data scoring.
-
-**Overview (Entries 287, 308, 312–313):** S9 built on the D67 layout from `GET /api/stats` (two periods, stat cards, activity chart, Needs review linked to filtered History, rate against the deferral rate on validation data, verdict distribution); merged in PR #228. Malak accepted the deviations, the dropped stale banner and the time-zone note (Entry 292). The 390 px light/dark, keyboard and accessibility-tree review passed with local fixtures; Malak reported that the spoken Narrator check sounded correct on the sample-data view. Local 200% zoom and isolated running-stack empty and generated mock-result checks are recorded. Team acceptance remains. Time-zone open decision 6 is still open.
-
-**Report Part C (Entries 290, 293):** `docs/report/` and C.0–C.4 merged in PR #230; C.5 (Stage 11), C.6 (Stage 12) and C.7 (discussion) merged in PR #234 (Entry 293). Track V section `track-v.md` (V.0–V.6) drafted, waiting for review (Entry 295).
-
-**Track V brief (Entry 289):** V1–V5 report source and index merged in PR #229; the D32 teach-back question remains for the team sync.
-
-**L1 (Entry 283):** commit 1 on `feat/stage17-live-l1`: `websockets==17.4` pinned and the seven `live_*` keys in the config, with an even message cap of at least 2 bytes; no endpoint yet. Deploy must use `--ws websockets-sansio`.
-
-**UI build source (Entry 279):** every screen is built from the D67 Enterprise preview and HANDOFF-v3; the analyst prototype, Direction D and HANDOFF-v2 are history.
-
-**D67 Phase 1 (Entry 280):** Analyze, Result, History and saved-result notes are implemented on
-`feat/stage18-enterprise-screens` against HANDOFF-v3. Real-stack Chromium passed (Entry 282); human acceptance remains.
-The note-filter API merged in PR #222 (Entries 277–278). Linux/PostgreSQL and web checks pass;
-UI fixture checks are not model evidence. Live check, Overview and Flagged reviews remain separate.
-None of this authorizes or completes Stage 13.
-
-**P4 part 1 (Entries 275, 304):** did not run on Tue 8 Dec: the Mon 7 `v0.2.0` deploy did not start (reason not recorded). Option A agreed: `v0.2.0` on Thu 10 Dec, part 1 the following morning; F5 only; export only until a backup and restore is tested.
-
-**L1 consumer review (Entries 273, 284):** source-pinned consumer findings and integration cases
-are recorded for Iheb. Short-Stop interpretation, mock-event shape and Stop/message ordering
-need explicit owner responses. This records the inspection, not L1 implementation acceptance or
-Stage 13 approval. Full Linux verification passed at the exact pre-merge source (Entry 285);
-final-head CI and human review remain open.
-
-**Stage 13 config check (Entry 271):** path keys are validated in a fixed order; the template test no longer depends on the hash seed. The Stage 13 approval commit must include this fix.
-
-**Execution Plan (Entry 270):** status updated to 5 Dec (`main` `2bc7fcb`): Track V and the Stage 14 v1 run done; Stage 13, Stage 14 v2, the `v0.2.0` deploy and P4 part 1 (F5 only) are the W5 gates.
-
-**Stage 14 v1 (Entries 263, 265–266, 269, 274):** check mode passed at `579a79e` and the all-four approval record merged. The official run completed both model sets; its small evidence and observed H6 result merged in PR #211 with green required CI. Malak reports Donia's in-person results review and approval on 5 Dec. Donia's D32 teach-back accepted the brief with no corrections on 5 Dec (Entry 274); v1 is closed and no repeat run is authorized. The earlier Mon 7 window was superseded by the completed 4 Dec run.
-
-**Stage 14 v2 (Entries 267, 272, 276, 288, 291, 298):** read-only F5 and v2 Stage 11 clean-score preflight merged in PR #212; the official procedure merged in PR #215; the val-A-only timing command, guarded runner, check-mode notebook and stored-score H9 reporter merged in PR #231. The no-Torch collection guard merged in PR #238 for three of the four test modules (Entries 298, 299). T4 check-mode timing observed at `56e041e` (Entry 299); the exact-commit approval and a non-overlapping registry window remain open. No official v2 test access has occurred through this preparation.
-
-**F5 swap (Entry 261):** merged in #207; `v0.2.0` tagged on `4fee79a`; production stays `v0.1.0` (mock) until `v0.2.0` is deployed.
-
-**D52 review (Entry 260):** Donia's independent review accepted the val-B warm-up as descriptive
-evidence with five limitations; not D58 or Stage 13 approval.
-
-**Docs debt (Entry 258):** Python runtime versions (D58 (1)), the renamed F5 test and a D70 note on
-D69 corrected in current docs; history unchanged.
-
-**Entry references:** both PR #199 and PR #200 retain a provisional Entry 254 from their respective merges. PR #199 is the v2 Stage 11 closeout; PR #200 is the Stage 13 D48 guard/Linux CI status. Entry 257 records this clarification; cite the PR and title with the entry number.
-
-**P4 tools (Entry 255):** `tools/loadtest/` part 1 (preflight, U1–U7, host sampler, `export-purge`) merged
-in #201 (reviewed and merged by Iheb, 1 Dec), 38 tests. Part 1 runs Mon 7 – Tue 8 Dec on the
-deployed bundle (F5 after the swap; else F4, P4 card).
-
-**D63 in the API (Entry 256):** merged in #202 (reviewed and merged by Donia, 2 Dec). With the real bundle
-the API scores every complete 2 s window (D17, calibrated once per kept window, verdict on the unrounded
-mean), returns and stores `spoof_probability`, the policy values and windows, and answers `422 no_speech`
-when no window is kept, including recordings shorter than 2 s. Schema 0002 is forward-only (rollback in
-`docs/setup.md`). PR #207 merged the F5 swap on top of it (D69 (6)). The web `no_speech`
-kind and the L1 envelope stay open.
-
-**Track V done (Entry 254, closeout PR #199):** v2 Stage 11 closed: §9 of `docs/stages/stage11-for-test.md` (brief #198,
-Entry 253) accepted after the D32 teach-back (Khalil, Iheb and Malak, face to face, 1 Dec; no
-corrections). V1–V5 are complete. D63 merged in PR #202 and Iheb's subsequent F5 API swap merged
-in PR #207 (D69 (6)). Stage 13 (H8) and Stage 14 (H9) remain open.
-
-**Track V V5 F5 (Entries 249–250):** F5 is frozen and D66 is approved and merged in #195.
-Khalil verified his downloaded Drive copy from clean main `b52f292`: the F5 verifier and Stage 13
-`verify_f5_artifacts` both returned architecture `crnn` and manifest SHA-256
-`64d7464ebb5e967d1dcd942db6ef9c73e0c280ff835ebffc57bea9cfca8ba484`; the output was reported to Donia
-(Entry 250). This local CPU check does not satisfy D58's actual run-session T4 gate. Iheb's F5 API swap
-rebased on D63 remains separate from the Stage 13 runner.
-
-**Stage 13 D48 gate (Entries 251–252; status recorded in Entry 254, PR #200):** the selected set is
-`bundle-v1 + bundle-v2 + baseline-v1`. The runner refuses v1-only configuration, and the run
-template and brief require the verified F5 bundle and record. The guard merged in #197. PR #200
-records the full dependency-inclusive Linux CI result from PR #198: 2,788 passed, 1 skipped,
-6 warnings. Remaining gates are D58's actual-session T4 check, reviewed invocation/configuration,
-Iheb's F5 API hand-off and all-four review.
-
-**Track V V4 v2 Stage 11 (Entry 248):** notebook 09 ran once on the FoR test split Tue 1 Dec at
-`534935f` (run `2f296c29…`, 83/83 integrity checks; bundle seed EER 0.0015, CI [0, 0.0037]; no
-hypothesis tested); registry now 4 lines. Evidence in `docs/audit_evidence/stage11_v2_run/`, merged
-in #194.
-
-**Track V V4 risk-v2 (Entry 245):** policy `acd9ed07…cf908` fitted on val-B (Protocol §6 unchanged);
-evidence merged in #192.
-
-**Production host, repo side (Entries 243, 244):** merged in #189: GHCR publish job in CI (full-SHA tags after
-`checks`, `web`, `e2e`), `release.yml` (tag → Environment `production`, retag only), `docker-compose.prod.yml`
-(GHCR images, no host port, Funnel sidecar, named volumes plus one documented exception, the db init folder) and
-`deploy/tailscale/serve.json`. Environment `production` is set up (3 reviewers, self-review prevented, no admin
-bypass, tag rule `v*.*.*`); both GHCR packages are public. No SSH deploy yet (D71 (4) TBD-CHECKS). Host windows
-09:00–13:00 Tunis on 2, 3, 7–8 and 11–13 Dec; later windows to agree with Khalil. The init-folder fix (Entry 244)
-waits for Khalil's review.
-
-**Notebooks 09/10 test gate (Entry 241):** merged in #187; confirmed on the T4 by the notebook 10
-run (Entry 245).
-
-D71 (proposed) rewritten for Khalil's PC in fixed windows; Funnel test passed 30 Nov with the named-volume fix; shared sign-in bucket behind Funnel, fix proposed (Entry 242).
-
-**Track V V3 search (Entry 240):** complete; winner `crnn` (log-Mel), bundle seed 1; evidence in
-`docs/audit_evidence/v2_search/`. Risk-v2 and the v2 Stage 11 run are also complete (Entries 245
-and 248); F5 is frozen (Entry 249). The current Track V hand-off items are Iheb's API integration
-and v2 Stage 11 closure.
-
-**D67 Enterprise handoff and shell (Entries 239, 246, 247):** the corrected preview merged in #179;
-HANDOFF-v3 merged in #182; B1 shell merged in #190. The shell provides tokens, self-hosted fonts,
-rail, breadcrumb and mobile drawer on the existing guarded routes. Local web tests, 390 px layout
-and light/dark axe checks passed. Post-merge main CI passed `checks` and `e2e`, but `web` found a
-sign-in test timing failure; a test-only follow-up awaits review and green CI. Phase 1 and Phase 2
-screens are separate work; Khalil's L1 consumer-review draft is in Entry 273, with owner responses
-pending. The earlier D63 implementation item is closed by PR #202; L1 implementation remains open.
-
-**D52 evidence verification (Entry 232):** the user-run full Linux suite passed
-(2761 passed, 1 skipped) at `bd0d1dd`. This documentation-only follow-up records
-that result. The independent analysis review and the runtime assessment are done (Entry 260).
-
-**D52 warm-up (Entry 231):** the helpers, scoring and export merged in #173–#177.
-The first real val-B run exited 0 and its report/checksums were saved on Drive.
-Across 88 constructed calls, 3/5/10-kept-window correct verdict counts were
-75/74/65, with 13/14/23 deferrals and no unreached calls. These are descriptive
-val-B results. Donia's independent review accepted them as descriptive evidence
-(Entry 260; 3.13.18 is the 2026.10 CPU runtime); D52's rule is unchanged.
-This is not completion or approval of the official Stage 13 run.
-
-**Stage 13 preparation brief (Entries 225, 238, 250–251; Stage 13 status Entry 254, PR #200):** approved-target sharing and separate CPU-runtime read-back are complete (#183). Khalil's copy of F5 passed both the F5 verifier and Stage 13 hand-off helper; the on-time F5 freeze fixes the model set as v1 + v2 + baseline (D48). The D48 guard (`44ddf80`) merged in #197, and the dependency-inclusive Linux suite passed in #198 CI (Stage 13 status Entry 254, PR #200), resolving the prior Windows `soxr_ext` test-environment blocker. Stage 13 remains unauthorized. Use the operator review checklist (Entry 264) to recheck D58 on the actual T4 session and record the reviewed invocation/configuration and all-four approval. No official run or claim was performed.
-
-**Stage 12 — closed.** F4 (bundle-v1, manifest SHA-256 edf4a205…40efc) is frozen under D60,
-verified from Drive copies by Iheb and Khalil, and handed over. The Stage 12 brief was accepted after
-the D32 teach-back (Entry 174). Replacing the API mock with F4 remains Iheb’s P1 integration work.
-
-**Track V — current.** V1b corpus/tool pins and the original selection recipe from PR #131 are
-closed out by the pin-preserving test and review follow-up in PR #134. D64 is complete (Entry 205):
-the full recipe was re-frozen on the reviewed Colab 2026.10 Tesla T4 runtime, with exactly the 1,330
-reverberation hashes changed and all other row fields identical. V2 candidate/training code and the
-benchmark batch sizes are merged. Entry 203 makes the synthetic FFT-reverberation oracle portable
-across Windows and Ubuntu without changing production augmentation. Entry 204 preserves the old D64
-report bytes and binds the carried inventory hashes to the committed CSVs. Merged since: PR V2b-R
-(Entry 184, PR #137: a v2 run resumes per epoch, so a Colab disconnect costs at most the current
-epoch); PR V5a (Entry 186, PR #138: the F5 model loader `load_bundle_model` dispatching on the
-checkpoint's `architecture`, D61 (6)); PR V4a (Entry 188, PR #141: the v2 risk-policy run, Protocol
-§6 unchanged, bundle seed only, exact M reproduction); PR V4b (Entry 190, PR #142: the Stage 11
-runner for the v2 model set, D48 (7)); PR V5b (Entry 192, PR #144: the F5 build and verify tool,
-refused until the v2 Stage 11 run is completed); PR V6a (Entry 197, PR #148: the v2 metrics report,
-D57 applied to the v2 set with no hypothesis); PR V4c (Entry 199, PR #150: the aasist F3 waveform
-val-B source and CLI `--root`); V1c code (Entry 185, PR #152). All of these are code and synthetic
-tests only; their real runs follow the search.
-
-**V2b-3 and V2b-4 (Entry 208).** V2b-3 is closed: the T4 raw train cache records
-`n_all_zero_clips = 0`, so D62 is not needed (recorded as not used); its `train_raw.json` is committed
-as evidence and the search CLI refuses any other cache. PR V2b-4 (Entry 208; merged, PR #156)
-adds the search CLI (`python -m src.tuning.v2_search search|rehearse`; `run_search` unchanged), the
-check that binds the V1c resource cache to the committed V1b inventories and archive pins, the T4
-rehearsal, and notebook 08, which builds or verifies every search input on one fixed commit (Stage 8
-log-Mel caches, S and the resource cache with Malak's V1c builders, unchanged) and then runs the
-rehearsal and the search. The real V1c builds are complete and their small evidence is Entry 215.
-The rehearsal and search are complete (Entry 240; winner `crnn`, bundle seed 1). Risk-v2 and v2
-Stage 11 are also complete (Entries 245 and 248); F5 was frozen before the cutoff (Entry 249).
-
-**V7, risk-v2 notebook (Entry 209; merged, PR #157).** Notebook 10 ran once from a fixed commit
-after the search evidence PR, using the committed winner and bundle seed and the T4 2026.10 runtime.
-The run and evidence are complete (Entry 245); the protocol is unchanged.
-
-**V6, v2 Stage 11 notebook (Entry 210; merged, PR #187).** Notebook 09 runs the separate v2
-`stage11_test` claim (D48 (7)) in notebook 06's order: dry run by default (rehearsal, then stop);
-official: rehearse → claim → flush/remount → score → `stage11_v2_report` → export → results view.
-Winner, input kind and bundle seed from the committed search evidence; `require_versions` (D64) in a
-fresh process; log-Mel caches only for `cnn-aug`/`crnn`; a read-only check that the Drive registry
-equals the committed one before the rehearsal; outputs in `processed/metadata/stage11_v2/`. The
-official run and evidence merged in #194 (Entry 248); the Stage 11 brief and teach-back remain open.
-See the open items above and [Execution Plan v3.0](reference/Execution_Plan_v3.0.md).
-
-**Khalil / Stage 13 — preparation merged; external run not ready.** Runner preparation from Entries
-175–179 merged in PR #133. The synthetic Stage 13 suite reported 33 passed; PR #134 subsequently
-reported the full Torch-enabled suite as 2,002 passed and 2 skipped, plus 88 governance tests, with
-the required checks, e2e and web checks green. The optional Torch guard merged in PR #147
-(Entry 196). The D58 scratch runtime matched the rehearsal, and a personal Drive write passed
- a fresh-runtime read-back (Entry 198). Entry 235 verifies the approved target's folder structure,
-exact paths and probe hash. The Stage 13 approved-target read-back (Entry 236, PR #183) records
-Viewer sharing and a separate CPU Colab read-back of the 259-byte approved probe with the pinned
-SHA-256. Iheb's `/api/live` contract is separately recorded as Entry 236 in PR #181. F5 froze on time,
-so the D48 model set is fixed to v1 + v2 + baseline. Before the claim, recheck D58 on the official
-T4 session, review the exact invocation/configuration and record all-four approval (Entry 264).
-The Stage 13 brief (Entry 225) receives results and acceptance evidence after the run.
-No DEEP-VOICE audio was opened or scored, and no external-run claim was created during preparation.
-
-**Application status.** The default React Docker stack still displays mock analyzer results; the mock
-verdict must not be presented as a real model result. P1 (Entry 217; merged, PR #165) served the frozen F4
-bundle in the process pool, on a Compose project and store of its own (`docs/setup.md` "Real model stack
-(vsd-real)"). Since Entry 261 the bundle analyzer serves `cnn` and `crnn` and the configs pin F5
-(`bundle-v2`); production stays `v0.1.0` (mock) until `v0.2.0` is deployed. D63's windowed upload behavior
-and schema 0002 merged in PR #202; the D63 web screen remains separate work.
-D67 (approved 25 Nov, Entry 220) makes Malak's VoiceCheck Enterprise prototype (PR #166), with the seven
-D67 corrections, the D55 target design in place of Direction D. All seven corrected-preview edits
-merged in #179 (Entries 233–234); HANDOFF-v3 is prepared for review (Entry 239), and the 390 px
-and accessibility reviews remain. D68 (approved,
-Entry 220) adds email sign-in, server-side roles and member management; until its implementation is merged
-and running on the production host (D70; cut line Fri 18 Dec), D47 username sign-in stays in force. D69 (approved 26 Nov, PR #170, Entry 222)
-sets the delivery scope: no extension, D68 designed but not shipped, usability test on the production host (D70) or the local
-`vsd-real` stack, feature freeze Fri 18 Dec, no P4 dry run. The shipped UI is unchanged until the D55 build PRs.
-The Execution Plan v3.0 status was updated on 25 Nov (Entry 221; PR #169, merged) and on 26 Nov for D69 and D70 (Entry 224).
-D70 (approved 26 Nov, PR #171, Entry 223) removes staging: two environments, dev and production; P4 runs on the
-production host before production acceptance.
-P2a (Entry 207; merged, PR #155) moved the store to
-PostgreSQL behind the same repositories (D53 (4)): `db` service pinned by digest, the API as the
-non-superuser `vsd_app`, a one-time import of the old SQLite store, the API tests on PostgreSQL locally
-and in CI. Every `.env` needs `VSD_DB_PASSWORD` and `VSD_DB_APP_PASSWORD`. P2b (Entry 214; merged,
-PR #162) runs analyses in a bounded pool of K spawned worker processes (D53 (2)): `503
-analysis_unavailable` with `Retry-After` when all K are busy, a timed-out analysis killed and its worker
-replaced, the api tmpfs sized from K; K = 2 and Retry-After 30 s are mock, not measured values (P4, on
-the production host with the real bundle, before production acceptance, D70). The start timeout is 20 s, measured in P1 (Entry 217).
-
-**Track V V1c implementation (Entry 185, merged in PR #152):** the pure frozen recipe,
-hash-verifying selection-set builder, strict training-half resource-cache builder/loader, exact
-condition names, successful-once FFmpeg verification and official-runtime evidence guard are
-implemented and synthetically tested. The real Colab T4 S materialization and training-half cache
-build passed under notebook 08; Entry 215 commits only their small JSON evidence and integrity checks.
-No corpus audio, generated NPZ, dataset or cache is committed. V1c is closed; the Entry 215 evidence
-PR was reviewed and merged as PR #163.
-
-**Stage 14 v1 follow-up (Entries 216, 262, 263, 265, 269):** the approved-commit and all-four H6 gates preceded the completed official run. H6 uses the forced-binary REAL false-synthetic rate at the frozen F4 threshold; the generated report records `h6_supported: false`. Three-way rates are descriptive. The once-only marker and no-rerun behavior remain unchanged under D46 (8). Donia's results review is reported complete; her D32 teach-back accepted the v1 brief (Entry 274).
-
-**D64 preparation (Entry 201):** the exact requirements-version guard and fail-closed old-vs-new
-recipe comparison are implemented and focused tests pass. No regeneration has been run. Donia must
-review the fixed commit before Malak runs the complete recipe once on T4 2026.10 from that commit.
-
-**D64 review follow-up (Entry 202):** the old side is cryptographically bound to the committed V1b
-files, the new report records D64 commit/library/runtime provenance, and the official T4 runtime gate
-runs before output creation. The complete governance folder passes.
-
-**D64 official evidence (Entry 205):** the reviewed T4 regeneration passed. Exactly the 1,330
-reverberation hashes changed; 5,320 hashes and every non-hash invariant stayed identical. The old and
-new recipe/report pairs and full comparison are retained. D64 is closed; the two real V1c builders
-subsequently passed and are recorded in Entry 215.
-
-**V1c real resource-cache blocker (Entry 211):** the official-runtime build reached the final NPZ
-write and failed because the 2,257,171,132-byte (2.10 GiB) packed RIR member exceeds Python
-`zipfile`'s streamed-member `ZIP64_LIMIT` of `2^31 - 1` bytes. The fix enables
-ZIP64 only for `training_resources.npz`; all other deterministic NPZ writers retain their existing
-format. Focused tests passed, PR #159 merged, and the real cache subsequently built and verified on
-T4; Entry 215 records the result and closes the blocker.
-
-**Khalil’s next project work.** Use the operator review checklist (Entry 264) and read-only preflight
-(Entry 268) to prepare the Stage 13 run record. D52 review is complete (Entry 260). Stages 15–16 follow Stage 13 in the plan.
-
-**L2 Live Check (#272; local follow-up Entry 332):** implementation is merged; local F5 browser verification and the D67 verdict badge correction are prepared for review. Generated-signal checks pass on the isolated stack with verified F5 and pinned tools. Local microphone, denial, zoom and user-reported keyboard/Narrator/navigation observations are in the [manual follow-up](audit_evidence/stage18_manual_acceptance/README.md). Automatic spoken results and unplug/reconnect recovery are now recorded as qualified user observations. Production/Funnel and team acceptance remain open. This is not P4 or model-accuracy evidence.
-
-**What is next:**
-1. Stage 13: complete D58 and run the read-only preflight on the actual run-session T4, then
-   obtain all-four approval for the reviewed commit, invocation and configuration. The planned 5–6 Dec run depends on these gates.
-2. Track V hand-off: Iheb's F5 swap merged in PR #207 after D63 PR #202. v2 Stage 11 and F5 freeze are closed.
-3. D52 warm-up evidence (Entry 231) is reviewed (Entry 260) as descriptive val-B evidence; it is not
-   approval of the external Stage 13 run.
-4. Do not open, score or claim DEEP-VOICE until the single-run prerequisites and team review pass.
+## Current status — at the feature freeze, 2026-12-18 (through Entry 364)

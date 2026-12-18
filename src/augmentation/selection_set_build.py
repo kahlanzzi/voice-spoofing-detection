@@ -5,8 +5,6 @@ import argparse
 import importlib.metadata
 import json
 import platform
-import sys
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
