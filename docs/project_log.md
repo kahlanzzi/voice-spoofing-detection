@@ -12839,7 +12839,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Gate:** **WAITING FOR REVIEW**; the CI coverage figure is copied into `docs/final/implementation.md`
   before merge; the reviewer assigns the entry number.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 359)
+### Entry ?? — Stage 18 web acceptance fixes (2026-12-18)
+
+- **Owner:** Khalil. **Scope:** X4, Y2 and R7; [production checklist](https://github.com/kahlanzzi/voice-spoofing-detection/pull/301).
+- **Status:** fixed on main, not deployed; production runs v0.3.1. Production failures remain recorded until a production retest. No release or deployment is included.
+- **Review:** Malak or Donia to review the changes and CI. O3, R5 and F2 are unchanged.
+- **AI assistance:** Codex assisted with implementation and tests; human review remains required.
+
+## Current status — at the feature freeze, 2026-12-18 (through Entry ??)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12858,7 +12865,7 @@ checklist, 68 of 77 Pass (Entry 359). Data rule D70 (4): two deviations recorded
 E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
-**Open before submission:** Part E (Iheb; E.2.5 Malak); checklist fixes and confirmations (Entry 359); course documentation
+**Open before submission:** Stage 18 web fixes await review and production retest (Entry ??).  Part E (Iheb; E.2.5 Malak); checklist fixes and confirmations (Entry 359); course documentation
 (user guide, test coverage figure, methodology, OpenAPI export, AI reflection after 31 Oct); rehearsals.
 
 ## Earlier status notes — superseded by the summary above, kept for history
