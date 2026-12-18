@@ -221,7 +221,7 @@ describe('rows', () => {
 
   it('the time is created_at in the browser zone; the header names the zone', async () => {
     const row = await firstRow({ createdAt: '2026-11-03T23:30:00Z' })
-    expect(within(row).getAllByRole('cell')[0]?.textContent).toBe('4 Nov 2026, 00:30 GMT+1')
+    expect(within(row).getAllByRole('cell')[0]?.textContent).toBe('4 Nov 2026, 00:30 UTC+01:00')
     expect(screen.getByRole('columnheader', { name: 'Analyzed (local time)' })).toBeTruthy()
   })
 

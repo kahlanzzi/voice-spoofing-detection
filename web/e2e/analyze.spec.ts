@@ -34,7 +34,7 @@ test('S2 loads the limits from the service; no axe violation', async ({ signedIn
     `${body.max_duration_s} s`,
     body.audio_deletion,
   ])
-  await expect(page.getByText('Mock values · real limits not decided')).toBeVisible()
+  await expect(page.getByText('Mock values · real limits not decided')).toHaveCount(0)
   await expect(choose(page)).toBeEnabled()
   await expectNoAxeViolations(page, 'S2 limits ready')
 })

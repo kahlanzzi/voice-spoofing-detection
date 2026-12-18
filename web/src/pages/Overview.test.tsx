@@ -330,7 +330,7 @@ describe('step 2: the D67 Enterprise head, stat cards, figures line and mock ban
     await cards()
     expect(meta('today')).toBe('Today (5 Dec 2026, UTC day)2 analyses')
     expect(meta('median')).toBe('Median processing time0.84 s')
-    expect(meta('asOf')).toBe('Figures as of5 Dec 2026, 01:14 GMT-8')
+    expect(meta('asOf')).toBe('Figures as of5 Dec 2026, 01:14 UTC-08:00')
   })
 
   it('one figure null: "Not available" for that figure only; no alert', async () => {
@@ -423,10 +423,10 @@ describe('step 3: Needs review (awaiting_note)', () => {
     renderAt('/overview')
     const [first, second] = await items()
     expect(within(first!).getByText(idOf('a'))).toBeTruthy()
-    expect(within(first!).getByText('5 Dec 2026, 01:14 GMT-8')).toBeTruthy()
+    expect(within(first!).getByText('5 Dec 2026, 01:14 UTC-08:00')).toBeTruthy()
     expect(within(first!).getByText('Likely synthetic · HIGH')).toBeTruthy()
     expect(within(second!).getByText(idOf('b'))).toBeTruthy()
-    expect(within(second!).getByText('4 Dec 2026, 10:02 GMT-8')).toBeTruthy()
+    expect(within(second!).getByText('4 Dec 2026, 10:02 UTC-08:00')).toBeTruthy()
     expect(within(second!).getByText('Cannot decide · MEDIUM')).toBeTruthy()
   })
 

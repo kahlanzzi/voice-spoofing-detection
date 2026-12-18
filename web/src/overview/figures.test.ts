@@ -100,12 +100,12 @@ describe('metaFigures: the line under the heading', () => {
     expect(metaFigures(stats()).map((figure) => [figure.label, figure.value])).toEqual([
       ['Today (5 Dec 2026, UTC day)', '12 analyses'],
       ['Median processing time', '0.84 s'],
-      ['Figures as of', '5 Dec 2026, 01:14 GMT-8'],
+      ['Figures as of', '5 Dec 2026, 01:14 UTC-08:00'],
     ])
   })
 
   it('median null → Not available for that figure only', () => {
-    expect(metaFigures(stats({ median_processing_ms: null })).map((figure) => figure.value)).toEqual(['12 analyses', 'Not available', '5 Dec 2026, 01:14 GMT-8'])
+    expect(metaFigures(stats({ median_processing_ms: null })).map((figure) => figure.value)).toEqual(['12 analyses', 'Not available', '5 Dec 2026, 01:14 UTC-08:00'])
   })
 
   it('the today label names the API time zone', () => {
