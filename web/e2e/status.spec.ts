@@ -91,7 +91,7 @@ const TIME = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
   hour: '2-digit',
   minute: '2-digit',
-  timeZoneName: 'shortOffset',
+  timeZoneName: 'longOffset',
   timeZone: 'Africa/Tunis',
 })
 const checkNow = (page: Page) => page.getByRole('button', { name: 'Check now' })
@@ -118,7 +118,7 @@ test('S10 Ready: the mock tag, the three checks, "Last checked" in the browser z
   await expect(page.getByText('Mock status values', { exact: true })).toHaveCount(body.mock ? 1 : 0)
   await expect(summaryTitle(page)).toHaveText('Ready for analysis')
   await expect(page.locator('.check-item .state-pill')).toHaveText(['Connected', 'Available', 'Available'])
-  await expect(page.locator('.checked-at')).toHaveText(`Last checked ${TIME.format(new Date(body.checked_at))}`)
+  await expect(page.locator('.checked-at')).toHaveText(`Last checked ${TIME.format(new Date(body.checked_at)).replace("GMT+01:00", "UTC+01:00")}`)
   await expect(page.getByText(/^Last attempt/)).toHaveCount(0)
 
   const details = page.locator('details.more')
@@ -180,4 +180,14 @@ test('a double click on Check now sends one GET; ≥ 44 px at 390 px', async ({ 
   await page.setViewportSize({ width: 390, height: 800 })
   expect((await checkNow(page).boundingBox())!.height).toBeGreaterThanOrEqual(44)
   await expect(page.locator('details.more > summary')).toHaveCSS('min-height', '44px')
+})
+
+test('Members information is accessible in light and dark', async ({ signedInPage: page }) => {
+  await page.goto('/status')
+  await page.getByRole('tab', { name: 'Members' }).click()
+  await expect(page.getByText('Accounts are created by an administrator on the server.')).toBeVisible()
+  for (const theme of ['light', 'dark'] as const) {
+    await page.evaluate((value) => { document.documentElement.dataset.theme = value }, theme)
+    await expectNoAxeViolations(page, `Members ${theme}`)
+  }
 })

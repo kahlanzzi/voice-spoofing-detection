@@ -11420,6 +11420,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
+  obtain independent confirmations for starred rows and test R5 only with a reviewed
+  synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
+
 - [x] Stage 16 (#277): merged 15 Dec (Entries 345–348). Donia's content review and independent D32 recorded; accepted #276/main integration, revised-head approval, numbering and green CI remain required before merge.
 
 - [x] Stage 15 (#276): merged 15 Dec (Entry 344). Content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
@@ -12817,6 +12821,99 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   team's messages and the host logs; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**; the reviewer confirms the entry number before merging.
 
+### Entry 360 — Final course deliverables (`docs/final/`), user guide, CI coverage and documentation refresh (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-course-deliverables`. **Scope:** the professor's final
+  requirements A–F. New: `docs/final/` (requirement map, final backlog of SRS v4.1 with status and evidence,
+  methodology, UML index, implementation and coverage, refactoring, documentation index, `openapi.json`
+  generated from the FastAPI app) and `docs/user-guide.md`. Updated: root README (status, what the results
+  show, system diagram, run instructions, repository table, structure tree), `docs/README.md`, the AI usage
+  reflection (§8, 1 Nov – 18 Dec), CONTRIBUTING (§8 issues, §10 code style), `docs/setup.md` (coverage),
+  `docs/uml/README.md` (D71 approved; L1-R2 not confirmed).
+- **CI change (team-agreed fix after the freeze, documentation support):** `pytest-cov==7.1.0` in
+  `requirements.txt` and `PYTEST_ADDOPTS` with line coverage of `src/`, `api/` and `tools/` in the `checks`
+  job; the run command stays `pytest -q`; `tests/deploy/test_deploy_ci.py` asserts the coverage options. No
+  product code, value or decision changed.
+- **Checks [verified]:** local run without PyTorch (Python 3.13, PostgreSQL 16): 2,631 passed, 57 skipped,
+  three Stage 14 test files not collected (they import PyTorch without a skip guard, open item); line
+  coverage 61% of 17,254 statements. Governance and deploy tests pass. Every relative link in the changed
+  files resolves (checked by script).
+- **AI assistance:** Claude (chat) checked the repository, ran the tests, drafted the documents and the CI
+  change; AI does not approve, push or merge.
+- **Gate:** merged in #300; Entry 360 is assigned in the acceptance-evidence follow-up PR.
+
+### Entry 361 — Final submission extras: AI usage log, honesty statement, proposal and plan PDFs, Ruff config, lint cleanup (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-submission-extras`, after the final-deliverables PR.
+  **Scope:** the remaining items of the course's submission checklist.
+- **What changed:** `docs/final/ai-usage-log.md` (tools, counts per month taken by script from this log,
+  standing instructions, how AI outputs are flagged); `docs/final/academic-honesty-statement.md` (text to sign);
+  `docs/reference/Voice_Spoofing_Detection_Project_Proposal.pdf`, exported from the unchanged `.docx` with
+  LibreOffice; `ruff.toml` (midterm rules E4/E7/E9/F, lint only, not a CI gate) and `ruff==0.17.8`; 13 unused
+  imports removed (2 in `src/augmentation/selection_set_build.py`, 11 in tests); the AI reflection §8 records
+  the one ChatGPT use (Entry 339); `docs/final/` README, implementation and refactoring updated. Execution Plan
+  v3.0 at the feature freeze: status table, open items and decisions D71–D75 updated in the Markdown, and the
+  PDF regenerated from it (D69 (4); the 10 Nov baseline stays in the Git history). Entry 360 numbered for #300,
+  which merged with "Entry ??". #300's CI coverage recorded in `docs/final/implementation.md`: 88% of 17,254
+  statements (`api/` 96.9%, `src/` 86.8%, `tools/` 74.6%; 3,417 passed, 3 skipped; run 50378795358).
+- **Checks [verified]:** Ruff findings 70 → 25 (13 fixed; 31 fixture false positives and 1 intentional test key
+  switched off in `ruff.toml` with reasons); the affected tests, governance and deploy tests pass (404 and 112
+  passed); every relative link in the changed files resolves. No logic, value or decision changed.
+- **AI assistance:** Claude (chat) ran Ruff and the tests, counted the log entries and drafted the files; AI
+  does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**; the reviewer assigns the entry number before merging.
+
+### Entry 362 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** the production checklist is transcribed to
+  `docs/audit_evidence/v031_acceptance/checklist.md` with all 77 IDs and six UI-failure screenshots.
+  Screenshot crops remove the signed-in username and the screenshot of R7 omits the request ID;
+  the table redacts request IDs. No audio, credentials, account details, code or production setting
+  is included.
+- **Corrections to Entry 359:** P3 is Fail under the recorded F11b (3) run and known limitation
+  (Entry 342); a later verbal pass had no request IDs, statuses or times. F2 is N/A because only
+  one flagged-review page exists in production and page 2 was not tested. Malak explicitly
+  confirmed the expected outcomes of N12, R10, L6, L10 and the full-flow NVDA check X2 on 18 Dec;
+  these remain labelled as user-reported, not independent observations. R5 remains Blocked pending
+  a reviewed synthetic silent-gap clip. Z1 records the table and hand-off with the P3 evidence
+  exception stated.
+- **Counts [verified from the corrected table]:** 77 rows: 68 Pass, 7 Fail, 1 Blocked, 1 N/A.
+  The seven Fails are P3, N9, H5, R7, O3, Y2 and X4. The six UI findings have screenshots;
+  P3 relies on the F11b (3) team run. These are checklist findings, not new model-accuracy results.
+- **AI assistance:** OpenAI Codex converted the workbook to a table, checked the rows against the
+  recorded observations, cropped screenshots to exclude account details and drafted this entry.
+  Malak and a teammate must review the evidence before acceptance.
+- **Gate:** **WAITING FOR HUMAN REVIEW**; no checklist Fail is silently changed to Pass.
+### Entry 363 — Part E Flagged reviews and Sign-in sections (2026-12-18)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** write §E.2.5 and §E.2.8 in
+  `docs/report/part-e.md` from the implemented screens and their decisions. E.2.5 covers the
+  D67 filtered review queue and its local and production-check limits. E.2.8 covers the D47
+  session flow in the D67 layout, the D69 cut line and the limits of its manual evidence.
+  No code, model result, production setting or usability claim changes.
+- **Sources:** HANDOFF-v3 §§1, 4; API design §§4.4–4.8; Entries 297, 308, 312–313, 328, 342,
+  359 and the v0.3.1 acceptance evidence in PR #301 (under review).
+- **Check:** report source references and `git diff --check`; the full local suite has unrelated
+  collection errors because `torch` and `websockets` are absent from the available Python
+  environment. CI remains the full test gate.
+- **AI assistance:** OpenAI Codex checked the implementation and source entries, drafted the
+  subsections and this entry. Malak and Iheb review the wording before acceptance.
+- **Gate:** **WAITING FOR HUMAN REVIEW** by Iheb, the Part E owner; reviewer merge only.
+
+### Entry 364 — Stage 18 web acceptance fixes (2026-12-18)
+
+- **Owner:** Khalil. **Scope:** X4, Y2 and R7; [production checklist](https://github.com/kahlanzzi/voice-spoofing-detection/pull/301).
+- **Status:** fixed on main, not deployed; production runs v0.3.1. Production failures remain recorded until a production retest. No release or deployment is included.
+- **Review:** Malak or Donia to review the changes and CI. O3, R5 and F2 are unchanged.
+- **AI assistance:** Codex assisted with implementation and tests; human review remains required.
+
+### Entry 365 — Stage 18 nginx acceptance fixes (2026-12-18)
+
+- **Owner:** Khalil. **Scope:** N9 and H5; [production checklist](https://github.com/kahlanzzi/voice-spoofing-detection/pull/301).
+- **Status:** fixed on main, not deployed; production runs v0.3.1. Production failures remain recorded until a production retest. No release or deployment is included.
+- **Review:** Iheb to review the changes and CI. O3, R5 and F2 are unchanged.
+- **AI assistance:** Codex assisted with implementation and tests; human review remains required.
+
 ### Entry ?? — Part E: Iheb's subsections written by Donia from the repository (2026-12-18)
 
 - **Owner:** Donia Mabrouk, writing for Iheb Zemzemi (Part E owner, D26) by agreement on 18 Dec [stated by Donia];
@@ -12830,9 +12927,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   not shipped" threat-model subsection assigned by D69 (2) was not written; the threat model's §10 table predates
   the implemented controls; the SSH deploy job of D71 (4) was not built.
 - **AI assistance:** Claude (chat) drafted the sections from the cited sources; AI does not approve, push or merge.
+- **Integration update (19 Dec):** Codex merged main through Entry 365, kept both changelog additions and all numbered entries, and placed this pending entry before Current status. Part E E.2.5/E.2.8 from main were preserved; the report header now labels the assembled text as drafted. Entry numbering remains assigned at merge. Governance validation: 204 passed, 1 warning in 4.81s (cache write denied). Relative links, conflict markers, Entries 360–365 preservation and unchanged E.2.5/E.2.8 checks passed. The full local suite stopped at collection with 71 errors because dependencies including pandas and argon2 were absent; required CI remains the integration gate.
 - **Gate:** **WAITING FOR REVIEW** by Iheb (facts of his work); the reviewer assigns the entry number before merging.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 359)
+## Current status — at the feature freeze, 2026-12-18 (through Entry 365)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12845,14 +12943,15 @@ All results are FoR-only.
 
 **Production:** `v0.3.1` (Entry 342) with the D75 values; F11b (1) and (2) passed, (3) not passed (known limitation;
 `client_body_timeout` after the freeze). Host starts and the 13–14 Dec outage: Entry 359. Acceptance: Malak's
-checklist, 68 of 77 Pass (Entry 359). Data rule D70 (4): two deviations recorded and decided (Entries 343, 359).
+corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 362). Data rule D70 (4):
+two deviations recorded and decided (Entries 343, 359).
 
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
 E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
-**Open before submission:** Part E (Iheb; E.2.5 Malak); checklist fixes and confirmations (Entry 359); course documentation
-(user guide, test coverage figure, methodology, OpenAPI export, AI reflection after 31 Oct); rehearsals.
+**Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
+(Entries 359 and 362); final report review and rehearsals. Stage 18 web and nginx fixes await review and production retest (Entries 364–365). The course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history
 

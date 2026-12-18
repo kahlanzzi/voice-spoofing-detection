@@ -661,6 +661,11 @@ npm run test:e2e:firefox                   # Firefox
 - GitHub Actions (`.github/workflows/ci.yml`) runs `pytest -q` on Python 3.13 for every PR and every
   push to `main`, with a PostgreSQL service container (same image) and `REQUIRE_POSTGRES_TESTS=1`, then
   prints the docs reminder. It never downloads datasets.
+- **Coverage:** CI adds `--cov=src --cov=api --cov=tools --cov-report=term` through `PYTEST_ADDOPTS`, so
+  the `checks` log ends with a line-coverage table (`pytest-cov` is in `requirements.txt`). The same
+  locally: `PYTEST_ADDOPTS="--cov=src --cov=api --cov=tools --cov-report=term"` before the pytest command
+  above. Without PyTorch the model tests are skipped and the figure is lower
+  ([implementation](final/implementation.md)).
 
 ## Troubleshooting
 

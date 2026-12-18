@@ -15,7 +15,7 @@ converted to the final format at Stage 19.
 | [part-c.md](part-c.md) | Part C — v1 model pipeline (Stages 7–12, F4) | Donia | [stage07](../stages/stage07-baseline.md) … [stage12](../stages/stage12-bundle-freeze.md) | C.0–C.7 drafted |
 | [track-v.md](track-v.md) | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | V.0–V.6 drafted |
 | [p4.md](p4.md) | P4 — load test and limits (D53 (3)) | Donia | Execution Plan v3.0 §12 P4; [`tools/loadtest/README.md`](../../tools/loadtest/README.md) | P4.0–P4.11 drafted: method before the runs, results, D75, production `v0.3.1` and limitations of the results |
-| [part-e.md](part-e.md) | Part E — API, dashboard and production (Stages 17–18) | Iheb (assembles); screen owners write their subsections | [`api_design.md`](../api_design.md); [`HANDOFF-v3.md`](../design/HANDOFF-v3.md) | E.2.3, E.2.4 and E.2.6 drafted; other sections and review pending |
+| [part-e.md](part-e.md) | Part E — API, dashboard and production (Stages 17–18) | Iheb (assembles); screen owners write their subsections | [`api_design.md`](../api_design.md); [`HANDOFF-v3.md`](../design/HANDOFF-v3.md) | E.2.3–E.2.6 and E.2.8 drafted; other sections and review pending |
 
 ## Writing rules
 

@@ -6,7 +6,8 @@
 
 **Status:** Content approved by Donia; team AI-tool inventory confirmed; ready for PR
 
-**Evidence cutoff:** 2026-10-31
+**Evidence cutoff:** 2026-10-31 for sections 1–7; 2026-12-18 for section 8 (added by Donia Mabrouk for the
+final submission)
 
 **Team confirmation:** the members confirmed that no additional AI tool was used beyond the tools
 documented below and in the project log.
@@ -136,6 +137,52 @@ are accurate; they are frozen requirements, pre-declared gates, exact provenance
 governance checks, append-only corrections, independent review and honest disclosure when a tool or
 assumption fails.
 
+## 8. Update for the final submission (1 Nov – 18 Dec 2026)
+
+**How the use changed.** After the midterm, AI assistance grew with the scope (model v2, live analysis,
+production, the Enterprise interface). Claude Code and Codex implemented and tested most new code and
+drafted most stage documentation, each driven by the member who owned the work. Claude (chat) reviewed
+diffs line by line, drafted team messages and wrote documentation patches; from December these patches
+were delivered with a SHA-256 and an expected Git tree hash, which the member checked before pushing, so
+what reached GitHub was exactly what had been reviewed. Codex drafted Khalil's Stage 13, 15 and 16
+records and his Part E sections. ChatGPT, not listed in §1, was used once: it drafted the wording of
+five Stage 13 D32 answers that Khalil confirmed (Entry 339). Counts per tool and month are in the
+[AI usage log](final/ai-usage-log.md). With Iheb's agreement on 18 Dec, Donia wrote Iheb's Part E sections from
+the repository with Claude's drafting, and Iheb reviewed them for the facts of his work.
+
+**Human control stayed the same.** AI did not approve, push or merge, and did not run any governed
+research run or data transfer. Official runs (Stage 11 v2, the Stage 14 v2 session, the P4 load test,
+production deploys) were run by people, and AI analysed their recorded outputs.
+
+**Recorded corrections in this period** (from the project log and team messages):
+
+1. **An invented detail.** On 14 Dec, Claude (chat) wrote an abbreviated SHA-256 for a demo file that it
+   had not checked. It flagged the error in its next message and gave the real hash.
+2. **An assumed check.** On 14 Dec, Claude (chat) took a one-word reply as "every demo file matched its
+   hash". On 17 Dec the laptop copy of one file was found to differ from the original (Entry 359). Report
+   §E.3 makes no hash claim, so no result changed.
+3. **An unconfirmed design claim.** The UML README stated that a mock analyzer is refused at live-session
+   start (L1-R2); that proposal was never confirmed (Entry 296), and the claim was corrected for the final
+   submission.
+4. **Assistant-drafted review answers.** The Stage 13 brief's first D32 responses were drafted by an AI tool
+   and approved by the author; the team did not count them as the independent teach-back, which a human
+   reviewer did later without AI help (Entries 354, 357).
+5. **A wrong cause.** A report section attributed a host restart to a Windows Update download. The host's
+   own event log, read by Khalil, showed the update started after the restart; the text was corrected
+   (Entry 359).
+
+**Privacy.** Two real-voice uploads reached production during quick checks, against the data rule D70
+(4); both were recorded and decided by all four (Entries 343, 359). The lesson is that people need a ready
+demo set, so that no one is tempted to test with their own voice.
+
+**Responsible interpretation.** Informal checks showed the deployed model calling synthetic speech
+"authentic". Because the external run was invalid (D74), the team states in the report that the system
+must not be presented as detecting AI voices in general (report Part E §E.6).
+
+**Lesson.** AI made writing cheap, so documents and log entries grew long, and the cost moved to the
+people who had to read and review them. The safeguards that worked were the ones that did not depend on
+trusting a tool: hashes, tests that enforce rules, independent reviews and append-only corrections.
+
 ## Evidence used
 
 - [`AGENTS.md`](../AGENTS.md): standing AI, data, testing and human-review rules.
@@ -145,3 +192,4 @@ assumption fails.
 - [`dataset_audit.md`](dataset_audit.md): provenance, licensing, bias and rights limitations.
 - [`threat_model.md`](threat_model.md): personal-data, false-positive and analyst-overreliance risks.
 - [`decisions/0006-shared-ai-tooling.md`](decisions/0006-shared-ai-tooling.md): MCP scope and exclusions.
+- Section 8: project log Entries 296, 343, 354, 357 and 359; [`report/part-e.md`](report/part-e.md) §E.3 and §E.6.

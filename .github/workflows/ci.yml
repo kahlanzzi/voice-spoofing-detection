@@ -58,6 +58,8 @@ jobs:
           REQUIRE_TORCH_TESTS: "1"   # torch tests fail instead of skipping if torch is missing
           REQUIRE_POSTGRES_TESTS: "1"   # database tests fail instead of skipping if PostgreSQL is unreachable
           VSD_TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:55432/postgres
+          # Line coverage of the Python packages, printed at the end of the log (docs/final/implementation.md).
+          PYTEST_ADDOPTS: "--cov=src --cov=api --cov=tools --cov-report=term"
         run: pytest -q
 
       # --- Docs reminder (always runs, never fails the build) -----------------

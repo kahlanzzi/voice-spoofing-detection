@@ -194,14 +194,12 @@ describe('S2: the limits', () => {
     ])
   })
 
-  it.each<[LimitsState, number]>([
-    [READY, 1],
-    [{ status: 'loading' }, 0],
-    [{ status: 'failed' }, 0],
-  ])('the Mock tag is static and shown only when ready: %j', (state, count) => {
-    show(state)
-    expect(screen.queryAllByText('Mock values · real limits not decided')).toHaveLength(count)
-  })
+  it.each([READY, { status: 'loading' } as LimitsState, { status: 'failed' } as LimitsState])(
+    'does not label service limits as mock: %j', (state) => {
+      show(state)
+      expect(screen.queryByText('Mock values · real limits not decided')).toBeNull()
+    },
+  )
 })
 
 describe('S2: the page', () => {

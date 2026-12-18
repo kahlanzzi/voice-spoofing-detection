@@ -105,7 +105,7 @@ test('the real stack: three analyses from this spec, each row with its own value
     await expect(row).toHaveCount(1)
     await expect(row.locator('.pill')).toHaveText(`${SHORT[body.prediction]} · ${body.risk_level}`)
     await expect(row.getByText('Mock result')).toBeVisible()
-    await expect(row.locator('td').first()).toHaveText(`${ROW_TIME.format(new Date(record.created_at))} GMT+1`)
+    await expect(row.locator('td').first()).toHaveText(`${ROW_TIME.format(new Date(record.created_at))} UTC+01:00`)
     await expect(row.getByRole('link', { name: body.request_id, exact: true })).toHaveCount(1)
   }
   const shown = await page.locator('tbody .history-id').allTextContents()
@@ -186,7 +186,7 @@ test('390 px: cards with their labels, the full ID, no sideways scroll; no axe v
   await expect(page.locator('tbody tr')).toHaveCount(3)
   await expect(page.locator('.history-showing > p')).toHaveText('Showing 1–3 of 37')
   await expect(announcer(page)).toHaveText('History loaded. 37 results.')
-  await expect(page.locator('tbody tr').first().locator('td').first()).toHaveText('3 Nov 2026, 10:14 GMT+1')
+  await expect(page.locator('tbody tr').first().locator('td').first()).toHaveText('3 Nov 2026, 10:14 UTC+01:00')
   await expect(page.getByText(`req_${'a'.repeat(32)}`)).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   expect(await page.locator('.table-wrap').evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)

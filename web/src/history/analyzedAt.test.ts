@@ -21,5 +21,5 @@ it('moves to the next day when the browser zone does', () => {
 })
 
 it('names the browser zone by its offset (prototype line 655)', () => {
-  expect(timeZoneLabel()).toBe('GMT+1')
+  expect(timeZoneLabel()).toBe('UTC+01:00')
 })

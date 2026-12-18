@@ -1,0 +1,16 @@
+# Ruff lint rules for the Python code (CONTRIBUTING.md §10; docs/final/implementation.md).
+# The midterm rule set (docs/refactor-optimization-report.md): pycodestyle E4/E7/E9 and pyflakes F.
+# Lint only: no formatter, so running it never rewrites a file. Not a CI gate; run it locally:
+#   ruff check src api tools tests
+target-version = "py313"
+extend-exclude = ["notebooks"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# pytest passes fixtures as arguments with the same name as the imported fixture; pyflakes reads that as
+# a redefinition (F811), so the rule is off in tests only.
+"tests/**" = ["F811"]
+# This test deliberately builds a dict whose keys True and 1 collide (F601).
+"tests/evaluation/test_seeds.py" = ["F601"]
