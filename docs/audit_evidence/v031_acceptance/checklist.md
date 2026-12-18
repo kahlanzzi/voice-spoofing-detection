@@ -4,8 +4,9 @@ Malak's production check, 17–18 Dec 2026, on the hosted VoiceCheck app. This i
 review evidence, not a claim that all acceptance criteria passed. The original
 workbook's IDs and check text are retained; results and notes below contain
 direct browser observations, named team preconditions, and Malak's reported
-manual checks as labelled. Account usernames, passwords and request IDs are not
-included.
+manual checks as labelled. The original checklist omits account usernames, passwords
+and request IDs. The linked 19 Dec Khalil follow-up preserves his screenshots,
+which show a test username and request IDs but no password.
 
 **77 rows:** 68 Pass, 7 Fail, 1 Blocked, 1 N/A. The seven Fails are P3, N9,
 H5, R7, O3, Y2 and X4. The six UI screenshots are linked in their rows.
@@ -18,7 +19,8 @@ Malak confirmed the exact expected outcomes for N12, R10, L6, L10 and the
 full-flow NVDA check X2 on 18 Dec; these are labelled as user-reported Pass,
 not independent observations. Z1 records this table and the hand-off. P3 has
 the team run record rather than a screenshot. Starred screen checks still need
-the independent confirmations noted in project log Entry 359. The status
+the independent confirmations noted in project log Entry 359. Khalil
+completed F1, F3, F4 and F5 on 19 Dec, with the evidence linked in those rows. The status
 changes from Entry 359 are evidence corrections, not new production behavior.
 
 | ID | Check | Result | Notes |
@@ -81,11 +83,11 @@ changes from Entry 359 are evidence corrections, not new production behavior.
 | L8 | Screen reader on during a session (NVDA or VoiceOver). | Pass | Malak reports using NVDA during a Live check; window updates and the verdict were read out in words. User-reported check, 17 Dec 2026. |
 | L9 | The whole session on a phone (Chrome on Android or Safari on iPhone). | Pass | Malak reports completing a Live check on her phone: microphone permission prompt, windows, and Stop all worked. User-reported check, 17 Dec 2026. Phone browser not specified. |
 | L10 | Open four live sessions yourself within one minute (e.g. Chrome and Firefox on the laptop, your phone, a fourth device), pressing Start in each. | Pass | Malak confirmed on 18 Dec that four Live sessions behaved as required: three ran, the fourth showed busy/retry, and it could start after one stopped. User-reported check; device/browser mix not specified. |
-| F1 | Open Flagged reviews (the clip that gave "Cannot decide" in the pre-test gives an uncertain result to review). | Pass | Flagged reviews Pending showed only Cannot decide items (3 after the new eSpeak result); no authentic items. The new result moved to Reviewed while a note existed and back to Pending after note removal. Malak observed; Khalil confirmation pending for starred row. |
+| F1 | Open Flagged reviews (the clip that gave "Cannot decide" in the pre-test gives an uncertain result to review). | Pass | Malak observed three Cannot decide items and no authentic items. Khalil independently performed the check on 19 Dec and supplied a screenshot showing three Cannot decide items in Pending. [Khalil follow-up](khalil-2026-12-19/README.md). |
 | F2 | Change status, filters and page; reload. | N/A | Only one page of flagged results in production; page-2 persistence was not tested. Status, request-ID filter and reload persistence passed. Do not add test records solely to create another page. Browser: ChatGPT in-app browser on Windows. |
-| F3 | Open a pending item. | Pass | Opened pending flagged item; saved result showed Back to Flagged reviews link. Malak observed; Khalil confirmation pending. |
-| F4 | Add a note and go back. | Pass | Saved a note on new pending item [request ID redacted]; it appeared in Reviewed. After removing the note, it returned to Pending (3 pending). Malak observed; Khalil confirmation pending for starred row. |
-| F5 | Filter to dates with no flagged results. | Pass | Filtering Flagged reviews to 16 Dec 2026 returned 0 results and a clear No pending reviews message. Malak observed; Khalil confirmation pending. |
+| F3 | Open a pending item. | Pass | Malak observed the saved result and Back to Flagged reviews link. Khalil confirmed both through his own browser actions and supplied the result screenshot on 19 Dec. [Khalil follow-up](khalil-2026-12-19/README.md). |
+| F4 | Add a note and go back. | Pass | Malak observed a saved note moving an item to Reviewed, then note removal returning it to Pending. Khalil independently saved a test note on 19 Dec and supplied screenshots showing the same request under Reviewed and the persisted note. He did not test removal in this session; his test note remained saved in the last supplied evidence. [Khalil follow-up](khalil-2026-12-19/README.md). |
+| F5 | Filter to dates with no flagged results. | Pass | Malak observed the empty state for 16 Dec. Khalil independently filtered Pending from 2026-12-16 to 2026-12-16 and supplied a screenshot showing zero results and No pending reviews on 19 Dec. [Khalil follow-up](khalil-2026-12-19/README.md). |
 | O1 | Open Overview. | Pass | After the 17 Dec demo upload, Overview showed service figures: 230 analyses in last 7 days; 0 synthetic, 3 Cannot decide, 227 authentic; uncertain share 1.3%; median 0.89 s; UTC period note. This is an operational count, not accuracy. |
 | O2 | Compare with History for the same dates. | Pass | Overview totals and verdict counts matched History at the same observation: 230 total, 0 synthetic, 3 Cannot decide, 227 authentic. |
 | O3 | Switch the period. | Fail | Rechecked 18 Dec 2026. Screenshot: [O3-overview-no-period-switch.png](screenshots/O3-overview-no-period-switch.png). Steps: open Overview and inspect period and chart controls. Both fixed 7-day periods are shown, but no period-switch control exists. Fails this workbook criterion; the team should confirm whether the fixed-period design was an approved deviation before treating it as a code defect. Browser: ChatGPT in-app browser on Windows. |
