@@ -219,8 +219,8 @@ Malak's production checklist recorded the sign-in route and states, desktop and 
 keyboard path, session handling and sign-out as passes; the manual portions were user-reported
 ([acceptance evidence](../audit_evidence/v031_acceptance/checklist.md), under review). The
 separate F11b sign-in checks found that the per-visitor limit and forged-header protection
-passed on production (Entry 342). The
-moderated usability requirement remained unmet because no reliable task or SUS record was kept
+passed on production (Entry 342). The moderated usability requirement remained unmet because no
+reliable task or SUS record was kept
 (E.3); the sign-in screen was not claimed as usability-validated.
 
 ---
