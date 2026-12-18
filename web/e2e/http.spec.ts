@@ -69,10 +69,16 @@ for (const path of ['/nope', '/index.html']) {
   })
 }
 
-for (const path of ['/docs', '/redoc', '/openapi.json', '/api/nope']) {
+for (const path of ['/docs', '/redoc', '/openapi.json']) {
   test(`${path} returns JSON 404 and security headers`, async ({ request }) => {
     const response = await request.get(path)
     await expectError(response, 404, 'not_found')
     expect(response.headers()).toMatchObject(securityHeaders())
   })
 }
+
+test('unknown API paths require a session', async ({ request }) => {
+  const response = await request.get('/api/nope')
+  await expectError(response, 401, 'session_expired')
+  expect(response.headers()).toMatchObject(securityHeaders())
+})
