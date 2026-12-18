@@ -12884,8 +12884,23 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   recorded observations, cropped screenshots to exclude account details and drafted this entry.
   Malak and a teammate must review the evidence before acceptance.
 - **Gate:** **WAITING FOR HUMAN REVIEW**; no checklist Fail is silently changed to Pass.
+### Entry 363 — Part E Flagged reviews and Sign-in sections (2026-12-18)
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 362)
+- **Owner:** Malak Ben Salem. **Scope [doc]:** write §E.2.5 and §E.2.8 in
+  `docs/report/part-e.md` from the implemented screens and their decisions. E.2.5 covers the
+  D67 filtered review queue and its local and production-check limits. E.2.8 covers the D47
+  session flow in the D67 layout, the D69 cut line and the limits of its manual evidence.
+  No code, model result, production setting or usability claim changes.
+- **Sources:** HANDOFF-v3 §§1, 4; API design §§4.4–4.8; Entries 297, 308, 312–313, 328, 342,
+  359 and the v0.3.1 acceptance evidence in PR #301 (under review).
+- **Check:** report source references and `git diff --check`; the full local suite has unrelated
+  collection errors because `torch` and `websockets` are absent from the available Python
+  environment. CI remains the full test gate.
+- **AI assistance:** OpenAI Codex checked the implementation and source entries, drafted the
+  subsections and this entry. Malak and Iheb review the wording before acceptance.
+- **Gate:** **WAITING FOR HUMAN REVIEW** by Iheb, the Part E owner; reviewer merge only.
+
+## Current status — at the feature freeze, 2026-12-18 (through Entry 363)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12905,7 +12920,7 @@ two deviations recorded and decided (Entries 343, 359).
 E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
-**Open before submission:** Part E (Iheb; E.2.5 and E.2.8 Malak); checklist fixes and confirmations
+**Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
 (Entries 359 and 362); final report review and rehearsals. The course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history

@@ -15,6 +15,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
+- Part E Flagged reviews and Sign-in sections from the built screens, with their evidence limits (Entry 363).
 - Record the `v0.3.1` acceptance checklist table and six UI-failure screenshots; correct P3 and F2 and label user-reported manual checks (Entry 362).
 - AI usage log, academic honesty statement, proposal PDF, Execution Plan PDF at the freeze and `ruff.toml` for the final submission; 13 unused imports removed (Entry 361).
 - Final course deliverables in `docs/final/` (requirement map, final backlog, methodology, UML index, implementation and coverage, refactoring, documentation index, OpenAPI file), the analyst user guide, line coverage in CI, and a refreshed README and docs index (Entry 360).
