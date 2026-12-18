@@ -26,12 +26,11 @@ unrounded calibrated spoof probability, the policy values it was decided with an
 - **Base path:** every endpoint is under `/api` (for example `POST /api/analyses`). The web app
   reaches it on the same origin through nginx, which serves the app and proxies `/api` to the
   `api` container. No CORS is needed or enabled.
-- **Routing (nginx):** `/api/` is proxied. `/` redirects (302) to `/analyze`, and the app routes
-  `/signin`, `/analyze`, `/history`, `/history/req_<32 hex>`, `/overview` and `/status` serve the
-  built app's `index.html` (`Cache-Control: no-cache`). `/assets/` serves the built files only
-  (`immutable`, a missing file is a 404). Every other path, including `/index.html` and
-  `/history/<anything else>`, gets nginx's `404 not_found`, so FastAPI's `/docs`, `/redoc` and
-  `/openapi.json` are not reachable through nginx (`deploy/nginx.conf`; team decision A2).
+- **Routing (nginx):** `/api/` is proxied to the API. `/` redirects (302) to `/analyze`. Known app
+  routes serve the built `index.html` with no-cache. Unknown browser paths serve the app's
+  NotFound screen with HTTP 404. Missing assets and fonts remain 404s. The documentation
+  endpoints `/docs`, `/redoc` and `/openapi.json` remain blocked (A2). API errors retain the
+  API's JSON response. See `deploy/nginx.conf` and A13 for security headers.
 - **Security headers (nginx, A13):** every answer, the API's and nginx's own errors included, carries
   `Referrer-Policy: strict-origin-when-cross-origin` (never `no-referrer`, which would make the
   browser send `Origin: null`), `X-Content-Type-Options: nosniff` and a same-origin

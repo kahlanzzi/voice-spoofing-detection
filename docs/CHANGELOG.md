@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Fixed
+- Stage 18 nginx acceptance fixes (N9 and H5); fixed on main, not deployed; production runs v0.3.1 (Entry ??).
+
 ### Changed
 - Align Stage 13, 15 and 16 report status labels with merged reviews (Entry 358).
 
