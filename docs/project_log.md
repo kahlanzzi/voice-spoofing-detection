@@ -11420,6 +11420,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry ??); F2 stays N/A.
+
 - [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
   obtain independent confirmations for starred rows and test R5 only with a reviewed
   synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
@@ -12914,6 +12916,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review:** Iheb to review the changes and CI. O3, R5 and F2 are unchanged.
 - **AI assistance:** Codex assisted with implementation and tests; human review remains required.
 
+### Entry ?? — Khalil's Flagged reviews acceptance confirmations (2026-12-19)
+
+- **Owner:** Khalil. **Scope:** independent F1, F3, F4 and F5 confirmations for the production checklist. The five supplied screenshots and their hashes are in [the follow-up evidence](audit_evidence/v031_acceptance/khalil-2026-12-19/README.md).
+- **Observed:** three Cannot decide items in Pending; the saved result and return link; a saved test note and the same request under Reviewed; a zero-result date filter with the empty-state message. F2 remains N/A. Existing checklist totals are unchanged.
+- **Limits:** production use and host availability were stated by Khalil. The screenshots omit browser chrome, version and the deployed commit. Khalil did not repeat note removal or reload persistence. His test note remained saved in the final evidence.
+- **AI assistance:** Codex guided the steps, inspected the supplied screenshots, saved the originals with SHA-256 hashes and drafted the checklist follow-up. Khalil performed the browser actions.
+- **Checks:** governance suite: 204 passed in 4.83s; all 77 checklist rows and outcomes preserved; only F1/F3/F4/F5 notes changed; five screenshots match the supplied originals and recorded hashes; evidence links and git diff whitespace checks passed. Full dependency-heavy suite not repeated because the local environment lacks its dependencies; required CI remains pending.
+- **Gate:** teammate evidence review and green CI. Entry number assigned at merge.
+
 ## Current status — at the feature freeze, 2026-12-18 (through Entry 365)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
@@ -12933,6 +12944,8 @@ two deviations recorded and decided (Entries 343, 359).
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
 E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
+
+**Flagged reviews follow-up (19 Dec, Entry ??):** Khalil completed F1/F3/F4/F5 and supplied five screenshots. Checklist notes now link his evidence for review; F2 remains N/A. Other acceptance work remains open.
 
 **Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
 (Entries 359 and 362); final report review and rehearsals. Stage 18 web and nginx fixes await review and production retest (Entries 364–365). The course documentation merged in #300 and #303 (Entries 360–361).
