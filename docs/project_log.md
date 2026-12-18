@@ -11420,7 +11420,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
-- [ ] `v0.3.1` acceptance (Entry 360): review seven Fail findings and six UI screenshots;
+- [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
   obtain independent confirmations for starred rows and test R5 only with a reviewed
   synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
 
@@ -12821,7 +12821,28 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   team's messages and the host logs; AI does not approve, push or merge.
 - **Gate:** **WAITING FOR REVIEW**; the reviewer confirms the entry number before merging.
 
-### Entry 360 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
+### Entry 360 — Final course deliverables (`docs/final/`), user guide, CI coverage and documentation refresh (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-course-deliverables`. **Scope:** the professor's final
+  requirements A–F. New: `docs/final/` (requirement map, final backlog of SRS v4.1 with status and evidence,
+  methodology, UML index, implementation and coverage, refactoring, documentation index, `openapi.json`
+  generated from the FastAPI app) and `docs/user-guide.md`. Updated: root README (status, what the results
+  show, system diagram, run instructions, repository table, structure tree), `docs/README.md`, the AI usage
+  reflection (§8, 1 Nov – 18 Dec), CONTRIBUTING (§8 issues, §10 code style), `docs/setup.md` (coverage),
+  `docs/uml/README.md` (D71 approved; L1-R2 not confirmed).
+- **CI change (team-agreed fix after the freeze, documentation support):** `pytest-cov==7.1.0` in
+  `requirements.txt` and `PYTEST_ADDOPTS` with line coverage of `src/`, `api/` and `tools/` in the `checks`
+  job; the run command stays `pytest -q`; `tests/deploy/test_deploy_ci.py` asserts the coverage options. No
+  product code, value or decision changed.
+- **Checks [verified]:** local run without PyTorch (Python 3.13, PostgreSQL 16): 2,631 passed, 57 skipped,
+  three Stage 14 test files not collected (they import PyTorch without a skip guard, open item); line
+  coverage 61% of 17,254 statements. Governance and deploy tests pass. Every relative link in the changed
+  files resolves (checked by script).
+- **AI assistance:** Claude (chat) checked the repository, ran the tests, drafted the documents and the CI
+  change; AI does not approve, push or merge.
+- **Gate:** merged in #300; Entry 360 is assigned in the acceptance-evidence follow-up PR.
+
+### Entry 361 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
 
 - **Owner:** Malak Ben Salem. **Scope [doc]:** the production checklist is transcribed to
   `docs/audit_evidence/v031_acceptance/checklist.md` with all 77 IDs and six UI-failure screenshots.
@@ -12843,7 +12864,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   Malak and a teammate must review the evidence before acceptance.
 - **Gate:** **WAITING FOR HUMAN REVIEW**; no checklist Fail is silently changed to Pass.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 360)
+## Current status — at the feature freeze, 2026-12-18 (through Entry 361)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12856,14 +12877,15 @@ All results are FoR-only.
 
 **Production:** `v0.3.1` (Entry 342) with the D75 values; F11b (1) and (2) passed, (3) not passed (known limitation;
 `client_body_timeout` after the freeze). Host starts and the 13–14 Dec outage: Entry 359. Acceptance: Malak's
-corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 360). Data rule D70 (4): two deviations recorded and decided (Entries 343, 359).
+corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 361). Data rule D70 (4):
+two deviations recorded and decided (Entries 343, 359).
 
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
 E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
-**Open before submission:** Part E (Iheb; E.2.5 Malak); checklist fixes and confirmations (Entry 359); course documentation
-(user guide, test coverage figure, methodology, OpenAPI export, AI reflection after 31 Oct); rehearsals.
+**Open before submission:** Part E (Iheb; E.2.5 and E.2.8 Malak); checklist fixes and confirmations
+(Entries 359 and 361); final report review and rehearsals. The course documentation merged in #300.
 
 ## Earlier status notes — superseded by the summary above, kept for history
 

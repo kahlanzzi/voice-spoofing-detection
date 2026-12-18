@@ -11,13 +11,14 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 - [Implementation guides](#implementation-guides)
 - [API, interface design and UML](#api-interface-design-and-uml)
 - [Results and audit evidence](#results-and-audit-evidence)
-- [Midterm and course deliverables](#midterm-and-course-deliverables)
-- [Current implementation and review pointers](#current-implementation-and-review-pointers)
+- [Course deliverables (final and midterm)](#course-deliverables-final-and-midterm)
+- [Current status](#current-status)
 
 ## Start here
 
 | File | What goes here | Update when… |
 |---|---|---|
+| [user-guide.md](user-guide.md) | How analysts use the web app: sign in, analyse, read a result, notes, History, Flagged reviews, Live check | a screen or its wording changes |
 | [setup.md](setup.md) | Full steps to run the project locally and in Colab | the setup steps change |
 | [releases.md](releases.md) | Production releases: tag, commit, images, deploy window and checks | a release is tagged or deployed |
 | [architecture.md](architecture.md) | Summary of the SDD: components, data flow, diagram | the structure changes |
@@ -73,37 +74,29 @@ Project rules live in [AGENTS.md](../AGENTS.md).
 | [dataset_audit.md](dataset_audit.md) | Stage 1 dataset audit (FoR-2sec full, DEEP-VOICE metadata only) | signed off; changes need a decision |
 | [results/](results/) | Recorded baseline/CNN validation and risk-policy results, linked to immutable evidence | new approved results are recorded |
 | [audit_evidence/](audit_evidence/) | Machine-generated evidence behind every audit number | the audit is re-run |
-| [results/stage14_v1.md](results/stage14_v1.md) | Stage 14 v1 observed FoR robustness results, pending team review | team review accepts the results |
+| [results/stage14_v1.md](results/stage14_v1.md) | Stage 14 v1 FoR robustness results (H6), accepted after Donia's D32 teach-back (Entry 274) | underlying evidence or interpretation changes |
 | [results/stage14_v2.md](results/stage14_v2.md) | Accepted Stage 14 v2 H9 observation on FoR test; results review and D32 teach-back recorded on #285 | underlying evidence or interpretation changes |
-| [stages/stage14-v1-robustness.md](stages/stage14-v1-robustness.md) | Draft Stage 14 v1 hand-off and verification guide | stage review accepts the brief |
+| [stages/stage14-v1-robustness.md](stages/stage14-v1-robustness.md) | Accepted Stage 14 v1 hand-off and verification guide | stage procedure or evidence changes |
 | [stages/stage14-v2-robustness.md](stages/stage14-v2-robustness.md) | Accepted Stage 14 v2 hand-off and verification guide | stage procedure or evidence changes |
 
-## Midterm and course deliverables
+## Course deliverables (final and midterm)
 
 | File | What goes here | Update when… |
 |---|---|---|
+| [final/](final/README.md) | Final submission: each course requirement (A–F) mapped to its evidence; final backlog, methodology, UML index, implementation and coverage, refactoring, documentation index, OpenAPI file | the submission evidence changes |
 | [midterm/backlog.md](midterm/backlog.md) | Team midterm requirement priorities, owners, implemented and pending work | merged implementation evidence changes |
 | [refactor-optimization-report.md](refactor-optimization-report.md) / [PDF](refactor-optimization-report.pdf) | Khalil’s Part 6 measured lint cleanup, before/after evidence, merged PRs and review status | evidence or approved refactoring changes |
-| [ai-usage-reflection.md](ai-usage-reflection.md) | Midterm AI ethics and usage reflection: tools, human review, corrections, privacy, bias, licensing and academic integrity | AI practices, evidence or course requirements change |
+| [ai-usage-reflection.md](ai-usage-reflection.md) | AI ethics and usage reflection (midterm, updated for the final in §8): tools, human review, corrections, privacy, bias, licensing and academic integrity | AI practices, evidence or course requirements change |
 | [setup-report.md](setup-report.md) | Lab 6 setup report with recorded local results and remaining TODOs | the Lab 6 report is written |
 
-## Current implementation and review pointers
+## Current status
 
-- **Snapshot (2026-11-15):** Stage 12 is closed with F4 verified and handed over (Entry 174). Track V
-  is current: V1b is closed after [PR #134](https://github.com/kahlanzzi/voice-spoofing-detection/pull/134),
-  and V1c is next. See [Execution Plan v3.0](reference/Execution_Plan_v3.0.md) and [current project
-  status](project_log.md).
-- **Stage 13:** Khalil’s guarded-run preparation merged in
-  [PR #133](https://github.com/kahlanzzi/voice-spoofing-detection/pull/133). It is preparation only;
-  no DEEP-VOICE audio has been opened or scored and no external-run claim exists. The run still
-  depends on D48’s frozen model-set rule, an exact-runtime D58 rehearsal, verified durable Drive claim
-  behavior, final checks, peer review and the Stage 13 brief. This index does not authorize the run.
-- **Application:** the approved API contract and the sign-in, analysis, History, notes and stats
-  routes are implemented. The React MVP supports sign-in, upload, a mock verdict and History; the
-  analyzer still uses mock results pending Iheb’s F4 integration (P1). Some later interface work
-  remains; see the [backlog](midterm/backlog.md) and [current project status](project_log.md).
-- Part 6 report/PDF status correction merged in [PR #74](https://github.com/kahlanzzi/voice-spoofing-detection/pull/74); this documentation refresh does not duplicate it.
-- These pointers describe the checked snapshot (2026-11-15). Update them as implementation and review PRs merge.
+- **Snapshot (2026-12-18, feature freeze):** production runs `v0.3.1` with the v2 model F5
+  ([releases](releases.md)). Stages 0–16 and Track V are accepted or closed; Stage 13's external run is
+  invalid with no accepted result (D74). The report is in [report/](report/README.md); open items before
+  submission are listed in the project log's [current status](project_log.md).
+- The application runs the real model in production and in the local `vsd-real` stack; the default local
+  Compose stack and CI use the mock analyzer, labelled as mock everywhere.
 
 ## The one rule
 
