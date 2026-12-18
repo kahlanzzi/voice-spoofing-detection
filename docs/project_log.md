@@ -12907,7 +12907,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review:** Malak or Donia to review the changes and CI. O3, R5 and F2 are unchanged.
 - **AI assistance:** Codex assisted with implementation and tests; human review remains required.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 364)
+### Entry 365 — Stage 18 nginx acceptance fixes (2026-12-18)
+
+- **Owner:** Khalil. **Scope:** N9 and H5; [production checklist](https://github.com/kahlanzzi/voice-spoofing-detection/pull/301).
+- **Status:** fixed on main, not deployed; production runs v0.3.1. Production failures remain recorded until a production retest. No release or deployment is included.
+- **Review:** Iheb to review the changes and CI. O3, R5 and F2 are unchanged.
+- **AI assistance:** Codex assisted with implementation and tests; human review remains required.
+
+## Current status — at the feature freeze, 2026-12-18 (through Entry 365)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12928,7 +12935,7 @@ E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1�
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
 **Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
-(Entries 359 and 362); final report review and rehearsals. Stage 18 web fixes await review and production retest (Entry 364). The course documentation merged in #300 and #303 (Entries 360–361).
+(Entries 359 and 362); final report review and rehearsals. Stage 18 web and nginx fixes await review and production retest (Entries 364–365). The course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history
 
