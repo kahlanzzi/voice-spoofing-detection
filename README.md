@@ -3,54 +3,80 @@
 > A **decision-support** control that flags short speech recordings as authentic / synthetic /
 > uncertain, with a confidence score and a LOW/MEDIUM/HIGH risk level.
 
-**Team:** Donia Mabrouk, Iheb Zemzemi, Malak Ben Salem, Khalil Dridi
-**Course:** Semester AI project (MUST University); repository structure from the CS 488 template
-**Status (2026-11-15):** Stage 12 (F4) is complete; Track V (model v2) is current. V1b corpus and
-tool pins are closed after [PR #134](https://github.com/kahlanzzi/voice-spoofing-detection/pull/134);
-V1c is next. Khalil's Stage 13 runner preparation merged in
-[PR #133](https://github.com/kahlanzzi/voice-spoofing-detection/pull/133), but the external run is
-not ready: the applicable model set must be frozen under D48, the exact-runtime D58 rehearsal and
-durable Drive claim must be verified, and the final review gates must pass. The Docker MVP still
-uses a mock analyzer; F4 integration in the API is Iheb's P1 work. See [current status](docs/project_log.md),
-the [docs index](docs/README.md), and [Execution Plan v3.0](docs/reference/Execution_Plan_v3.0.md).
+**Team:** Donia Mabrouk, Iheb Zemzemi, Malak Ben Salem, Khalil Dridi ·
+**Course:** Semester AI project (MUST University); repository structure from the CS 488 template ·
+**Status (18 Dec 2026):** delivered for the final submission (23 Dec 2026). Production runs `v0.3.1`
+with the v2 model (F5); the feature freeze was on 18 Dec (D69 (4)). Current status:
+[project log](docs/project_log.md#current-status--at-the-feature-freeze-2026-12-18-through-entry-359) ·
+course deliverables: [`docs/final/`](docs/final/README.md) · analysts: [user guide](docs/user-guide.md).
 
 ---
 
 ## What it does
 
-Fraud analysts receive voice recordings that may be synthetic. This project trains one CNN on
-log-Mel spectrograms of **FoR-2sec** (TTS speech), compares it with an MFCC + RBF-SVM baseline, and
-evaluates the frozen system **once** on **DEEP-VOICE** (RVC voice conversion) to measure
-cross-dataset generalization.
+Fraud analysts receive voice recordings that may be synthetic. Voice Check analyses a recording, either
+uploaded or live from the microphone, in 2-second windows and returns **authentic**, **synthetic** or
+**uncertain** ("Cannot decide"), a calibrated synthetic score, a LOW/MEDIUM/HIGH risk level and a
+per-window timeline. An analyst then decides whether a high-risk request needs extra verification.
 
-**This is not proof of fraud and not a biometric authenticator.** Every output is a signal for a
-human analyst to weigh alongside other evidence, never an automated accept/reject decision.
+**This is not proof of fraud and not a biometric authenticator.** Every output is a signal for a human
+analyst, never an automated accept/reject decision.
+
+**What the results show, and what they do not.** The models were trained and validated on the FoR
+dataset (text-to-speech). On its held-out test split, a CNN (v1, frozen as F4) and a CRNN trained with
+augmentation (v2, frozen as F5, deployed) both reached an equal error rate near 0.1%, as did a simple
+MFCC + SVM baseline: the dataset is easy to separate. The one planned external test (DEEP-VOICE) was
+declared invalid (D74), so **no result shows that the system detects voices from other generators**, and
+it must not be presented as detecting AI voices in general (report Part E §E.6). v2 is more robust than
+v1 to unseen white noise (H9 supported). Details: [report](docs/report/README.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph research["Research (notebooks, Colab)"]
+    data["FoR audit, split F2"] --> train["Training and selection"] --> policy["Risk policy fit"] --> freeze["Frozen bundle F4 / F5 (hashed)"]
+  end
+  subgraph online["Online (Docker Compose)"]
+    web["React web app"] --> nginx["nginx"] --> api["FastAPI"] --> pool["Analysis process pool"]
+    api --> db[("PostgreSQL: results, notes, sessions — no audio")]
+  end
+  freeze -- "loaded only if its hash verifies" --> pool
+  funnel["Tailscale Funnel (production)"] --> nginx
+```
+
+The research side and the service import the same `src/` code (preprocessing, detector, risk policy);
+the service only loads a bundle the research side has frozen. More: [architecture](docs/architecture.md),
+[UML](docs/uml/README.md).
 
 ## Tech stack
 
-Python 3.13 (D15) · librosa, soundfile, NumPy, pandas · PyTorch CNN on log-Mel spectrograms
-(intended deployed model) and MFCC + RBF-SVM baseline (evaluation only, D7) · FastAPI (API) and
-React + TypeScript (approved frontend, D38; MVP on `main`, mock analyzer) ·
-Colab / Kaggle GPUs · Weights & Biases · pytest + GitHub Actions. Details: ADR
-[0002](docs/decisions/0002-tech-stack.md), its frontend replacement
-[0008](docs/decisions/0008-web-frontend-react.md), and [architecture](docs/architecture.md).
+Python 3.13 (D15) · librosa, soundfile, NumPy, pandas · PyTorch (CNN and CRNN on log-Mel spectrograms;
+MFCC + RBF-SVM baseline for evaluation only) · FastAPI with a bounded process pool · PostgreSQL 18 ·
+React 19 + TypeScript (Vite) · nginx · Docker Compose · GitHub Actions and GHCR · Tailscale Funnel for
+production · Colab and Kaggle GPUs for training · Weights & Biases · pytest, Vitest, Playwright. Choices
+and reasons: [ADR 0002](docs/decisions/0002-tech-stack.md), [ADR 0008](docs/decisions/0008-web-frontend-react.md),
+[ADR 0015](docs/decisions/0015-inference-infrastructure-and-environments.md),
+[ADR 0020](docs/decisions/0020-hosting-production-host.md).
 
-## MVP: install and run
+## Run it locally
 
-The MVP runs in Docker at http://localhost:8001: sign in → upload a recording → read the verdict →
-find it in History. **It uses a mock analyzer, so its verdicts are not model results**; see
-[Mock results](#mock-results). To work on the code instead, see [Getting started](#getting-started).
+The default stack runs in Docker at http://localhost:8001: sign in → upload a recording → read the
+verdict → find it in History. **By default it uses a mock analyzer, so its verdicts are not model
+results** (see [Mock results](#mock-results)); to run the real model, use the `vsd-real` stack in
+[the setup guide](docs/setup.md#real-model-stack-vsd-real). To work on the code instead, see
+[Getting started](#getting-started).
 
 ### Prerequisites
 
 | Needed for | Tool | Tested version |
 |---|---|---|
-| Running the MVP | Docker, with Compose v2 | Docker 28.5.2, Compose 2.40.3 |
-| Running the MVP | Git and `openssl` | any recent version |
+| Running the app | Docker, with Compose v2 | Docker 28.5.2, Compose 2.40.3 |
+| Running the app | Git and `openssl` | any recent version |
 | Tests only | Node, exact version (`web/.nvmrc`) | 26.13.0 |
 | Tests only | Python and a virtual environment | 3.13 (official, D15); 3.14 is allowed locally |
 
-Node and Python are not needed to run the MVP. These steps were tested on Linux only.
+Node and Python are not needed to run the app. These steps were tested on Linux only.
 On Windows, run the commands in Git Bash, not PowerShell.
 
 ```bash
@@ -123,7 +149,7 @@ It asks for a new password twice, at a hidden prompt, then prints `Account analy
 Whoever runs it chooses the password. It needs at least 15 characters and must not contain the
 username, `vsd`, `voice` or `spoof`. Never put it in a command, a file or the repository.
 
-### 5. Use the MVP
+### 5. Use the app
 
 1. **Sign in** with Analyst ID `analyst01` and the password you chose.
 2. **Upload:** on "Analyze a recording", choose a file. The page checks it against the limits below.
@@ -141,10 +167,11 @@ username, `vsd`, `voice` or `spoof`. Never put it in a command, a file or the re
 | Maximum duration | 60 s |
 | Audio | Deleted when processing finishes |
 
-These are prototype values in [configs/api.yaml](configs/api.yaml), not final decisions. Only results
-are stored: no audio and no original filenames. At most `analysis_workers` analyses run at once; a further
-upload gets "service unavailable, try again" (mock value, not measured; replaced by the P4 load-test
-decision on the production host with the real bundle, before production acceptance, D70).
+The values come from [configs/api.yaml](configs/api.yaml); production uses the same upload limits and the
+capacity values measured by the load test (D75: two analysis workers, three live sessions; see
+[P4](docs/report/p4.md)). Only results are stored: no audio and no original filenames. When all analysis
+workers are busy, a further upload gets "Analysis service unavailable" and can be retried. The full
+analyst workflow is in the [user guide](docs/user-guide.md).
 
 The repository holds no audio. Use a recording of your own, or make a 1-second test tone outside the
 repository while the stack is running:
@@ -161,16 +188,17 @@ The analyzer is the `MockAnalyzer`: no model runs. The hash of the file's bytes 
 the same file always gives the same mock result. It says nothing about whether the speech is real.
 Every such result carries a **Mock result** tag, on the result page and in History.
 
-The real model is not connected. It waits for the team's frozen ModelBundle (Stage 12, Donia) and
-its integration; FR-04 inference preprocessing comes with it.
+The mock is the default for development and CI. The real model (F5) runs in production and in the local
+`vsd-real` stack ([setup guide](docs/setup.md#real-model-stack-vsd-real)), which needs the bundle files
+from the team Drive.
 
-### Not in this MVP
+### Not built in this delivery
 
-- Overview: placeholder page, with its link in the side menu; its Enterprise build is separate work.
-- Toast: no message when an answer arrives on another page.
-- Drag-and-drop: choose the file with the button.
-- Copy button: the request ID has none.
-- Firefox e2e: not run for each PR; Chromium is.
+- The Chrome extension for tab audio (D69 (1)).
+- Email sign-in, analyst roles and member management (D68: designed, not shipped, D69 (2)); accounts are
+  created with the admin command.
+- A staging environment (D70: dev and production only).
+- Firefox e2e is not run for each PR; Chromium is.
 
 ### Clean database for a demo
 
@@ -212,7 +240,7 @@ docker compose down -v   # full reset: deletes vsd-pg and vsd-var
 
 ### Tests
 
-Tests are not needed to run the MVP.
+Tests are not needed to run the app.
 
 - **Python:** steps 4 to 7 of [Getting started](#getting-started). The API tests need the test
   database (step 6); without it they are skipped and the run ends with a `WARNING` line.
@@ -301,7 +329,7 @@ cd voice-spoofing-detection
 # 2. One-time setup (installs git hooks; Windows: run in Git Bash)
 ./scripts/setup.sh
 
-# 3. Copy environment placeholders and fill the three secrets, as in step 2 of "MVP: install and run"
+# 3. Copy environment placeholders and fill the three secrets, as in step 2 of "Run it locally"
 #    (never commit .env; the dataset tokens are not needed for tests)
 cp .env.example .env
 for name in VSD_SIGNIN_HMAC_KEY VSD_DB_PASSWORD VSD_DB_APP_PASSWORD; do
@@ -327,37 +355,29 @@ REQUIRE_TORCH_TESTS=1 REQUIRE_POSTGRES_TESTS=1 VSD_TEST_DATABASE_URL=postgresql:
 Datasets are not stored in this repo. They live on the team's shared Google Drive, pinned by D21;
 see [docs/setup.md](docs/setup.md) and [data/README.md](data/README.md).
 
-## What can run from this snapshot
+## What is in this repository
 
-| Component | On merged `main` | How to inspect it |
+| Part | Where | Notes |
 |---|---|---|
-| Research core | Preprocessing, baseline/CNN code, training, evaluation, risk policy, bundle loader and synthetic tests | [Setup](docs/setup.md), [stage briefs](docs/stages/), [recorded results](docs/results/) |
-| API | Stage 17 API with config, request IDs, error handling, schemas, history, notes, stats and sign-in (`/api/session`) | Put `VSD_SIGNIN_HMAC_KEY` in `.env`, run `python -m uvicorn api.main:app --port 8001 --env-file .env`, then open `http://127.0.0.1:8001/api/health`; or `docker compose up -d` (nginx in front, http://localhost:8001); see [setup](docs/setup.md) and the [approved contract](docs/api_design.md) |
-| UI | React analyst console in `web/` behind nginx, on the MockAnalyzer; the design prototype stays in `docs/design/` | [MVP: install and run](#mvp-install-and-run); [prototype guide](docs/design/README.md) |
-| Production upload/inference flow | Upload to verdict works on the MockAnalyzer; no real model is connected | [MVP: install and run](#mvp-install-and-run); the [backlog](docs/midterm/backlog.md) tracks its requirements |
+| Research core | `src/`, `notebooks/`, `configs/` | Preprocessing, baseline, CNN and CRNN models, training, augmentation, risk policy, evaluation, ModelBundle. Results in [`docs/results/`](docs/results/) and [`docs/audit_evidence/`](docs/audit_evidence/) |
+| API | `api/` | FastAPI service: sign-in and sessions, uploads, results, history, notes, stats, `/api/live`. Contract: [API design](docs/api_design.md); [OpenAPI](docs/final/openapi.json) |
+| Web app | `web/` | React analyst console: Overview, Analyze, Result, History, Flagged reviews, Live check, System status |
+| Deployment | `deploy/`, `docker-compose*.yml`, `.github/workflows/` | nginx, images, Compose files, CI and release workflows. Releases: [`docs/releases.md`](docs/releases.md) |
+| Load test | `tools/loadtest/` | The P4 upload and live load-test tools ([README](tools/loadtest/README.md)) |
+| Tests | `tests/`, `web/src/**/*.test.*`, `web/e2e/` | Python unit, integration, governance and configuration tests; web unit and end-to-end tests |
+| Documentation | `docs/` | [Docs index](docs/README.md) |
 
-The API status response explicitly contains `mock: true`; it does not establish real inference.
-The React `web/` app and the Docker Compose deployment are on `main`;
-`dashboard/` is a legacy empty placeholder.
-Unpublished work is not counted as merged.
+`dashboard/` is a legacy empty placeholder. Tests use synthetic fixtures and do not need dataset downloads
+or tokens. Dataset-backed notebooks are research workflows with their own one-run gates: do not run the
+FoR test split or the external dataset to try the app.
 
-Tests use synthetic fixtures and do not need dataset downloads or account tokens. Dataset-backed
-notebooks are research workflows, not the application quick start: their existing protocol,
-freeze and one-run gates still apply. Do not run the FoR test split or the external dataset to
-try out the UI or measure application readiness.
+## Course deliverables
 
-## Midterm handoff
-
-The [prioritized backlog](docs/midterm/backlog.md), [UML package](docs/uml/),
-[AI ethics reflection](docs/ai-usage-reflection.md), and Khalil’s
-[Part 6 report](docs/refactor-optimization-report.md) / [PDF](docs/refactor-optimization-report.pdf)
-are committed. Part 6 post-merge status wording was corrected in merged
-[PR #74](https://github.com/kahlanzzi/voice-spoofing-detection/pull/74).
-
-For the team submission, independently verify the README setup, record an accessible demo,
-and clearly identify real and mocked behavior. The MVP runs upload to a mock result; a complete
-upload-to-real-result flow is not demonstrated yet. Editorial acceptance, the demo and LMS submission must be
-confirmed by the team; their completion is not inferred from merged documentation.
+- **Final submission:** [`docs/final/`](docs/final/README.md) maps each course requirement (requirements,
+  methodology, UML, implementation and coverage, refactoring, documentation) to its evidence.
+- **Midterm:** the [prioritized backlog](docs/midterm/backlog.md), the [UML package](docs/uml/), the
+  [AI ethics reflection](docs/ai-usage-reflection.md) and Khalil's
+  [refactor and optimization report](docs/refactor-optimization-report.md) ([PDF](docs/refactor-optimization-report.pdf)).
 
 ## Project structure
 
@@ -365,6 +385,7 @@ confirmed by the team; their completion is not inferred from merged documentatio
 ```
 .claude/
     skills/
+.dockerignore
 .editorconfig
 .env.example
 .gemini/
@@ -389,25 +410,57 @@ LICENSE
 README.md
 api/
     __init__.py
+    admin.py
+    analyzer.py
+    auth.py
+    bundle_analyzer.py
     config.py
+    db.py
     errors.py
+    intake.py
+    live_protocol.py
+    logging_filters.py
     main.py
     middleware.py
+    migrate_sqlite.py
+    pool.py
+    repository.py
     routers/
+    schema/
     schemas.py
+    session_guard.py
+    windows_schema.py
 configs/
+    api.bundle.yaml
     api.yaml
+    api_logging.yaml
     audit.yaml
+    augmentation.yaml
     baseline.yaml
     cnn.yaml
+    external_run.yaml
     freeze.yaml
     preprocessing.yaml
+    robustness.yaml
     split.yaml
+    v2_candidates.yaml
 dashboard/
     .gitkeep
 data/
     README.md
     manifests/
+deploy/
+    api.Dockerfile
+    image_check.py
+    nginx.conf
+    nginx_security_headers.conf
+    postgres-init/
+    tailscale/
+    web.Dockerfile
+    web.Dockerfile.dockerignore
+docker-compose.bundle.yml
+docker-compose.prod.yml
+docker-compose.yml
 docs/
     CHANGELOG.md
     README.md
@@ -415,6 +468,7 @@ docs/
     api_design.md
     architecture.md
     audit_evidence/
+    augmentation.md
     baseline.md
     baseline_run.md
     clip_scores.md
@@ -426,6 +480,8 @@ docs/
     evaluation_harness.md
     experimental_protocol.md
     feature_cache.md
+    final/
+    live_contract_review.md
     logmel_cache.md
     midterm/
     model_bundle.md
@@ -433,6 +489,8 @@ docs/
     refactor-optimization-report.md
     refactor-optimization-report.pdf
     reference/
+    releases.md
+    report/
     results/
     risk_policy.md
     risk_run.md
@@ -440,10 +498,21 @@ docs/
     setup.md
     speaker_analysis.md
     speaker_average.md
+    stage11_report.md
+    stage11_run.md
+    stage14_robustness.md
+    stage14_v2_preflight.md
+    stage15_calibration.md
+    stage16_error_analysis.md
     stages/
     synthetic_reporting.md
     threat_model.md
     uml/
+    user-guide.md
+    v2_candidates.md
+    v2_training.md
+licenses/
+    AASIST-LICENSE
 notebooks/
     01_stage1_dataset_audit.ipynb
     02_stage6_preprocessing_profile.ipynb
@@ -451,8 +520,16 @@ notebooks/
     04_stage8_cnn.ipynb
     05_stage10_risk_policy.ipynb
     06_stage11_for_test.ipynb
+    07_trackV_v1b_corpus_pins.ipynb
+    08_trackV_v2_search.ipynb
+    09_stage11_v2_for_test.ipynb
+    10_trackV_risk_v2.ipynb
+    11_stage14_v1_for_test.ipynb
+    12_stage14_v2_for_test.ipynb
 pytest.ini
+requirements-api.txt
 requirements-cnn.txt
+requirements-stage15.txt
 requirements.txt
 scripts/
     check-docs.sh
@@ -461,6 +538,7 @@ scripts/
 src/
     __init__.py
     audit/
+    augmentation/
     bundle/
     evaluation/
     features/
@@ -474,13 +552,17 @@ src/
 tests/
     __init__.py
     _torch.py
+    _v2_fakes.py
     api/
     audit/
+    augmentation/
     bundle/
+    deploy/
     evaluation/
     features/
     freezing/
     governance/
+    loadtest/
     models/
     preprocessing/
     risk/
@@ -489,6 +571,28 @@ tests/
     test_torch_guard.py
     training/
     tuning/
+    web/
+tools/
+    __init__.py
+    loadtest/
+web/
+    .npmrc
+    .nvmrc
+    e2e/
+    eslint.config.js
+    eslint.config.test.ts
+    index.html
+    package-lock.json
+    package.json
+    playwright.config.test.ts
+    playwright.config.ts
+    public/
+    src/
+    tsconfig.app.json
+    tsconfig.e2e.json
+    tsconfig.json
+    tsconfig.node.json
+    vite.config.ts
 ```
 <!-- STRUCTURE:END -->
 
@@ -502,6 +606,10 @@ tests/
 - [Changelog](docs/CHANGELOG.md): what changed, when
 - [Contributing / team workflow](CONTRIBUTING.md): branches, commits, PRs, AI use
 - [Docs index](docs/README.md): component guides, evidence, design and submission documents
+- [User guide](docs/user-guide.md): how analysts use the web app
+- [Report](docs/report/README.md): the final report, by part
+- [Releases](docs/releases.md): production releases and rollback
+- [Final course deliverables](docs/final/README.md)
 
 ## Team workflow (short version)
 

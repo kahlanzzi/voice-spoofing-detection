@@ -33,7 +33,7 @@ component, class or sequence models.
 |---|---|---|---|
 | Live-analysis sequence | built L1 `/api/live` admission, two-second windows and D52 aggregation | [`sequence-live-analysis.puml`](sequence-live-analysis.puml) | [`sequence-live-analysis.svg`](sequence-live-analysis.svg) |
 | Operational data classes | account/session, immutable analysis, note and metadata-only live records | [`class-operational-data.puml`](class-operational-data.puml) | [`class-operational-data.svg`](class-operational-data.svg) |
-| Runtime deployment | dev and production (no staging, D70), exact-SHA release; proposed D71 host | [`deployment-runtime.puml`](deployment-runtime.puml) | [`deployment-runtime.svg`](deployment-runtime.svg) |
+| Runtime deployment | dev and production (no staging, D70), exact-SHA release; the D71 host (approved 8 Dec; the figure still labels it proposed) | [`deployment-runtime.puml`](deployment-runtime.puml) | [`deployment-runtime.svg`](deployment-runtime.svg) |
 
 The Chrome extension was cut from delivery by D69 (1). Its earlier proposed relay remains in the
 package **only as future work**, outside the delivered figure set:
@@ -62,12 +62,14 @@ participants and message order. Only these approved later decisions are reflecte
 5. **D69 (1):** the extension relay is explicitly marked *not built / future work* and moved out of
    the delivered figure list.
 6. **D70 / D71:** `deployment-runtime` removes staging. It shows the reviewed release gate and one
-   production Compose project; Khalil's PC is labelled as the proposed D71 host, not an approved
-   decision. The dev `vsd-real` stack checks the real model before the release tag.
+   production Compose project; Khalil's PC is labelled as the proposed D71 host. D71 was approved on
+   8 Dec 2026 (Entry 309); the figure's label predates that approval. The dev `vsd-real` stack checks the real model before the release tag.
 7. **D51 / D52 / D63 and built L1 (#227):** `sequence-live-analysis` follows
    `docs/api_design.md` §4.9: Origin and session checks before upgrade; `start` and `ready`;
    ordered `window_update` and `trend`; `final` after Stop; one metadata record after `ready`.
-   The mock analyzer is refused at start (L1-R2).
+   The figure also shows a mock analyzer refused at start (L1-R2); that was a proposal, never
+   confirmed (Entry 296), so the built endpoint is described by `docs/api_design.md` §4.9, not by that
+   branch of the figure.
 
 The original SDD v1 figures remain specification-level. These controlled updates identify only the
 delivery boundary needed to keep readers from treating the cut extension, removed staging or old
