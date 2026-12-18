@@ -159,7 +159,25 @@ covered note saving and URL and scroll restoration with fixture results.
 
 ### E.2.5 Flagged reviews
 
-*To be written by Malak.*
+Flagged reviews gave the analyst a queue for results labelled synthetic or uncertain. It reused
+the paged `GET /api/analyses` contract: Pending requested `note=missing`, and Reviewed requested
+`note=present`. The request-ID search, UTC date range, status and page stayed in the URL so a
+reload or Back could restore the view. A row opened the existing result detail by request ID and
+returned to the same queue. The existing single-note editor saved or removed a review note; it
+warned about unsaved edits. This used the D67 review workflow without adding an endpoint, note
+history, audio storage or original-filename display. Sources were
+[HANDOFF-v3 §4](../design/HANDOFF-v3.md), [API design §4.4–4.6](../api_design.md) and
+project log Entry 297.
+
+The local checks covered the narrow layout, keyboard path, spoken Narrator pass and browser zoom;
+the spoken pass was reported by Malak, not independently recorded (Entries 308 and 312–313).
+An isolated running stack showed the empty queue, request-ID filtering and one generated mock
+result moving from Pending to Reviewed after a note was saved (Entry 313). Those checks did not
+exercise the production model. Malak's later production checklist found the queue and filters
+usable, but only one page of flagged results existed, so page-2 persistence was not tested (F2);
+its starred rows still needed teammate confirmation (Entry 359 and
+[acceptance evidence](../audit_evidence/v031_acceptance/checklist.md), under review). D55 (4)
+had no usable moderated-task results (E.3), so this screen was not claimed as usability-validated.
 
 ### E.2.6 Live check (L2)
 
@@ -185,7 +203,25 @@ screen had no usability evidence under D72 (3); the usability script excluded th
 
 ### E.2.8 Sign-in
 
-*Writer to confirm* (D47 username sign-in in the Enterprise shell; D68 designed, not shipped).
+The sign-in screen kept D47's username-and-password `POST /api/session` and session guard while
+adopting the D67 Enterprise layout. On a wide screen it paired an introduction with the form;
+on a narrow screen it showed a compact brand and form. It offered no demo entry. The guard
+returned a signed-in analyst to the checked local destination, including a requested History
+page. Missing-field, invalid-credential, expired-session and unavailable-service states retained
+their error, retry and focus behavior. Passwords remained in component state for the request and
+were cleared after a failed server answer. Email sign-in, client-managed accounts and the D68
+roles were designed but not shipped under D69. Sources were
+[HANDOFF-v3 §1](../design/HANDOFF-v3.md), [API design §4.8](../api_design.md),
+D47/ADR 0011 and project log Entry 328.
+
+Focused local tests covered the layout, keyboard order, errors and safe return path (Entry 328).
+Malak's production checklist recorded the sign-in route and states, desktop and narrow layouts,
+keyboard path, session handling and sign-out as passes; the manual portions were user-reported
+([acceptance evidence](../audit_evidence/v031_acceptance/checklist.md), under review). The
+separate F11b sign-in checks found that the per-visitor limit and forged-header protection
+passed on production (Entry 342). The
+moderated usability requirement remained unmet because no reliable task or SUS record was kept
+(E.3); the sign-in screen was not claimed as usability-validated.
 
 ---
 
