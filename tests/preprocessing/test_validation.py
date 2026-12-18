@@ -1,7 +1,6 @@
 """Stage 6 validation helpers use synthetic arrays and temporary files only."""
 from __future__ import annotations
 
-import hashlib
 
 import numpy as np
 import pandas as pd

@@ -11420,6 +11420,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
+  obtain independent confirmations for starred rows and test R5 only with a reviewed
+  synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
+
 - [x] Stage 16 (#277): merged 15 Dec (Entries 345–348). Donia's content review and independent D32 recorded; accepted #276/main integration, revised-head approval, numbering and green CI remain required before merge.
 
 - [x] Stage 15 (#276): merged 15 Dec (Entry 344). Content review and Donia's 15 Dec independent D32 teach-back recorded; revised-head acceptance, green CI, final entry numbering and reviewer merge remain. H3 is not established; external analysis is unavailable under D74.
@@ -12838,7 +12842,49 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   change; AI does not approve, push or merge.
 - **Gate:** merged in #300; Entry 360 is assigned in the acceptance-evidence follow-up PR.
 
-### Entry 362 — Part E Flagged reviews and Sign-in sections (2026-12-18)
+### Entry 361 — Final submission extras: AI usage log, honesty statement, proposal and plan PDFs, Ruff config, lint cleanup (2026-12-18)
+
+- **Owner:** Donia Mabrouk. **Branch:** `docs/final-submission-extras`, after the final-deliverables PR.
+  **Scope:** the remaining items of the course's submission checklist.
+- **What changed:** `docs/final/ai-usage-log.md` (tools, counts per month taken by script from this log,
+  standing instructions, how AI outputs are flagged); `docs/final/academic-honesty-statement.md` (text to sign);
+  `docs/reference/Voice_Spoofing_Detection_Project_Proposal.pdf`, exported from the unchanged `.docx` with
+  LibreOffice; `ruff.toml` (midterm rules E4/E7/E9/F, lint only, not a CI gate) and `ruff==0.17.8`; 13 unused
+  imports removed (2 in `src/augmentation/selection_set_build.py`, 11 in tests); the AI reflection §8 records
+  the one ChatGPT use (Entry 339); `docs/final/` README, implementation and refactoring updated. Execution Plan
+  v3.0 at the feature freeze: status table, open items and decisions D71–D75 updated in the Markdown, and the
+  PDF regenerated from it (D69 (4); the 10 Nov baseline stays in the Git history). Entry 360 numbered for #300,
+  which merged with "Entry ??". #300's CI coverage recorded in `docs/final/implementation.md`: 88% of 17,254
+  statements (`api/` 96.9%, `src/` 86.8%, `tools/` 74.6%; 3,417 passed, 3 skipped; run 50378795358).
+- **Checks [verified]:** Ruff findings 70 → 25 (13 fixed; 31 fixture false positives and 1 intentional test key
+  switched off in `ruff.toml` with reasons); the affected tests, governance and deploy tests pass (404 and 112
+  passed); every relative link in the changed files resolves. No logic, value or decision changed.
+- **AI assistance:** Claude (chat) ran Ruff and the tests, counted the log entries and drafted the files; AI
+  does not approve, push or merge.
+- **Gate:** **WAITING FOR REVIEW**; the reviewer assigns the entry number before merging.
+
+### Entry 362 — `v0.3.1` acceptance evidence and status correction (2026-12-18)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** the production checklist is transcribed to
+  `docs/audit_evidence/v031_acceptance/checklist.md` with all 77 IDs and six UI-failure screenshots.
+  Screenshot crops remove the signed-in username and the screenshot of R7 omits the request ID;
+  the table redacts request IDs. No audio, credentials, account details, code or production setting
+  is included.
+- **Corrections to Entry 359:** P3 is Fail under the recorded F11b (3) run and known limitation
+  (Entry 342); a later verbal pass had no request IDs, statuses or times. F2 is N/A because only
+  one flagged-review page exists in production and page 2 was not tested. Malak explicitly
+  confirmed the expected outcomes of N12, R10, L6, L10 and the full-flow NVDA check X2 on 18 Dec;
+  these remain labelled as user-reported, not independent observations. R5 remains Blocked pending
+  a reviewed synthetic silent-gap clip. Z1 records the table and hand-off with the P3 evidence
+  exception stated.
+- **Counts [verified from the corrected table]:** 77 rows: 68 Pass, 7 Fail, 1 Blocked, 1 N/A.
+  The seven Fails are P3, N9, H5, R7, O3, Y2 and X4. The six UI findings have screenshots;
+  P3 relies on the F11b (3) team run. These are checklist findings, not new model-accuracy results.
+- **AI assistance:** OpenAI Codex converted the workbook to a table, checked the rows against the
+  recorded observations, cropped screenshots to exclude account details and drafted this entry.
+  Malak and a teammate must review the evidence before acceptance.
+- **Gate:** **WAITING FOR HUMAN REVIEW**; no checklist Fail is silently changed to Pass.
+### Entry 363 — Part E Flagged reviews and Sign-in sections (2026-12-18)
 
 - **Owner:** Malak Ben Salem. **Scope [doc]:** write §E.2.5 and §E.2.8 in
   `docs/report/part-e.md` from the implemented screens and their decisions. E.2.5 covers the
@@ -12854,7 +12900,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   subsections and this entry. Malak and Iheb review the wording before acceptance.
 - **Gate:** **WAITING FOR HUMAN REVIEW** by Iheb, the Part E owner; reviewer merge only.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 362)
+## Current status — at the feature freeze, 2026-12-18 (through Entry 363)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12867,15 +12913,15 @@ All results are FoR-only.
 
 **Production:** `v0.3.1` (Entry 342) with the D75 values; F11b (1) and (2) passed, (3) not passed (known limitation;
 `client_body_timeout` after the freeze). Host starts and the 13–14 Dec outage: Entry 359. Acceptance: Malak's
-checklist, 68 of 77 Pass (Entry 359). Data rule D70 (4): two deviations recorded and decided (Entries 343, 359).
+corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 362). Data rule D70 (4):
+two deviations recorded and decided (Entries 343, 359).
 
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
 E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
 (Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
 
-**Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 are in review, Entry 362);
-checklist fixes and confirmations (Entries 359 and 361); final report review and rehearsals.
-The course documentation merged in #300.
+**Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
+(Entries 359 and 362); final report review and rehearsals. The course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history
 
