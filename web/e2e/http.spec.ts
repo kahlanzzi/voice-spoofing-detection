@@ -59,8 +59,18 @@ test('the security headers on every app route equal deploy/nginx_security_header
   }
 })
 
-for (const path of ['/nope', '/index.html', '/docs']) {
-  test(`${path} → 404 application/json not_found, with the security headers`, async ({ request }) => {
+for (const path of ['/nope', '/index.html']) {
+  test(`${path} returns the app shell with HTTP 404 and security headers`, async ({ request }) => {
+    const response = await request.get(path)
+    expect(response.status()).toBe(404)
+    expect(response.headers()['content-type']).toMatch(/^text\/html/)
+    expect(await response.text()).toContain('<div id="root">')
+    expect(response.headers()).toMatchObject(securityHeaders())
+  })
+}
+
+for (const path of ['/docs', '/redoc', '/openapi.json', '/api/nope']) {
+  test(`${path} returns JSON 404 and security headers`, async ({ request }) => {
     const response = await request.get(path)
     await expectError(response, 404, 'not_found')
     expect(response.headers()).toMatchObject(securityHeaders())
