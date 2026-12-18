@@ -15,6 +15,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
+- Record the `v0.3.1` acceptance checklist table and six UI-failure screenshots; correct P3 and F2 and label user-reported manual checks (Entry 360).
 - Status at the feature freeze, host-log findings, the D70 (4) decision for Donia's uploads and the `v0.3.1` acceptance checklist summary (Entry 359).
 - Part E: Analyze/Result, History and Live Check report sections, including local evidence limits (Entry 355).
 - P4 report P4.10–P4.11: the D75 values in production on `v0.3.1`, the F11b checks and the limitations shown by the results (Entry 353).
