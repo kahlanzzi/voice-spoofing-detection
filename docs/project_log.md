@@ -11420,6 +11420,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Decide whether to defer or separately authorise the [CPU detector pilot](cpu-detector-proposal.md) (Entry ??).
+
 - [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry ??); F2 stays N/A.
 - [ ] Academic honesty statement (Entry ??): Donia reports that all four signed the paper/PDF
   copy on 19 Dec. Each member's explicit GitHub confirmation on the recording PR is still
@@ -12962,7 +12964,17 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Integration follow-up:** merged main 352bed8, preserving all 369 existing log entry bodies and both changelog additions. Governance: 204 passed in 6.43s. All 77 checklist outcomes and the five screenshot hashes remain unchanged. Required CI must pass on the updated head.
 - **Gate:** teammate evidence review and green CI. Entry number assigned at merge.
 
+### Entry ?? — CPU detector comparison proposal (2026-12-19)
+
+- **Owner** Khalil. [Proposal](cpu-detector-proposal.md) motivated by the informal misses in Part E §E.6.
+- **Scope** Documentation only. Compare a pretrained CPU candidate with F5 on separate, licensed data if approved. The plan covers errors, deferral, replay, latency, memory and conditions for stopping.
+- **Evidence** Model size and timing references come from the publisher. No local benchmark ran. No audio, weights or preserved Stage 13 evidence were accessed.
+- **AI assistance** Codex reviewed the repository and public model documentation, checked published file metadata and drafted the proposal. Team review is pending.
+- **Gate** Number at merge. D48, D66, D69 and D74 remain in force. Any study needs a separate decision.
+
 ## Current status — 2026-12-19 (through Entry 365; new entries pending numbering)
+
+**Proposed study (Entry ??)** The CPU comparison awaits a team decision. Production stays on v0.3.1 with F5.
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
