@@ -1,0 +1,29 @@
+{
+  "at_utc": "2026-12-19T22:21:39.538719+00:00",
+  "scope": "local preparation, synthetic software tests and model loading only",
+  "test_command": "python -m pytest -q tests/test_cpu_pilot.py tests/governance tests/api/test_api_bundle_live.py tests/api/test_api_bundle_analyzer.py",
+  "test_summary": "283 passed, 10 skipped in 25.31s",
+  "skips": "PostgreSQL-dependent tests unavailable locally; require Linux CI",
+  "synthetic_runner_and_governance_summary": "257 passed in 6.73s",
+  "lint_command": "python -m ruff check tools/cpu_pilot.py tests/test_cpu_pilot.py",
+  "lint_result": "All checks passed!",
+  "real_detector_inference_calls": 0,
+  "evaluation_audio_files_acquired": 0,
+  "data_gate": "not passed",
+  "conditions_scored": [],
+  "heldout_results_available": false,
+  "model_load_only_seconds": 0.8748744000004081,
+  "versions": {
+    "numpy": "2.5.3",
+    "torch": "2.11.0+cpu",
+    "soundfile": "0.14.0"
+  },
+  "final_regression_summary": "283 passed, 10 skipped in 25.37s",
+  "final_regression_log_sha256": "02346cdd83f14fe2e7bb5a3b8ec491750c740d307b84f5ba1a92367b0d8ce03b",
+  "receipt_tests_summary": "257 passed in 6.33s",
+  "source_sha256": {
+    "tools/cpu_pilot.py": "364b6425a65371454b1087500b65d9cc6c9a664d3351356bbdb213b2b5288209",
+    "tests/test_cpu_pilot.py": "c975dd0ac2ef6b31177584f6eedd03ff0f11e4f8934920f25c22dd6641ce7cd2",
+    "requirements-cpu-pilot.txt": "d653b974f18f912eb84355caa1cb62714d522c5a74273047d9e9b1f201c206a8"
+  }
+}

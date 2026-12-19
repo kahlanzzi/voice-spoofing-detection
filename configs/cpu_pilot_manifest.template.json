@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "protocol_commit": "bef384383441172084456c2201fd6e7081925c73",
+  "data_status": "not established",
+  "instructions": "Populate only after source rights and D76 exclusions are verified. This empty template cannot pass the freeze command.",
+  "clips": []
+}

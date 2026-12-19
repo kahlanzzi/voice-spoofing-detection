@@ -2,7 +2,7 @@
 
 The approved protocol is [the CPU pilot proposal](cpu-detector-proposal.md). This document describes `python -m tools.cpu_pilot`. Production stays on v0.3.1.
 
-The current [metadata preflight](audit_evidence/cpu_pilot/README.md) did **not** establish an eligible evaluation set. The pinned model was loaded on CPU without inference. No detection result is available. The runner is preliminary and needs teammate review. Tests use invented metadata and generated arrays with a fake inference session.
+The current [metadata preflight](audit_evidence/cpu_pilot/README.md) did **not** establish an eligible evaluation set. No real model has been smoke-tested and no detection result is available. The runner is preliminary and needs teammate review. Tests use invented metadata and generated arrays with a fake inference session.
 
 ## Prerequisites
 
@@ -26,6 +26,8 @@ Rows may contain `variants` entries for `matched_codec` and `physical_replay`. E
 
 The separate provenance JSON has `reviewer: malakbensalemm`, `review_url`, `reviewed_manifest_sha256` and a `sources` mapping keyed by `provenance_key`. Each source has `status: eligible`, the matching `corpus` and `speaker`, and `speaker_separation_evidence`, `source_separation_evidence`, `rights_evidence`. This records actual reviewed evidence. Do not populate it from assumptions.
 
+The [empty manifest](../configs/cpu_pilot_manifest.template.json) and [provenance record](../configs/cpu_pilot_provenance.template.json) provide the top-level format. They deliberately fail validation. No input has been approved through these templates.
+
 ## Commands
 
 Run from the repository root. The paths below are placeholders for the approved local files. A command is an instruction to the operator only after its prerequisites pass.
@@ -40,7 +42,7 @@ python -m tools.cpu_pilot report --heldout EXTERNAL/heldout-run --policy EXTERNA
 
 Run the held-out command with `--condition matched_codec` and `--condition physical_replay` in separate new output directories after the same development cutoffs are frozen. Supply all three held-out directories to the final report, using `--heldout EXTERNAL/heldout-run EXTERNAL/codec-run EXTERNAL/replay-run`. The report keeps each condition separate. Missing conditions leave the overall pilot marked not completed.
 
-The runner refuses changed manifests, model hashes or policy associations. Commit a clean runner before scoring. It writes the command, commit, plan hash, policy hash and UTC start time before model construction. Run directories and frozen files cannot be overwritten. Failures leave a receipt. The deadline is enforced before each clip and window and before saving successful completion.
+The runner refuses changed manifests, model hashes or policy associations. Commit a clean runner before scoring. It writes the original process argument vector, Python executable, working directory, commit, plan hash, policy hash and UTC start time before model construction. It preserves per-window logits, scores, retention decisions and timing as they are produced. Run directories and frozen files cannot be overwritten. Failures leave a receipt with the clip and window involved. The deadline is enforced before each clip and window and before saving successful completion.
 
 The candidate uses two-second mono 16 kHz windows, the publisher's per-window normalization with epsilon 1e-7, raw softmax with fake class 0, and the mean of the retained scores. F5 uses its existing preprocessing, speech filter, calibration and policy. Candidate scores are not presented as calibrated probabilities.
 

@@ -12982,11 +12982,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **AI assistance** Codex verified the GitHub approvals and merge, recorded the gate and prepared the eligibility check.
 - **Metadata finding** The [200-row preflight](audit_evidence/cpu_pilot/README.md) found 120 rows with source narrators named in a LibriSpeech speaker-list mirror and 80 with unresolved source aliases. Zero verified eligible rows in these two groups. No corpus-wide conclusion. Failed metadata requests are retained.
 - **Checks** Initial approval-record governance run returned 204 passed in 9.94s. No model or audio acquired and no scores generated. Candidate metadata and local audit scripts were saved outside Git.
+- **Source sweep** All 64 English MLAAD-tiny metadata files were inspected: 3,592 rows had named source-speaker matches and 2,808 had unresolved aliases. No verified eligible English inputs. Raw metadata and scripts were retained outside Git.
+- **Model asset** Approved weights were downloaded after the gate record. Size 355,476,066 bytes and SHA-256 matched. CPU load-only check took 0.875 s; RSS after load 438,214,656 bytes. Zero real inference calls. No evaluation audio downloaded.
+- **Tools** Added the offline runner and descriptive reports, pinned CPU runtime add-ons and instructions. Synthetic tests cover provenance, split separation, freeze receipts, all three condition paths and errors. Regression checks returned 283 passed, 10 skipped in 25.37s; skipped checks require a local PostgreSQL server. Ruff passed. Linux CI and teammate review remain required.
 - **Gate** Provenance and separation of both splits must satisfy D76 before audio acquisition. Entry number assigned at merge.
 
-## Current status — 2026-12-19 (through Entry 369)
+## Current status — 2026-12-19 (through Entry 369; pilot preparation entry pending numbering)
 
-**Exploratory pilot (Entry 369; approval record Entry ??)** D76 was approved by all four on #308. Data eligibility is pending. Held-out results are due Mon 21 Dec at 12:00 Tunis or the pilot stops as not completed. No integration, release or deployment before submission.
+**Exploratory pilot (Entry 369; approval record Entry ??)** D76 was approved by all four on #308. Data eligibility is pending. CPU tools and a load-only check were prepared; the [addendum](report/cpu-pilot.md) records no inference results. Held-out results are due Mon 21 Dec at 12:00 Tunis or the pilot stops as not completed. No integration, release or deployment before submission.
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.

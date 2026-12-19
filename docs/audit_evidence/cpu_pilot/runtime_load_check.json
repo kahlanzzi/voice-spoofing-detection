@@ -1,0 +1,41 @@
+{
+  "started_at_utc": "2026-12-19T22:18:24.840179+00:00",
+  "argv": [
+    "./check_cpu_pilot_runtime.py",
+    "C:/Users/dridi/Documents/Codex/cpu-detector-pilot-2026-12-19"
+  ],
+  "model_inference_calls": 0,
+  "onnxruntime": "1.32.0",
+  "psutil": "7.2.2",
+  "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+  "load_s": 0.8748744000004081,
+  "rss_before_load_bytes": 58736640,
+  "rss_after_load_bytes": 438214656,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "inputs": [
+    {
+      "name": "input_values",
+      "type": "tensor(float)",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "type": "tensor(float)",
+      "shape": [
+        "batch_size",
+        2
+      ]
+    }
+  ],
+  "status": "CPU session loaded; no inference",
+  "finished_at_utc": "2026-12-19T22:18:26.051718+00:00"
+}

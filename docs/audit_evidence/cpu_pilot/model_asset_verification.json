@@ -1,0 +1,17 @@
+{
+  "started_at_utc": "2026-12-19T22:16:02.253381+00:00",
+  "argv": [
+    "./obtain_cpu_pilot_model.py",
+    "C:/Users/dridi/Documents/Codex/cpu-detector-pilot-2026-12-19"
+  ],
+  "source_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/resolve/cb356ae5ecba92fda33dcc01f1d797230b26f24c/onnx/model_quantized.onnx?download=true",
+  "revision": "cb356ae5ecba92fda33dcc01f1d797230b26f24c",
+  "expected_sha256": "b516992c4d866942045d788c33455e2c3fa06bb2d3a5c5ffbf72905af0e45569",
+  "expected_bytes": 355476066,
+  "model_inference_calls": 0,
+  "actual_bytes": 355476066,
+  "actual_sha256": "b516992c4d866942045d788c33455e2c3fa06bb2d3a5c5ffbf72905af0e45569",
+  "status": "verified",
+  "elapsed_download_s": 107.89994420000221,
+  "finished_at_utc": "2026-12-19T22:17:50.153572+00:00"
+}

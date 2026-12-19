@@ -1,6 +1,6 @@
 # D76 approval and metadata preflight
 
-Prepared 19 Dec 2026. Owner Khalil. Codex checked public source metadata. The pilot has not reached audio acquisition or scoring.
+Prepared 19 Dec 2026. Owner Khalil. Codex checked public source metadata. The pilot has not reached evaluation audio acquisition or real inference.
 
 ## Approval record
 
@@ -29,8 +29,23 @@ The source aliases elliot_miller and mary_ann resemble LibriSpeech names Elliott
 
 ## Status and next gate
 
-**Not completed.** No weights or audio have been downloaded and no model inference has run. The data gate has not passed. This is a provenance finding and gives no detection result. The existing model, production, H2/H8 and Stage 13 disposition are unchanged.
+**Not completed.** No evaluation audio has been downloaded and no real detector inference has run. The approved candidate weights were downloaded and verified after the approval record was committed. The [load-only check](runtime_load_check.json) used CPUExecutionProvider, took 0.875 seconds and recorded process RSS of 438,214,656 bytes after loading. These measurements describe the local development PC and do not measure prediction latency or detection accuracy. The data gate has not passed. This is a provenance finding and gives no detection result. The existing model, production, H2/H8 and Stage 13 disposition are unchanged.
 
 Find an alternative licensed source, or a verified eligible subset, with speaker/source evidence satisfying D76. Malak reviews provenance. Do not relax exclusions to reach the target count. Stop by 12:00 Tunis on Mon 21 Dec if held-out results are unavailable. The report deadline remains 18:00.
 
 Governance passed 204 tests at the initial approval-record step. Final metadata checks are recorded in the associated commit and local check log. This preparation remains subject to human review.
+
+
+## Completed English metadata sweep
+
+The [complete sweep](english_metadata_sweep.json) checked all 64 English synthesis metadata files at the pinned dataset revision, 6,400 rows, with no failed requests. Source narrators comprised elizabeth_klett (2,180 rows), judy_bieber (1,412), elliot_miller (1,564) and mary_ann (1,244).
+
+The 3,592 rows with the first two source narrators are excluded by the named LibriSpeech matches. The remaining 2,808 rows have unresolved source aliases. They cannot be treated as verified independent speakers. This concerns source recordings and narrator provenance; it does not claim that every generated output uses the narrator's voice. No English rows in this metadata sweep qualified for the pilot.
+
+ASVspoof 2019/VCTK is another possible source. The [ASVspoof 5 evaluation plan](https://www.asvspoof.org/file/ASVspoof5___Evaluation_Plan_Phase2.pdf) documents its speaker separation from ASVspoof 5. That alone does not establish separation from every other D76 exclusion, and it would not directly measure detection of modern generators. It remains unapproved as pilot input. No audio was obtained.
+
+## Software preparation
+
+The [runner instructions](../../cpu-pilot-runner.md) describe the manifest and provenance review, frozen development cutoffs, per-condition scoring and descriptive reports. Three condition paths were tested using generated arrays and fake model outputs. The [check record](preparation_checks.json) distinguishes these tests from research results.
+
+The actual quantized model was verified by [size and SHA-256](model_asset_verification.json) and loaded on CPU. Its real inference, quantized prediction parity, per-clip latency and full process memory peak remain unmeasured. No improvement is claimed.

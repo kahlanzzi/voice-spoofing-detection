@@ -1,0 +1,7 @@
+{
+  "reviewed_manifest_sha256": null,
+  "reviewer": null,
+  "review_url": null,
+  "instructions": "Malak records the review of the exact manifest. Each source entry needs status, corpus, speaker, speaker_separation_evidence, source_separation_evidence and rights_evidence. Unresolved identities are ineligible.",
+  "sources": {}
+}
