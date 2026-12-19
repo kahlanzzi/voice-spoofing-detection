@@ -12914,6 +12914,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review:** Iheb to review the changes and CI. O3, R5 and F2 are unchanged.
 - **AI assistance:** Codex assisted with implementation and tests; human review remains required.
 
+### Entry ?? — Part E: Iheb's subsections written by Donia from the repository (2026-12-18)
+
+- **Owner:** Donia Mabrouk, writing for Iheb Zemzemi (Part E owner, D26) by agreement on 18 Dec [stated by Donia];
+  Iheb reviews. **Branch:** `docs/part-e-iheb-sections`. **Scope [doc]:** `docs/report/part-e.md` E.0, E.1.1–E.1.6,
+  E.2.1, E.2.7, E.4 and E.5, the header and the writer column. E.2.5 (Malak) and E.2.8 (writer to confirm) are
+  unchanged.
+- **Sources:** `docs/api_design.md` §1–§9, `docs/releases.md`, D47, D48 (5), D51–D55, D63, D65–D67, D69–D71,
+  ADRs 0011, 0014, 0016–0020 and Entries 116, 207, 214, 246, 256, 261, 296, 320, 331, 334, 342, 359. Every number
+  is taken from these; nothing new is measured.
+- **Gaps stated in the text:** the Members tab required by D69 (2) was not built (checklist Y2); the "D68: designed,
+  not shipped" threat-model subsection assigned by D69 (2) was not written; the threat model's §10 table predates
+  the implemented controls; the SSH deploy job of D71 (4) was not built.
+- **AI assistance:** Claude (chat) drafted the sections from the cited sources; AI does not approve, push or merge.
+- **Integration update (19 Dec):** Codex merged main through Entry 365, kept both changelog additions and all numbered entries, and placed this pending entry before Current status. Part E E.2.5/E.2.8 from main were preserved; the report header now labels the assembled text as drafted. Entry numbering remains assigned at merge. Governance validation: 204 passed, 1 warning in 4.81s (cache write denied). Relative links, conflict markers, Entries 360–365 preservation and unchanged E.2.5/E.2.8 checks passed. The full local suite stopped at collection with 71 errors because dependencies including pandas and argon2 were absent; required CI remains the integration gate.
+- **Gate:** **WAITING FOR REVIEW** by Iheb (facts of his work); the reviewer assigns the entry number before merging.
+
 ## Current status — at the feature freeze, 2026-12-18 (through Entry 365)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
