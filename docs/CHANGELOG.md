@@ -19,6 +19,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
+- Record D76's four approvals and begin the data eligibility check (Entry ??, assigned at merge).
 - Propose D76, an offline CPU comparison with F5, and number Entries 366–368 (Entry 369).
 - Record Khalil's screenshot-supported F1/F3/F4/F5 confirmations; F2 remains N/A (Entry 368).
 - Record the four reported paper/PDF academic honesty signatures and require each member’s PR approval (Entry 367).

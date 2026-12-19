@@ -1,0 +1,39 @@
+{
+  "recorded_at_utc": "2026-12-19T21:53:14.328740+00:00",
+  "protocol_commit": "bef384383441172084456c2201fd6e7081925c73",
+  "merge_commit": "106682d01e9757af323c8218d69a9ce8f002d592",
+  "deadline_utc": "2026-12-21T11:00:00Z",
+  "decision": "D76",
+  "approvals": [
+    {
+      "person": "Donia",
+      "login": "Doniaa00",
+      "time_utc": "2026-12-19T21:37:57Z",
+      "state": "APPROVED",
+      "url": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/308#pullrequestreview-6426489439"
+    },
+    {
+      "person": "Malak",
+      "login": "malakbensalemm",
+      "time_utc": "2026-12-19T21:44:32Z",
+      "state": "APPROVED",
+      "url": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/308#pullrequestreview-6426517306"
+    },
+    {
+      "person": "Iheb",
+      "login": "kahlanzzi",
+      "time_utc": "2026-12-19T21:50:40Z",
+      "state": "APPROVED",
+      "url": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/308#pullrequestreview-6426558955"
+    },
+    {
+      "person": "Khalil",
+      "login": "dridi-khalil",
+      "time_utc": "2026-12-19T21:50:53Z",
+      "state": "COMMENTED",
+      "url": "https://github.com/kahlanzzi/voice-spoofing-detection/pull/308#pullrequestreview-6426561334"
+    }
+  ],
+  "qualification": "Khalil confirmed approval in an author review comment.",
+  "experiment_status": "data eligibility not established; no model or audio retrieved"
+}

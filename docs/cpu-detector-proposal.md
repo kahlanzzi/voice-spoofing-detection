@@ -6,7 +6,7 @@ Can a pretrained detector catch more AI voices than F5 without flagging more hum
 
 ## D76 approval and deadline
 
-**Proposed, awaiting all four approvals on [PR #308](https://github.com/kahlanzzi/voice-spoofing-detection/pull/308).** Khalil owns the pilot. Donia reviews the protocol, Malak checks data provenance and Iheb reviews CPU and memory. Record each person's explicit approval of this protocol on the PR, including the author's confirmation. Record the links and reviewed revision in the [decision register](decisions/README.md) before starting. Until then, do not download weights or clips or run the study. No approval is inferred from review assignments.
+**Approved by all four on [PR #308](https://github.com/kahlanzzi/voice-spoofing-detection/pull/308), merged 19 Dec 2026.** The reviewed protocol was `bef3843`. The [approval record](audit_evidence/cpu_pilot/approval_record.json) gives direct links and UTC times. Khalil owns the pilot. Donia reviews the protocol, Malak checks data provenance and Iheb reviews CPU and memory. Data eligibility remains to be established before any audio retrieval or scoring.
 
 This is an exploratory comparison on one offline local machine. It tests no hypothesis. H2 and H8 remain unestablished under D74. Keep F5, the frozen policy, accepted results and production v0.3.1 unchanged. No access to Stage 13 evidence, DEEP-VOICE or FoR. No production uploads or cloud inference.
 
