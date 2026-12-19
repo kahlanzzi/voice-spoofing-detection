@@ -19,10 +19,10 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
-- Propose an offline CPU comparison against F5 with no release change (Entry ??, assigned at merge).
-- Record Khalil's screenshot-supported F1/F3/F4/F5 confirmations; F2 remains N/A (Entry ??; assigned at merge).
-- Record the four reported paper/PDF academic honesty signatures and require each member’s PR approval (Entry ??; assigned at merge).
-- Part E: E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4 and E.5 written from the repository (Entry ??; assigned at merge).
+- Propose D76, an offline CPU comparison with F5, and number Entries 366–368 (Entry 369).
+- Record Khalil's screenshot-supported F1/F3/F4/F5 confirmations; F2 remains N/A (Entry 368).
+- Record the four reported paper/PDF academic honesty signatures and require each member’s PR approval (Entry 367).
+- Part E: E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4 and E.5 written from the repository (Entry 366).
 - Part E Flagged reviews and Sign-in sections from the built screens, with their evidence limits (Entry 363).
 - Record the `v0.3.1` acceptance checklist table and six UI-failure screenshots; correct P3 and F2 and label user-reported manual checks (Entry 362).
 - AI usage log, academic honesty statement, proposal PDF, Execution Plan PDF at the freeze and `ruff.toml` for the final submission; 13 unused imports removed (Entry 361).
