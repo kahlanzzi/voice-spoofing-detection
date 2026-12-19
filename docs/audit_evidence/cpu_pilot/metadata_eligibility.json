@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-12-19T21:57:14.608635+00:00",
+  "kind": "metadata_eligibility_audit",
+  "decision": "D76",
+  "dataset": "mueller91/MLAAD-tiny",
+  "dataset_revision": "9143e5ea709575ebab6bec52840a1043aada7bb1",
+  "scope": "100 Spark-TTS and 100 Edge-TTS English metadata rows only; no corpus-wide claim",
+  "source_speakers": {
+    "judy_bieber": {
+      "librispeech_id": "100",
+      "candidate_name": "Judy Bieber",
+      "status": "excluded_named_match"
+    },
+    "elizabeth_klett": {
+      "librispeech_id": "1259",
+      "candidate_name": "Elizabeth Klett",
+      "status": "excluded_named_match"
+    },
+    "elliot_miller": {
+      "librispeech_id": "3717",
+      "candidate_name": "Elliott Miller",
+      "status": "unverified_alias"
+    },
+    "mary_ann": {
+      "librispeech_id": "3645",
+      "candidate_name": "MaryAnn",
+      "status": "unverified_alias"
+    }
+  },
+  "metadata_groups": {
+    "spark_metadata": {
+      "rows": 100,
+      "source_speaker_counts": {
+        "elizabeth_klett": 35,
+        "judy_bieber": 22,
+        "mary_ann": 15,
+        "elliot_miller": 28
+      },
+      "excluded_named_match": 57,
+      "unverified_alias": 43,
+      "eligible_verified": 0
+    },
+    "edge_metadata": {
+      "rows": 100,
+      "source_speaker_counts": {
+        "judy_bieber": 23,
+        "mary_ann": 18,
+        "elizabeth_klett": 40,
+        "elliot_miller": 19
+      },
+      "excluded_named_match": 63,
+      "unverified_alias": 37,
+      "eligible_verified": 0
+    }
+  },
+  "audio_files_downloaded": 0,
+  "model_files_downloaded": 0,
+  "scored_clips": 0,
+  "data_gate": "not passed",
+  "pilot_status": "not completed",
+  "next_step": "Find and verify a licensed eligible source before acquiring evaluation audio. Do not treat aliases or different corpus names as evidence of separation."
+}

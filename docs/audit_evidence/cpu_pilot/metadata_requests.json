@@ -1,0 +1,131 @@
+[
+  {
+    "at_utc": "2026-12-19T21:54:28.710979+00:00",
+    "name": "candidate_readme",
+    "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/README.md",
+    "status": 200,
+    "sha256": "0445fdd02ca330da875a509949ee76e6ada60c7d2aff0c00490a4a52a95151cc",
+    "bytes": 21363,
+    "resolved_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:29.101956+00:00",
+    "name": "candidate_training_script",
+    "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/scripts/train_audio_v3_effort.py",
+    "status": 200,
+    "sha256": "7a684d605fb781af6bbcac8dc7a52f4cda4583cc1b3e42e318aad4a38c8238c1",
+    "bytes": 32370,
+    "resolved_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/scripts/train_audio_v3_effort.py"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:29.483984+00:00",
+    "name": "candidate_config",
+    "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/config.json",
+    "status": 200,
+    "sha256": "127d4a3cfa82d90a2d14fc59bdefcc887d7619da9f37f7bfb0ee6e551876ed83",
+    "bytes": 2160,
+    "resolved_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/config.json"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:29.852594+00:00",
+    "name": "mlaad_metadata",
+    "url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny",
+    "status": 200,
+    "sha256": "27169e8f5fc915ea6d3a7c922ff65b9a57445dafe0148cb371902ce0e33d8653",
+    "bytes": 994809,
+    "resolved_url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:30.828127+00:00",
+    "name": "mlaad_root_tree",
+    "url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny/tree/main",
+    "status": 200,
+    "sha256": "bcb8a07989e5580f802c84d8efd46d655a87825fbd397e81db2fb5bfc0935479",
+    "bytes": 595,
+    "resolved_url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny/tree/main"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:31.214483+00:00",
+    "name": "mlaad_readme",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/main/README.md",
+    "status": 200,
+    "sha256": "b44f3b88c5df7a50829ecec18d7e99d02d2d8206f7df687522dd69ba5724038b",
+    "bytes": 1456,
+    "resolved_url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:31.508294+00:00",
+    "name": "cdadd_readme",
+    "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CD-ADD/raw/main/README.md",
+    "status": 200,
+    "sha256": "5333d093f018c37cd57f204b4aec9db92af826d670cc6f85dad795ad98c8b044",
+    "bytes": 3206,
+    "resolved_url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CD-ADD/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:31.834122+00:00",
+    "name": "cvoicefake_readme",
+    "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CVoiceFake_small/raw/main/README.md",
+    "status": 200,
+    "sha256": "83e4c4651bd18646ff29546eccac2e74b84100475cdb16cbb834a37ac44dba4d",
+    "bytes": 4546,
+    "resolved_url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CVoiceFake_small/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:32.110803+00:00",
+    "name": "backbone_readme",
+    "url": "https://huggingface.co/facebook/wav2vec2-xls-r-300m/raw/main/README.md",
+    "status": 200,
+    "sha256": "eefcc8bd0709b1acc42f4b16000148fe445531db0eece77212cc09c20f54a320",
+    "bytes": 3735,
+    "resolved_url": "https://huggingface.co/facebook/wav2vec2-xls-r-300m/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:32.384083+00:00",
+    "name": "mailabs_readme",
+    "url": "https://raw.githubusercontent.com/i-celeste-aurora/m-ailabs-dataset/master/README.md",
+    "status": 200,
+    "sha256": "8cd5aee8d0b8caff7119987bc6e0e4bc7d725f7c52ccc51d7edff865caf83b25",
+    "bytes": 16523,
+    "resolved_url": "https://raw.githubusercontent.com/i-celeste-aurora/m-ailabs-dataset/master/README.md"
+  },
+  {
+    "name": "spark_metadata",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Spark-TTS-0.5B/meta.csv",
+    "at_utc": "2026-12-19T21:55:30.291286+00:00",
+    "status": 200,
+    "sha256": "42ce262ace672ddeb8607d625edaa0917cfef3620cf63e873dddd6dfb9373d57",
+    "bytes": 30538
+  },
+  {
+    "name": "edge_metadata",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Edge-TTS/meta.csv",
+    "at_utc": "2026-12-19T21:55:30.716857+00:00",
+    "status": 200,
+    "sha256": "cb6ac2c5ba146b49288f7bf867e1c9556dab95993cad13b9aa59a83c1cc527e1",
+    "bytes": 30796
+  },
+  {
+    "name": "original_license",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/original/LICENSE",
+    "at_utc": "2026-12-19T21:55:31.004071+00:00",
+    "status": 200,
+    "sha256": "192aa5cd757a8a3249e0b97459820ac4d33b1938807fe34f388527aa4fb1d613",
+    "bytes": 1535
+  },
+  {
+    "url": "https://www.openslr.org/resources/12/SPEAKERS.TXT",
+    "name": "librispeech_speakers",
+    "at_utc": "2026-12-19T21:55:49.325736+00:00",
+    "error": "HTTPError",
+    "message": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/oscarknagg/voicemap/master/data/LibriSpeech/SPEAKERS.TXT",
+    "name": "librispeech_speakers_mirror",
+    "at_utc": "2026-12-19T21:56:16.262418+00:00",
+    "status": 200,
+    "bytes": 125032,
+    "sha256": "1d8a65b12f8eaf80811c765d6063440f5c03528e4275357f7994128357461e10"
+  }
+]

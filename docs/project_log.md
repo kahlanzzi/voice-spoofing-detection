@@ -12980,6 +12980,8 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Scope** D76 exploratory CPU study. Data eligibility has not yet been established. No model or audio was retrieved, and no inference was run at this recording step.
 - **Deadline** Mon 21 Dec 2026, 12:00 Tunis. Report not completed if held-out results are unavailable. Application and deployment remain excluded.
 - **AI assistance** Codex verified the GitHub approvals and merge, recorded the gate and prepared the eligibility check.
+- **Metadata finding** The [200-row preflight](audit_evidence/cpu_pilot/README.md) found 120 rows with source narrators named in a LibriSpeech speaker-list mirror and 80 with unresolved source aliases. Zero verified eligible rows in these two groups. No corpus-wide conclusion. Failed metadata requests are retained.
+- **Checks** Initial approval-record governance run returned 204 passed in 9.94s. No model or audio acquired and no scores generated. Candidate metadata and local audit scripts were saved outside Git.
 - **Gate** Provenance and separation of both splits must satisfy D76 before audio acquisition. Entry number assigned at merge.
 
 ## Current status — 2026-12-19 (through Entry 369)
