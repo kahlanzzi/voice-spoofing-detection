@@ -237,6 +237,11 @@ def code_identity() -> dict:
     return {"commit": git("rev-parse", "HEAD")}
 
 
+def invocation() -> dict:
+    return {"original_process_argv": sys.orig_argv, "executable": sys.executable,
+            "working_directory": str(Path.cwd()), "python": sys.version}
+
+
 def score_phase(args) -> None:
     """This command never downloads a model or contacts a service."""
     before_deadline()
@@ -266,8 +271,15 @@ def score_phase(args) -> None:
         "phase": args.phase, "plan_sha256": digest(args.plan), **identity,
         "policy_sha256": digest(args.policy) if args.policy else None,
         "condition": getattr(args, "condition", "direct"),
+        **invocation(),
     }
     save_new(args.output/"started.json", receipt)
+    current_clip, current_window = None, None
+
+    def window_receipt(data):
+        with (args.output/"windows.jsonl").open("a", encoding="utf8") as log:
+            log.write(json.dumps(data, allow_nan=False)+"\n")
+
     try:
         # Asset checks happen after the receipt, before model construction.
         if digest(args.model) != MODEL_HASH:
@@ -302,6 +314,7 @@ def score_phase(args) -> None:
         peak = psutil.Process().memory_info().rss
         for row in selected:
             before_deadline()
+            current_clip, current_window = row["id"], None
             asset = row if condition == "direct" else row["variants"][condition]
             path = (root/asset["path"]).resolve(strict=True)
             if any(canonical(part) == k for part in path.parts for k in EXCLUDED):
@@ -316,6 +329,7 @@ def score_phase(args) -> None:
             times_f5, times_new = [], []
             for offset in range(0, len(samples)-width+1, width):
                 before_deadline()
+                current_window = offset//width
                 window = samples[offset:offset+width]
                 start = time.perf_counter()
                 prepared = f5._prepare(window, rate)
@@ -324,6 +338,9 @@ def score_phase(args) -> None:
                 if not kept_window:
                     times_f5.append(gate_s)
                     times_new.append(gate_s)
+                    window_receipt({"id": current_clip, "window_index": current_window,
+                                    "speech_fraction": float(prepared.speech_fraction), "kept": False,
+                                    "f5": None, "candidate": None, "shared_gate_s": gate_s})
                     continue
                 start = time.perf_counter()
                 logit = f5._score_prepared(prepared.waveform)
@@ -333,14 +350,22 @@ def score_phase(args) -> None:
                 mono = window.mean(axis=1) if window.ndim == 2 else window
                 mono = librosa.resample(mono, orig_sr=rate, target_sr=16000) if rate != 16000 else mono
                 batch = candidate_window(mono)
-                candidate.append(fake_score(session.run(None, {"input_values": batch})[0]))
+                logits = session.run(None, {"input_values": batch})[0]
+                candidate.append(fake_score(logits))
                 times_new.append(gate_s + time.perf_counter()-start)
+                window_receipt({"id": current_clip, "window_index": current_window,
+                                "speech_fraction": float(prepared.speech_fraction), "kept": True,
+                                "f5_logit": float(logit), "f5": kept[-1], "candidate": candidate[-1],
+                                "candidate_logits": np.asarray(logits, dtype=np.float64).tolist(),
+                                "shared_gate_s": gate_s, "f5_window_s": times_f5[-1],
+                                "candidate_window_s": times_new[-1]})
                 peak = max(peak, psutil.Process().memory_info().rss)
             before_deadline()
             fscore = file_decision(kept, f5._policy).spoof_probability if kept else None
             cscore = float(np.mean(candidate)) if candidate else None
             result = {"id": row["id"], "label": row["label"], "speaker": row["speaker"],
                       "source": row["source"], "condition": condition, "f5": fscore,
+                      "audio_sha256": asset["sha256"],
                       "candidate": cscore, "kept_windows": len(kept),
                       "f5_window_s": times_f5, "candidate_window_s": times_new,
                       "f5_lower": f5._policy.threshold-f5._policy.half_width,
@@ -359,6 +384,7 @@ def score_phase(args) -> None:
             "overall_pilot_status": "condition scored; full pilot not completed",
             "phase_clips_without_this_condition": [r["id"] for r in phase_rows if r not in selected],
             "scores_sha256": digest(args.output/"scores.jsonl"),
+            "windows_sha256": digest(args.output/"windows.jsonl") if (args.output/"windows.jsonl").exists() else None,
             "versions": {"onnxruntime": ort.__version__, "numpy": np.__version__, "python": sys.version},
             "platform": platform.platform(), "processor": platform.processor(),
             "candidate_load_s": candidate_load_s, "f5_load_and_warmup_s": f5_load_warmup_s,
@@ -366,7 +392,8 @@ def score_phase(args) -> None:
         })
     except Exception as exc:
         save_new(args.output/"failed.json", {
-            "at_utc": datetime.now(timezone.utc).isoformat(), "error": type(exc).__name__, "message": str(exc)})
+            "at_utc": datetime.now(timezone.utc).isoformat(), "error": type(exc).__name__, "message": str(exc),
+            "clip_id": current_clip, "window_index": current_window})
         raise
 
 

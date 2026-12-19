@@ -322,6 +322,13 @@ def test_scoring_receipt_precedes_models_and_scores_same_retained_windows(tmp_pa
     assert summary["required_conditions_missing"] == [c for c in pilot.CONDITIONS if c != condition]
     assert summary["overall_pilot_status"] == "condition scored; full pilot not completed"
     assert summary["scores_sha256"] == pilot.digest(output/"scores.jsonl")
+    assert summary["windows_sha256"] == pilot.digest(output/"windows.jsonl")
+    windows = [json.loads(line) for line in (output/"windows.jsonl").read_text().splitlines()]
+    assert [w["kept"] for w in windows] == [False, True, False, True]
+    assert windows[1]["candidate_logits"] == [[2.0, 0.0]]
+    receipt = pilot.read_json(output/"started.json")
+    assert receipt["original_process_argv"] == sys.orig_argv
+    assert receipt["executable"] == sys.executable
 
 
 def test_scoring_asset_error_leaves_failed_receipt(tmp_path, monkeypatch):
