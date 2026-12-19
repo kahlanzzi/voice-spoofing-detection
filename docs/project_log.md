@@ -11420,6 +11420,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Academic honesty statement (Entry ??): Donia reports that all four signed the paper/PDF
+  copy on 19 Dec. Each member's explicit GitHub confirmation on the recording PR is still
+  required; the signed copy is kept outside Git for submission.
+
 - [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
   obtain independent confirmations for starred rows and test R5 only with a reviewed
   synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
@@ -12930,7 +12934,24 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Integration update (19 Dec):** Codex merged main through Entry 365, kept both changelog additions and all numbered entries, and placed this pending entry before Current status. Part E E.2.5/E.2.8 from main were preserved; the report header now labels the assembled text as drafted. Entry numbering remains assigned at merge. Governance validation: 204 passed, 1 warning in 4.81s (cache write denied). Relative links, conflict markers, Entries 360–365 preservation and unchanged E.2.5/E.2.8 checks passed. The full local suite stopped at collection with 71 errors because dependencies including pandas and argon2 were absent; required CI remains the integration gate.
 - **Gate:** **WAITING FOR REVIEW** by Iheb (facts of his work); the reviewer assigns the entry number before merging.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 365)
+### Entry ?? — Academic honesty statement signed by all four (2026-12-19)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** Donia reported on 19 Dec that Donia, Iheb,
+  Malak and Khalil each approved and signed the academic honesty statement on paper/PDF. The
+  table in `docs/final/academic-honesty-statement.md` records “Signed (paper/PDF copy)” and
+  “19 Dec 2026” for each member. No scanned signature, personal image or signed PDF is committed;
+  the signed copy goes with the submission only. This entry records Donia's report; it is not a
+  claim that Codex inspected the signed copy.
+- **Written confirmation:** all four members must confirm this PR on GitHub. Donia, Iheb and
+  Khalil can use approving reviews; Malak, as PR author, must leave an explicit approval comment
+  because GitHub does not allow self-review. These records confirm the table. A reviewer assigns
+  the entry number after the preceding numbering PR merges; if it takes Entries 366–367, this
+  entry becomes 368.
+- **AI assistance:** OpenAI Codex prepared the table and log entry from Donia's message. The team
+  must review the statement and each member must approve personally before merge.
+- **Gate:** **WAITING FOR ALL-FOUR GITHUB CONFIRMATIONS** and reviewer merge.
+
+## Current status — 2026-12-19 (through Entry 365; new entries pending numbering)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12946,12 +12967,18 @@ All results are FoR-only.
 corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 362). Data rule D70 (4):
 two deviations recorded and decided (Entries 343, 359).
 
-**Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
-E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
-(Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
+**Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and
+the drafted Part E sections are on `main` (#299 and #302). Iheb's final Part E review and report
+assembly remain open.
 
-**Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
-(Entries 359 and 362); final report review and rehearsals. Stage 18 web and nginx fixes await review and production retest (Entries 364–365). The course documentation merged in #300 and #303 (Entries 360–361).
+**Academic honesty statement:** Donia reports that all four signed the paper/PDF copy on
+19 Dec. The dates and signature status are in this review branch; all four GitHub confirmations
+and inclusion of the signed copy in the submission are still pending. No scan is in Git.
+
+**Open before submission:** Part E owner review and assembly; checklist fixes and confirmations
+(Entries 359 and 362); academic honesty PR confirmations; final report review and rehearsals.
+Stage 18 web and nginx fixes are on main and await a production retest (Entries 364–365). The
+course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history
 

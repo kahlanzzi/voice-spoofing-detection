@@ -29,10 +29,10 @@ We, the four members of the team, declare that:
 
 | Name | Role | Signature | Date |
 |---|---|---|---|
-| Donia Mabrouk | Team lead | | |
-| Iheb Zemzemi | Part E owner | | |
-| Malak Ben Salem | UI, Stage 14, acceptance | | |
-| Khalil Dridi | Production host, Stages 13, 15, 16 | | |
+| Donia Mabrouk | Team lead | Signed (paper/PDF copy) | 19 Dec 2026 |
+| Iheb Zemzemi | Part E owner | Signed (paper/PDF copy) | 19 Dec 2026 |
+| Malak Ben Salem | UI, Stage 14, acceptance | Signed (paper/PDF copy) | 19 Dec 2026 |
+| Khalil Dridi | Production host, Stages 13, 15, 16 | Signed (paper/PDF copy) | 19 Dec 2026 |
 
-*Each member signs the printed or PDF copy; the signed copy is submitted with the project, and this file
-keeps the text.*
+*The signed paper/PDF copy is kept outside Git for submission. This file records the signing
+reported by the team; each member confirms it on the PR by review or an explicit comment.*
