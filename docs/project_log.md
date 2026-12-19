@@ -11420,6 +11420,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
+- [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry ??); F2 stays N/A.
 - [ ] Academic honesty statement (Entry ??): Donia reports that all four signed the paper/PDF
   copy on 19 Dec. Each member's explicit GitHub confirmation on the recording PR is still
   required; the signed copy is kept outside Git for submission.
@@ -12951,6 +12952,16 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   must review the statement and each member must approve personally before merge.
 - **Gate:** **WAITING FOR ALL-FOUR GITHUB CONFIRMATIONS** and reviewer merge.
 
+### Entry ?? — Khalil's Flagged reviews acceptance confirmations (2026-12-19)
+
+- **Owner:** Khalil. **Scope:** independent F1, F3, F4 and F5 confirmations for the production checklist. The five supplied screenshots and their hashes are in [the follow-up evidence](audit_evidence/v031_acceptance/khalil-2026-12-19/README.md).
+- **Observed:** three Cannot decide items in Pending; the saved result and return link; a saved test note and the same request under Reviewed; a zero-result date filter with the empty-state message. F2 remains N/A. Existing checklist totals are unchanged.
+- **Limits:** production use and host availability were stated by Khalil. The screenshots omit browser chrome, version and the deployed commit. Khalil did not repeat note removal or reload persistence. His test note remained saved in the final evidence.
+- **AI assistance:** Codex guided the steps, inspected the supplied screenshots, saved the originals with SHA-256 hashes and drafted the checklist follow-up. Khalil performed the browser actions.
+- **Checks:** governance suite: 204 passed in 4.83s; all 77 checklist rows and outcomes preserved; only F1/F3/F4/F5 notes changed; five screenshots match the supplied originals and recorded hashes; evidence links and git diff whitespace checks passed. Full dependency-heavy suite not repeated because the local environment lacks its dependencies; required CI remains pending.
+- **Integration follow-up:** merged main 352bed8, preserving all 369 existing log entry bodies and both changelog additions. Governance: 204 passed in 6.43s. All 77 checklist outcomes and the five screenshot hashes remain unchanged. Required CI must pass on the updated head.
+- **Gate:** teammate evidence review and green CI. Entry number assigned at merge.
+
 ## Current status — 2026-12-19 (through Entry 365; new entries pending numbering)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
@@ -12970,6 +12981,8 @@ two deviations recorded and decided (Entries 343, 359).
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and
 the drafted Part E sections are on `main` (#299 and #302). Iheb's final Part E review and report
 assembly remain open.
+
+**Flagged reviews follow-up (19 Dec, Entry ??):** Khalil completed F1/F3/F4/F5 and supplied five screenshots. Checklist notes now link his evidence for review; F2 remains N/A. Other acceptance work remains open.
 
 **Academic honesty statement:** Donia reports that all four signed the paper/PDF copy on
 19 Dec. The dates and signature status are in this review branch; all four GitHub confirmations

@@ -19,6 +19,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 - Record Stage 13 independent D32 acceptance and propose administrative closeout under D74 (Entry 357).
 
 ### Added
+- Record Khalil's screenshot-supported F1/F3/F4/F5 confirmations; F2 remains N/A (Entry ??; assigned at merge).
 - Record the four reported paper/PDF academic honesty signatures and require each member’s PR approval (Entry ??; assigned at merge).
 - Part E: E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4 and E.5 written from the repository (Entry ??; assigned at merge).
 - Part E Flagged reviews and Sign-in sections from the built screens, with their evidence limits (Entry 363).
