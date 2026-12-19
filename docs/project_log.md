@@ -11420,12 +11420,14 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
-- [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry ??); F2 stays N/A.
-- [ ] Academic honesty statement (Entry ??): Donia reports that all four signed the paper/PDF
+- [ ] Record all four approvals for proposed D76 on #308 before model or dataset downloads. [CPU pilot](cpu-detector-proposal.md) (Entry 369) stops Mon 21 Dec at 12:00 Tunis.
+
+- [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry 368); F2 stays N/A.
+- [ ] Academic honesty statement (Entry 367): Donia reports that all four signed the paper/PDF
   copy on 19 Dec. Each member's explicit GitHub confirmation on the recording PR is still
   required; the signed copy is kept outside Git for submission.
 
-- [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
+- [ ] `v0.3.1` acceptance (Entry 362): review seven Fail findings and six UI screenshots;
   obtain independent confirmations for starred rows and test R5 only with a reviewed
   synthetic silent-gap clip. F2 is N/A; do not add records for pagination.
 
@@ -12919,7 +12921,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review:** Iheb to review the changes and CI. O3, R5 and F2 are unchanged.
 - **AI assistance:** Codex assisted with implementation and tests; human review remains required.
 
-### Entry ?? — Part E: Iheb's subsections written by Donia from the repository (2026-12-18)
+### Entry 366 — Part E: Iheb's subsections written by Donia from the repository (2026-12-18)
 
 - **Owner:** Donia Mabrouk, writing for Iheb Zemzemi (Part E owner, D26) by agreement on 18 Dec [stated by Donia];
   Iheb reviews. **Branch:** `docs/part-e-iheb-sections`. **Scope [doc]:** `docs/report/part-e.md` E.0, E.1.1–E.1.6,
@@ -12935,7 +12937,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Integration update (19 Dec):** Codex merged main through Entry 365, kept both changelog additions and all numbered entries, and placed this pending entry before Current status. Part E E.2.5/E.2.8 from main were preserved; the report header now labels the assembled text as drafted. Entry numbering remains assigned at merge. Governance validation: 204 passed, 1 warning in 4.81s (cache write denied). Relative links, conflict markers, Entries 360–365 preservation and unchanged E.2.5/E.2.8 checks passed. The full local suite stopped at collection with 71 errors because dependencies including pandas and argon2 were absent; required CI remains the integration gate.
 - **Gate:** **WAITING FOR REVIEW** by Iheb (facts of his work); the reviewer assigns the entry number before merging.
 
-### Entry ?? — Academic honesty statement signed by all four (2026-12-19)
+### Entry 367 — Academic honesty statement signed by all four (2026-12-19)
 
 - **Owner:** Malak Ben Salem. **Scope [doc]:** Donia reported on 19 Dec that Donia, Iheb,
   Malak and Khalil each approved and signed the academic honesty statement on paper/PDF. The
@@ -12952,7 +12954,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
   must review the statement and each member must approve personally before merge.
 - **Gate:** **WAITING FOR ALL-FOUR GITHUB CONFIRMATIONS** and reviewer merge.
 
-### Entry ?? — Khalil's Flagged reviews acceptance confirmations (2026-12-19)
+### Entry 368 — Khalil's Flagged reviews acceptance confirmations (2026-12-19)
 
 - **Owner:** Khalil. **Scope:** independent F1, F3, F4 and F5 confirmations for the production checklist. The five supplied screenshots and their hashes are in [the follow-up evidence](audit_evidence/v031_acceptance/khalil-2026-12-19/README.md).
 - **Observed:** three Cannot decide items in Pending; the saved result and return link; a saved test note and the same request under Reviewed; a zero-result date filter with the empty-state message. F2 remains N/A. Existing checklist totals are unchanged.
@@ -12962,7 +12964,19 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Integration follow-up:** merged main 352bed8, preserving all 369 existing log entry bodies and both changelog additions. Governance: 204 passed in 6.43s. All 77 checklist outcomes and the five screenshot hashes remain unchanged. Required CI must pass on the updated head.
 - **Gate:** teammate evidence review and green CI. Entry number assigned at merge.
 
-## Current status — 2026-12-19 (through Entry 365; new entries pending numbering)
+### Entry 369 — CPU detector comparison proposal (2026-12-19)
+
+- **Owner** Khalil. [Proposal](cpu-detector-proposal.md) motivated by the informal misses in Part E §E.6.
+- **Scope** Documentation only. Compare a pretrained CPU candidate with F5 on separate, licensed data if approved. The plan covers errors, deferral, replay, latency, memory and conditions for stopping.
+- **Evidence** Model size and timing references come from the publisher. No local benchmark ran. No audio, weights or preserved Stage 13 evidence were accessed.
+- **AI assistance** Codex reviewed the repository and public model documentation, checked published file metadata and drafted the proposal. Team review is pending.
+- **Numbering** Assigned 366 to #299, 367 to #307 and 368 to #306 in merge order. Corrected the acceptance pointer in Open items to Entry 362. This proposal takes 369 at merge.
+- **Review update** Codex checked the pinned model card on 19 Dec, revised the offline protocol and drafted D76. The reported 21.2% recall at 0.50 is the publisher's FP32 figure. No project result is claimed.
+- **Gate** All four approvals on #308 before any model or data download. Report every attempt in the exploratory addendum. D48, D66, D69 and D74 remain in force.
+
+## Current status — 2026-12-19 (through Entry 369)
+
+**Exploratory pilot (Entry 369)** D76 is proposed. If approved, held-out results are due Mon 21 Dec at 12:00 Tunis or the pilot stops as not completed. No integration, release or deployment before submission.
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12979,13 +12993,13 @@ corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 362). Data r
 two deviations recorded and decided (Entries 343, 359).
 
 **Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and
-the drafted Part E sections are on `main` (#299 and #302). Iheb's final Part E review and report
+the drafted Part E sections are on `main` (Entry 366, #299 and #302). Iheb's final Part E review and report
 assembly remain open.
 
-**Flagged reviews follow-up (19 Dec, Entry ??):** Khalil completed F1/F3/F4/F5 and supplied five screenshots. Checklist notes now link his evidence for review; F2 remains N/A. Other acceptance work remains open.
+**Flagged reviews follow-up (19 Dec, Entry 368):** Khalil completed F1/F3/F4/F5 and supplied five screenshots. Checklist notes now link his evidence for review; F2 remains N/A. Other acceptance work remains open.
 
-**Academic honesty statement:** Donia reports that all four signed the paper/PDF copy on
-19 Dec. The dates and signature status are in this review branch; all four GitHub confirmations
+**Academic honesty statement (Entry 367):** Donia reports that all four signed the paper/PDF copy on
+19 Dec. The dates and signature status are in Entry 367; all four GitHub confirmations
 and inclusion of the signed copy in the submission are still pending. No scan is in Git.
 
 **Open before submission:** Part E owner review and assembly; checklist fixes and confirmations
