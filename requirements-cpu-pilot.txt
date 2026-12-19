@@ -1,0 +1,4 @@
+# D76 CPU runtime add-ons. Install alongside the existing pinned project environment.
+# Versions checked against the public PyPI metadata on 19 December 2026.
+onnxruntime==1.32.0
+psutil==7.2.2

@@ -16,6 +16,7 @@ converted to the final format at Stage 19.
 | [track-v.md](track-v.md) | Track V — model v2 (V1–V5, F5) | Donia (V1 with Malak) | [trackV-model-v2.md](../stages/trackV-model-v2.md); Stage 11 §9 | V.0–V.6 drafted |
 | [p4.md](p4.md) | P4 — load test and limits (D53 (3)) | Donia | Execution Plan v3.0 §12 P4; [`tools/loadtest/README.md`](../../tools/loadtest/README.md) | P4.0–P4.11 drafted: method before the runs, results, D75, production `v0.3.1` and limitations of the results |
 | [part-e.md](part-e.md) | Part E — API, dashboard and production (Stages 17–18) | Iheb (assembles); screen owners write their subsections | [`api_design.md`](../api_design.md); [`HANDOFF-v3.md`](../design/HANDOFF-v3.md) | E.2.3–E.2.6 and E.2.8 drafted; other sections and review pending |
+| [cpu-pilot.md](cpu-pilot.md) | D76 exploratory CPU pilot addendum | Khalil | [Protocol](../cpu-detector-proposal.md), [preparation evidence](../audit_evidence/cpu_pilot/README.md) | Preparation drafted; no verified eligible data or detection result; review pending |
 
 ## Writing rules
 

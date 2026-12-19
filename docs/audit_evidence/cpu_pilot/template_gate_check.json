@@ -1,0 +1,22 @@
+{
+  "at_utc": "2026-12-19T22:28:33.800499+00:00",
+  "command": [
+    "C:/Users/dridi/Documents/Codex/f5-verify-venv-20261201/Scripts/python.exe",
+    "-m",
+    "tools.cpu_pilot",
+    "freeze",
+    "--manifest",
+    "configs/cpu_pilot_manifest.template.json",
+    "--provenance",
+    "configs/cpu_pilot_provenance.template.json",
+    "--approvals",
+    "docs/audit_evidence/cpu_pilot/approval_record.json",
+    "--output",
+    "C:\\Users\\dridi\\Documents\\Codex\\cpu-detector-pilot-2026-12-19\\must-not-exist-plan.json"
+  ],
+  "exit_code": 1,
+  "expected": "refuse unreviewed template before opening any audio or model",
+  "result": "passed",
+  "log_sha256": "97a8ab22d677f5cb104c9c4c477a730cade48c4559830aed209c9e9746251968",
+  "experiment_assets_read": false
+}

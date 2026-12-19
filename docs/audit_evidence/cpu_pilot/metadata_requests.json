@@ -1,0 +1,1091 @@
+[
+  {
+    "at_utc": "2026-12-19T21:54:28.710979+00:00",
+    "name": "candidate_readme",
+    "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/README.md",
+    "status": 200,
+    "sha256": "0445fdd02ca330da875a509949ee76e6ada60c7d2aff0c00490a4a52a95151cc",
+    "bytes": 21363,
+    "resolved_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:29.101956+00:00",
+    "name": "candidate_training_script",
+    "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/scripts/train_audio_v3_effort.py",
+    "status": 200,
+    "sha256": "7a684d605fb781af6bbcac8dc7a52f4cda4583cc1b3e42e318aad4a38c8238c1",
+    "bytes": 32370,
+    "resolved_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/scripts/train_audio_v3_effort.py"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:29.483984+00:00",
+    "name": "candidate_config",
+    "url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/config.json",
+    "status": 200,
+    "sha256": "127d4a3cfa82d90a2d14fc59bdefcc887d7619da9f37f7bfb0ee6e551876ed83",
+    "bytes": 2160,
+    "resolved_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/raw/cb356ae5ecba92fda33dcc01f1d797230b26f24c/config.json"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:29.852594+00:00",
+    "name": "mlaad_metadata",
+    "url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny",
+    "status": 200,
+    "sha256": "27169e8f5fc915ea6d3a7c922ff65b9a57445dafe0148cb371902ce0e33d8653",
+    "bytes": 994809,
+    "resolved_url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:30.828127+00:00",
+    "name": "mlaad_root_tree",
+    "url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny/tree/main",
+    "status": 200,
+    "sha256": "bcb8a07989e5580f802c84d8efd46d655a87825fbd397e81db2fb5bfc0935479",
+    "bytes": 595,
+    "resolved_url": "https://huggingface.co/api/datasets/mueller91/MLAAD-tiny/tree/main"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:31.214483+00:00",
+    "name": "mlaad_readme",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/main/README.md",
+    "status": 200,
+    "sha256": "b44f3b88c5df7a50829ecec18d7e99d02d2d8206f7df687522dd69ba5724038b",
+    "bytes": 1456,
+    "resolved_url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:31.508294+00:00",
+    "name": "cdadd_readme",
+    "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CD-ADD/raw/main/README.md",
+    "status": 200,
+    "sha256": "5333d093f018c37cd57f204b4aec9db92af826d670cc6f85dad795ad98c8b044",
+    "bytes": 3206,
+    "resolved_url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CD-ADD/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:31.834122+00:00",
+    "name": "cvoicefake_readme",
+    "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CVoiceFake_small/raw/main/README.md",
+    "status": 200,
+    "sha256": "83e4c4651bd18646ff29546eccac2e74b84100475cdb16cbb834a37ac44dba4d",
+    "bytes": 4546,
+    "resolved_url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/CVoiceFake_small/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:32.110803+00:00",
+    "name": "backbone_readme",
+    "url": "https://huggingface.co/facebook/wav2vec2-xls-r-300m/raw/main/README.md",
+    "status": 200,
+    "sha256": "eefcc8bd0709b1acc42f4b16000148fe445531db0eece77212cc09c20f54a320",
+    "bytes": 3735,
+    "resolved_url": "https://huggingface.co/facebook/wav2vec2-xls-r-300m/raw/main/README.md"
+  },
+  {
+    "at_utc": "2026-12-19T21:54:32.384083+00:00",
+    "name": "mailabs_readme",
+    "url": "https://raw.githubusercontent.com/i-celeste-aurora/m-ailabs-dataset/master/README.md",
+    "status": 200,
+    "sha256": "8cd5aee8d0b8caff7119987bc6e0e4bc7d725f7c52ccc51d7edff865caf83b25",
+    "bytes": 16523,
+    "resolved_url": "https://raw.githubusercontent.com/i-celeste-aurora/m-ailabs-dataset/master/README.md"
+  },
+  {
+    "name": "spark_metadata",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Spark-TTS-0.5B/meta.csv",
+    "at_utc": "2026-12-19T21:55:30.291286+00:00",
+    "status": 200,
+    "sha256": "42ce262ace672ddeb8607d625edaa0917cfef3620cf63e873dddd6dfb9373d57",
+    "bytes": 30538
+  },
+  {
+    "name": "edge_metadata",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Edge-TTS/meta.csv",
+    "at_utc": "2026-12-19T21:55:30.716857+00:00",
+    "status": 200,
+    "sha256": "cb6ac2c5ba146b49288f7bf867e1c9556dab95993cad13b9aa59a83c1cc527e1",
+    "bytes": 30796
+  },
+  {
+    "name": "original_license",
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/original/LICENSE",
+    "at_utc": "2026-12-19T21:55:31.004071+00:00",
+    "status": 200,
+    "sha256": "192aa5cd757a8a3249e0b97459820ac4d33b1938807fe34f388527aa4fb1d613",
+    "bytes": 1535
+  },
+  {
+    "url": "https://www.openslr.org/resources/12/SPEAKERS.TXT",
+    "name": "librispeech_speakers",
+    "at_utc": "2026-12-19T21:55:49.325736+00:00",
+    "error": "HTTPError",
+    "message": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/oscarknagg/voicemap/master/data/LibriSpeech/SPEAKERS.TXT",
+    "name": "librispeech_speakers_mirror",
+    "at_utc": "2026-12-19T21:56:16.262418+00:00",
+    "status": 200,
+    "bytes": 125032,
+    "sha256": "1d8a65b12f8eaf80811c765d6063440f5c03528e4275357f7994128357461e10"
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Cartesia.ai%20%28Sonic-3%29/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Cartesia.ai (Sonic-3)/meta.csv",
+    "at_utc": "2026-12-19T22:20:09.963172+00:00",
+    "status": 200,
+    "bytes": 36496,
+    "sha256": "e51a334267590c27b7f8be33ac73d50ec7ba780d138249c73123bf204c6216f4",
+    "source_speaker_counts": {
+      "elliot_miller": 19,
+      "mary_ann": 23,
+      "elizabeth_klett": 39,
+      "judy_bieber": 19
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Chatterbox/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Chatterbox/meta.csv",
+    "at_utc": "2026-12-19T22:20:09.963666+00:00",
+    "status": 200,
+    "bytes": 29047,
+    "sha256": "69097a59b71d8022d2c3cc586ddcb35bc7a4619ec1a0b674242c62835e15a1aa",
+    "source_speaker_counts": {
+      "judy_bieber": 13,
+      "elizabeth_klett": 36,
+      "mary_ann": 27,
+      "elliot_miller": 24
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/DeepGram/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/DeepGram/meta.csv",
+    "at_utc": "2026-12-19T22:20:09.964764+00:00",
+    "status": 200,
+    "bytes": 29553,
+    "sha256": "e63de0e8000d8d8132ecf53c79acce37a21963abce043c3eda5a893cb6c05562",
+    "source_speaker_counts": {
+      "mary_ann": 19,
+      "elizabeth_klett": 37,
+      "judy_bieber": 27,
+      "elliot_miller": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Edge-TTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Edge-TTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:09.965661+00:00",
+    "status": 200,
+    "bytes": 30796,
+    "sha256": "cb6ac2c5ba146b49288f7bf867e1c9556dab95993cad13b9aa59a83c1cc527e1",
+    "source_speaker_counts": {
+      "judy_bieber": 23,
+      "mary_ann": 18,
+      "elizabeth_klett": 40,
+      "elliot_miller": 19
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/FishTTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/FishTTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.415337+00:00",
+    "status": 200,
+    "bytes": 28258,
+    "sha256": "8296af32d7d4c79a843c317ce87da51f8a4c76066414c4157267aa9928227fc5",
+    "source_speaker_counts": {
+      "elizabeth_klett": 36,
+      "elliot_miller": 28,
+      "judy_bieber": 22,
+      "mary_ann": 14
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/FireRedTTS-2.0/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/FireRedTTS-2.0/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.393768+00:00",
+    "status": 200,
+    "bytes": 38883,
+    "sha256": "03966e278c2d934724e4a52aa7222850764e151a6a9a0a08f63fbc251f50c0a9",
+    "source_speaker_counts": {
+      "elizabeth_klett": 34,
+      "judy_bieber": 20,
+      "elliot_miller": 24,
+      "mary_ann": 22
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Index-TTS-1.5/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Index-TTS-1.5/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.425484+00:00",
+    "status": 200,
+    "bytes": 39908,
+    "sha256": "cd6fb9e1aef1eb3d25768cbc88936f7a5931ea93cfa3c5c9d31797de6ca248af",
+    "source_speaker_counts": {
+      "elizabeth_klett": 29,
+      "judy_bieber": 26,
+      "elliot_miller": 22,
+      "mary_ann": 23
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Higgs-Audio-V2/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Higgs-Audio-V2/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.424214+00:00",
+    "status": 200,
+    "bytes": 39748,
+    "sha256": "523eac49ed19695304dff17985397ed0f48580eb3436000a13c68eabae528999",
+    "source_speaker_counts": {
+      "judy_bieber": 25,
+      "elliot_miller": 30,
+      "elizabeth_klett": 24,
+      "mary_ann": 21
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Kani-TTS-370M/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Kani-TTS-370M/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.722239+00:00",
+    "status": 200,
+    "bytes": 30104,
+    "sha256": "549db32c7cf6d9436513fb2beecbf756609466d1592b8f4a73a97fa8ccb85ae5",
+    "source_speaker_counts": {
+      "elliot_miller": 24,
+      "judy_bieber": 27,
+      "elizabeth_klett": 35,
+      "mary_ann": 14
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Index-TTS-2.0/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Index-TTS-2.0/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.702868+00:00",
+    "status": 200,
+    "bytes": 38859,
+    "sha256": "0d498b367f9e3fb859a1e55f0f7376a86ac15dad5114880fc6a6d93c81485108",
+    "source_speaker_counts": {
+      "judy_bieber": 18,
+      "elliot_miller": 28,
+      "elizabeth_klett": 32,
+      "mary_ann": 22
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Kitten-TTS-Nano-0.1/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Kitten-TTS-Nano-0.1/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.723464+00:00",
+    "status": 200,
+    "bytes": 33216,
+    "sha256": "143bbe727aa18d0b38c26ada40241c41809e458720e5b99c7d47b27d033fe2ec",
+    "source_speaker_counts": {
+      "elliot_miller": 28,
+      "elizabeth_klett": 32,
+      "mary_ann": 24,
+      "judy_bieber": 16
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Indri-TTS-0.1/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Indri-TTS-0.1/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.721132+00:00",
+    "status": 200,
+    "bytes": 31766,
+    "sha256": "eacd3d157692b0fef3172e97ba67c68e913d52101455feee768c6a44b11f2b69",
+    "source_speaker_counts": {
+      "elizabeth_klett": 37,
+      "mary_ann": 23,
+      "judy_bieber": 20,
+      "elliot_miller": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Kyutai-TTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Kyutai-TTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.964409+00:00",
+    "status": 200,
+    "bytes": 32786,
+    "sha256": "3a579947e40dca9133940ba8304357df3f3f1e8857fb1f5586058b70175bc80d",
+    "source_speaker_counts": {
+      "elizabeth_klett": 33,
+      "elliot_miller": 32,
+      "mary_ann": 19,
+      "judy_bieber": 16
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Kitten-TTS-Nano-0.2/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Kitten-TTS-Nano-0.2/meta.csv",
+    "at_utc": "2026-12-19T22:20:10.963274+00:00",
+    "status": 200,
+    "bytes": 33023,
+    "sha256": "52a85530900440603d018c7edc59d4473470ed90726202183e28621aaccfd5b6",
+    "source_speaker_counts": {
+      "judy_bieber": 16,
+      "elizabeth_klett": 38,
+      "mary_ann": 20,
+      "elliot_miller": 26
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Llasa-8B/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Llasa-8B/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.005944+00:00",
+    "status": 200,
+    "bytes": 39946,
+    "sha256": "6efc8d6a6d85a01488f096a10a009e5d30d66e8b680eed1a2aa1b607c851b7a1",
+    "source_speaker_counts": {
+      "mary_ann": 21,
+      "elliot_miller": 27,
+      "elizabeth_klett": 28,
+      "judy_bieber": 24
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Llasa-1B-Multilingual/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Llasa-1B-Multilingual/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.002419+00:00",
+    "status": 200,
+    "bytes": 40839,
+    "sha256": "a3287978af9e2465688f3e64db15502c82efb93ba7ac69ddbd688f84e0fc43d1",
+    "source_speaker_counts": {
+      "elizabeth_klett": 29,
+      "judy_bieber": 18,
+      "elliot_miller": 35,
+      "mary_ann": 18
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Marvis-TTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Marvis-TTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.242573+00:00",
+    "status": 200,
+    "bytes": 29982,
+    "sha256": "27c6f8368081e400ec29eb8077900799bf20209d1a9ccf77b3be344d48588a77",
+    "source_speaker_counts": {
+      "elizabeth_klett": 44,
+      "mary_ann": 20,
+      "elliot_miller": 16,
+      "judy_bieber": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Mars5/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Mars5/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.235225+00:00",
+    "status": 200,
+    "bytes": 28159,
+    "sha256": "8dd8b89218f04212821700c11ad496b1db07be5ecd2988179842fd0433097fb9",
+    "source_speaker_counts": {
+      "elliot_miller": 31,
+      "elizabeth_klett": 36,
+      "judy_bieber": 17,
+      "mary_ann": 16
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Maya1%20TTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Maya1 TTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.270385+00:00",
+    "status": 200,
+    "bytes": 29957,
+    "sha256": "5936f98226a0a7477676b33eb6ea47e03d8c1d35321cf25776c459b20542a271",
+    "source_speaker_counts": {
+      "judy_bieber": 20,
+      "elizabeth_klett": 32,
+      "elliot_miller": 28,
+      "mary_ann": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/MatchaTTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/MatchaTTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.256479+00:00",
+    "status": 200,
+    "bytes": 27736,
+    "sha256": "84956c79a82960db9ef3ca033d99d083bb9e35059c9aa5222aefdde2cac95b39",
+    "source_speaker_counts": {
+      "elliot_miller": 19,
+      "elizabeth_klett": 38,
+      "judy_bieber": 20,
+      "mary_ann": 23
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/MegaTTS3/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/MegaTTS3/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.486140+00:00",
+    "status": 200,
+    "bytes": 29151,
+    "sha256": "082988442525f0f51d7d8ba4b0cfae61907b3fd6abc3129b9c7ef902809d2ac2",
+    "source_speaker_counts": {
+      "elizabeth_klett": 40,
+      "elliot_miller": 21,
+      "judy_bieber": 19,
+      "mary_ann": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/MeloTTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/MeloTTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.507097+00:00",
+    "status": 200,
+    "bytes": 28660,
+    "sha256": "87feaebeb9b0dc4a896412c4487c2fe1f6ed23fb61886fd22492962532f1467c",
+    "source_speaker_counts": {
+      "judy_bieber": 24,
+      "elliot_miller": 20,
+      "elizabeth_klett": 28,
+      "mary_ann": 28
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Metavoice-1B/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Metavoice-1B/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.509337+00:00",
+    "status": 200,
+    "bytes": 30274,
+    "sha256": "962fc9a4d002a23c2a176c40c5329a3a6e586e9f6082be190cb26b45cd7d0ab9",
+    "source_speaker_counts": {
+      "judy_bieber": 27,
+      "elliot_miller": 19,
+      "elizabeth_klett": 37,
+      "mary_ann": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Microsoft%20VibeVoice%20Large/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Microsoft VibeVoice Large/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.724141+00:00",
+    "status": 200,
+    "bytes": 34839,
+    "sha256": "4e1f6c9448a50dd1f43545093a727932993fc61e5f03a98798b70b566467ba08",
+    "source_speaker_counts": {
+      "elliot_miller": 25,
+      "elizabeth_klett": 29,
+      "judy_bieber": 23,
+      "mary_ann": 23
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Nari%20Dia-1.6B/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Nari Dia-1.6B/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.800835+00:00",
+    "status": 200,
+    "bytes": 32656,
+    "sha256": "49f60439253a49d964998b721e24a010659064bc051c4b5f63a70dac7e2476f2",
+    "source_speaker_counts": {
+      "mary_ann": 17,
+      "judy_bieber": 28,
+      "elliot_miller": 23,
+      "elizabeth_klett": 32
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/MiniCPM-o-2.6/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/MiniCPM-o-2.6/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.794681+00:00",
+    "status": 200,
+    "bytes": 40674,
+    "sha256": "3ceffe7fcb618b115dade34674003906d5a30d02d65f45c080892b85b6a208d2",
+    "source_speaker_counts": {
+      "elizabeth_klett": 35,
+      "mary_ann": 20,
+      "elliot_miller": 24,
+      "judy_bieber": 21
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Nari%20Dia2/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Nari Dia2/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.033047+00:00",
+    "status": 200,
+    "bytes": 38297,
+    "sha256": "c734fad57d3530a29e36b13627152777d12e48717d79d9edb4f992d4cb4e072c",
+    "source_speaker_counts": {
+      "elizabeth_klett": 34,
+      "elliot_miller": 24,
+      "judy_bieber": 25,
+      "mary_ann": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/OpenVoiceV2/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/OpenVoiceV2/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.054958+00:00",
+    "status": 200,
+    "bytes": 29910,
+    "sha256": "a25efeefa1cbfcc9b5a911cdfd6794915f3a4e68cdc5647bd183e0294659b944",
+    "source_speaker_counts": {
+      "judy_bieber": 20,
+      "mary_ann": 25,
+      "elizabeth_klett": 34,
+      "elliot_miller": 21
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/NeuTTS-Air/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/NeuTTS-Air/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.052617+00:00",
+    "status": 200,
+    "bytes": 38546,
+    "sha256": "62b6c90f39e4c1d12c6befe013fa5d37c5878331556f074228225182ff8171f1",
+    "source_speaker_counts": {
+      "judy_bieber": 21,
+      "elizabeth_klett": 32,
+      "mary_ann": 20,
+      "elliot_miller": 27
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Microsoft%20VibeVoice%201.5B/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Microsoft VibeVoice 1.5B/meta.csv",
+    "at_utc": "2026-12-19T22:20:11.553017+00:00",
+    "status": 200,
+    "bytes": 34456,
+    "sha256": "f4615e08e50db22d151695ba0a55d7526547379b0270e0faf1d78340cd06f423",
+    "source_speaker_counts": {
+      "elizabeth_klett": 45,
+      "elliot_miller": 25,
+      "mary_ann": 13,
+      "judy_bieber": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Openaudio-S1-Mini/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Openaudio-S1-Mini/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.311835+00:00",
+    "status": 200,
+    "bytes": 41183,
+    "sha256": "ef843192fc40b0bbd0dc2dba83f32b14aca8564ffe8d70488304801ec4e2e412",
+    "source_speaker_counts": {
+      "elliot_miller": 39,
+      "elizabeth_klett": 25,
+      "judy_bieber": 16,
+      "mary_ann": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/OuteTTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/OuteTTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.316783+00:00",
+    "status": 200,
+    "bytes": 37606,
+    "sha256": "9f32d0de58692e794d8e415d4e15742f38eed97a94df4d73dfcb30b1dbe8b17f",
+    "source_speaker_counts": {
+      "elliot_miller": 22,
+      "mary_ann": 18,
+      "elizabeth_klett": 33,
+      "judy_bieber": 27
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/RVC/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/RVC/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.349434+00:00",
+    "status": 200,
+    "bytes": 29544,
+    "sha256": "fecc56a1ee7370172da6c79986293232995dbc61d04f77b2ac27d7913a86ab6f",
+    "source_speaker_counts": {
+      "elliot_miller": 21,
+      "elizabeth_klett": 31,
+      "mary_ann": 22,
+      "judy_bieber": 26
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Qwen2.5-Omni/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Qwen2.5-Omni/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.326134+00:00",
+    "status": 200,
+    "bytes": 32348,
+    "sha256": "638084b7fe22a3cb395bdd7b9c17820a09cb02ea81af87e85d211a3d611cbd21",
+    "source_speaker_counts": {
+      "elliot_miller": 27,
+      "mary_ann": 24,
+      "elizabeth_klett": 27,
+      "judy_bieber": 22
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Ringg%20Squirrel%20TTS%20v1.0/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Ringg Squirrel TTS v1.0/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.634795+00:00",
+    "status": 200,
+    "bytes": 35331,
+    "sha256": "d991ac5204a497ccaea2755f00e0860f4e3a8f818b578d34bada044ee7e71e00",
+    "source_speaker_counts": {
+      "elizabeth_klett": 37,
+      "judy_bieber": 25,
+      "elliot_miller": 20,
+      "mary_ann": 18
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Resemble.ai%20%28April%2012th%2C%202025%29/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Resemble.ai (April 12th, 2025)/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.573571+00:00",
+    "status": 200,
+    "bytes": 34866,
+    "sha256": "e768589d99de8259e6eb382eba631f50038c26574f8b13573b275390bf6b701f",
+    "source_speaker_counts": {
+      "elizabeth_klett": 39,
+      "judy_bieber": 25,
+      "mary_ann": 16,
+      "elliot_miller": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/SoulX-Podcast/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/SoulX-Podcast/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.649383+00:00",
+    "status": 200,
+    "bytes": 38236,
+    "sha256": "4b9c38c301afa55dc81aab82dea485a43fc1fb0c9a6637871f44984bb3237af2",
+    "source_speaker_counts": {
+      "mary_ann": 18,
+      "elizabeth_klett": 35,
+      "elliot_miller": 18,
+      "judy_bieber": 29
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Step-Audio-EditX/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Step-Audio-EditX/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.436441+00:00",
+    "status": 200,
+    "bytes": 40046,
+    "sha256": "042dcb854c234bcc2a5f468e91fdb76e947df7780bcabb3df5def37fb2df77b1",
+    "source_speaker_counts": {
+      "elliot_miller": 22,
+      "elizabeth_klett": 34,
+      "judy_bieber": 22,
+      "mary_ann": 22
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Supertonic/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Supertonic/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.535494+00:00",
+    "status": 200,
+    "bytes": 29318,
+    "sha256": "45beffb55fa2d136b637585db2a93f88b6886e6f2077da53c726a7dd22a04a83",
+    "source_speaker_counts": {
+      "judy_bieber": 24,
+      "mary_ann": 21,
+      "elizabeth_klett": 33,
+      "elliot_miller": 22
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Veena/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Veena/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.543516+00:00",
+    "status": 200,
+    "bytes": 28446,
+    "sha256": "3a130a6a38bba9c33855909023b9118cda35e2526b22ee5d751efe807f5ef1e8",
+    "source_speaker_counts": {
+      "elizabeth_klett": 38,
+      "elliot_miller": 24,
+      "mary_ann": 20,
+      "judy_bieber": 18
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Spark-TTS-0.5B/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Spark-TTS-0.5B/meta.csv",
+    "at_utc": "2026-12-19T22:20:12.690732+00:00",
+    "status": 200,
+    "bytes": 30538,
+    "sha256": "42ce262ace672ddeb8607d625edaa0917cfef3620cf63e873dddd6dfb9373d57",
+    "source_speaker_counts": {
+      "elizabeth_klett": 35,
+      "judy_bieber": 22,
+      "mary_ann": 15,
+      "elliot_miller": 28
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/Voxtream/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/Voxtream/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.829468+00:00",
+    "status": 200,
+    "bytes": 37120,
+    "sha256": "6b951d5b30db3fe4cd0e7950c78562580b4eec296877ffeb50a4cf60f54c3902",
+    "source_speaker_counts": {
+      "elizabeth_klett": 32,
+      "judy_bieber": 21,
+      "elliot_miller": 30,
+      "mary_ann": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/VoxCPM-1.5/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/VoxCPM-1.5/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.827895+00:00",
+    "status": 200,
+    "bytes": 37351,
+    "sha256": "8454019f5b53c145a32eb47c40e1803b435dd1205a60464a7538ec9bec0d106b",
+    "source_speaker_counts": {
+      "elliot_miller": 24,
+      "elizabeth_klett": 34,
+      "judy_bieber": 27,
+      "mary_ann": 15
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/WhisperSpeech/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/WhisperSpeech/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.998021+00:00",
+    "status": 200,
+    "bytes": 31914,
+    "sha256": "2a372ada65e185dbb647a8a89352e74bb1d9fdee179a48cb41a7148e1b38167e",
+    "source_speaker_counts": {
+      "judy_bieber": 27,
+      "elliot_miller": 27,
+      "mary_ann": 22,
+      "elizabeth_klett": 24
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/ZipVoice/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/ZipVoice/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.229310+00:00",
+    "status": 200,
+    "bytes": 38086,
+    "sha256": "bc09c8574af229851bab1916b27ccaf9be423d66c1a66e7a4f1f232c47f0b8d2",
+    "source_speaker_counts": {
+      "elliot_miller": 27,
+      "mary_ann": 16,
+      "judy_bieber": 22,
+      "elizabeth_klett": 35
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/e2-tts/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/e2-tts/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.231991+00:00",
+    "status": 200,
+    "bytes": 28026,
+    "sha256": "73ba928eea5da64c57f963d5eaec408fe3c43e5b448dd5de4e7be89190d44003",
+    "source_speaker_counts": {
+      "mary_ann": 22,
+      "elizabeth_klett": 37,
+      "judy_bieber": 14,
+      "elliot_miller": 27
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/VoxCPM-0.5B/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/VoxCPM-0.5B/meta.csv",
+    "at_utc": "2026-12-19T22:20:13.797688+00:00",
+    "status": 200,
+    "bytes": 38745,
+    "sha256": "d70eb39d340bbc92397e41c63a1bb7f8381b9116fd266a94a88cbee3da26f2e4",
+    "source_speaker_counts": {
+      "elizabeth_klett": 35,
+      "judy_bieber": 15,
+      "elliot_miller": 32,
+      "mary_ann": 18
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/facebook_mms-tts-eng/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/facebook_mms-tts-eng/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.505882+00:00",
+    "status": 200,
+    "bytes": 32377,
+    "sha256": "b99a4992ba52f3b8451dc417213215206712f7509dbefbf17856b361f5c427ac",
+    "source_speaker_counts": {
+      "elizabeth_klett": 27,
+      "elliot_miller": 26,
+      "judy_bieber": 27,
+      "mary_ann": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/griffin_lim/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/griffin_lim/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.508531+00:00",
+    "status": 200,
+    "bytes": 30011,
+    "sha256": "55bf6050abd2c7e3f98dd1e0d32a4b5da9bd3ffdfde2ae3a74c098f5c59dde69",
+    "source_speaker_counts": {
+      "elliot_miller": 26,
+      "elizabeth_klett": 40,
+      "mary_ann": 14,
+      "judy_bieber": 20
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/kokoro/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/kokoro/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.556797+00:00",
+    "status": 200,
+    "bytes": 28102,
+    "sha256": "f455eeb31b9686de6868de5534f8c3c784a093805f98cfaf2f8eac89232e975f",
+    "source_speaker_counts": {
+      "elliot_miller": 26,
+      "judy_bieber": 22,
+      "elizabeth_klett": 38,
+      "mary_ann": 14
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/f5-tts/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/f5-tts/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.298814+00:00",
+    "status": 200,
+    "bytes": 28350,
+    "sha256": "a7b3d1d1b9b9e9ffbbac056d083f40d2ce48360477f529a58ff1a9de4c5c94f9",
+    "source_speaker_counts": {
+      "judy_bieber": 24,
+      "mary_ann": 18,
+      "elliot_miller": 26,
+      "elizabeth_klett": 32
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/microsoft_speecht5_tts/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/microsoft_speecht5_tts/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.801785+00:00",
+    "status": 200,
+    "bytes": 33429,
+    "sha256": "593a5b572e3b3d47af21decec2a1f1018b63dde8fb3e5e1a8bec1f8ff30743d8",
+    "source_speaker_counts": {
+      "elizabeth_klett": 31,
+      "elliot_miller": 28,
+      "judy_bieber": 24,
+      "mary_ann": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/minimax_speech-2.6-hd/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/minimax_speech-2.6-hd/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.833640+00:00",
+    "status": 200,
+    "bytes": 34006,
+    "sha256": "6ca7b40dc1f37694c03c0711b4dc7e91841b776b1b32271d578e52dacd3679c3",
+    "source_speaker_counts": {
+      "mary_ann": 17,
+      "elizabeth_klett": 38,
+      "judy_bieber": 23,
+      "elliot_miller": 22
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/minimax_speech-02-turbo/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/minimax_speech-02-turbo/meta.csv",
+    "at_utc": "2026-12-19T22:20:14.803108+00:00",
+    "status": 200,
+    "bytes": 35421,
+    "sha256": "02254b1496f3f4a17a6b061c9e9fc5e25954e0a9381e2e07b2e87569126a2fae",
+    "source_speaker_counts": {
+      "elliot_miller": 13,
+      "judy_bieber": 31,
+      "elizabeth_klett": 40,
+      "mary_ann": 16
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/orpheus-tts-0.1-finetune/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/orpheus-tts-0.1-finetune/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.098955+00:00",
+    "status": 200,
+    "bytes": 33655,
+    "sha256": "8c88a31ad4ab95350d7524feaeefbbd545b993e5f3215d54bdc237cd7843d3c2",
+    "source_speaker_counts": {
+      "elliot_miller": 24,
+      "elizabeth_klett": 38,
+      "mary_ann": 23,
+      "judy_bieber": 15
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/optispeech/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/optispeech/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.095272+00:00",
+    "status": 200,
+    "bytes": 30527,
+    "sha256": "755fafdeba5739fffc0b0b9aa97f4e9b2c1f45873d45f0414f0c78e21cd12fac",
+    "source_speaker_counts": {
+      "mary_ann": 23,
+      "elizabeth_klett": 34,
+      "judy_bieber": 19,
+      "elliot_miller": 24
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/parler_tts_large_v1/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/parler_tts_large_v1/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.163723+00:00",
+    "status": 200,
+    "bytes": 32797,
+    "sha256": "b60ca6fe6f0b6676f29d5421261fc7a0265ef492ac7c8838e51ef1225a24beda",
+    "source_speaker_counts": {
+      "judy_bieber": 25,
+      "elliot_miller": 27,
+      "elizabeth_klett": 34,
+      "mary_ann": 14
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/parler_tts_mini_v0.1/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/parler_tts_mini_v0.1/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.251969+00:00",
+    "status": 200,
+    "bytes": 32550,
+    "sha256": "fe6ac4f2a9946ce7546b9db73f84083bd4c16bc0a423190d2cfd2c4691a493fa",
+    "source_speaker_counts": {
+      "judy_bieber": 25,
+      "mary_ann": 18,
+      "elliot_miller": 23,
+      "elizabeth_klett": 34
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/parler_tts_mini_v1/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/parler_tts_mini_v1/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.388773+00:00",
+    "status": 200,
+    "bytes": 32343,
+    "sha256": "bdc931acdbdd0558636dea59400963e5e26589898480590077e3ce7b4d8619b4",
+    "source_speaker_counts": {
+      "judy_bieber": 33,
+      "elizabeth_klett": 37,
+      "elliot_miller": 22,
+      "mary_ann": 8
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/sesame_csm/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/sesame_csm/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.397341+00:00",
+    "status": 200,
+    "bytes": 28918,
+    "sha256": "a6801a7b6cbf8df04bf2fecbb6cfc4092fa17660147f065b8c827b8e10f3e6b0",
+    "source_speaker_counts": {
+      "judy_bieber": 27,
+      "mary_ann": 25,
+      "elizabeth_klett": 32,
+      "elliot_miller": 16
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/suno_bark/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/suno_bark/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.530146+00:00",
+    "status": 200,
+    "bytes": 28013,
+    "sha256": "c7c96200df97e1765796ce8c1b256c6fae2dfdfbf8c33c43656ec1970ece0dbf",
+    "source_speaker_counts": {
+      "elizabeth_klett": 33,
+      "judy_bieber": 19,
+      "mary_ann": 25,
+      "elliot_miller": 23
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/vixTTS/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/vixTTS/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.643006+00:00",
+    "status": 200,
+    "bytes": 28007,
+    "sha256": "55fbeeca5f959a3d8b46c0bdcce2c29337d809cd41e5e26f1bcb68db1d6c11a5",
+    "source_speaker_counts": {
+      "elliot_miller": 22,
+      "judy_bieber": 24,
+      "elizabeth_klett": 31,
+      "mary_ann": 23
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/zonosTTS-v0.1/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/zonosTTS-v0.1/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.671801+00:00",
+    "status": 200,
+    "bytes": 30522,
+    "sha256": "0cbc78de1df9895742a31f77cb722f26ebab58a96910b47ca5a12567a1236fed",
+    "source_speaker_counts": {
+      "elliot_miller": 35,
+      "elizabeth_klett": 30,
+      "judy_bieber": 18,
+      "mary_ann": 17
+    }
+  },
+  {
+    "url": "https://huggingface.co/datasets/mueller91/MLAAD-tiny/raw/9143e5ea709575ebab6bec52840a1043aada7bb1/fake/en/suno_bark-small/meta.csv",
+    "name": "english_metadata_sweep",
+    "path": "fake/en/suno_bark-small/meta.csv",
+    "at_utc": "2026-12-19T22:20:15.425421+00:00",
+    "status": 200,
+    "bytes": 31114,
+    "sha256": "14a94c1e91592d1a6217d97336dfa0a61a9c5111d4c66be0f145a72d4b122aa0",
+    "source_speaker_counts": {
+      "elizabeth_klett": 32,
+      "judy_bieber": 22,
+      "elliot_miller": 25,
+      "mary_ann": 21
+    }
+  }
+]

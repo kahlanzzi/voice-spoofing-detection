@@ -11420,7 +11420,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
-- [ ] Record all four approvals for proposed D76 on #308 before model or dataset downloads. [CPU pilot](cpu-detector-proposal.md) (Entry 369) stops Mon 21 Dec at 12:00 Tunis.
+- [ ] D76 approval record prepared from merged #308. Establish data eligibility before obtaining audio. [CPU pilot](cpu-detector-proposal.md) (Entry 369) stops Mon 21 Dec at 12:00 Tunis.
 
 - [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry 368); F2 stays N/A.
 - [ ] Academic honesty statement (Entry 367): Donia reports that all four signed the paper/PDF
@@ -12974,9 +12974,22 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review update** Codex checked the pinned model card on 19 Dec, revised the offline protocol and drafted D76. The reported 21.2% recall at 0.50 is the publisher's FP32 figure. No project result is claimed.
 - **Gate** All four approvals on #308 before any model or data download. Report every attempt in the exploratory addendum. D48, D66, D69 and D74 remain in force.
 
-## Current status — 2026-12-19 (through Entry 369)
+### Entry ?? — D76 pilot approval record and data eligibility check (2026-12-19)
 
-**Exploratory pilot (Entry 369)** D76 is proposed. If approved, held-out results are due Mon 21 Dec at 12:00 Tunis or the pilot stops as not completed. No integration, release or deployment before submission.
+- **Owner** Khalil. Recorded all four approvals of protocol `bef3843` from merged #308, with individual links and UTC times in [the approval record](audit_evidence/cpu_pilot/approval_record.json).
+- **Scope** D76 exploratory CPU study. Data eligibility has not yet been established. No model or audio was retrieved, and no inference was run at this recording step.
+- **Deadline** Mon 21 Dec 2026, 12:00 Tunis. Report not completed if held-out results are unavailable. Application and deployment remain excluded.
+- **AI assistance** Codex verified the GitHub approvals and merge, recorded the gate and prepared the eligibility check.
+- **Metadata finding** The [200-row preflight](audit_evidence/cpu_pilot/README.md) found 120 rows with source narrators named in a LibriSpeech speaker-list mirror and 80 with unresolved source aliases. Zero verified eligible rows in these two groups. No corpus-wide conclusion. Failed metadata requests are retained.
+- **Checks** Initial approval-record governance run returned 204 passed in 9.94s. No model or audio acquired and no scores generated. Candidate metadata and local audit scripts were saved outside Git.
+- **Source sweep** All 64 English MLAAD-tiny metadata files were inspected: 3,592 rows had named source-speaker matches and 2,808 had unresolved aliases. No verified eligible English inputs. Raw metadata and scripts were retained outside Git.
+- **Model asset** Approved weights were downloaded after the gate record. Size 355,476,066 bytes and SHA-256 matched. CPU load-only check took 0.875 s; RSS after load 438,214,656 bytes. Zero real inference calls. No evaluation audio downloaded.
+- **Tools** Added the offline runner and descriptive reports, pinned CPU runtime add-ons and instructions. Synthetic tests cover provenance, split separation, freeze receipts, all three condition paths and errors. Regression checks returned 283 passed, 10 skipped in 25.37s; skipped checks require a local PostgreSQL server. Ruff passed. Linux CI and teammate review remain required.
+- **Gate** Provenance and separation of both splits must satisfy D76 before audio acquisition. Entry number assigned at merge.
+
+## Current status — 2026-12-19 (through Entry 369; pilot preparation entry pending numbering)
+
+**Exploratory pilot (Entry 369; approval record Entry ??)** D76 was approved by all four on #308. Data eligibility is pending. CPU tools and a load-only check were prepared; the [addendum](report/cpu-pilot.md) records no inference results. Held-out results are due Mon 21 Dec at 12:00 Tunis or the pilot stops as not completed. No integration, release or deployment before submission.
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
