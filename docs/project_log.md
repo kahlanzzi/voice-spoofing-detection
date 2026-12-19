@@ -11421,6 +11421,9 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 ## Open items
 
 - [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry ??); F2 stays N/A.
+- [ ] Academic honesty statement (Entry ??): Donia reports that all four signed the paper/PDF
+  copy on 19 Dec. Each member's explicit GitHub confirmation on the recording PR is still
+  required; the signed copy is kept outside Git for submission.
 
 - [ ] `v0.3.1` acceptance (Entry 361): review seven Fail findings and six UI screenshots;
   obtain independent confirmations for starred rows and test R5 only with a reviewed
@@ -12916,6 +12919,39 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Review:** Iheb to review the changes and CI. O3, R5 and F2 are unchanged.
 - **AI assistance:** Codex assisted with implementation and tests; human review remains required.
 
+### Entry ?? — Part E: Iheb's subsections written by Donia from the repository (2026-12-18)
+
+- **Owner:** Donia Mabrouk, writing for Iheb Zemzemi (Part E owner, D26) by agreement on 18 Dec [stated by Donia];
+  Iheb reviews. **Branch:** `docs/part-e-iheb-sections`. **Scope [doc]:** `docs/report/part-e.md` E.0, E.1.1–E.1.6,
+  E.2.1, E.2.7, E.4 and E.5, the header and the writer column. E.2.5 (Malak) and E.2.8 (writer to confirm) are
+  unchanged.
+- **Sources:** `docs/api_design.md` §1–§9, `docs/releases.md`, D47, D48 (5), D51–D55, D63, D65–D67, D69–D71,
+  ADRs 0011, 0014, 0016–0020 and Entries 116, 207, 214, 246, 256, 261, 296, 320, 331, 334, 342, 359. Every number
+  is taken from these; nothing new is measured.
+- **Gaps stated in the text:** the Members tab required by D69 (2) was not built (checklist Y2); the "D68: designed,
+  not shipped" threat-model subsection assigned by D69 (2) was not written; the threat model's §10 table predates
+  the implemented controls; the SSH deploy job of D71 (4) was not built.
+- **AI assistance:** Claude (chat) drafted the sections from the cited sources; AI does not approve, push or merge.
+- **Integration update (19 Dec):** Codex merged main through Entry 365, kept both changelog additions and all numbered entries, and placed this pending entry before Current status. Part E E.2.5/E.2.8 from main were preserved; the report header now labels the assembled text as drafted. Entry numbering remains assigned at merge. Governance validation: 204 passed, 1 warning in 4.81s (cache write denied). Relative links, conflict markers, Entries 360–365 preservation and unchanged E.2.5/E.2.8 checks passed. The full local suite stopped at collection with 71 errors because dependencies including pandas and argon2 were absent; required CI remains the integration gate.
+- **Gate:** **WAITING FOR REVIEW** by Iheb (facts of his work); the reviewer assigns the entry number before merging.
+
+### Entry ?? — Academic honesty statement signed by all four (2026-12-19)
+
+- **Owner:** Malak Ben Salem. **Scope [doc]:** Donia reported on 19 Dec that Donia, Iheb,
+  Malak and Khalil each approved and signed the academic honesty statement on paper/PDF. The
+  table in `docs/final/academic-honesty-statement.md` records “Signed (paper/PDF copy)” and
+  “19 Dec 2026” for each member. No scanned signature, personal image or signed PDF is committed;
+  the signed copy goes with the submission only. This entry records Donia's report; it is not a
+  claim that Codex inspected the signed copy.
+- **Written confirmation:** all four members must confirm this PR on GitHub. Donia, Iheb and
+  Khalil can use approving reviews; Malak, as PR author, must leave an explicit approval comment
+  because GitHub does not allow self-review. These records confirm the table. A reviewer assigns
+  the entry number after the preceding numbering PR merges; if it takes Entries 366–367, this
+  entry becomes 368.
+- **AI assistance:** OpenAI Codex prepared the table and log entry from Donia's message. The team
+  must review the statement and each member must approve personally before merge.
+- **Gate:** **WAITING FOR ALL-FOUR GITHUB CONFIRMATIONS** and reviewer merge.
+
 ### Entry ?? — Khalil's Flagged reviews acceptance confirmations (2026-12-19)
 
 - **Owner:** Khalil. **Scope:** independent F1, F3, F4 and F5 confirmations for the production checklist. The five supplied screenshots and their hashes are in [the follow-up evidence](audit_evidence/v031_acceptance/khalil-2026-12-19/README.md).
@@ -12923,9 +12959,10 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Limits:** production use and host availability were stated by Khalil. The screenshots omit browser chrome, version and the deployed commit. Khalil did not repeat note removal or reload persistence. His test note remained saved in the final evidence.
 - **AI assistance:** Codex guided the steps, inspected the supplied screenshots, saved the originals with SHA-256 hashes and drafted the checklist follow-up. Khalil performed the browser actions.
 - **Checks:** governance suite: 204 passed in 4.83s; all 77 checklist rows and outcomes preserved; only F1/F3/F4/F5 notes changed; five screenshots match the supplied originals and recorded hashes; evidence links and git diff whitespace checks passed. Full dependency-heavy suite not repeated because the local environment lacks its dependencies; required CI remains pending.
+- **Integration follow-up:** merged main 352bed8, preserving all 369 existing log entry bodies and both changelog additions. Governance: 204 passed in 6.43s. All 77 checklist outcomes and the five screenshot hashes remain unchanged. Required CI must pass on the updated head.
 - **Gate:** teammate evidence review and green CI. Entry number assigned at merge.
 
-## Current status — at the feature freeze, 2026-12-18 (through Entry 365)
+## Current status — 2026-12-19 (through Entry 365; new entries pending numbering)
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
@@ -12941,14 +12978,20 @@ All results are FoR-only.
 corrected checklist, 68 of 77 Pass, 7 Fail, 1 Blocked, 1 N/A (Entry 362). Data rule D70 (4):
 two deviations recorded and decided (Entries 343, 359).
 
-**Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and Part E §E.2.2, E.2.3,
-E.2.4, E.2.6, E.3 and E.6 are on `main`. Iheb's Part E subsections (E.0, E.1.1–E.1.6, E.2.1, E.2.7, E.4, E.5), Malak's E.2.5
-(Flagged reviews) and E.2.8 (Sign-in) are not yet on `main`.
+**Report:** Parts B and C, Track V, P4 (P4.0–P4.11, corrected in Entry 359), Stages 13–16 and
+the drafted Part E sections are on `main` (#299 and #302). Iheb's final Part E review and report
+assembly remain open.
 
 **Flagged reviews follow-up (19 Dec, Entry ??):** Khalil completed F1/F3/F4/F5 and supplied five screenshots. Checklist notes now link his evidence for review; F2 remains N/A. Other acceptance work remains open.
 
-**Open before submission:** Part E (Iheb; Malak's E.2.5 and E.2.8 in review (Entry 363)); checklist fixes and confirmations
-(Entries 359 and 362); final report review and rehearsals. Stage 18 web and nginx fixes await review and production retest (Entries 364–365). The course documentation merged in #300 and #303 (Entries 360–361).
+**Academic honesty statement:** Donia reports that all four signed the paper/PDF copy on
+19 Dec. The dates and signature status are in this review branch; all four GitHub confirmations
+and inclusion of the signed copy in the submission are still pending. No scan is in Git.
+
+**Open before submission:** Part E owner review and assembly; checklist fixes and confirmations
+(Entries 359 and 362); academic honesty PR confirmations; final report review and rehearsals.
+Stage 18 web and nginx fixes are on main and await a production retest (Entries 364–365). The
+course documentation merged in #300 and #303 (Entries 360–361).
 
 ## Earlier status notes — superseded by the summary above, kept for history
 
