@@ -8,6 +8,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**.
 
 ## [Unreleased]
 
+### Added
+- Document the post-deadline DFADD comparison and replay failures separately from accepted results (Entry ??).
+
 ### Fixed
 - Stage 18 nginx acceptance fixes (N9 and H5); fixed on main, not deployed; production runs v0.3.1 (Entry 365).
 - Stage 18 web acceptance fixes (X4, Y2 and R7); fixed on main, not deployed; production runs v0.3.1 (Entry 364).

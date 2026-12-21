@@ -11420,7 +11420,7 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 
 ## Open items
 
-- [ ] D76 approval record prepared from merged #308. Establish data eligibility before obtaining audio. [CPU pilot](cpu-detector-proposal.md) (Entry 369) stops Mon 21 Dec at 12:00 Tunis.
+- [ ] Review the [post-deadline comparison](audit_evidence/cpu_pilot/dfadd-followup.md) as future work only (Entry ??). D76 stopped incomplete at noon Tunis.
 
 - [ ] Review Khalil's 19 Dec screenshot-supported F1/F3/F4/F5 confirmations (Entry 368); F2 stays N/A.
 - [ ] Academic honesty statement (Entry 367): Donia reports that all four signed the paper/PDF
@@ -12987,9 +12987,15 @@ teach-back; a reviewer merges. **WAITING FOR HUMAN REVIEW.**
 - **Tools** Added the offline runner and descriptive reports, pinned CPU runtime add-ons and instructions. Synthetic tests cover provenance, split separation, freeze receipts, all three condition paths and errors. Regression checks returned 283 passed, 10 skipped in 25.37s; skipped checks require a local PostgreSQL server. Ruff passed. Linux CI and teammate review remain required.
 - **Gate** Provenance and separation of both splits must satisfy D76 before audio acquisition. Entry number assigned at merge.
 
-## Current status — 2026-12-19 (through Entry 369; pilot preparation entry pending numbering)
+### Entry ?? — Post-deadline DFADD comparison (2026-12-21)
 
-**Exploratory pilot (Entry 369; approval record Entry ??)** D76 was approved by all four on #308. Data eligibility is pending. CPU tools and a load-only check were prepared; the [addendum](report/cpu-pilot.md) records no inference results. Held-out results are due Mon 21 Dec at 12:00 Tunis or the pilot stops as not completed. No integration, release or deployment before submission.
+- **Owner** Khalil. Codex prepared the local comparison, checked saved scores and drafted the documentation. The original team approval did not cover the later changes.
+- **Evidence** The [method and local evidence index](audit_evidence/cpu_pilot/dfadd-followup.md) records the missed deadline, separate exploratory scope, limitations, CPU cost and all replay attempts. No deployment or accepted result changed.
+- **Open** Team review and numbering at merge. The report mention is optional and must not delay submission.
+
+## Current status — 2026-12-21 (through Entry 369, pilot entries pending numbering)
+
+**Exploratory pilot (Entry 369 and subsequent unnumbered entries)** D76 stopped incomplete. The separate [DFADD record](audit_evidence/cpu_pilot/dfadd-followup.md) awaits review. H2/H8 remain unestablished. Production remains v0.3.1.
 
 **Delivery:** feature freeze Fri 18 Dec (D69 (4)); report sections to be merged by Mon 21 Dec, 18:00; final checks
 Tue 22; submission Wed 23 Dec. After the freeze: fixes the team agrees, the report and rehearsals only.
