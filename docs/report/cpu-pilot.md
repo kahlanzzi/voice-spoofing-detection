@@ -11,3 +11,7 @@ The candidate file was downloaded after the approval record was committed. Its s
 The preparation tools recorded the manifest, code and policy hashes, original process invocation, UTC timestamps, per-window outputs and failures. Tests used invented metadata, generated arrays and fake model outputs. They did not measure detection performance ([check record](../audit_evidence/cpu_pilot/preparation_checks.json), [runner instructions](../cpu-pilot-runner.md)).
 
 **The pilot was not completed at this preparation checkpoint.** No evaluation audio was obtained. No calibration or held-out result was available, and no improvement was established. A verified eligible dataset and the recorded acquisition conditions were still required before scoring. D76 required a stop with status “not completed” if held-out results were unavailable by Monday 21 December at 12:00 Tunis. The report merge deadline remained 18:00 that day. Integration, release and deployment before submission were excluded.
+
+## Future work after the deadline
+
+The original D76 pilot was not completed by its deadline. A [separate exploratory DFADD comparison](../audit_evidence/cpu_pilot/dfadd-followup.md) found more synthetic detections with Tamarillo at substantially higher CPU cost. It used one speaker per split, unresolved training overlap, a previously benchmarked dataset and a very small replay sample. It did not establish real-world superiority or justify deployment. H2 and H8 remained unestablished under D74.
